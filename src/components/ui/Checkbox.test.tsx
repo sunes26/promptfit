@@ -1,0 +1,49 @@
+import { useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Checkbox } from "./Checkbox";
+
+afterEach(cleanup);
+
+describe("Checkbox", () => {
+  it("비제어: 클릭하면 켜지고 꺼진다", async () => {
+    const user = userEvent.setup();
+    render(<Checkbox label="약관에 동의해요" />);
+    const box = screen.getByRole("checkbox", { name: "약관에 동의해요" });
+    expect(box).not.toBeChecked();
+    await user.click(box);
+    expect(box).toBeChecked();
+    await user.click(box);
+    expect(box).not.toBeChecked();
+  });
+
+  it("라벨 글자를 눌러도 토글된다", async () => {
+    const user = userEvent.setup();
+    render(<Checkbox label="알림 받기" />);
+    await user.click(screen.getByText("알림 받기"));
+    expect(screen.getByRole("checkbox")).toBeChecked();
+  });
+
+  it("제어: checked와 onChange를 따른다", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    function Controlled() {
+      const [checked, setChecked] = useState(false);
+      return (
+        <Checkbox
+          label="제어"
+          checked={checked}
+          onChange={(e) => {
+            onChange(e.target.checked);
+            setChecked(e.target.checked);
+          }}
+        />
+      );
+    }
+    render(<Controlled />);
+    await user.click(screen.getByText("제어"));
+    expect(onChange).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("checkbox")).toBeChecked();
+  });
+});

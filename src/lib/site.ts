@@ -1,3 +1,5 @@
+import { isEnabled } from "@/lib/flags";
+
 /** 사이트 전역 상수. 운영 도메인이 정해지면 NEXT_PUBLIC_SITE_URL만 바꾸면 된다. */
 export const SITE = {
   name: "프롬핏",
@@ -15,3 +17,13 @@ export const NAV = [
   { href: "/prompts", label: "프롬프트 템플릿" },
   { href: "/community", label: "커뮤니티" },
 ] as const;
+
+export interface SiteNavItem {
+  readonly href: string;
+  readonly label: string;
+}
+
+/** 기능 스위치를 반영한 주 메뉴. 커뮤니티는 COMMUNITY 스위치가 켜졌을 때만 보인다. */
+export function getNav(): readonly SiteNavItem[] {
+  return NAV.filter((item) => item.href !== "/community" || isEnabled("COMMUNITY"));
+}

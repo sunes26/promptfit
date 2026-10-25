@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "content:validate": "vitest run tests/unit/content.test.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -20,6 +21,7 @@
     "@next/mdx": "^16.4.3",
     "@types/mdx": "^2.0.14",
     "clsx": "^2.1.1",
+    "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.61.0",
     "minisearch": "^7.2.0",

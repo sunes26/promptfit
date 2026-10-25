@@ -1,0 +1,70 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+
+interface UserMenuProps {
+  nickname: string;
+}
+
+const MENU_ITEMS = [
+  { href: "/me", label: "내 학습" },
+  { href: "/me/bookmarks", label: "북마크" },
+  { href: "/me/settings", label: "설정" },
+] as const;
+
+export function UserMenu({ nickname }: UserMenuProps) {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    function onPointer(event: PointerEvent) {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((prev) => !prev)}
+        className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border-default py-1 pl-1 pr-3 text-caption text-text-primary hover:bg-bg-surface"
+      >
+        <span aria-hidden="true" className="size-8 rounded-full bg-accent-weak" />
+        <span>{nickname}</span>
+        <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+      <ul
+        id={menuId}
+        hidden={!open}
+        className="absolute right-0 top-full z-40 mt-2 w-44 rounded-card border border-border-default bg-bg-card py-1 shadow-popover"
+      >
+        {MENU_ITEMS.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center px-4 text-body-sm text-text-primary hover:bg-bg-surface"
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
