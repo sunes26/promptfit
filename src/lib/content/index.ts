@@ -1,0 +1,121 @@
+import "server-only";
+import GithubSlugger from "github-slugger";
+import { z } from "zod";
+import { listMdx, readContent, readJson, isPublished } from "./files";
+import {
+  courseSchema,
+  guideSchema,
+  lessonSchema,
+  promptSchema,
+  type CourseMeta,
+  type GuideMeta,
+  type LessonMeta,
+  type PromptMeta,
+  type Tool,
+} from "./schema";
+
+export type { CourseMeta, GuideMeta, LessonMeta, PromptMeta, Tool } from "./schema";
+
+/** 클라이언트로 보내도 되는 퀴즈 문항(정답·해설 제외). */
+export interface PublicQuizQuestion {
+  id: string;
+  question: string;
+  options: { id: string; text: string }[];
+}
+
+export type PublicLesson = Omit<LessonMeta, "quiz"> & { quiz: PublicQuizQuestion[]; rel: string };
+export interface Heading {
+  id: string;
+  text: string;
+  level: 2 | 3;
+}
+
+function stripQuiz(meta: LessonMeta): Omit<LessonMeta, "quiz"> & { quiz: PublicQuizQuestion[] } {
+  return {
+    ...meta,
+    quiz: meta.quiz.map((q) => ({ id: q.id, question: q.question, options: q.options.map((o) => ({ ...o })) })),
+  };
+}
+
+/* ---------- 코스 ---------- */
+
+export function getCourses(): CourseMeta[] {
+  return readJson("courses/courses.json", z.array(courseSchema));
+}
+
+export function getCourse(slug: string): CourseMeta | undefined {
+  return getCourses().find((c) => c.slug === slug);
+}
+
+/* ---------- 강의 ---------- */
+
+function allLessonFiles() {
+  return listMdx("courses").map((rel) => readContent(rel, lessonSchema));
+}
+
+export function getLessons(course?: string): PublicLesson[] {
+  return allLessonFiles()
+    .filter((f) => isPublished(f.meta.status) && (!course || f.meta.course === course))
+    .sort((a, b) => a.meta.order - b.meta.order)
+    .map((f) => ({ ...stripQuiz(f.meta), rel: f.rel }));
+}
+
+export function getLesson(course: string, slug: string): PublicLesson | undefined {
+  return getLessons(course).find((l) => l.slug === slug);
+}
+
+/* ---------- 가이드 ---------- */
+
+export type GuideEntry = GuideMeta & { rel: string; tool: Tool; headings: Heading[] };
+
+export function getGuides(tool?: Tool): GuideEntry[] {
+  return listMdx("guides")
+    .map((rel) => readContent(rel, guideSchema))
+    .filter((f) => isPublished(f.meta.status))
+    .map((f) => ({
+      ...f.meta,
+      rel: f.rel,
+      tool: f.rel.split("/")[1] as Tool,
+      headings: extractHeadings(f.body),
+    }))
+    .filter((g) => !tool || g.tool === tool)
+    .sort((a, b) => (a.lastVerified < b.lastVerified ? 1 : -1));
+}
+
+export function getGuide(tool: string, slug: string): GuideEntry | undefined {
+  return getGuides().find((g) => g.tool === tool && g.slug === slug);
+}
+
+/* ---------- 템플릿 ---------- */
+
+export type PromptEntry = PromptMeta & { rel: string };
+
+export function getPrompts(): PromptEntry[] {
+  return listMdx("prompts")
+    .map((rel) => readContent(rel, promptSchema))
+    .filter((f) => isPublished(f.meta.status))
+    .map((f) => ({ ...f.meta, rel: f.rel }))
+    .sort((a, b) => a.title.localeCompare(b.title, "ko"));
+}
+
+export function getPrompt(slug: string): PromptEntry | undefined {
+  return getPrompts().find((p) => p.slug === slug);
+}
+
+/* ---------- 목차 ---------- */
+
+/** rehype-slug와 같은 규칙(github-slugger)으로 h2/h3 id를 만든다. */
+export function extractHeadings(body: string): Heading[] {
+  const slugger = new GithubSlugger();
+  const out: Heading[] = [];
+  let inFence = false;
+  for (const line of body.split(/\r?\n/)) {
+    if (/^```/.test(line.trim())) inFence = !inFence;
+    if (inFence) continue;
+    const m = /^(##|###)\s+(.+?)\s*#*$/.exec(line);
+    if (!m) continue;
+    const text = m[2].replace(/[*_`]/g, "").trim();
+    out.push({ id: slugger.slug(text), text, level: m[1].length === 2 ? 2 : 3 });
+  }
+  return out;
+}

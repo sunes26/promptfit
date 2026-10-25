@@ -49,7 +49,7 @@ tests/              unit · e2e · fixtures
 | --- | --- | --- |
 | P0 | 저장소·Next.js 뼈대 (Vercel·Supabase·메일·OAuth·GA4 계정은 나중에) | 일부 완료 |
 | **P1** | 개발 기반 + 디자인 시스템 | ✅ 완료 |
-| P2 | 콘텐츠 구조·페이지 뼈대·SEO | 진행 예정 |
+| **P2** | 콘텐츠 구조·페이지·SEO·GEO | ✅ 완료 |
 | P3 | 회원·인증 | 보류 (카카오·구글 로그인 준비 후) |
 | P4 | 학습 기능 | 진행 예정 |
 | P5 | 가이드·템플릿·검색 | 진행 예정 |
@@ -68,6 +68,26 @@ tests/              unit · e2e · fixtures
 - **법적 페이지 초안**: `/privacy`, `/terms` (v1 · 2026-10-25)
 - **미리보기**: `/dev/ui` (개발 환경에서만)
 - **접근성**: 터치 영역 44px 이상, 전역 초점 링, 라벨·aria, 키보드 조작(탭·라디오 그룹 화살표 이동)
+
+### P2 콘텐츠 구조·페이지·SEO·GEO — 완료
+
+- **콘텐츠 규격을 코드로**: 강의·가이드·템플릿·코스별 zod 스키마(`src/lib/content/schema.ts`), 운영 빌드는 `approved` 글만, 강의 본문 구획(`<Concept>` → `<Example>` → `<Practice>`)·이미지 alt·MDX 문법 검사(`pnpm content:validate`)
+- **퀴즈 정답 보호**: 정답·해설은 `server-only` 모듈에서만 읽음. 빌드 결과물 780개 파일에서 정답 문자열 0건 확인
+- **페이지** (모두 정적 생성)
+  - `/` 홈 · `/courses` 코스 카드 · `/courses/[course]` 코스 상세(세로 로드맵, 수료하면 할 수 있는 것)
+  - `/courses/[course]/[lesson]` 강의(탭 4개, 모든 탭 내용이 HTML에 들어 있음) · `/…/all` 한 페이지로 보기
+  - `/guides` · `/guides/[tool]` · `/guides/[tool]/[slug]` 가이드(이런 분께 상자, 목차)
+  - `/prompts` · `/prompts/[slug]` 템플릿 · `/search` 검색 · 404
+- **SEO**: 페이지마다 제목·설명·canonical·OG, 구조화 데이터(WebSite, Organization, Course, Article, BreadcrumbList), `sitemap.xml`(canonical URL만), `robots.txt`, 기본 OG 이미지, 준비 중 코스·검색은 noindex
+- **GEO(AI 검색 최적화)**: `/llms.txt`(사이트·콘텐츠 요약), robots.txt에서 AI 크롤러(GPTBot, ClaudeBot, PerplexityBot 등) 허용, 페이지 상단 요약문과 `마지막 확인` 날짜
+- **검색**: 빌드 때 만든 `/search-index.json`(gzip 7KB) + MiniSearch + 한글 2-gram(조사 처리)
+- **성능 최적화**
+  - 한글 글꼴 미리 받기(preload)를 꺼서 페이지 무게 3MB → 0.5~0.7MB, LCP 22초 → 2~6초(모바일 측정)
+  - Figma Medium(500)은 SemiBold(600)로 그려 글꼴 파일 25% 절약
+  - 글꼴 교체 때 줄바꿈이 달라져 생기던 화면 밀림(CLS 0.15)을 레이아웃으로 막음 → 전 페이지 0.05 이하
+  - Lighthouse(모바일): 접근성·권장사항·SEO 100점, 성능 67~98점
+- **문서**: [라우트 맵](docs/route-map.md)
+- 측정 도구: `scripts/lighthouse.sh`, 스크린샷 `scripts/shot.mjs`
 
 ## 문서
 

@@ -1,0 +1,82 @@
+---
+id: beginner-02
+slug: first-chat
+title: "ChatGPT·Claude·Gemini 가입하고 첫 대화"
+description: "세 가지 대화형 AI에 가입하고 첫 질문을 보내 봐요. 무료로 쓸 때 알아 둘 차이도 정리해요."
+course: beginner
+order: 2
+minutes: 8
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-10-20
+status: approved
+outcomes:
+  - 세 도구에 가입하고 첫 대화 보내기
+  - 무료로 쓸 때 알아 둘 차이
+quiz:
+  - id: q1
+    question: Gemini는 어떤 계정으로 바로 쓸 수 있나요?
+    options:
+      - { id: a, text: 구글 계정 }
+      - { id: b, text: 카카오 계정 }
+      - { id: c, text: 애플 계정만 }
+    answerId: a
+    explanation: Gemini는 구글 서비스라서 구글 계정으로 바로 시작할 수 있어요.
+  - id: q2
+    question: 첫 대화에서 가장 좋은 질문은?
+    options:
+      - { id: a, text: 안녕 }
+      - { id: b, text: "나는 회사원이야. 오늘 할 일 5개를 중요한 순서로 정리해 줘." }
+      - { id: c, text: 아무거나 해 줘 }
+    answerId: b
+    explanation: 내 상황과 원하는 결과를 함께 말하면 첫 대화부터 쓸 만한 답을 받아요.
+---
+
+<Concept>
+
+## 세 도구 한눈에 보기
+
+| 도구 | 만든 곳 | 시작하는 법 |
+| --- | --- | --- |
+| ChatGPT | OpenAI | chatgpt.com에서 이메일·구글 계정으로 가입 |
+| Claude | Anthropic | claude.ai에서 이메일·구글 계정으로 가입 |
+| Gemini | Google | gemini.google.com에서 구글 계정으로 바로 시작 |
+
+세 도구 모두 무료로 시작할 수 있어요. 무료 버전은 하루에 쓸 수 있는 양이 정해져 있고, 최신 모델은 사용량이 더 적어요.
+
+</Concept>
+
+<Example>
+
+<ChatDemo tone="before" label="첫 대화 · 막연하게">
+  <Chat role="me">안녕</Chat>
+  <Chat role="ai" tool="gemini">안녕하세요! 무엇을 도와드릴까요?</Chat>
+</ChatDemo>
+
+<ChatDemo tone="after" label="첫 대화 · 내 상황과 함께">
+  <Chat role="me">나는 회사원이야. 오늘 할 일 5개를 <mark>중요한 순서로</mark> 정리해 줘. 할 일: 보고서 마감, 회의 준비, 메일 답장, 교육 신청, 경비 정산</Chat>
+  <Chat role="ai" tool="gemini">
+1. 보고서 마감 — 오늘 마감이라 가장 먼저
+2. 회의 준비 — 회의 전에 끝내야 해요
+3. 메일 답장 — 짧게 처리
+4. 경비 정산
+5. 교육 신청
+
+</Chat>
+</ChatDemo>
+
+</Example>
+
+<Practice>
+
+<Steps>
+  <Step title="하나 골라 가입하기">세 도구 중 하나를 골라 가입해요. 구글 계정이 있으면 Gemini가 가장 빨라요.</Step>
+  <Step title="첫 질문 보내기">아래 프롬프트를 복사해서 내 할 일로 바꿔 보내요.</Step>
+</Steps>
+
+<PromptBlock tool="gemini">
+나는 <mark>[내 직업]</mark>이야. 오늘 할 일을 <mark>중요한 순서로</mark> 정리해 줘.
+할 일: [할 일 목록]
+</PromptBlock>
+
+</Practice>

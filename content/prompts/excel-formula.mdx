@@ -1,0 +1,28 @@
+---
+id: prompt-excel-formula
+slug: excel-formula
+title: "엑셀 수식 만들기"
+description: "하고 싶은 계산을 말로 설명하면 엑셀 수식과 쓰는 법을 알려 주는 프롬프트."
+tools: [chatgpt, gemini]
+level: 초급
+category: 엑셀·데이터
+lastVerified: 2026-10-21
+status: approved
+template: |
+  엑셀에서 {{goal}} 하고 싶어.
+  데이터는 {{range}}에 있어.
+  쓸 수식과, 어느 칸에 넣는지, 수식이 하는 일을 한 줄씩 설명해 줘.
+  내 엑셀 버전은 {{version}}이야.
+variables:
+  - { key: goal, label: 하고 싶은 계산, placeholder: 부서별 매출 합계를 구하기, required: true }
+  - { key: range, label: 데이터 위치, placeholder: "A열 부서, B열 매출 (2~200행)", required: true }
+  - { key: version, label: 엑셀 버전, placeholder: Microsoft 365, required: false }
+---
+
+## 언제 쓰나요
+
+함수 이름이 기억나지 않거나, 원하는 계산을 수식으로 바꾸기 어려울 때 써요.
+
+## 확인할 것
+
+받은 수식은 작은 범위에서 먼저 시험해 보고 전체에 적용하세요.

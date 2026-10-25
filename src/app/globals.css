@@ -44,6 +44,8 @@
   /* 글꼴 (next/font 변수와 연결) */
   --font-sans: var(--font-plex-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-pen: var(--font-nanum-pen), var(--font-plex-kr), cursive;
+  /* 500 굵기 파일은 받지 않으므로 font-medium은 600으로 그린다(src/app/fonts.ts 참고). */
+  --font-weight-medium: 600;
 
   /* 글자 크기 — Figma 텍스트 스타일 */
   --text-display: 56px;
@@ -113,7 +115,8 @@
 
 @layer components {
   /* 형광펜: 핵심 구절·[빈칸] */
-  .hl {
+  .hl,
+  mark {
     background: linear-gradient(transparent 12%, var(--color-highlight) 12%, var(--color-highlight) 92%, transparent 92%);
     padding: 0 2px;
     color: var(--color-text-primary);

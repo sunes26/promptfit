@@ -1,0 +1,73 @@
+import "server-only";
+import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
+
+export interface CanonicalUrl {
+  path: string;
+  /** YYYY-MM-DD, 콘텐츠의 lastVerified (현재 시각을 쓰지 않는다) */
+  lastModified: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+}
+
+const LEGAL_DATE = "2026-10-01";
+
+function latest(dates: readonly string[], fallback: string): string {
+  return dates.reduce((a, b) => (a > b ? a : b), fallback);
+}
+
+/** 사이트맵과 llms.txt가 같이 쓰는 색인 대상 URL 목록. /all, ?tab, /search는 넣지 않는다. */
+export function getCanonicalUrls(): CanonicalUrl[] {
+  const courses = getCourses().filter((c) => c.status === "open");
+  const lessons = getLessons();
+  const guides = getGuides();
+  const prompts = getPrompts();
+
+  const lessonDates = lessons.map((l) => l.lastVerified);
+  const guideDates = guides.map((g) => g.lastVerified);
+  const promptDates = prompts.map((p) => p.lastVerified);
+  const all = [...lessonDates, ...guideDates, ...promptDates];
+
+  return [
+    { path: "/", lastModified: latest(all, LEGAL_DATE), priority: 1, changeFrequency: "weekly" },
+    { path: "/courses", lastModified: latest(lessonDates, LEGAL_DATE), priority: 0.9, changeFrequency: "weekly" },
+    ...courses.map((c): CanonicalUrl => ({
+      path: `/courses/${c.slug}`,
+      lastModified: latest(
+        lessons.filter((l) => l.course === c.slug).map((l) => l.lastVerified),
+        LEGAL_DATE,
+      ),
+      priority: 0.9,
+      changeFrequency: "weekly",
+    })),
+    ...lessons
+      .filter((l) => courses.some((c) => c.slug === l.course))
+      .map((l): CanonicalUrl => ({
+        path: `/courses/${l.course}/${l.slug}`,
+        lastModified: l.lastVerified,
+        priority: 0.8,
+        changeFrequency: "monthly",
+      })),
+    { path: "/guides", lastModified: latest(guideDates, LEGAL_DATE), priority: 0.8, changeFrequency: "weekly" },
+    ...[...new Set(guides.map((g) => g.tool))].map((tool): CanonicalUrl => ({
+      path: `/guides/${tool}`,
+      lastModified: latest(guides.filter((g) => g.tool === tool).map((g) => g.lastVerified), LEGAL_DATE),
+      priority: 0.7,
+      changeFrequency: "weekly",
+    })),
+    ...guides.map((g): CanonicalUrl => ({
+      path: `/guides/${g.tool}/${g.slug}`,
+      lastModified: g.lastVerified,
+      priority: 0.7,
+      changeFrequency: "monthly",
+    })),
+    { path: "/prompts", lastModified: latest(promptDates, LEGAL_DATE), priority: 0.8, changeFrequency: "weekly" },
+    ...prompts.map((p): CanonicalUrl => ({
+      path: `/prompts/${p.slug}`,
+      lastModified: p.lastVerified,
+      priority: 0.7,
+      changeFrequency: "monthly",
+    })),
+    { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
+    { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
+  ];
+}

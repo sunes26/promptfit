@@ -1,0 +1,29 @@
+---
+id: prompt-meeting-minutes
+slug: meeting-minutes
+title: "회의록 정리"
+description: "회의 메모를 결정 사항과 담당자별 할 일 표로 정리하는 프롬프트."
+tools: [chatgpt, claude, gemini]
+level: 초급
+category: 업무
+lastVerified: 2026-10-20
+status: approved
+template: |
+  아래 회의록을 {{reader}}용으로 정리해 줘.
+  결정된 것 {{lines}}줄로 먼저 요약하고,
+  담당자별 할 일은 표(담당자 | 할 일 | 마감일)로 줘.
+  마감일이 없으면 "미정"이라고 적어 줘.
+
+  [회의록 붙여넣기]
+variables:
+  - { key: reader, label: 읽을 사람, placeholder: 팀장님 보고, required: true }
+  - { key: lines, label: 결정 줄 수, placeholder: "3", required: true }
+---
+
+## 언제 쓰나요
+
+회의가 끝나고 정리에 시간이 오래 걸릴 때 써요. 초급 3강 「구체적으로 묻기」에서 배운 4가지가 모두 들어 있어요.
+
+## 확인할 것
+
+결정 사항과 마감일은 AI가 지어낼 수 있어요. 공유 전에 원문과 대조하세요.

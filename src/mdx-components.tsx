@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentPropsWithoutRef } from "react";
 import { Callout } from "@/components/content/Callout";
+import { Chat, ChatDemo } from "@/components/content/ChatDemo";
+import { Step, Steps } from "@/components/content/Steps";
+import { Concept, Example, Practice } from "@/components/learn/LessonSections";
 import { Figure } from "@/components/content/Figure";
 import { PromptBlock } from "@/components/content/PromptBlock";
 
@@ -102,6 +105,13 @@ const components: MDXComponents = {
   PromptBlock,
   Callout,
   Figure,
+  ChatDemo,
+  Chat,
+  Steps,
+  Step,
+  Concept,
+  Example,
+  Practice,
 };
 
 export function useMDXComponents(): MDXComponents {

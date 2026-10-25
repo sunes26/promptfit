@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   poweredByHeader: false,
   compress: true,
+  // 콘텐츠 로더(src/lib/content/files.ts)가 런타임에 읽을 수 있게 원고를 서버 추적에 넣는다.
+  outputFileTracingIncludes: {
+    "/*": ["./content/**/*"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
