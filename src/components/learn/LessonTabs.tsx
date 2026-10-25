@@ -63,11 +63,7 @@ export function LessonTabs({
 
   return (
     <div>
-      <div
-        role="tablist"
-        aria-label={ariaLabel}
-        className="flex border-b border-border-default md:gap-2"
-      >
+      <div role="tablist" aria-label={ariaLabel} className="flex border-b border-border-default md:gap-2">
         {tabs.map((tab, index) => {
           const active = tab.id === activeId;
           return (
@@ -85,20 +81,23 @@ export function LessonTabs({
               onClick={() => onChange(tab.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
               className={clsx(
-                "-mb-px inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-2 text-body-sm md:flex-none md:px-5",
+                "relative -mb-px inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-2 text-body-sm md:flex-none md:px-5",
                 active
                   ? "border-accent font-semibold text-accent"
                   : "border-transparent text-text-secondary hover:text-text-primary",
               )}
             >
-              {tab.done ? (
-                <Check
-                  aria-hidden="true"
-                  strokeWidth={1.75}
-                  className="size-[18px] shrink-0 text-success"
-                />
-              ) : null}
+              {/* PC에서는 체크 자리를 늘 비워 두고, 모바일에서는 모서리에 띄워서 진도가 붙어도 글자가 밀리지 않는다. */}
+              <Check
+                aria-hidden="true"
+                strokeWidth={1.75}
+                className={clsx(
+                  "size-3.5 shrink-0 text-success md:static md:size-[18px]",
+                  tab.done ? "absolute right-1 top-1.5" : "hidden md:invisible md:block",
+                )}
+              />
               <span>{tab.label}</span>
+              {tab.done ? <span className="sr-only">, 완료</span> : null}
               {tab.detail ? <span className="hidden md:inline">{tab.detail}</span> : null}
             </button>
           );

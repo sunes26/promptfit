@@ -3,6 +3,7 @@
 import { AlertCircle, Check } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import clsx from "clsx";
+import { COURSE_REQUEST_MESSAGES } from "@/lib/course-request-shared";
 
 export interface CourseRequestValue {
   text: string;
@@ -20,13 +21,9 @@ const DEFAULT_TOPICS = ["엑셀 자동화", "PPT 만들기", "영상 자막", "�
 const MIN_LENGTH = 5;
 const MAX_LENGTH = 300;
 
-const chipClass =
-  "inline-flex min-h-11 items-center rounded-control border px-3.5 text-caption font-medium";
+const chipClass = "inline-flex min-h-11 items-center rounded-control border px-3.5 text-caption font-medium";
 
-export function CourseRequestForm({
-  onSubmit,
-  popularTopics = DEFAULT_TOPICS,
-}: CourseRequestFormProps) {
+export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: CourseRequestFormProps) {
   const uid = useId();
   const textId = `${uid}-text`;
   const errorId = `${uid}-error`;
@@ -61,7 +58,7 @@ export function CourseRequestForm({
     }
     const trimmed = text.trim();
     if (trimmed.length < MIN_LENGTH) {
-      setError(`${MIN_LENGTH}자 이상 적어 주세요. 배우고 싶은 내용을 한 문장으로 써도 괜찮아요.`);
+      setError(COURSE_REQUEST_MESSAGES.tooShort);
       return;
     }
     setError(null);
@@ -69,8 +66,9 @@ export function CourseRequestForm({
     try {
       await onSubmit?.({ text: trimmed, tools });
       setSent(true);
-    } catch {
-      setError("요청을 보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.");
+    } catch (err: unknown) {
+      // 전송 함수가 던진 Error.message는 사용자에게 보여 줄 문장이다(400·429 안내 포함).
+      setError(err instanceof Error && err.message ? err.message : COURSE_REQUEST_MESSAGES.server);
     } finally {
       setPending(false);
     }
@@ -86,15 +84,11 @@ export function CourseRequestForm({
     <section className="rounded-card bg-bg-surface px-4 py-10 md:px-10 md:py-14">
       <div className="mx-auto grid max-w-content gap-8 md:grid-cols-2 md:gap-16">
         <div>
-          <h2 className="text-h3 font-bold text-text-primary md:text-h2">
-            이런 강의가 있으면 좋겠어요
-          </h2>
+          <h2 className="text-h3 font-bold text-text-primary md:text-h2">이런 강의가 있으면 좋겠어요</h2>
           <p className="mt-3 text-body-sm text-text-secondary">
             배우고 싶은 내용을 알려 주세요. 많이 요청된 주제부터 강의와 가이드로 만들어요.
           </p>
-          <p className="mt-6 text-caption font-semibold text-text-secondary">
-            요즘 많이 요청된 주제
-          </p>
+          <p className="mt-6 text-caption font-semibold text-text-secondary">요즘 많이 요청된 주제</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {popularTopics.map((topic) => (
               <li key={topic}>
@@ -118,9 +112,7 @@ export function CourseRequestForm({
                 <Check aria-hidden="true" strokeWidth={2.25} className="size-4" />
               </span>
               <p className="text-h4 font-semibold text-text-primary">요청을 받았어요</p>
-              <p className="text-body-sm text-text-secondary">
-                많이 요청된 주제부터 강의로 만들어요. 알려 주셔서 고마워요.
-              </p>
+              <p className="text-body-sm text-text-secondary">많이 요청된 주제부터 만들게요. 알려 주셔서 고마워요.</p>
               <button
                 type="button"
                 onClick={reset}
@@ -151,7 +143,11 @@ export function CourseRequestForm({
                   )}
                 />
                 {error ? (
-                  <p id={errorId} role="alert" className="mt-2 flex items-start gap-1.5 text-caption text-pen-red">
+                  <p
+                    id={errorId}
+                    role="alert"
+                    className="mt-2 flex items-start gap-1.5 text-caption text-pen-red"
+                  >
                     <AlertCircle aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-4 shrink-0" />
                     {error}
                   </p>

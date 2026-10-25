@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { CourseHero } from "@/components/learn/CourseHero";
 import { CourseOutcomes } from "@/components/learn/CourseOutcomes";
+import type { LessonRef } from "@/components/learn/course-progress";
 import { CourseRoadmap } from "@/components/learn/CourseRoadmap";
 import { lessonCount } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { Button } from "@/components/ui/Button";
+import { WaitlistButton } from "@/components/learn/WaitlistButton";
 import { getCourse, getCourses, getLessons } from "@/lib/content";
 import { isCourseIndexable } from "@/lib/seo/indexable";
 import { courseJsonLd, JsonLd } from "@/lib/seo/jsonld";
@@ -40,9 +42,7 @@ export default async function CoursePage({ params }: PageProps) {
   if (!course) notFound();
 
   const lessons = getLessons(course.slug);
-  const lessonSlugs: Record<number, string> = Object.fromEntries(lessons.map((l) => [l.order, l.slug]));
-  const firstSlug = lessons[0]?.slug;
-  const firstHref = firstSlug ? `/courses/${course.slug}/${firstSlug}` : undefined;
+  const refs: LessonRef[] = lessons.map((l) => ({ id: l.id, slug: l.slug, title: l.title, order: l.order }));
   const next = course.next ? getCourse(course.next) : undefined;
   const open = course.status === "open";
 
@@ -58,7 +58,7 @@ export default async function CoursePage({ params }: PageProps) {
           outcomes: course.outcomes.map((o) => o.title),
         })}
       />
-      <CourseHero course={course} firstLessonHref={firstHref} />
+      <CourseHero course={course} lessons={refs} />
 
       <Container className="grid gap-10 py-10 md:grid-cols-[1fr_360px] md:gap-12 md:py-14">
         <section aria-labelledby="roadmap-title">
@@ -70,17 +70,14 @@ export default async function CoursePage({ params }: PageProps) {
               ? `강의 ${lessonCount(course)}개를 순서대로 들어요. 강의 끝 퀴즈를 모두 맞히면 강의가 완료돼요.`
               : `강의 ${lessonCount(course)}개를 준비하고 있어요. 공개되면 여기서 순서대로 들을 수 있어요.`}
           </p>
-          <CourseRoadmap course={course} lessonSlugs={lessonSlugs} />
+          <CourseRoadmap course={course} lessons={refs} />
           <AdSlot size="leaderboard" className="mt-10" />
         </section>
 
         <div className="flex flex-col gap-5 md:self-start">
           <CourseOutcomes outcomes={course.outcomes} />
 
-          <aside
-            aria-label="수료 배지"
-            className="flex items-center gap-4 rounded-card bg-bg-surface p-5"
-          >
+          <aside aria-label="수료 배지" className="flex items-center gap-4 rounded-card bg-bg-surface p-5">
             <span
               aria-hidden="true"
               className="grid size-16 shrink-0 place-items-center rounded-card border border-border-default bg-highlight-weak text-text-tertiary opacity-70"
@@ -107,9 +104,7 @@ export default async function CoursePage({ params }: PageProps) {
               </h2>
               <p className="mt-2 text-body-sm text-text-secondary">{next.summary}</p>
               {next.status === "coming-soon" ? (
-                <Button href="/courses#course-request" variant="secondary" className="mt-4 w-full">
-                  공개되면 알림 받기
-                </Button>
+                <WaitlistButton courseId={next.id} className="mt-4" />
               ) : (
                 <Button href={`/courses/${next.slug}`} variant="secondary" className="mt-4 w-full">
                   코스 자세히 보기

@@ -89,12 +89,14 @@ export function RoadmapStep({
           <p className="text-caption text-text-tertiary">{meta}</p>
         </div>
         <div className="shrink-0">
-          {status === "done" ? (
-            <span className="inline-flex items-center gap-1 text-body-sm text-success">
-              <Check aria-hidden="true" strokeWidth={1.75} className="size-4" />
-              완료
-            </span>
-          ) : null}
+          {status === "done"
+            ? (action ?? (
+                <span className="inline-flex items-center gap-1 text-body-sm text-success">
+                  <Check aria-hidden="true" strokeWidth={1.75} className="size-4" />
+                  완료
+                </span>
+              ))
+            : null}
           {status === "current" ? action : null}
           {status === "todo" ? action ?? <LockNote label={lockedLabel} /> : null}
           {status === "locked" ? <LockNote label={lockedLabel} /> : null}

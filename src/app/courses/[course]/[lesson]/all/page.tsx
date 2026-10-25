@@ -4,13 +4,7 @@ import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { QuizPanel } from "@/components/learn/QuizPanel";
 import { loadMdx } from "@/lib/content/mdx";
 import { articleJsonLd, breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
-import {
-  allLessonParams,
-  lessonCrumbs,
-  lessonMetadata,
-  resolveLesson,
-  type LessonParams,
-} from "../_data";
+import { allLessonParams, lessonCrumbs, lessonMetadata, resolveLesson, type LessonParams } from "../_data";
 
 interface PageProps {
   params: Promise<LessonParams>;

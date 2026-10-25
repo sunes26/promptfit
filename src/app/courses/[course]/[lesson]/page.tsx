@@ -60,7 +60,10 @@ export default async function LessonPage({ params }: PageProps) {
           />
           <div className="mt-8">
             <LessonView
-              lessonId={lesson.id}
+              course={{ id: course.id, slug: course.slug, title: course.title }}
+              lesson={{ id: lesson.id, slug: lesson.slug, title: lesson.title, order: lesson.order }}
+              lessonIds={r.lessons.map((l) => l.id)}
+              totalLessons={r.total}
               questions={lesson.quiz}
               nextLesson={r.next}
               panels={{

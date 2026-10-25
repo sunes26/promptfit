@@ -30,7 +30,10 @@ const base: CourseMeta = {
 describe("CourseCard", () => {
   it("공개 코스는 자세히 보기 링크와 '외 N가지'를 보여 준다", () => {
     render(<CourseCard course={base} />);
-    expect(screen.getByRole("link", { name: "코스 자세히 보기" })).toHaveAttribute("href", "/courses/beginner");
+    expect(screen.getByRole("link", { name: "코스 자세히 보기" })).toHaveAttribute(
+      "href",
+      "/courses/beginner",
+    );
     expect(screen.getByText("외 2가지")).toBeInTheDocument();
     expect(screen.getByText("2강 · 강의당 10분 안팎 · 퀴즈 5문항")).toBeInTheDocument();
     expect(screen.queryByText("준비 중")).toBeNull();
@@ -38,7 +41,7 @@ describe("CourseCard", () => {
 
   it("준비 중 코스는 알림 버튼과 준비 중 표시를 보여 준다", () => {
     render(<CourseCard course={{ ...base, status: "coming-soon" }} />);
-    expect(screen.getByRole("link", { name: "공개되면 알림 받기" })).toHaveAttribute("href", "#course-request");
+    expect(screen.getByRole("button", { name: "공개되면 알림 받기" })).toBeInTheDocument();
     expect(screen.getByText("준비 중")).toBeInTheDocument();
     expect(screen.getByText("2강 · 준비 중")).toBeInTheDocument();
   });

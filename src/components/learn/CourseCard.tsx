@@ -1,19 +1,23 @@
 import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { CourseCardProgress } from "./CourseCardProgress";
+import type { LessonRef } from "./course-progress";
+import { WaitlistButton } from "./WaitlistButton";
 import { LevelTag } from "@/components/ui/Tag";
 import type { CourseMeta } from "@/lib/content/schema";
-import { courseMetaText, lessonCount, toTagLevel } from "./course-stats";
+import { courseMetaText, toTagLevel } from "./course-stats";
 
 const SHOWN_OUTCOMES = 2;
 
 export interface CourseCardProps {
   course: CourseMeta;
+  /** 공개된 강의 목록. 진도 점을 칠할 때 쓴다. */
+  lessons?: readonly LessonRef[];
 }
 
-export function CourseCard({ course }: CourseCardProps) {
+export function CourseCard({ course, lessons }: CourseCardProps) {
   const open = course.status === "open";
-  const count = lessonCount(course);
   const shown = course.outcomes.slice(0, SHOWN_OUTCOMES);
   const rest = course.outcomes.length - shown.length;
   const headingId = `course-${course.slug}-title`;
@@ -33,17 +37,7 @@ export function CourseCard({ course }: CourseCardProps) {
       <p className="mt-3 text-body-sm text-text-secondary">{course.summary}</p>
       <p className="mt-4 text-caption text-text-secondary">{courseMetaText(course)}</p>
 
-      <ol aria-label={`${count}강 로드맵`} className="mt-3 flex items-center gap-1.5">
-        {course.outline.map((item) => (
-          <li
-            key={item.order}
-            data-lesson={item.order}
-            className="size-2.5 rounded-full border border-border-strong bg-bg-card"
-          >
-            <span className="sr-only">{item.order}강</span>
-          </li>
-        ))}
-      </ol>
+      <CourseCardProgress course={course} lessons={lessons} />
 
       <div className="mt-5 border-t border-border-default pt-4">
         <p className="text-caption font-semibold text-text-secondary">수료하면 할 수 있어요</p>
@@ -64,9 +58,7 @@ export function CourseCard({ course }: CourseCardProps) {
             코스 자세히 보기
           </Button>
         ) : (
-          <Button href="#course-request" variant="secondary" className="w-full">
-            공개되면 알림 받기
-          </Button>
+          <WaitlistButton courseId={course.slug} />
         )}
       </div>
     </article>

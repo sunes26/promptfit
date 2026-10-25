@@ -1,6 +1,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import type { CourseMeta, PublicLesson } from "@/lib/content";
+import { DoneText, LessonMark, SidebarProgress } from "./LessonSidebarMarks";
 
 export interface LessonSidebarProps {
   course: CourseMeta;
@@ -12,61 +13,53 @@ export interface LessonSidebarProps {
 
 function OutlineList({ course, lessons, currentSlug }: Omit<LessonSidebarProps, "variant">) {
   return (
-    <ol className="flex flex-col gap-1">
-      {course.outline.map((item) => {
-        const lesson = lessons.find((l) => l.order === item.order);
-        const current = lesson?.slug === currentSlug;
-        const meta = `${lesson?.minutes ?? item.minutes}분 · 퀴즈 ${lesson?.quiz.length ?? item.quizCount}문항`;
-        const body = (
-          <>
-            <span
-              aria-hidden="true"
-              className={clsx(
-                "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-label font-semibold",
-                current
-                  ? "border-2 border-accent bg-bg-card text-accent"
-                  : "bg-border-default text-text-secondary",
+    <>
+      <SidebarProgress lessonIds={lessons.map((l) => l.id)} total={course.outline.length} />
+      <ol className="flex flex-col gap-1">
+        {course.outline.map((item) => {
+          const lesson = lessons.find((l) => l.order === item.order);
+          const current = lesson?.slug === currentSlug;
+          const meta = `${lesson?.minutes ?? item.minutes}분 · 퀴즈 ${lesson?.quiz.length ?? item.quizCount}문항`;
+          const body = (
+            <>
+              <LessonMark lessonId={lesson?.id} order={item.order} current={current} />
+              <span className="min-w-0 flex-1">
+                <span
+                  className={clsx(
+                    "block text-body-sm",
+                    current && "font-semibold",
+                    lesson ? "text-text-primary" : "text-text-tertiary",
+                  )}
+                >
+                  <DoneText lessonId={lesson?.id} />
+                  {item.title}
+                </span>
+                <span className="block text-caption text-text-tertiary">{lesson ? meta : "곧 공개"}</span>
+              </span>
+            </>
+          );
+          const cls = clsx(
+            "flex min-h-11 gap-3 rounded-card px-3 py-3",
+            current ? "bg-accent-weak" : lesson && "hover:bg-bg-card",
+          );
+          return (
+            <li key={item.order}>
+              {lesson ? (
+                <Link
+                  href={`/courses/${course.slug}/${lesson.slug}`}
+                  aria-current={current ? "page" : undefined}
+                  className={cls}
+                >
+                  {body}
+                </Link>
+              ) : (
+                <div className={cls}>{body}</div>
               )}
-            >
-              {item.order}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span
-                className={clsx(
-                  "block text-body-sm",
-                  current && "font-semibold",
-                  lesson ? "text-text-primary" : "text-text-tertiary",
-                )}
-              >
-                {item.title}
-              </span>
-              <span className="block text-caption text-text-tertiary">
-                {lesson ? meta : "곧 공개"}
-              </span>
-            </span>
-          </>
-        );
-        const cls = clsx(
-          "flex min-h-11 gap-3 rounded-card px-3 py-3",
-          current ? "bg-accent-weak" : lesson && "hover:bg-bg-card",
-        );
-        return (
-          <li key={item.order}>
-            {lesson ? (
-              <Link
-                href={`/courses/${course.slug}/${lesson.slug}`}
-                aria-current={current ? "page" : undefined}
-                className={cls}
-              >
-                {body}
-              </Link>
-            ) : (
-              <div className={cls}>{body}</div>
-            )}
-          </li>
-        );
-      })}
-    </ol>
+            </li>
+          );
+        })}
+      </ol>
+    </>
   );
 }
 

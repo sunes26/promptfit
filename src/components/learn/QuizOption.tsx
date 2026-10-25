@@ -52,9 +52,7 @@ function RadioMark({ state }: { state: QuizOptionState }) {
         state === "selected" ? "border-accent" : "border-border-strong",
       )}
     >
-      {state === "selected" ? (
-        <span className="absolute inset-[3px] rounded-full bg-accent" />
-      ) : null}
+      {state === "selected" ? <span className="absolute inset-[3px] rounded-full bg-accent" /> : null}
     </span>
   );
 }
@@ -76,21 +74,15 @@ export function QuizOption({
       onClick={onSelect}
       className={clsx(
         "flex min-h-[58px] w-full items-center gap-3 rounded-card border px-4 py-3 text-left text-body-sm",
-        state === "selected"
-          ? "border-accent bg-accent-weak"
-          : "border-border-default bg-bg-card",
+        state === "selected" ? "border-accent bg-accent-weak" : "border-border-default bg-bg-card",
         state === "wrong" ? "text-text-tertiary" : "text-text-primary",
         !disabled && state === "default" && "hover:border-border-strong",
       )}
     >
       <RadioMark state={state} />
       <span className="flex-1">{label}</span>
-      {state === "correct" ? (
-        <span className="text-label font-semibold text-pen-red">정답</span>
-      ) : null}
-      {state === "wrong" ? (
-        <span className="text-label font-semibold text-pen-red">오답</span>
-      ) : null}
+      {state === "correct" ? <span className="text-label font-semibold text-pen-red">정답</span> : null}
+      {state === "wrong" ? <span className="text-label font-semibold text-pen-red">오답</span> : null}
     </button>
   );
 }
@@ -122,8 +114,9 @@ export function QuizOptionGroup({ label, children }: QuizOptionGroupProps) {
   // 로빙 tabindex: 그룹 전체가 Tab 한 번에 들어오고, 안에서는 화살표로 이동한다.
   useEffect(() => {
     const radios = Array.from(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]') ?? []);
-    const active = radios.find((r) => r.getAttribute("aria-checked") === "true" && !r.disabled)
-      ?? radios.find((r) => !r.disabled);
+    const active =
+      radios.find((r) => r.getAttribute("aria-checked") === "true" && !r.disabled) ??
+      radios.find((r) => !r.disabled);
     radios.forEach((r) => r.setAttribute("tabindex", r === active ? "0" : "-1"));
   });
 

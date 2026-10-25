@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { CourseCard } from "@/components/learn/CourseCard";
+import { ContinueBand } from "@/components/learn/ContinueBand";
 import { CourseRequestSection } from "@/components/learn/CourseRequestSection";
-import { Button } from "@/components/ui/Button";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { getCourses, getLessons } from "@/lib/content";
+import type { LessonRef } from "@/components/learn/course-progress";
+import { getCourses, getLessons, type PublicLesson } from "@/lib/content";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
 
 const DESCRIPTION = "초급에서 고급까지 한 길로 이어서 배워요. 모든 강의는 무료예요.";
@@ -16,12 +17,17 @@ export const metadata: Metadata = {
   openGraph: { type: "website", title: "학습 코스", description: DESCRIPTION, url: "/courses" },
 };
 
+function toRef(l: PublicLesson): LessonRef {
+  return { id: l.id, slug: l.slug, title: l.title, order: l.order };
+}
+
 const STEPS = ["개념", "예시", "따라 하기", "확인 퀴즈"] as const;
 
 export default function CoursesPage() {
   const courses = getCourses();
   const first = courses.find((c) => c.status === "open");
-  const firstLesson = first ? getLessons(first.slug)[0] : undefined;
+  const firstLessons = first ? getLessons(first.slug) : [];
+  const firstLesson = firstLessons[0];
   const startHref = first && firstLesson ? `/courses/${first.slug}/${firstLesson.slug}` : undefined;
 
   return (
@@ -36,25 +42,20 @@ export default function CoursesPage() {
         <h1 className="text-h2 font-bold text-text-primary md:text-h1">학습 코스</h1>
         <p className="mt-3 text-body text-text-secondary">{DESCRIPTION}</p>
 
-        {startHref ? (
-          <section
-            aria-labelledby="start-title"
-            className="mt-8 rounded-card bg-bg-surface p-6 md:p-8"
-          >
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-              <div>
-                <h2 id="start-title" className="text-h3 font-bold text-text-primary">
-                  처음이세요? 초급 1강부터 시작하세요
-                </h2>
-                <p className="mt-2 text-body-sm text-text-secondary">
-                  AI를 이미 써 봤다면 3강부터
-                </p>
-              </div>
-              <Button href={startHref} size="lg" className="w-full md:w-auto">
-                초급 1강 시작하기
-              </Button>
-            </div>
-          </section>
+        {first && startHref ? (
+          <ContinueBand
+            input={{
+              courseId: first.slug,
+              courseSlug: first.slug,
+              courseTitle: first.title,
+              total: first.outline.length,
+              orders: first.outline.map((o) => o.order),
+              lessons: firstLessons.map(toRef),
+            }}
+            levelLabel={first.level}
+            courseTotal={courses.length}
+            startHref={startHref}
+          />
         ) : null}
 
         <section aria-labelledby="courses-title" className="mt-12">
@@ -66,7 +67,11 @@ export default function CoursesPage() {
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {courses.map((course) => (
-              <CourseCard key={course.slug} course={course} />
+              <CourseCard
+                key={course.slug}
+                course={course}
+                lessons={course.slug === first?.slug ? firstLessons.map(toRef) : undefined}
+              />
             ))}
           </div>
         </section>

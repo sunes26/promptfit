@@ -42,7 +42,12 @@ describe("QuizOptionGroup", () => {
     return (
       <QuizOptionGroup label="문제 1">
         {["a", "b", "c"].map((id) => (
-          <QuizOption key={id} label={id} state={picked === id ? "selected" : "default"} onSelect={() => setPicked(id)} />
+          <QuizOption
+            key={id}
+            label={id}
+            state={picked === id ? "selected" : "default"}
+            onSelect={() => setPicked(id)}
+          />
         ))}
       </QuizOptionGroup>
     );
