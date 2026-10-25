@@ -36,7 +36,7 @@ export default function PromptsPage() {
               <span className="ml-3 align-middle text-body font-normal text-text-secondary">{prompts.length}개</span>
             </h1>
             <p className="mt-3 text-body text-text-secondary">
-              노란 [빈칸]만 내 상황으로 바꾸면 바로 쓸 수 있어요. 복사해서 쓰던 AI에 붙여 넣으세요.
+              노란 [빈칸]만 내 상황으로 채우면 바로 쓸 수 있어요. 복사해서 쓰던 AI에 붙여 넣으세요.
             </p>
           </div>
           <form action="/search" role="search" className="w-full md:w-80">
@@ -60,14 +60,7 @@ export default function PromptsPage() {
           </form>
         </div>
         <div className="mt-6">
-          <PromptList
-            prompts={prompts}
-            between={
-              <p className="mt-6 border-t border-border-default pt-5 text-body-sm text-text-secondary">
-                [복사]를 눌러 AI 입력창에 붙여 넣고, 노란 빈칸만 내 내용으로 바꿔 보내면 돼요.
-              </p>
-            }
-          />
+          <PromptList prompts={prompts} />
         </div>
         <p className="mt-10 text-body-sm text-text-secondary">
           원하는 템플릿이 없나요?{" "}

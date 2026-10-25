@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { BreadcrumbEntry } from "@/lib/seo/jsonld";
 
@@ -13,6 +14,8 @@ export interface LessonHeaderProps {
   crumbs: readonly BreadcrumbEntry[];
   /** 한 페이지로 보기 / 탭으로 나눠 보기 */
   alternate: { href: string; label: string };
+  /** 북마크에 쓸 강의 id와 대표 주소. 없으면 저장 버튼을 그리지 않는다. */
+  bookmark?: { id: string; href: string };
 }
 
 export function LessonHeader({
@@ -25,6 +28,7 @@ export function LessonHeader({
   lastVerified,
   crumbs,
   alternate,
+  bookmark,
 }: LessonHeaderProps) {
   const last = crumbs.length - 1;
   const items = crumbs.map((c, i) => ({ label: c.name, href: i === last ? undefined : c.path }));
@@ -42,6 +46,11 @@ export function LessonHeader({
           {alternate.label}
         </Link>
       </p>
+      {bookmark ? (
+        <div className="mt-3">
+          <BookmarkButton type="lesson" id={bookmark.id} href={bookmark.href} title={title} />
+        </div>
+      ) : null}
       <p className="mt-2 max-w-prose text-body text-text-primary">{description}</p>
       <p className="mt-2 text-caption text-text-tertiary">
         <time dateTime={lastVerified}>마지막 확인 {lastVerified.replaceAll("-", ".")}</time>

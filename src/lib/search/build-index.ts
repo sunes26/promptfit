@@ -36,6 +36,7 @@ function lessonDocs(): SearchDoc[] {
         tools: [...meta.tools],
         url: `/courses/${meta.course}/${meta.slug}`,
         text: excerptFromMdx(body),
+        verified: meta.lastVerified,
       },
     ];
   });
@@ -55,6 +56,7 @@ function guideDocs(): SearchDoc[] {
     tools: [...g.tools],
     url: `/guides/${g.tool}/${g.slug}`,
     text: excerptFromMdx(readBody(g.rel)),
+    verified: g.lastVerified,
   }));
 }
 
@@ -70,6 +72,7 @@ function promptDocs(): SearchDoc[] {
       tools: [...p.tools],
       url: `/prompts/${p.slug}`,
       text: excerptFromMdx(`${template}\n${readBody(p.rel)}`),
+      verified: p.lastVerified,
     };
   });
 }

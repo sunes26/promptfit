@@ -57,6 +57,7 @@ export default async function LessonPage({ params }: PageProps) {
             lastVerified={lesson.lastVerified}
             crumbs={crumbs}
             alternate={{ href: `${r.path}/all`, label: "한 페이지로 보기" }}
+            bookmark={{ id: lesson.id, href: r.path }}
           />
           <div className="mt-8">
             <LessonView

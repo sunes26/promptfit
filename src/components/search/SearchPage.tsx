@@ -1,95 +1,128 @@
 "use client";
 
-import MiniSearch from "minisearch";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SearchField } from "@/components/ui/SearchField";
-import { SEARCH_OPTIONS, type SearchDoc, type SearchHit } from "@/lib/search/options";
-import { SearchResults } from "./SearchResults";
+import { track } from "@/lib/analytics";
+import { runSearch, vocabularySources } from "@/lib/search/query";
+import { buildVocabulary, COMMON_TERMS, suggestTerms } from "@/lib/search/typo";
+import { SEARCH_AREA_MIN_HEIGHT } from "./layout-constants";
+import { SearchIdle } from "./SearchIdle";
+import { SearchNoResults } from "./SearchNoResults";
+import { SearchResults, type TypeFilter } from "./SearchResults";
+import { useResultKeys } from "./useResultKeys";
+import { useSearchIndex } from "./useSearchIndex";
 
-const INDEX_URL = "/search-index.json";
-const MAX_HITS = 30;
+const TRACK_DELAY_MS = 800;
 
-type IndexState =
-  | { status: "idle" }
-  | { status: "loading" }
-  | { status: "error" }
-  | { status: "ready"; index: MiniSearch<SearchDoc> };
+/** 주소창의 ?q= 를 바꾼다(탐색 없이 기록만 교체). */
+function writeQueryToUrl(pathname: string, value: string): void {
+  const next = value.trim() ? `${pathname}?q=${encodeURIComponent(value)}` : pathname;
+  window.history.replaceState(window.history.state, "", next);
+}
 
 export function SearchPage() {
-  const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const initial = params.get("q") ?? "";
-  const [query, setQuery] = useState(initial);
-  const [state, setState] = useState<IndexState>({ status: "idle" });
-  const requested = useRef(false);
-
-  function loadIndex(): void {
-    if (requested.current) return;
-    requested.current = true;
-    setState({ status: "loading" });
-    fetch(INDEX_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error(`index ${res.status}`);
-        return res.text();
-      })
-      .then((json) => setState({ status: "ready", index: MiniSearch.loadJSON<SearchDoc>(json, SEARCH_OPTIONS) }))
-      .catch(() => {
-        requested.current = false;
-        setState({ status: "error" });
-      });
-  }
+  const urlQuery = params.get("q") ?? "";
+  const [query, setQuery] = useState(urlQuery);
+  const [filter, setFilter] = useState<TypeFilter>("all");
+  const { state, load } = useSearchIndex();
+  const root = useRef<HTMLDivElement>(null);
+  const written = useRef(urlQuery);
+  const tracked = useRef("");
+  const onKeyDown = useResultKeys(root);
+  const trimmed = query.trim();
 
   useEffect(() => {
-    // 주소에 검색어가 있으면 첫 화면에서 한 번만 인덱스를 받는다.
-    if (initial.trim()) loadIndex();
+    // 링크(오타 도움말·많이 찾는 말)로 주소의 검색어가 바뀌면 입력창도 따라간다.
+    if (urlQuery === written.current) return;
+    written.current = urlQuery;
+    setQuery(urlQuery);
+    setFilter("all");
+    if (urlQuery.trim()) load();
+  }, [urlQuery, load]);
+
+  useEffect(() => {
+    if (urlQuery.trim()) {
+      load();
+      return;
+    }
+    root.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
+    // 첫 화면에서만 실행한다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function onChange(value: string): void {
-    loadIndex();
+    load();
     setQuery(value);
-    const next = value.trim() ? `${pathname}?q=${encodeURIComponent(value)}` : pathname;
-    router.replace(next, { scroll: false });
+    setFilter("all");
+    written.current = value;
+    writeQueryToUrl(pathname, value);
   }
 
-  const hits = useMemo<SearchHit[]>(() => {
-    if (state.status !== "ready" || !query.trim()) return [];
-    return state.index.search(query).slice(0, MAX_HITS).map((r) => ({
-      id: String(r.id),
-      type: r.type,
-      title: r.title,
-      description: r.description,
-      tools: r.tools,
-      url: r.url,
-    }));
-  }, [state, query]);
+  const run = useMemo(() => {
+    if (state.status !== "ready" || !trimmed) return null;
+    return runSearch(state.index, trimmed);
+  }, [state, trimmed]);
+
+  // 결과가 있어도 오타로 보이는 낱말이 있으면 "혹시 …을 찾으셨나요?"를 보여 준다.
+  const suggestions = useMemo<string[]>(() => {
+    if (state.status !== "ready" || !run) return [];
+    const { titles, tools } = vocabularySources(state.index);
+    return suggestTerms(trimmed, buildVocabulary({ titles, tools, extra: COMMON_TERMS }));
+  }, [state, run, trimmed]);
+
+  const suggestionCount = useMemo<number>(() => {
+    if (state.status !== "ready" || suggestions.length === 0) return 0;
+    return runSearch(state.index, suggestions[0]).hits.length;
+  }, [state, suggestions]);
+
+  useEffect(() => {
+    // 입력이 멈춘 뒤 한 번만, 결과 개수만 보낸다(검색어는 보내지 않는다).
+    if (!run || tracked.current === trimmed) return;
+    const timer = window.setTimeout(() => {
+      tracked.current = trimmed;
+      track("search", { result_count: run.hits.length });
+    }, TRACK_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [run, trimmed]);
 
   return (
-    <div className="mt-6" onFocusCapture={loadIndex}>
+    <div ref={root} className="mt-6" onFocusCapture={load} onKeyDown={onKeyDown}>
       <div className="max-w-prose">
         <SearchField
           value={query}
           onChange={onChange}
-          onSubmit={() => loadIndex()}
+          onSubmit={load}
           placeholder="강의, 가이드, 템플릿 검색"
           shortcutHint=""
         />
       </div>
-      {!query.trim() ? (
-        <p className="mt-6 text-body text-text-secondary">찾고 싶은 낱말을 입력해 보세요. 예: 회의록, 메일, 엑셀</p>
-      ) : state.status === "error" ? (
-        <p role="alert" className="mt-6 text-body text-pen-red">
-          검색 데이터를 불러오지 못했어요. 검색창을 다시 눌러 주세요.
-        </p>
-      ) : state.status !== "ready" ? (
-        <p role="status" className="mt-6 text-body text-text-secondary">
-          검색 중이에요.
-        </p>
-      ) : (
-        <SearchResults query={query.trim()} hits={hits} />
-      )}
+      <div className={SEARCH_AREA_MIN_HEIGHT}>
+        {!trimmed ? (
+          <SearchIdle />
+        ) : state.status === "error" ? (
+          <p role="alert" className="mt-6 text-body text-pen-red">
+            검색 데이터를 불러오지 못했어요. 검색창을 다시 눌러 주세요.
+          </p>
+        ) : !run ? (
+          <p role="status" className="mt-6 text-body text-text-secondary">
+            검색 중이에요.
+          </p>
+        ) : run.hits.length === 0 ? (
+          <SearchNoResults query={trimmed} suggestions={suggestions} suggestionCount={suggestionCount} />
+        ) : (
+          <SearchResults
+            query={trimmed}
+            highlight={run.expanded}
+            hits={run.hits}
+            suggestions={suggestions}
+            filter={filter}
+            onFilterChange={setFilter}
+          />
+        )}
+      </div>
     </div>
   );
 }

@@ -114,6 +114,37 @@
 }
 
 @layer components {
+  /* /prompts 카드·목록 보기: 둘 다 그려 두고 data-prompt-view로 하나만 보인다(하이드레이션 전에도 같은 모양). */
+  .prompt-view {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .prompt-view {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .prompt-view .pv-row {
+    display: none;
+  }
+  [data-prompt-view="list"] .prompt-view {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-card);
+    background: var(--color-bg-card);
+  }
+  [data-prompt-view="list"] .prompt-view > li + li {
+    border-top: 1px solid var(--color-border-default);
+  }
+  [data-prompt-view="list"] .prompt-view .pv-card {
+    display: none;
+  }
+  [data-prompt-view="list"] .prompt-view .pv-row {
+    display: block;
+  }
+
   /* 형광펜: 핵심 구절·[빈칸] */
   .hl,
   mark {

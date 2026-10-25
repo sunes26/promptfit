@@ -73,5 +73,7 @@ describe("콘텐츠 규격", () => {
       const compile = await loadCompiler();
       await expect(compile(body, { remarkPlugins: [remarkGfm] })).resolves.toBeDefined();
     },
+    // 첫 번째 글은 MDX 컴파일러를 처음 불러오느라 병렬 실행 중에 5초를 넘길 수 있다.
+    30_000,
   );
 });

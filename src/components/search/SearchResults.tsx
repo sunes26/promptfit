@@ -1,108 +1,73 @@
-import { SearchX } from "lucide-react";
-import Link from "next/link";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { ToolTag, type Tool } from "@/components/ui/Tag";
-import { splitHighlight } from "@/lib/search/highlight";
-import { TYPE_LABEL, type SearchDocType, type SearchHit } from "@/lib/search/options";
+import { Chip } from "@/components/ui/Chip";
+import { TYPE_LABEL, TYPE_ORDER, type SearchDocType, type SearchHit } from "@/lib/search/options";
+import { DidYouMean } from "./DidYouMean";
+import { SearchResultItem } from "./SearchResultItem";
 
-const ORDER: readonly SearchDocType[] = ["lesson", "guide", "prompt"];
-const TOOL_KEYS: readonly string[] = ["chatgpt", "claude", "gemini", "etc"];
-
-function isTool(value: string): value is Tool {
-  return TOOL_KEYS.includes(value);
-}
-
-function Marked({ text, query }: { text: string; query: string }) {
-  return (
-    <>
-      {splitHighlight(text, query).map((p, i) =>
-        p.match ? (
-          <mark key={i} className="hl">
-            {p.text}
-          </mark>
-        ) : (
-          <span key={i}>{p.text}</span>
-        ),
-      )}
-    </>
-  );
-}
+export type TypeFilter = "all" | SearchDocType;
 
 export interface SearchResultsProps {
+  /** 사용자가 입력한 검색어 */
   query: string;
+  /** 강조 표시에 쓸 검색어(동의어 포함) */
+  highlight: string;
   hits: readonly SearchHit[];
+  /** 오타로 보일 때 추천하는 말 */
+  suggestions: readonly string[];
+  filter: TypeFilter;
+  onFilterChange: (next: TypeFilter) => void;
 }
 
-export function SearchResults({ query, hits }: SearchResultsProps) {
-  if (hits.length === 0) return <NoResults query={query} />;
+function countOf(hits: readonly SearchHit[], type: SearchDocType): number {
+  return hits.filter((h) => h.type === type).length;
+}
+
+export function SearchResults({ query, highlight, hits, suggestions, filter, onFilterChange }: SearchResultsProps) {
+  const options: ReadonlyArray<{ value: TypeFilter; label: string; count: number }> = [
+    { value: "all", label: "전체", count: hits.length },
+    ...TYPE_ORDER.map((t) => ({ value: t as TypeFilter, label: TYPE_LABEL[t], count: countOf(hits, t) })),
+  ];
+  const groups = TYPE_ORDER.filter((t) => filter === "all" || filter === t)
+    .map((type) => ({ type, items: hits.filter((h) => h.type === type) }))
+    .filter((g) => g.items.length > 0);
+  const shown = groups.reduce((n, g) => n + g.items.length, 0);
+
   return (
-    <div className="mt-8 space-y-10" aria-live="polite">
-      <p className="text-body-sm text-text-secondary">
-        「{query}」 검색 결과 {hits.length}개
+    <div className="mt-6">
+      <h2 className="text-h3 font-bold text-text-primary">
+        검색어 &apos;{query}&apos; <span aria-hidden="true">·</span> {hits.length}개
+      </h2>
+      <DidYouMean query={query} suggestions={suggestions} />
+      <div role="group" aria-label="유형으로 좁히기" className="mt-4 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <Chip
+            key={o.value}
+            selected={filter === o.value}
+            disabled={o.count === 0 && o.value !== "all"}
+            onClick={() => onFilterChange(o.value)}
+            className="disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {o.label} {o.count}
+          </Chip>
+        ))}
+      </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        검색 결과 {shown}개를 보여 주고 있어요.
       </p>
-      {ORDER.map((type) => {
-        const items = hits.filter((h) => h.type === type);
-        if (items.length === 0) return null;
-        return (
+      <div className="mt-6 space-y-10">
+        {groups.map(({ type, items }) => (
           <section key={type} aria-labelledby={`result-${type}`}>
-            <h2 id={`result-${type}`} className="text-h4 font-semibold text-text-primary">
+            <h3 id={`result-${type}`} className="text-h4 font-semibold text-text-primary">
               {TYPE_LABEL[type]}
               <span className="ml-2 text-body-sm font-normal text-text-secondary">{items.length}개</span>
-            </h2>
+            </h3>
             <ul className="mt-3 divide-y divide-border-default rounded-card border border-border-default">
               {items.map((h) => (
-                <li key={h.id}>
-                  <Link href={h.url} className="block px-5 py-4 hover:bg-bg-surface">
-                    <span className="block text-body font-semibold text-text-primary">
-                      <Marked text={h.title} query={query} />
-                    </span>
-                    <span className="mt-1 block text-body-sm text-text-secondary">
-                      <Marked text={h.description} query={query} />
-                    </span>
-                    <span className="mt-2 flex flex-wrap gap-2">
-                      {h.tools.filter(isTool).map((t) => (
-                        <ToolTag key={t} tool={t} />
-                      ))}
-                    </span>
-                  </Link>
-                </li>
+                <SearchResultItem key={h.id} hit={h} query={highlight} />
               ))}
             </ul>
           </section>
-        );
-      })}
-    </div>
-  );
-}
-
-const SUGGESTIONS = [
-  { href: "/courses/beginner", label: "초급 코스 보기" },
-  { href: "/guides", label: "AI 도구 가이드 보기" },
-  { href: "/prompts", label: "프롬프트 템플릿 보기" },
-] as const;
-
-function NoResults({ query }: { query: string }) {
-  return (
-    <div className="mt-8">
-      <EmptyState
-        icon={SearchX}
-        title={`「${query}」에 맞는 결과가 없어요`}
-        text="띄어쓰기를 바꾸거나 더 짧은 낱말로 다시 찾아 보세요. 아래에서 바로 둘러볼 수도 있어요."
-        action={
-          <ul className="flex flex-wrap gap-2">
-            {SUGGESTIONS.map((s) => (
-              <li key={s.href}>
-                <Link
-                  href={s.href}
-                  className="inline-flex min-h-11 items-center rounded-control border border-border-strong bg-bg-card px-4 text-body-sm font-medium text-text-primary hover:bg-bg-surface"
-                >
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        }
-      />
+        ))}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Container } from "@/components/layout/Container";
+import { SearchFallback } from "@/components/search/SearchFallback";
 import { SearchPage } from "@/components/search/SearchPage";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function SearchRoute() {
     <div className="py-8 md:py-12">
       <Container>
         <h1 className="text-h1 font-bold text-text-primary">검색</h1>
-        <Suspense fallback={<p className="mt-6 text-body text-text-secondary">검색창을 불러오는 중이에요.</p>}>
+        <Suspense fallback={<SearchFallback />}>
           <SearchPage />
         </Suspense>
       </Container>

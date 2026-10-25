@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
 import { useRef, useState } from "react";
+import { Badge } from "@/components/ui/Badge";
 import { progressStore, type BookmarkItem } from "@/lib/progress";
 import { formatDate } from "./format";
 
 const TYPE_LABEL: Record<BookmarkItem["type"], string> = {
   lesson: "강의",
   guide: "가이드",
-  prompt: "프롬프트",
+  prompt: "템플릿",
 };
 
 export interface BookmarkListProps {
@@ -37,19 +38,30 @@ export function BookmarkList({ items }: BookmarkListProps) {
           <Bookmark aria-hidden="true" strokeWidth={1.75} className="size-6 text-text-tertiary" />
           <p className="text-body-sm font-semibold text-text-primary">저장한 북마크가 없어요</p>
           <p className="text-caption text-text-secondary">
-            강의, 가이드, 프롬프트에서 북마크 버튼을 누르면 여기에 모여요.
+            강의, 가이드, 템플릿에서 저장 버튼을 누르면 여기에 모여요.
+          </p>
+          <p className="flex flex-wrap gap-x-4 text-body-sm font-semibold">
+            <Link href="/guides" className="link inline-flex min-h-11 items-center">
+              가이드 둘러보기
+            </Link>
+            <Link href="/prompts" className="link inline-flex min-h-11 items-center">
+              템플릿 둘러보기
+            </Link>
           </p>
         </div>
       ) : (
         <ul className="divide-y divide-border-default rounded-card border border-border-default bg-bg-card">
           {items.map((item) => (
             <li key={`${item.type}:${item.id}`} className="flex items-center gap-3 px-4 py-3">
-              <Link href={item.href} className="min-h-11 min-w-0 flex-1 py-0.5">
-                <span className="block text-label text-text-secondary">
-                  {TYPE_LABEL[item.type]} · {formatDate(item.at)} 저장
-                </span>
-                <span className="block text-body-sm font-medium text-text-primary">{item.title}</span>
-              </Link>
+              <div className="min-w-0 flex-1 py-0.5">
+                <p className="flex items-center gap-2 text-label text-text-secondary">
+                  <Badge variant="accent">{TYPE_LABEL[item.type]}</Badge>
+                  <span>{formatDate(item.at)} 저장</span>
+                </p>
+                <Link href={item.href} className="mt-1 inline-flex min-h-11 items-center text-body-sm font-medium text-text-primary hover:underline">
+                  {item.title}
+                </Link>
+              </div>
               <button
                 type="button"
                 onClick={() => remove(item)}

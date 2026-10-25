@@ -56,6 +56,7 @@ export default async function LessonAllPage({ params }: PageProps) {
             lastVerified={lesson.lastVerified}
             crumbs={crumbs}
             alternate={{ href: r.path, label: "탭으로 나눠 보기" }}
+            bookmark={{ id: lesson.id, href: r.path }}
           />
           <div className="mt-10">
             <Body />

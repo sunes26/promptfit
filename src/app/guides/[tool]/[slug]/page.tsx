@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Flag } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { AudienceBox } from "@/components/guide/AudienceBox";
 import { GuideMeta, TOOL_LABEL, formatDate } from "@/components/guide/GuideMeta";
+import { ErrorReportButton } from "@/components/guide/ErrorReportButton";
 import { GuideToc } from "@/components/guide/GuideToc";
+import { MobileTocBar } from "@/components/guide/MobileTocBar";
 import { RelatedLinks, type RelatedLink } from "@/components/guide/RelatedLinks";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -14,6 +15,8 @@ import { getGuide, getGuides, getPrompts, type GuideEntry } from "@/lib/content"
 import { loadMdx } from "@/lib/content/mdx";
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/site";
+
+const ARTICLE_ID = "guide-article";
 
 interface GuidePageProps {
   params: Promise<{ tool: string; slug: string }>;
@@ -104,9 +107,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
           ]),
         ]}
       />
+      <MobileTocBar headings={guide.headings} articleId={ARTICLE_ID} />
       <div
         id="top"
-        className="grid gap-10 lg:grid-cols-[200px_minmax(0,720px)_220px] lg:justify-between lg:gap-8"
+        className={cn(
+          "grid gap-10 lg:grid-cols-[200px_minmax(0,720px)_220px] lg:justify-between lg:gap-8",
+          // 모바일 목차 막대(고정 48px) 자리를 미리 잡아 둔다.
+          guide.headings.length > 0 && "pt-12 lg:pt-0",
+        )}
       >
         <nav aria-label={`${toolLabel} 가이드 목록`} className="hidden text-body-sm lg:block">
           <div className="sticky top-[84px]">
@@ -135,11 +143,16 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </div>
         </nav>
 
-        <article className="min-w-0">
+        <article id={ARTICLE_ID} className="min-w-0">
           <Breadcrumb items={crumbs} />
-          <h1 className="mt-4 text-h1 font-bold text-text-primary">{guide.title}</h1>
+          <h1 className="mt-4 text-h2 font-bold text-text-primary md:text-h1">{guide.title}</h1>
           <div className="mt-4">
-            <GuideMeta tool={guide.tool} level={guide.level} lastVerified={guide.lastVerified} />
+            <GuideMeta
+              tool={guide.tool}
+              level={guide.level}
+              lastVerified={guide.lastVerified}
+              bookmark={{ id: guide.id, href: path, title: guide.title }}
+            />
           </div>
           <p className="mt-5 text-body text-text-primary">{guide.description}</p>
           <div className="mt-6">
@@ -165,23 +178,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
                 AI 서비스는 자주 바뀌어요. 화면이 다르면 알려 주세요.
               </p>
             </div>
-            <button
-              type="button"
-              data-feedback-trigger="guide"
-              data-guide-id={guide.id}
-              aria-haspopup="dialog"
-              className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border-strong bg-bg-card px-4 text-body-sm font-semibold text-text-primary hover:bg-bg-surface"
-            >
-              <Flag aria-hidden="true" strokeWidth={1.75} className="size-4" />
-              정보가 틀렸어요
-            </button>
+            <ErrorReportButton guideId={guide.id} guideTitle={guide.title} path={path} lastVerified={guide.lastVerified} />
           </aside>
 
           <RelatedLinks previous={previous} next={next} related={buildRelated(guide)} />
         </article>
 
         <aside aria-label="목차와 광고" className="hidden lg:block">
-          <GuideToc headings={guide.headings} />
+          <GuideToc headings={guide.headings} articleId={ARTICLE_ID} />
           <AdSlot size="sidebar" className="mt-8" />
         </aside>
       </div>

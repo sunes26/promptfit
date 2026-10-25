@@ -1,3 +1,4 @@
+import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { LevelTag, ToolTag, type Level, type Tool } from "@/components/ui/Tag";
 
 export const TOOL_LABEL: Record<Tool, string> = {
@@ -35,9 +36,11 @@ export interface GuideMetaProps {
   tool: Tool;
   level: string;
   lastVerified: string;
+  /** 북마크에 쓸 콘텐츠 정보. 없으면 저장 버튼을 그리지 않는다. */
+  bookmark?: { id: string; href: string; title: string };
 }
 
-export function GuideMeta({ tool, level, lastVerified }: GuideMetaProps) {
+export function GuideMeta({ tool, level, lastVerified, bookmark }: GuideMetaProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-body-sm text-text-secondary">
       <ToolTag tool={tool} />
@@ -48,6 +51,9 @@ export function GuideMeta({ tool, level, lastVerified }: GuideMetaProps) {
           {formatDate(lastVerified)}
         </time>
       </span>
+      {bookmark ? (
+        <BookmarkButton type="guide" id={bookmark.id} href={bookmark.href} title={bookmark.title} size="sm" className="sm:ml-auto" />
+      ) : null}
     </div>
   );
 }

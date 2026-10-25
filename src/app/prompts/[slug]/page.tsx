@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { Container } from "@/components/layout/Container";
 import { TemplateView } from "@/components/prompt/TemplateView";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -70,7 +71,10 @@ export default async function PromptPage({ params }: PageProps) {
             ]}
           />
           <header className="mt-4">
-            <h1 className="text-h1 font-bold text-text-primary">{prompt.title}</h1>
+            <div className="flex items-start justify-between gap-3">
+              <h1 className="text-h1 font-bold text-text-primary">{prompt.title}</h1>
+              <BookmarkButton type="prompt" id={prompt.id} href={path} title={prompt.title} size="md" />
+            </div>
             <p className="mt-3 text-body text-text-secondary">{prompt.description}</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="text-label font-medium text-text-secondary">{prompt.category}</span>
