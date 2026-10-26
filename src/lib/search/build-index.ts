@@ -5,6 +5,7 @@ import { z } from "zod";
 import { isPublished, listMdx, readContent } from "@/lib/content/files";
 import { lessonSchema } from "@/lib/content/schema";
 import { SEARCH_OPTIONS, type SearchDoc } from "./options";
+import { guidePath } from "@/lib/content/guide-groups";
 
 const EXCERPT_LENGTH = 600;
 const looseSchema = z.object({}).loose();
@@ -54,7 +55,7 @@ function guideDocs(): SearchDoc[] {
     title: g.title,
     description: g.description,
     tools: [...g.tools],
-    url: `/guides/${g.tool}/${g.slug}`,
+    url: guidePath(g),
     text: excerptFromMdx(readBody(g.rel)),
     verified: g.lastVerified,
   }));

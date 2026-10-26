@@ -103,9 +103,10 @@ export default function HomePage() {
       ) : null}
       <GuideSection
         totalCount={guides.length}
-        tools={[...new Set(guides.map((g) => g.tool))]}
+        groups={[...new Set(guides.map((g) => g.group))]}
         rows={guides.slice(0, 4).map((g) => ({
-          tool: g.tool,
+          group: g.group,
+          tools: g.tools,
           slug: g.slug,
           title: g.title,
           level: g.level,

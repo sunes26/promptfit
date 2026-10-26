@@ -6,14 +6,19 @@ afterEach(cleanup);
 
 const GROUPS: GuideGroup[] = [
   {
-    tool: "chatgpt",
+    id: "chatgpt",
     description: "설명 하나",
     items: [{ slug: "a", title: "첫 가이드", level: "beginner", lastVerified: "2026-10-20" }],
   },
   {
-    tool: "claude",
+    id: "claude",
     description: "설명 둘",
     items: [{ slug: "b", title: "둘째 가이드", level: "intermediate", lastVerified: "2026-10-19" }],
+  },
+  {
+    id: "basics",
+    description: "설명 셋",
+    items: [{ slug: "glossary", title: "AI 용어 사전", level: "beginner", lastVerified: "2026-10-18" }],
   },
 ];
 
@@ -32,5 +37,12 @@ describe("GuideList", () => {
     expect(screen.queryByText("첫 가이드")).toBeNull();
     expect(screen.getByText("둘째 가이드")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Claude" }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("shows the basics group as AI 기초 with its own path", () => {
+    render(<GuideList groups={GROUPS} />);
+    expect(screen.getByRole("button", { name: "AI 기초" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /AI 용어 사전/ }).getAttribute("href")).toBe("/guides/basics/glossary");
+    expect(screen.getByText("3.1")).toBeTruthy();
   });
 });

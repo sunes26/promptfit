@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { AudienceBox } from "@/components/guide/AudienceBox";
-import { GuideMeta, TOOL_LABEL, formatDate } from "@/components/guide/GuideMeta";
+import { GuideMeta, formatDate } from "@/components/guide/GuideMeta";
+import { GUIDE_GROUP_LABEL, guideGroupPath, guidePath } from "@/lib/content/guide-groups";
 import { ErrorReportButton } from "@/components/guide/ErrorReportButton";
 import { GuideToc } from "@/components/guide/GuideToc";
 import { MobileTocBar } from "@/components/guide/MobileTocBar";
@@ -23,11 +24,7 @@ interface GuidePageProps {
 }
 
 export function generateStaticParams(): { tool: string; slug: string }[] {
-  return getGuides().map((g) => ({ tool: g.tool, slug: g.slug }));
-}
-
-function guidePath(g: Pick<GuideEntry, "tool" | "slug">): string {
-  return `/guides/${g.tool}/${g.slug}`;
+  return getGuides().map((g) => ({ tool: g.group, slug: g.slug }));
 }
 
 export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
@@ -62,7 +59,7 @@ function buildNeighbors(siblings: readonly GuideEntry[], index: number) {
 
 function buildRelated(guide: GuideEntry): RelatedLink[] {
   const links: RelatedLink[] = [];
-  const prompt = getPrompts().find((p) => p.tools.includes(guide.tool));
+  const prompt = getPrompts().find((p) => p.tools.some((t) => guide.tools.includes(t)));
   if (prompt) links.push({ href: `/prompts/${prompt.slug}`, label: prompt.title, hint: "프롬프트 템플릿" });
   links.push({ href: "/courses/beginner", label: "초급 코스 1강부터 따라 하기", hint: "학습 코스" });
   return links;
@@ -73,17 +70,18 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const guide = getGuide(tool, slug);
   if (!guide) notFound();
 
-  const siblings = getGuides(guide.tool);
+  const siblings = getGuides(guide.group);
   const index = siblings.findIndex((g) => g.slug === guide.slug);
   const { previous, next } = buildNeighbors(siblings, index);
   const Body = await loadMdx(guide.rel);
   const path = guidePath(guide);
-  const toolLabel = TOOL_LABEL[guide.tool];
+  const groupLabel = GUIDE_GROUP_LABEL[guide.group];
+  const groupPath = guideGroupPath(guide.group);
 
   const crumbs = [
     { label: "홈", href: "/" },
     { label: "AI 도구 가이드", href: "/guides" },
-    { label: toolLabel, href: `/guides/${guide.tool}` },
+    { label: groupLabel, href: groupPath },
     { label: guide.title },
   ];
 
@@ -96,13 +94,13 @@ export default async function GuidePage({ params }: GuidePageProps) {
             description: guide.description,
             path,
             dateModified: guide.lastVerified,
-            section: toolLabel,
-            keywords: [toolLabel, guide.category],
+            section: groupLabel,
+            keywords: [groupLabel, guide.category],
           }),
           breadcrumbJsonLd([
             { name: "홈", path: "/" },
             { name: "AI 도구 가이드", path: "/guides" },
-            { name: toolLabel, path: `/guides/${guide.tool}` },
+            { name: groupLabel, path: groupPath },
             { name: guide.title, path },
           ]),
         ]}
@@ -116,9 +114,9 @@ export default async function GuidePage({ params }: GuidePageProps) {
           guide.headings.length > 0 && "pt-12 lg:pt-0",
         )}
       >
-        <nav aria-label={`${toolLabel} 가이드 목록`} className="hidden text-body-sm lg:block">
+        <nav aria-label={`${groupLabel} 가이드 목록`} className="hidden text-body-sm lg:block">
           <div className="sticky top-[84px]">
-            <p className="mb-2 font-semibold text-text-primary">{toolLabel} 가이드</p>
+            <p className="mb-2 font-semibold text-text-primary">{groupLabel} 가이드</p>
             <ol>
               {siblings.map((g) => {
                 const current = g.slug === guide.slug;
@@ -148,7 +146,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <h1 className="mt-4 text-h2 font-bold text-text-primary md:text-h1">{guide.title}</h1>
           <div className="mt-4">
             <GuideMeta
-              tool={guide.tool}
+              tools={guide.tools}
               level={guide.level}
               lastVerified={guide.lastVerified}
               bookmark={{ id: guide.id, href: path, title: guide.title }}

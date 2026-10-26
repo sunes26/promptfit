@@ -11,10 +11,11 @@ import {
   type GuideMeta,
   type LessonMeta,
   type PromptMeta,
-  type Tool,
 } from "./schema";
+import { GUIDE_GROUPS, isGuideGroup, type GuideGroupId } from "./guide-groups";
 
 export type { CourseMeta, GuideMeta, LessonMeta, PromptMeta, Tool } from "./schema";
+export type { GuideGroupId } from "./guide-groups";
 
 /** 클라이언트로 보내도 되는 퀴즈 문항(정답·해설 제외). */
 export interface PublicQuizQuestion {
@@ -33,7 +34,11 @@ export interface Heading {
 function stripQuiz(meta: LessonMeta): Omit<LessonMeta, "quiz"> & { quiz: PublicQuizQuestion[] } {
   return {
     ...meta,
-    quiz: meta.quiz.map((q) => ({ id: q.id, question: q.question, options: q.options.map((o) => ({ ...o })) })),
+    quiz: meta.quiz.map((q) => ({
+      id: q.id,
+      question: q.question,
+      options: q.options.map((o) => ({ ...o })),
+    })),
   };
 }
 
@@ -66,24 +71,33 @@ export function getLesson(course: string, slug: string): PublicLesson | undefine
 
 /* ---------- 가이드 ---------- */
 
-export type GuideEntry = GuideMeta & { rel: string; tool: Tool; headings: Heading[] };
+export type GuideEntry = GuideMeta & { rel: string; group: GuideGroupId; headings: Heading[] };
 
-export function getGuides(tool?: Tool): GuideEntry[] {
+/** content/guides/<묶음>/<slug>.mdx 의 <묶음> 부분. 모르는 폴더면 빌드를 멈춘다. */
+function groupOf(rel: string): GuideGroupId {
+  const folder = rel.split("/")[1] ?? "";
+  if (!isGuideGroup(folder)) {
+    throw new Error(`가이드 폴더 이름이 잘못됐어요: ${rel} (쓸 수 있는 폴더: ${GUIDE_GROUPS.join(", ")})`);
+  }
+  return folder;
+}
+
+export function getGuides(group?: GuideGroupId): GuideEntry[] {
   return listMdx("guides")
     .map((rel) => readContent(rel, guideSchema))
     .filter((f) => isPublished(f.meta.status))
     .map((f) => ({
       ...f.meta,
       rel: f.rel,
-      tool: f.rel.split("/")[1] as Tool,
+      group: groupOf(f.rel),
       headings: extractHeadings(f.body),
     }))
-    .filter((g) => !tool || g.tool === tool)
+    .filter((g) => !group || g.group === group)
     .sort((a, b) => (a.lastVerified < b.lastVerified ? 1 : -1));
 }
 
-export function getGuide(tool: string, slug: string): GuideEntry | undefined {
-  return getGuides().find((g) => g.tool === tool && g.slug === slug);
+export function getGuide(group: string, slug: string): GuideEntry | undefined {
+  return getGuides().find((g) => g.group === group && g.slug === slug);
 }
 
 /* ---------- 템플릿 ---------- */

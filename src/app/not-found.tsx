@@ -4,6 +4,7 @@ import { BookOpen } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { getGuides } from "@/lib/content";
+import { guidePath } from "@/lib/content/guide-groups";
 
 export const metadata: Metadata = {
   title: "없는 주소예요",
@@ -54,7 +55,7 @@ export default function NotFound() {
               {guides.map((g) => (
                 <li key={g.id} className="border-b border-border-default">
                   <Link
-                    href={`/guides/${g.tool}/${g.slug}`}
+                    href={guidePath(g)}
                     className="link flex min-h-12 items-center gap-2.5 text-body"
                   >
                     <BookOpen aria-hidden="true" strokeWidth={1.75} className="size-4 shrink-0 text-text-secondary" />

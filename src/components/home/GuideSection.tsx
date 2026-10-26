@@ -1,10 +1,18 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { ToolTag, type Tool } from "@/components/ui/Tag";
+import {
+  GUIDE_GROUPS,
+  GUIDE_GROUP_LABEL,
+  guideGroupPath,
+  guidePath,
+  type GuideGroupId,
+} from "@/lib/content/guide-groups";
 import { shortDate } from "./format";
 
 export interface GuideRow {
-  tool: Tool;
+  group: GuideGroupId;
+  tools: readonly Tool[];
   slug: string;
   title: string;
   level: string;
@@ -14,21 +22,14 @@ export interface GuideRow {
 interface Props {
   rows: readonly GuideRow[];
   totalCount: number;
-  /** 가이드가 있는 도구. 이 도구만 탭(/guides/<도구>)으로 보여 준다. */
-  tools: readonly Tool[];
+  /** 가이드가 있는 묶음. 이 묶음만 탭(/guides/<묶음>)으로 보여 준다. */
+  groups: readonly GuideGroupId[];
 }
 
-const TOOL_TABS: readonly { tool: Tool; label: string }[] = [
-  { tool: "chatgpt", label: "ChatGPT" },
-  { tool: "claude", label: "Claude" },
-  { tool: "gemini", label: "Gemini" },
-  { tool: "etc", label: "기타" },
-];
-
-export function GuideSection({ rows, totalCount, tools }: Props) {
+export function GuideSection({ rows, totalCount, groups }: Props) {
   const tabs = [
     { href: "/guides", label: "전체" },
-    ...TOOL_TABS.filter((t) => tools.includes(t.tool)).map((t) => ({ href: `/guides/${t.tool}`, label: t.label })),
+    ...GUIDE_GROUPS.filter((g) => groups.includes(g)).map((g) => ({ href: guideGroupPath(g), label: GUIDE_GROUP_LABEL[g] })),
   ];
   return (
     <section aria-labelledby="guide-title" className="bg-bg-surface py-12 md:py-16">
@@ -61,13 +62,15 @@ export function GuideSection({ rows, totalCount, tools }: Props) {
         </nav>
         <ul className="mt-3 overflow-hidden rounded-card border border-border-default bg-bg-card">
           {rows.map((g) => (
-            <li key={`${g.tool}/${g.slug}`} className="border-t border-border-default first:border-t-0">
+            <li key={`${g.group}/${g.slug}`} className="border-t border-border-default first:border-t-0">
               <Link
-                href={`/guides/${g.tool}/${g.slug}`}
+                href={guidePath(g)}
                 className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-bg-surface"
               >
                 <span className="min-w-0 flex-1 basis-60 text-body-sm font-medium">{g.title}</span>
-                <ToolTag tool={g.tool} />
+                {g.tools.map((tool) => (
+                  <ToolTag key={tool} tool={tool} />
+                ))}
                 <span className="text-caption text-text-secondary">{g.level}</span>
                 <span className="text-caption text-text-tertiary">
                   확인 <time dateTime={g.lastVerified}>{shortDate(g.lastVerified)}</time>

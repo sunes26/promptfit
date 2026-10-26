@@ -17,11 +17,11 @@ describe("sitemap", () => {
   });
 
   it("가이드와 템플릿 URL을 포함한다", () => {
-    expect(urls).toContain(absoluteUrl("/guides/claude/projects-knowledge"));
+    expect(urls).toContain(absoluteUrl("/guides/chatgpt/meeting-notes-action-items"));
     expect(urls).toContain(absoluteUrl("/prompts/apology-email"));
   });
 
-  it("가이드가 있는 도구 목록만 포함한다", () => {
+  it("가이드가 있는 묶음 목록만 포함한다", () => {
     expect(urls).toContain(absoluteUrl("/guides/chatgpt"));
     expect(urls).not.toContain(absoluteUrl("/guides/etc"));
   });
