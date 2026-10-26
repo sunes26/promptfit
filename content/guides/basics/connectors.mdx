@@ -1,0 +1,129 @@
+---
+id: guide-basics-connectors
+slug: connectors
+title: "플러그인·커넥터 정리: AI를 다른 서비스와 잇기"
+description: "ChatGPT, Claude, Gemini를 지메일·구글 드라이브·캘린더와 연결하는 방법을 PC 화면 기준으로 정리했어요. 연결하면 달라지는 점, 세 도구 비교표, 권한 확인법까지."
+tools: [chatgpt, claude, gemini]
+level: 중급
+category: 확장 기능
+lastVerified: 2026-10-26
+status: approved
+audience:
+  who: 메일·문서·일정 서비스를 AI와 함께 쓰고 싶은 분
+  prepare: 쓰는 AI 계정(ChatGPT, Claude, Gemini 중 하나), 연결할 서비스 계정
+  time: 약 15분
+---
+
+커넥터(AI와 다른 서비스를 잇는 연결 통로)를 켜면 AI가 내 메일이나 문서를 직접 찾아봐요. 복사해서 붙여 넣는 수고가 줄어요. 도구마다 부르는 이름은 달라요. ChatGPT는 "플러그인", Claude는 "커넥터", Gemini는 "커넥터"와 "연결된 앱"이라고 불러요.
+
+<Callout type="info">
+2026년 10월, 컴퓨터(PC) 인터넷 화면 기준이에요. 이 기능은 자주 바뀌어요. 메뉴 이름이 다르면 각 도구의 공식 도움말을 확인해 주세요.
+</Callout>
+
+## 1. 연결하면 무엇이 달라지나
+
+비서에게 내 서류함 열쇠를 맡기는 것과 비슷해요. 열쇠가 없으면 서류를 하나하나 꺼내 건네야 해요. 열쇠가 있으면 "지난주 계약서 찾아 줘"라는 말 한마디로 끝나요.
+
+| 연결 전 | 연결 후 |
+| --- | --- |
+| 메일 내용을 복사해 붙여 넣어요 | "어제 온 메일 요약해 줘"라고만 말해요 |
+| 문서 파일을 하나씩 올려요 | "드라이브에서 회의 자료 찾아 줘"라고 말해요 |
+| 일정을 직접 확인해요 | "다음 주 빈 시간 알려 줘"라고 물어요 |
+
+연결은 내가 허락한 서비스에만 돼요. 언제든 끊을 수 있어요.
+
+## 2. ChatGPT에서 연결하기
+
+ChatGPT는 연결 기능을 "플러그인"이라고 불러요. 쓸 수 있는 플러그인은 요금제·나라·계정 종류에 따라 달라요.
+
+<Steps>
+<Step title="플러그인 화면 열기">
+chatgpt.com에 로그인하고 왼쪽 메뉴에서 "플러그인"을 눌러요.
+</Step>
+<Step title="서비스 고르기">
+"플러그인 검색"에 이름을 치거나 "인기" 목록에서 연결할 서비스(예: Google Drive)를 찾아, 오른쪽 "+"를 눌러요.
+</Step>
+<Step title="로그인하고 승인하기">
+화면 안내를 따라가면 그 서비스의 로그인 화면이 열려요. 내 계정으로 로그인하고, AI에게 허락할 일(권한)을 읽어 본 뒤 승인해요.
+</Step>
+</Steps>
+
+<Figure src="/img/guides/connectors/connect-chatgpt.webp" alt="ChatGPT 플러그인 화면. 플러그인 검색 칸 아래 인기 목록에 Google Drive, GitHub 등이 있고 각 항목 오른쪽에 + 버튼이 보여요" caption="로그인 전 ChatGPT 플러그인 화면이에요." width={480} height={440} />
+
+대화에서 쓸 때는 입력창에 `@`(골뱅이)를 치고 고르면 돼요. ChatGPT가 정보를 읽거나 무언가를 하기 전에 허락을 물으면, 내용을 읽고 승인해요.
+
+## 3. Claude에서 연결하기
+
+Claude는 "커넥터"라고 불러요. 지메일·구글 캘린더·구글 드라이브 커넥터는 무료 요금제에서도 쓸 수 있어요. 회사용 요금제(Team·Enterprise)는 회사 관리자가 먼저 켜 줘야 해요.
+
+<Steps>
+<Step title="커넥터 메뉴 열기">
+claude.ai에 로그인하고 왼쪽 메뉴에서 "사용자 지정"을 눌러 "커넥터"로 가요. 왼쪽 아래 내 이름 → "설정"에서도 "커넥터"가 보여요.
+</Step>
+<Step title="서비스 찾기">
+"탐색" 탭을 누르고 "인기 커넥터"에서 연결할 서비스(예: Gmail)를 골라요.
+</Step>
+<Step title="연결하고 승인하기">
+연결 버튼을 누르고, 그 서비스에 로그인해 권한을 승인해요.
+</Step>
+<Step title="연결 확인하기">
+"내 항목" 탭에 그 커넥터가 보이면 끝이에요.
+</Step>
+</Steps>
+
+<Figure src="/img/guides/connectors/connect-claude.webp" alt="Claude 설정의 커넥터 화면. 내 항목과 탐색 탭이 있고, 탐색 탭의 인기 커넥터에 Google Drive, Gmail, Google Calendar 등이 보여요" caption="Claude 설정의 커넥터 화면에서 탐색 탭을 연 모습이에요." width={1026} height={800} />
+
+대화마다 켜고 끌 수 있어요. 입력창의 "+"를 누르고 "커넥터"에서 켜요. 지메일 커넥터로 메일 보내기·답장도 돼요. 기본 설정에서는 보내기 전에 내 승인을 받아요.
+
+## 4. Gemini에서 연결하기
+
+Gemini는 "커넥터"라고 부르고, 그 목록을 "연결된 앱"이라고 보여 줘요. 지메일·드라이브·캘린더(Google Workspace), 유튜브 같은 구글 앱을 연결해요. 연결하면 Gemini가 내 구글 정보를 참고해 답해요. Google은 이 기능을 "개인 인텔리전스"라고 불러요.
+
+<Steps>
+<Step title="맞춤설정 열기">
+gemini.google.com에 로그인하고 왼쪽 메뉴에서 "더보기"를 눌러 "맞춤설정"을 열어요.
+</Step>
+<Step title="연결된 앱 보기">
+"커넥터" 탭을 누르면 "연결된 앱" 목록이 나와요.
+</Step>
+<Step title="앱 켜기">
+연결할 앱(예: Google Workspace)을 켜고 화면 안내를 따라가요.
+</Step>
+</Steps>
+
+<Figure src="/img/guides/connectors/connect-gemini.webp" alt="Gemini 맞춤설정 화면의 커넥터 탭. 연결된 앱 제목 아래 Google Workspace, YouTube 같은 구글 앱 목록이 보여요" caption="Gemini 맞춤설정의 커넥터 탭이에요." width={800} height={955} />
+
+조건이 있어요. 만 18세 이상의 개인 구글 계정이어야 하고, "활동 기록 보관"(대화 기록을 남기는 설정)이 켜져 있어야 해요. 회사·학교 계정은 관리자가 허용한 경우에만 지메일·드라이브를 불러 쓸 수 있어요.
+
+대화에서는 입력창에 `@`를 치면 커넥터를 골라 부를 수 있어요. 연결한 앱은 새 대화에서 기본으로 켜져요. 그 대화에서만 끄려면 입력창의 도구 메뉴에서 꺼요.
+
+<Callout type="warning">
+이 기능은 나라별로 차례차례 열리고 있어요. 유럽(EEA)·영국·스위스에서는 아직 쓸 수 없어요. 내 화면에서 메뉴가 안 보일 수도 있어요.
+</Callout>
+
+## 5. 세 도구 비교표
+
+| 항목 | ChatGPT | Claude | Gemini |
+| --- | --- | --- | --- |
+| 부르는 이름 | 플러그인 | 커넥터 | 커넥터(연결된 앱) |
+| 연결 메뉴 | 왼쪽 메뉴 > 플러그인 | 사용자 지정 > 커넥터 | 더보기 > 맞춤설정 > 커넥터 |
+| 대화에서 부르기 | `@` | "+" > 커넥터 | `@`, 기본으로 켜짐 |
+| 구글 서비스 | 구글 드라이브 등 | 지메일·캘린더·드라이브 | 지메일·캘린더·드라이브·유튜브 등 |
+| 무료 요금제 | 요금제·나라에 따라 다름 | 구글 커넥터 가능 | 조건 맞으면 가능 |
+| 요금제 자세히 | [공식 요금제 페이지](https://chatgpt.com/pricing) | [공식 요금제 페이지](https://claude.com/pricing) | [공식 요금제 페이지](https://gemini.google/subscriptions/) |
+
+도구별 다른 기능은 [ChatGPT 기능 총정리](/guides/chatgpt/features), [Claude 기능 총정리](/guides/claude/features), [Gemini 기능 총정리](/guides/gemini/features)에서 볼 수 있어요. 목록에 없는 서비스나 직접 만든 프로그램을 붙이는 방법은 [MCP 가이드](/guides/basics/mcp)에 있어요.
+
+## 6. 권한과 개인정보 확인하기
+
+연결은 편하지만, AI가 내 메일과 문서를 볼 수 있게 되는 일이에요. 아래를 꼭 확인해요.
+
+- **승인 화면을 읽어요**: 읽기만 하는지, 보내기·지우기까지 하는지 확인해요.
+- **허락 단계를 골라요**: ChatGPT와 Claude 모두 연결한 서비스로 무언가 하기 전에 매번 내게 묻도록 정할 수 있어요.
+- **학습 설정을 봐요**(학습: AI를 더 낫게 만드는 데 내 정보를 쓰는 것): ChatGPT 개인 요금제는 설정 → "데이터 제어"의 "모델 개선을 위한 데이터 학습 허용"이 켜져 있으면 플러그인에서 가져온 정보가 학습에 쓰일 수 있어요. Claude는 지메일·드라이브·캘린더 커넥터로 가져온 데이터 자체는 학습에 쓰지 않는다고 밝혀요. 다만 설정 → "개인정보보호"의 "Help improve our AI models"(영어로 보여요)가 켜져 있으면, 그 내용이 담긴 대화는 학습에 쓰일 수 있어요.
+- **안 쓰면 끊어요**: ChatGPT는 플러그인 화면이나 설정, Claude는 "커넥터" 화면, Gemini는 "연결된 앱"에서 그 서비스를 찾아 연결을 끊어요.
+- **Gemini는 대화도 지워요**: Gemini가 알게 된 내용을 지우려면 앱 연결을 끊고, 관련 대화도 지워야 해요.
+
+대화 기록과 학습 설정을 더 자세히 보려면 [AI 안전하게 쓰기: 개인정보 설정](/guides/basics/privacy-settings)을 읽어 보세요.
+
+{/* 출처: https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt, https://claude.com/docs/connectors/getting-started, https://support.claude.com/en/articles/10166901-use-google-workspace-connectors, https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp, https://support.google.com/gemini/answer/16598406, https://support.google.com/gemini/answer/14959807, https://support.google.com/gemini/answer/13594961 */}

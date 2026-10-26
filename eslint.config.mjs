@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 운영자 원본 스크린샷과 임시 도구 (커밋하지 않음)
+    "incoming/**",
   ]),
 ]);
 

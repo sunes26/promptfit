@@ -6,13 +6,14 @@ description: "실수나 지연을 알리는 사과 메일 초안. 사과 → 원
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 메일
-lastVerified: 2026-10-21
+lastVerified: 2026-10-26
 status: approved
 template: |
   {{receiver}}께 보낼 사과 메일을 써 줘.
   상황: {{situation}}
   다시 보내는 날짜: {{date}}
   순서는 사과 → 원인 한 줄 → 대책 → 약속으로, 변명 없이 5줄 이내로 써 줘.
+  날짜가 비어 있거나 [ ]로 남아 있으면 날짜를 지어내지 말고 "확정되는 대로 알려 드리겠습니다"로 써 줘.
 variables:
   - { key: receiver, label: 받는 사람, placeholder: 거래처 김 과장님, required: true }
   - { key: situation, label: 상황, placeholder: 납품이 하루 늦어짐(포장 불량), required: true }
@@ -21,10 +22,24 @@ variables:
 
 ## 언제 쓰나요
 
-납품 지연, 일정 변경, 실수를 알려야 할 때 써요. 사과 메일은 짧고 구체적일수록 신뢰를 얻어요.
+납품이 늦어지거나 일정이 바뀌는 등 실수를 알려야 할 때 써요. 사과 메일은 짧고 구체적일수록 믿음을 줘요.
 
 ## 쓰는 순서
 
-1. 받는 사람과 상황을 구체적으로 적어요.
-2. 복사해서 AI 채팅창에 보내요.
-3. 받은 초안에서 날짜와 대책이 사실과 맞는지 확인하고 보내요.
+1. 받는 사람과 상황을 적어요. "늦어짐"보다 "하루 늦어짐(포장 불량)"처럼 구체적으로요.
+2. 다시 보낼 날짜가 정해졌으면 적어요. 비워 두면 AI가 날짜를 지어내지 않고 "확정되는 대로 알려 드리겠다"고 써요.
+3. "복사"를 눌러 AI 채팅창에 붙여 넣고 AI에게 보내요.
+4. 말투를 바꾸고 싶으면 "조금 더 정중하게 바꿔 줘"처럼 이어서 부탁해요.
+
+## 결과 예시
+
+> 김 과장님, 약속드린 납품이 하루 늦어져 죄송합니다.
+> 포장 불량을 발견해 다시 포장하느라 늦어졌습니다.
+> 앞으로는 출고 전에 포장 상태를 한 번 더 확인하겠습니다.
+> 10월 28일 오전까지 꼭 보내 드리겠습니다.
+
+<Callout type="warning">
+보내기 전에 날짜와 대책이 실제와 맞는지 꼭 확인하세요. 지킬 수 없는 약속이 있으면 고쳐서 보내요.
+</Callout>
+
+{/* 출처: 사실 주장 없음(도구 기능·요금·한도 언급 없음). "복사" 버튼은 사이트 부품(src/components/prompt/PromptCopyButton.tsx) 기준. 보내기 전 확인 권고 근거: https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on . 검수 2026-10-26 */}

@@ -46,3 +46,6 @@ next-env.d.ts
 # Playwright
 /test-results/
 /playwright-report/
+
+# 운영자가 찍은 원본 스크린샷 (webp로 변환한 뒤 public/img에 넣는다)
+/incoming/

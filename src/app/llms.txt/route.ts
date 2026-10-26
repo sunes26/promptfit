@@ -1,6 +1,7 @@
 import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/site";
+import { guidePath } from "@/lib/content/guide-groups";
 
 const line = (title: string, path: string, desc: string): string =>
   `- [${title}](${absoluteUrl(path)}): ${desc}`;
@@ -15,7 +16,7 @@ export function GET(): Response {
       .filter((l) => l.course === c.slug)
       .map((l) => line(`${c.title} ${l.order}강 ${l.title}`, `/courses/${c.slug}/${l.slug}`, l.description)),
   ]);
-  const guideLines = getGuides().map((g) => line(g.title, `/guides/${g.tool}/${g.slug}`, g.description));
+  const guideLines = getGuides().map((g) => line(g.title, guidePath(g), g.description));
   const promptLines = getPrompts().map((p) => line(p.title, `/prompts/${p.slug}`, p.description));
 
   const body = [

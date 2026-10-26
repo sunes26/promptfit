@@ -12,6 +12,7 @@ import { z } from "zod";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import remarkGfm from "remark-gfm";
+import { isGuideGroup } from "@/lib/content/guide-groups";
 
 /** @mdx-js/mdx는 @next/mdx 로더가 쓰는 컴파일러다. 직접 의존성이 아니므로 로더 위치에서 찾는다. */
 async function loadCompiler(): Promise<(src: string, opts: object) => Promise<unknown>> {
@@ -45,10 +46,12 @@ describe("콘텐츠 규격", () => {
     expect(courses.some((c) => c.slug === l.meta.course)).toBe(true);
   });
 
-  it.each(guides.map((g) => [g.rel, g] as const))("가이드 %s: alt·도구 폴더", (_rel, g) => {
+  it.each(guides.map((g) => [g.rel, g] as const))("가이드 %s: alt·묶음 폴더", (_rel, g) => {
     expect(checkImageAlts(g.body)).toEqual([]);
-    const tool = g.rel.split("/")[1];
-    expect(g.meta.tools).toContain(tool);
+    const folder = g.rel.split("/")[1];
+    expect(isGuideGroup(folder)).toBe(true);
+    // 도구 폴더의 글은 그 도구를 태그로 가져야 한다. basics 글은 다루는 도구를 자유롭게 적는다.
+    if (folder !== "basics") expect(g.meta.tools).toContain(folder);
   });
 
   it("id와 slug가 겹치지 않는다", () => {

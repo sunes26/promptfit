@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LevelTag, type Level, type Tool } from "@/components/ui/Tag";
+import { LevelTag, type Level } from "@/components/ui/Tag";
+import { GUIDE_GROUP_LABEL, guidePath, type GuideGroupId } from "@/lib/content/guide-groups";
 import { GuideToolTabs } from "./GuideToolTabs";
-import { TOOL_LABEL, formatDate } from "./GuideMeta";
+import { formatDate } from "./GuideMeta";
 
 export interface GuideListItem {
   slug: string;
@@ -15,7 +16,7 @@ export interface GuideListItem {
 }
 
 export interface GuideGroup {
-  tool: Tool;
+  id: GuideGroupId;
   description: string;
   items: readonly GuideListItem[];
 }
@@ -28,10 +29,10 @@ const ALL = "all";
 
 export function GuideList({ groups }: GuideListProps) {
   const [active, setActive] = useState<string>(ALL);
-  const tabs = [{ id: ALL, label: "전체" }, ...groups.map((g) => ({ id: g.tool, label: TOOL_LABEL[g.tool] }))];
+  const tabs = [{ id: ALL, label: "전체" }, ...groups.map((g) => ({ id: g.id, label: GUIDE_GROUP_LABEL[g.id] }))];
   const visible = groups
     .map((group, index) => ({ group, number: index + 1 }))
-    .filter(({ group }) => active === ALL || group.tool === active);
+    .filter(({ group }) => active === ALL || group.id === active);
 
   return (
     <div>
@@ -39,14 +40,14 @@ export function GuideList({ groups }: GuideListProps) {
       <div className="mt-6 space-y-8">
         {visible.map(({ group, number }) => (
           <section
-            key={group.tool}
-            aria-labelledby={`guide-group-${group.tool}`}
+            key={group.id}
+            aria-labelledby={`guide-group-${group.id}`}
             className="overflow-hidden rounded-card border border-border-default bg-bg-card"
           >
             <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border-default bg-bg-surface px-4 py-3">
-              <h2 id={`guide-group-${group.tool}`} className="text-body font-semibold text-text-primary">
+              <h2 id={`guide-group-${group.id}`} className="text-body font-semibold text-text-primary">
                 <span className="mr-2 text-text-secondary">{number}.</span>
-                {TOOL_LABEL[group.tool]}
+                {GUIDE_GROUP_LABEL[group.id]}
               </h2>
               <p className="text-body-sm text-text-secondary">{group.description}</p>
             </header>
@@ -57,7 +58,7 @@ export function GuideList({ groups }: GuideListProps) {
                 {group.items.map((item, i) => (
                   <li key={item.slug} className="border-b border-border-default last:border-b-0">
                     <Link
-                      href={`/guides/${group.tool}/${item.slug}`}
+                      href={guidePath({ group: group.id, slug: item.slug })}
                       className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-bg-surface"
                     >
                       <span className="w-9 shrink-0 text-body-sm tabular-nums text-text-secondary">

@@ -8,7 +8,7 @@ order: 1
 minutes: 6
 tools: [chatgpt, claude, gemini]
 level: 초급
-lastVerified: 2026-10-20
+lastVerified: 2026-10-26
 status: approved
 outcomes:
   - 대화형 AI가 답을 만드는 방식
@@ -21,7 +21,7 @@ quiz:
       - { id: b, text: 긴 글을 요약하고 초안을 쓰기 }
       - { id: c, text: 내 컴퓨터 파일을 마음대로 열어 보기 }
     answerId: b
-    explanation: 글을 읽고 정리하거나 초안을 쓰는 일은 대화형 AI가 가장 잘하는 일이에요.
+    explanation: 글을 읽고 정리하거나 새 글을 쓰는 일이 대화형 AI의 강점이에요. 오늘 주가 같은 최신 숫자는 틀리기 쉽고, 내 컴퓨터 파일은 내가 올리거나 허락하지 않으면 AI가 볼 수 없어요.
   - id: q2
     question: AI의 답을 그대로 믿으면 안 되는 이유는?
     options:
@@ -36,24 +36,24 @@ quiz:
 
 ## 대화형 AI는 다음 말을 예측해요
 
-ChatGPT·Claude·Gemini 같은 대화형 AI는 아주 많은 글을 읽고, 질문 다음에 올 가장 자연스러운 말을 이어 붙여 답을 만들어요. 사람처럼 "알고" 답한다기보다, 그럴듯한 문장을 잘 만드는 도구에 가까워요.
+ChatGPT·Claude·Gemini처럼 글로 묻고 답하는 AI를 대화형 AI라고 해요. 이 AI는 아주 많은 글을 읽고 배웠어요. 질문을 받으면 다음에 올 법한 말을 하나씩 이어 붙여 답을 만들어요. 사람처럼 "알고" 답하기보다, 그럴듯한 문장을 잘 만드는 도구에 가까워요.
 
 ## 잘하는 일과 못 하는 일
 
 | 잘하는 일 | 조심할 일 |
 | --- | --- |
-| 긴 글 요약, 초안 쓰기 | 최신 뉴스·가격 같은 사실 확인 |
+| 긴 글 요약, 초안(처음 써 보는 글) 쓰기 | 오늘 뉴스·가격 같은 최신 정보 |
 | 말투 바꾸기, 번역 | 정확한 계산과 숫자 |
-| 아이디어 여러 개 내기 | 출처가 필요한 주장 |
+| 아이디어 여러 개 내기 | 어디서 나온 말인지 밝혀야 하는 내용 |
 
 </Concept>
 
 <Example>
 
-같은 부탁이라도 AI가 잘하는 일과 조심할 일은 결과가 달라요.
+잘하는 일과 조심할 일을 하나씩 맡겨 볼게요.
 
 <ChatDemo tone="after" label="잘하는 일 · 요약 맡기기">
-  <Chat role="me">아래 공지문을 세 줄로 요약해 줘.</Chat>
+  <Chat role="me">아래 공지문을 세 줄로 요약해 줘. (공지문 붙여 넣음)</Chat>
   <Chat role="ai" tool="claude">
 1. 11월 15일 고객 행사가 열려요.
 2. 참가 신청은 11월 8일까지예요.
@@ -64,18 +64,18 @@ ChatGPT·Claude·Gemini 같은 대화형 AI는 아주 많은 글을 읽고, 질�
 
 <ChatDemo tone="before" label="조심할 일 · 최신 정보 묻기">
   <Chat role="me">오늘 환율 알려 줘.</Chat>
-  <Chat role="ai" tool="chatgpt">현재 환율은 약 1,3XX원입니다.</Chat>
+  <Chat role="ai" tool="chatgpt">지금 환율은 1달러에 약 1,350원입니다.</Chat>
 </ChatDemo>
 
-최신 숫자는 AI가 틀리기 쉬워요. 이런 정보는 공식 사이트에서 직접 확인하세요.
+이 숫자는 예전 값일 수 있어요. AI는 최신 숫자를 틀리기 쉽고, 인터넷 검색을 해도 잘못 옮길 때가 있어요. 은행이나 공식 사이트에서 직접 확인하세요.
 
 </Example>
 
 <Practice>
 
 <Steps>
-  <Step title="요약 맡겨 보기">최근에 받은 공지나 메일 하나를 골라 아래 프롬프트로 요약해 보세요.</Step>
-  <Step title="결과 확인하기">원문과 비교해서 빠진 내용이나 틀린 내용이 없는지 확인해요.</Step>
+  <Step title="요약 맡겨 보기">아래 부탁 문장(프롬프트)을 복사해 AI 입력창(화면 아래 글 쓰는 칸)에 붙여 넣어요. [글 붙여넣기] 글자를 지우고 그 자리에 받은 공지나 메일을 넣어 보내세요. AI를 처음 연다면 [첫 대화 강의](/courses/beginner/first-chat)부터 보세요.</Step>
+  <Step title="결과 확인하기">원래 글과 비교해 빠지거나 틀린 내용이 없는지 봐요.</Step>
 </Steps>
 
 <PromptBlock tool="chatgpt">
@@ -85,3 +85,5 @@ ChatGPT·Claude·Gemini 같은 대화형 AI는 아주 많은 글을 읽고, 질�
 </PromptBlock>
 
 </Practice>
+
+{/* 출처: https://openai.com/index/why-language-models-hallucinate/ · https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on · https://support.google.com/gemini/answer/13275745 (2026-10-26 대조) */}

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 코스 목록 | `content/courses/courses.json` | 코스 3개(초급·중급·고급)의 소개·강의 목차 |
 | 강의 | `content/courses/<코스>/<NN>-<slug>.mdx` | 예: `beginner/03-be-specific.mdx` |
-| 가이드 | `content/guides/<도구>/<slug>.mdx` | 도구: chatgpt · claude · gemini · etc |
+| 가이드 | `content/guides/<묶음>/<slug>.mdx` | 묶음: chatgpt · claude · gemini · basics · etc |
 | 템플릿 | `content/prompts/<slug>.mdx` | |
 
 - slug는 영문 소문자·숫자·하이픈(kebab-case). **한 번 공개한 slug는 바꾸지 않는다.**
@@ -67,6 +67,9 @@ audience:
   time: 걸리는 시간
 ```
 본문은 `## 1. 제목` 처럼 번호 붙은 H2로 나눈다(목차가 자동으로 만들어진다).
+- 묶음 폴더 `basics`(화면 이름 "AI 기초")는 특정 도구가 아닌 글(프롬프트, 용어, 확장 기능, 비교, 안전)을 둔다. `tools`에는 글이 다루는 도구를 모두 적는다(예: `[chatgpt, claude, gemini]`).
+- 도구 폴더(chatgpt · claude · gemini)의 글은 `tools`에 그 도구를 반드시 넣는다.
+- 가이드는 웹 화면 기준으로 쓴다. 모바일 앱 설명은 넣지 않는다.
 
 ## 템플릿(prompt) 추가 필드
 ```yaml

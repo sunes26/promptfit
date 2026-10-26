@@ -1,0 +1,45 @@
+---
+id: prompt-weekly-meal-plan
+slug: weekly-meal-plan
+title: "일주일 식단"
+description: "인원과 조건만 적으면 월~일 메뉴 표, 한 번에 볼 장보기 목록, 남는 재료 활용법까지 받아 보는 식단 짜기 프롬프트."
+tools: [chatgpt, claude, gemini]
+level: 초급
+category: 일상
+lastVerified: 2026-10-26
+status: approved
+template: |
+  {{people}}이 먹을 일주일(월~일) 식단을 짜 줘.
+  조건: {{condition}}
+  빼고 싶은 재료: {{avoid}}
+  아래 순서로 정리해 줘.
+  1. 요일별 메뉴 표(요일 | 메뉴 | 조리 시간)
+  2. 일주일 치 장보기 목록 한 번에(채소·고기·양념처럼 묶어서, 대략적인 양 포함)
+  3. 남는 재료를 다른 날 메뉴에 다시 쓰는 방법
+  같은 재료를 여러 날 나눠 써서 버리는 재료가 적게 해 줘.
+variables:
+  - { key: people, label: 인원, placeholder: 2명, required: true }
+  - { key: condition, label: 조건, placeholder: 저녁만·30분 안에, required: true }
+  - { key: avoid, label: 빼고 싶은 재료, placeholder: 오이, required: false }
+---
+
+## 언제 쓰나요
+
+"오늘 뭐 먹지?" 고민을 한 주에 한 번으로 줄이고 싶을 때 써요. 장보기 전에 쓰면 살 것도 한 번에 정리돼요.
+
+## 쓰는 순서
+
+1. 인원과 조건(끼니, 조리 시간 등)을 적어요.
+2. 빼고 싶은 재료가 있으면 적어요. 없으면 비워 둬도 돼요.
+3. "복사"를 눌러 AI 채팅창에 붙여 넣고 보내요.
+4. 마음에 안 드는 날은 "수요일은 국 요리로 바꿔 줘"처럼 다시 부탁해요.
+
+## 결과 예시
+
+"월 | 돼지고기 김치찌개 | 25분"처럼 요일마다 한 줄씩 표가 와요. 세 끼를 부탁하면 더 길어요. 그 아래 장보기 목록이 채소·고기별로 묶여 나오고, "월요일에 남은 두부는 목요일 된장국에"처럼 재료 활용법이 이어져요.
+
+<Callout type="info">
+알레르기가 있거나 병원에서 가려 먹으라고 했다면 "조건"에 꼭 적어요. 받은 식단은 의사·영양사에게 한 번 더 확인하세요.
+</Callout>
+
+{/* 출처: https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on , https://support.google.com/gemini/answer/16279220 , https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth */}

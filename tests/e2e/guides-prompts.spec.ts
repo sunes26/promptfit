@@ -99,17 +99,21 @@ test("(b) 템플릿: 목록 보기 → Claude로 거르기 → 서랍 → 빈칸
   await page.getByRole("group", { name: "보기 방식" }).getByRole("button", { name: "목록" }).click();
   await expect(page.getByRole("button", { name: "목록" })).toHaveAttribute("aria-pressed", "true");
 
+  // 도구(Claude)와 분류(메일)를 함께 걸면 사과 메일 하나만 남는다.
   if (isMobile(page)) {
     await page.getByRole("button", { name: /^필터/ }).click();
     const sheet = page.getByRole("dialog", { name: "필터" });
     await sheet.getByRole("checkbox", { name: "Claude" }).check();
+    await sheet.getByRole("button", { name: /^메일/ }).click();
     await sheet.getByRole("button", { name: /결과 \d+개 보기/ }).click();
     await expect(sheet).toBeHidden();
   } else {
-    await page.getByRole("complementary", { name: "필터" }).getByRole("checkbox", { name: "Claude" }).check();
+    const filters = page.getByRole("complementary", { name: "필터" });
+    await filters.getByRole("checkbox", { name: "Claude" }).check();
+    await filters.getByRole("button", { name: /^메일/ }).click();
   }
   const status = page.getByRole("status").filter({ hasText: /^템플릿/ });
-  await expect(status).toHaveText("템플릿 3개");
+  await expect(status).toHaveText("템플릿 1개");
   await expect(page.getByRole("link", { name: "엑셀 수식 만들기" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "업무 사과 메일" }).click();

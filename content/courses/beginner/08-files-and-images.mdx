@@ -1,0 +1,118 @@
+---
+id: beginner-08
+slug: files-and-images
+title: "파일·사진 올려서 물어보기"
+description: "PDF나 사진을 AI에게 올리고 \"이거 봐 줘\"라고만 하면 엉뚱한 답이 와요. 올릴 수 있는 파일, 올린 뒤 묻는 법, 올리기 전에 개인정보 지우는 법을 배워요."
+course: beginner
+order: 8
+minutes: 10
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-10-26
+status: approved
+outcomes:
+  - "AI에 올릴 수 있는 파일 종류와 올리는 버튼 위치"
+  - "파일을 올린 뒤 무엇을 어떻게 물어야 하는지"
+  - "올리기 전에 이름·연락처 같은 개인정보를 지우는 습관"
+quiz:
+  - id: q1
+    question: 관리비 안내문 PDF를 올렸어요. 가장 좋은 질문은?
+    options:
+      - { id: a, text: 이거 봐 줘 }
+      - { id: b, text: "지난달과 달라진 금액만 3줄로 알려 줘" }
+      - { id: c, text: 요약해 줘 }
+    answerId: b
+    explanation: 무엇을 찾을지와 답의 길이를 정해 줘야 필요한 내용만 골라 줘요.
+  - id: q2
+    question: 병원 진료비 영수증 사진을 올리기 전에 할 일은?
+    options:
+      - { id: a, text: 사진을 더 크게 찍는다 }
+      - { id: b, text: 이름·주민등록번호가 보이는 곳을 가린다 }
+      - { id: c, text: 파일 이름을 영어로 바꾼다 }
+    answerId: b
+    explanation: 올린 파일은 AI 회사의 컴퓨터(서버)로 보내져요. 개인정보는 올리기 전에 가려야 안전해요.
+---
+
+<Concept>
+
+## 글로 옮겨 적지 않아도 돼요
+
+파일이나 사진을 그대로 올리면 AI가 읽고 답해요. 종이 서류는 휴대폰으로 찍어 사진으로 올려도 돼요.
+
+| 올리는 것 | 이렇게 맡겨요 |
+| --- | --- |
+| PDF·워드 문서(컴퓨터로 만든 문서 파일) | 긴 안내문 요약, 중요한 날짜 찾기 |
+| 엑셀 같은 표 파일 | 합계 내기, 가장 큰 항목 찾기 |
+| 휴대폰으로 찍은 사진 | 사진 속 글자 읽기, 무엇인지 설명받기 |
+
+ChatGPT·Claude·Gemini 모두 웹사이트에서 파일을 올릴 수 있어요. 무료로 쓰면 올릴 수 있는 양에 제한이 있어요.
+
+## 올리는 버튼은 입력창에 있어요
+
+글을 쓰는 입력창의 "+" 버튼을 누르고, 파일을 올리는 항목을 골라요. 이름은 도구마다 조금 달라요.
+
+- ChatGPT: "사진 추가" 또는 "파일 추가"(파일 추가는 로그인해야 쓸 수 있어요)
+- Claude: "파일 업로드 또는 추가"
+- Gemini: "파일 업로드"
+
+<Figure src="/img/guides/features-chatgpt/attach-menu.webp" alt="ChatGPT 입력창 왼쪽 + 버튼을 눌러 펼친 메뉴. 사진 추가, 웹 검색이 있고, 그 아래 로그인 후 사용할 수 있는 이미지 생성, 심층 리서치, 파일 추가가 흐리게 보여요" caption="로그인 전 ChatGPT에서 +를 누른 모습이에요." width={620} height={290} />
+
+## 올린 다음엔 무엇을 원하는지 말해요
+
+파일만 올리고 "봐 줘"라고 하면, AI는 어디를 봐야 할지 몰라요. [3강](/courses/beginner/be-specific)에서 배운 것처럼 무엇을, 어떤 모양으로, 얼마나 원하는지 함께 써요. 사람에게 부탁할 때도 "이거 좀"보다 "영수증 합계 좀"이 빨라요.
+
+</Concept>
+
+<Example>
+
+아파트 관리비 안내문 PDF를 올리고 두 가지로 물어봤어요.
+
+<ChatDemo tone="before" label="전 · 파일만 올리고 물었을 때">
+  <Chat role="me">[관리비_10월.pdf 첨부] 이거 봐 줘</Chat>
+  <Chat role="ai" tool="chatgpt">
+올려 주신 문서는 아파트 관리비 안내문이에요. 일반관리비, 청소비, 경비비, 전기료, 수도료 등 여러 항목이 있고, 납부 기한과 납부 방법도 적혀 있어요. 궁금한 점이 있으면 말씀해 주세요.
+
+</Chat>
+</ChatDemo>
+
+<ChatDemo tone="after" label="후 · 무엇을 원하는지 함께 썼을 때">
+  <Chat role="me">[관리비_10월.pdf 첨부] 올린 파일은 우리 집 10월 관리비 안내문이야. <mark>지난달보다 오른 항목</mark>만 골라서 <mark>항목, 지난달, 이번 달 세 칸짜리 표</mark>로 줘. 표 아래에 <mark>납부 마감일</mark>을 한 줄로 적어 줘.</Chat>
+  <Chat role="ai" tool="chatgpt">
+| 항목 | 지난달 | 이번 달 |
+| --- | --- | --- |
+| 난방비 | 12,400원 | 38,900원 |
+| 수도료 | 18,200원 | 19,600원 |
+
+납부 마감일은 11월 25일이에요.
+
+</Chat>
+</ChatDemo>
+
+첫 질문엔 문서 소개만 돌아왔어요. 두 번째는 오른 항목과 마감일만 바로 볼 수 있어요. 숫자는 꼭 원본과 한 번 맞춰 보세요. AI도 표를 잘못 읽을 때가 있어요.
+
+</Example>
+
+<Practice>
+
+짧은 PDF 하나로 직접 해 보세요. 동네 안내문이나 제품 설명서처럼 2~3쪽짜리면 좋아요. PDF가 없으면 종이 안내문을 사진으로 찍어 올려도 돼요.
+
+<Steps>
+  <Step title="개인정보 지우기">파일에 이름·주소·전화번호·계좌번호가 있으면 가리거나 지워요. 종이라면 포스트잇으로 가리고 찍으면 돼요. 가리기 어려우면 개인정보가 없는 다른 파일을 써요.</Step>
+  <Step title="파일 올리기">쓰는 AI의 입력창에서 "+"를 눌러 파일이나 사진을 올려요.</Step>
+  <Step title="부탁 글 붙여 넣기">아래 글의 [복사] 버튼을 누르고 입력창에 붙여 넣어요. 그다음 [문서 종류] 자리에 "구청 안내문"처럼 어떤 문서인지 적어 보내요.</Step>
+  <Step title="원본과 맞춰 보기">요약에 나온 날짜와 금액이 원본과 같은지 한 번 확인해요.</Step>
+</Steps>
+
+<PromptBlock tool="chatgpt">
+올린 파일은 <mark>[문서 종류]</mark>야.
+처음 읽는 사람도 알 수 있게 <mark>쉬운 말로 3줄</mark> 요약해 줘.
+그다음 내가 <mark>해야 할 일과 날짜</mark>를 목록으로 정리해 줘.
+</PromptBlock>
+
+<Callout type="warning">
+올린 파일은 AI 회사의 컴퓨터(서버)로 보내져요. 설정에 따라 AI를 더 똑똑하게 만드는 자료(학습용)로 쓰일 수도 있어요. 주민등록번호·계좌번호·진료 기록은 올리지 마세요. 학습에 쓰이지 않게 끄는 법은 [개인정보 설정 가이드](/guides/basics/privacy-settings)에서 볼 수 있어요.
+</Callout>
+
+</Practice>
+
+{/* 출처: https://help.openai.com/en/articles/8555545-file-uploads-faq, https://support.claude.com/en/articles/8241126-what-kinds-of-documents-can-i-upload-to-claude-ai, https://support.google.com/gemini/answer/14903178, https://privacy.claude.com (2026-10-26 대조) */}

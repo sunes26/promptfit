@@ -1,0 +1,43 @@
+---
+id: prompt-travel-itinerary
+slug: travel-itinerary
+title: "여행 일정 짜기"
+description: "여행지와 기간, 원하는 스타일만 적으면 날짜별 오전·오후·저녁 일정표를 만들어 주는 프롬프트. 이동 시간과 대략적인 예산도 함께 받아요."
+tools: [chatgpt, claude, gemini]
+level: 초급
+category: 일상
+lastVerified: 2026-10-26
+status: approved
+template: |
+  {{place}} {{days}} 여행 일정을 짜 줘.
+  여행 스타일: {{style}}
+  날짜별로 오전·오후·저녁 칸이 있는 표로 정리해 줘.
+  장소와 장소 사이 이동 시간(대중교통 기준)을 함께 적어 줘.
+  표 아래에 1인 예산을 교통·식비·입장료로 나눠 대략 적어 줘.
+  끝에 "운영 시간과 가격은 직접 확인하세요"라고 한 줄 덧붙여 줘.
+variables:
+  - { key: place, label: 여행지, placeholder: 부산, required: true }
+  - { key: days, label: 기간, placeholder: 2박 3일, required: true }
+  - { key: style, label: 여행 스타일, placeholder: 맛집 위주·많이 걷지 않기, required: false }
+---
+
+## 언제 쓰나요
+
+여행은 가고 싶은데 어디부터 갈지 막막할 때 써요. 큰 틀을 먼저 받고, 마음에 안 드는 곳만 바꾸면 돼요.
+
+## 쓰는 순서
+
+1. 여행지와 기간을 적어요.
+2. "여행 스타일" 칸에 바라는 점을 적어요(예: 부모님과 함께, 계단 적게).
+3. "복사" 버튼을 눌러 AI 채팅창에 붙여 넣고 보내요.
+4. 바꾸고 싶은 곳은 "둘째 날 오후는 실내로 바꿔 줘"처럼 이어서 부탁해요.
+
+## 결과 예시
+
+"부산, 2박 3일"을 넣으면 "1일 차: 오전 해운대 산책, 오후 시장 구경, 저녁 광안리 야경"처럼 날짜별 표가 나와요. 장소 사이 이동 시간도 적히고, 표 아래에는 1인 예산이 붙어요. 장소와 순서는 물을 때마다 조금씩 달라져요.
+
+<Callout type="warning">
+AI는 문 닫은 가게나 바뀐 가격을 모를 수 있어요. 이동 시간과 예산도 짐작한 값이에요. 떠나기 전에 가게 홈페이지나 지도 앱에서 운영 시간, 가격, 이동 시간을 꼭 확인하세요([사실 확인하는 법](/courses/beginner/hallucination-fact-check)).
+</Callout>
+
+{/* 출처: https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth , https://visitbusan.net (확인 2026-10-26) */}

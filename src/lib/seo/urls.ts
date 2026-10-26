@@ -1,5 +1,6 @@
 import "server-only";
 import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
+import { guideGroupPath, guidePath } from "@/lib/content/guide-groups";
 
 export interface CanonicalUrl {
   path: string;
@@ -48,14 +49,14 @@ export function getCanonicalUrls(): CanonicalUrl[] {
         changeFrequency: "monthly",
       })),
     { path: "/guides", lastModified: latest(guideDates, LEGAL_DATE), priority: 0.8, changeFrequency: "weekly" },
-    ...[...new Set(guides.map((g) => g.tool))].map((tool): CanonicalUrl => ({
-      path: `/guides/${tool}`,
-      lastModified: latest(guides.filter((g) => g.tool === tool).map((g) => g.lastVerified), LEGAL_DATE),
+    ...[...new Set(guides.map((g) => g.group))].map((group): CanonicalUrl => ({
+      path: guideGroupPath(group),
+      lastModified: latest(guides.filter((g) => g.group === group).map((g) => g.lastVerified), LEGAL_DATE),
       priority: 0.7,
       changeFrequency: "weekly",
     })),
     ...guides.map((g): CanonicalUrl => ({
-      path: `/guides/${g.tool}/${g.slug}`,
+      path: guidePath(g),
       lastModified: g.lastVerified,
       priority: 0.7,
       changeFrequency: "monthly",

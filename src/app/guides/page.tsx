@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { GuideList, type GuideGroup } from "@/components/guide/GuideList";
-import { TOOL_DESCRIPTION, TOOL_ORDER, toLevel } from "@/components/guide/GuideMeta";
+import { toLevel } from "@/components/guide/GuideMeta";
+import { GUIDE_GROUPS, GUIDE_GROUP_DESCRIPTION } from "@/lib/content/guide-groups";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { getGuides } from "@/lib/content";
@@ -22,11 +23,11 @@ export const metadata: Metadata = {
 
 function buildGroups(): GuideGroup[] {
   const guides = getGuides();
-  return TOOL_ORDER.map((tool) => ({
-    tool,
-    description: TOOL_DESCRIPTION[tool],
+  return GUIDE_GROUPS.map((id) => ({
+    id,
+    description: GUIDE_GROUP_DESCRIPTION[id],
     items: guides
-      .filter((g) => g.tool === tool)
+      .filter((g) => g.group === id)
       .map((g) => ({
         slug: g.slug,
         title: g.title,
