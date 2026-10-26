@@ -15,6 +15,9 @@ export const NAV = [
   { href: "/courses", label: "학습 코스" },
   { href: "/guides", label: "AI 도구 가이드" },
   { href: "/prompts", label: "프롬프트 템플릿" },
+  { href: "/connectors", label: "커넥터" },
+  { href: "/mcp", label: "MCP" },
+  { href: "/skills", label: "스킬" },
   { href: "/community", label: "커뮤니티" },
 ] as const;
 

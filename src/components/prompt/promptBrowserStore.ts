@@ -63,7 +63,10 @@ export function getParamSnapshot(): string | null {
 export const getParamServerSnapshot = (): string | null => null;
 
 export function openPrompt(slug: string): void {
-  window.history.pushState({ [DRAWER_STATE_KEY]: true }, "", `${LIST_PATH}?p=${encodeURIComponent(slug)}`);
+  const url = `${LIST_PATH}?p=${encodeURIComponent(slug)}`;
+  // 서랍이 이미 열려 있으면 기록을 쌓지 않고 바꾼다(닫으면 바로 목록으로 돌아가게).
+  if (getParamSnapshot() !== null) window.history.replaceState(window.history.state, "", url);
+  else window.history.pushState({ [DRAWER_STATE_KEY]: true }, "", url);
   emit();
 }
 

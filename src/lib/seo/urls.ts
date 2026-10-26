@@ -1,4 +1,5 @@
 import "server-only";
+import { getConnectorCatalog, getMcpCatalog, getSkillCatalog } from "@/lib/catalog";
 import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
 import { guideGroupPath, guidePath } from "@/lib/content/guide-groups";
 
@@ -68,6 +69,9 @@ export function getCanonicalUrls(): CanonicalUrl[] {
       priority: 0.7,
       changeFrequency: "monthly",
     })),
+    { path: "/connectors", lastModified: getConnectorCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    { path: "/mcp", lastModified: getMcpCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    { path: "/skills", lastModified: getSkillCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
     { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
   ];

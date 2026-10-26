@@ -20,16 +20,16 @@ export function Header({ variant = "guest", nickname = "프롬프터님" }: Head
   return (
     <header className="sticky top-0 z-30 border-b border-border-default bg-bg-page">
       <Container className="relative flex h-14 items-center justify-between md:h-[68px]">
-        <div className="flex items-center gap-8">
+        <div className="flex shrink-0 items-center gap-8">
           <Logo />
-          <nav aria-label="주 메뉴" className="hidden md:block">
+          <nav aria-label="주 메뉴" className="hidden xl:block">
             <Suspense fallback={<NavLinksView items={nav} pathname={null} />}>
               <NavLinks items={nav} />
             </Suspense>
           </nav>
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <SearchShortcut />
           <Link
             href="/search"
@@ -65,7 +65,7 @@ export function Header({ variant = "guest", nickname = "프롬프터님" }: Head
           )}
         </div>
 
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center xl:hidden">
           <Link
             href="/search"
             aria-label="검색"

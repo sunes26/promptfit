@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { useBodyScrollLock } from "./useBodyScrollLock";
 import { useFocusTrap } from "./useFocusTrap";
 
-export type OverlayPlacement = "center" | "right" | "bottom";
+export type OverlayPlacement = "center" | "left" | "right" | "bottom";
 
 export interface OverlayProps {
   open: boolean;
@@ -18,6 +18,12 @@ export interface OverlayProps {
   /** 패널 요소에 붙는 클래스 */
   panelClassName?: string;
   closeOnBackdrop?: boolean;
+  /**
+   * false면 뒤 화면을 어둡게 하지 않고 막지도 않는다(비모달). 뒤 화면을 스크롤·클릭할 수 있고,
+   * 패널 바깥을 누르면 닫힌다. keepOpenSelector에 맞는 요소를 누를 때는 닫지 않는다.
+   */
+  dim?: boolean;
+  keepOpenSelector?: string;
   children: ReactNode;
 }
 
@@ -25,18 +31,21 @@ const EXIT_MS = 200;
 
 const WRAPPER: Record<OverlayPlacement, string> = {
   center: "items-center justify-center p-4",
+  left: "items-stretch justify-start",
   right: "items-stretch justify-end",
   bottom: "items-end justify-center",
 };
 
 const PANEL_HIDDEN: Record<OverlayPlacement, string> = {
   center: "translate-y-2 opacity-0",
+  left: "-translate-x-full",
   right: "translate-x-full",
   bottom: "translate-y-full",
 };
 
 const PANEL_SHOWN: Record<OverlayPlacement, string> = {
   center: "translate-y-0 opacity-100",
+  left: "translate-x-0",
   right: "translate-x-0",
   bottom: "translate-y-0",
 };
@@ -49,6 +58,8 @@ export function Overlay({
   placement,
   panelClassName,
   closeOnBackdrop = true,
+  dim = true,
+  keepOpenSelector,
   children,
 }: OverlayProps) {
   const [mounted, setMounted] = useState(false);
@@ -68,8 +79,27 @@ export function Overlay({
     return () => window.clearTimeout(timer);
   }, [open]);
 
-  useBodyScrollLock(open);
-  useFocusTrap(panelRef, open && mounted);
+  useBodyScrollLock(open && dim);
+  useFocusTrap(panelRef, open && mounted && dim);
+
+  // 비모달: 열리면 패널로 초점을 옮기고, 패널·keepOpenSelector 바깥을 누르면 닫는다
+  useEffect(() => {
+    if (!open || dim || !visible) return;
+    panelRef.current?.focus();
+  }, [open, dim, visible]);
+
+  useEffect(() => {
+    if (!open || dim) return;
+    function onPointerDown(event: PointerEvent): void {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (panelRef.current?.contains(target)) return;
+      if (keepOpenSelector && target.closest(keepOpenSelector)) return;
+      onClose();
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open, dim, keepOpenSelector, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -86,24 +116,26 @@ export function Overlay({
   if (!mounted || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className={clsx("fixed inset-0 z-50 flex", WRAPPER[placement])}>
-      <div
-        aria-hidden="true"
-        data-testid="overlay-backdrop"
-        onClick={closeOnBackdrop ? onClose : undefined}
-        className={clsx(
-          "absolute inset-0 bg-bg-inverse/50 transition-opacity duration-200 ease-out",
-          visible ? "opacity-100" : "opacity-0",
-        )}
-      />
+    <div className={clsx("fixed inset-0 z-50 flex", WRAPPER[placement], !dim && "pointer-events-none")}>
+      {dim ? (
+        <div
+          aria-hidden="true"
+          data-testid="overlay-backdrop"
+          onClick={closeOnBackdrop ? onClose : undefined}
+          className={clsx(
+            "absolute inset-0 bg-bg-inverse/50 transition-opacity duration-200 ease-out",
+            visible ? "opacity-100" : "opacity-0",
+          )}
+        />
+      ) : null}
       <div
         ref={panelRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={dim ? "true" : undefined}
         aria-labelledby={labelledBy}
         tabIndex={-1}
         className={clsx(
-          "relative bg-bg-card text-text-primary outline-none transition duration-200 ease-out",
+          "pointer-events-auto relative bg-bg-card text-text-primary outline-none transition duration-200 ease-out",
           visible ? PANEL_SHOWN[placement] : PANEL_HIDDEN[placement],
           panelClassName,
         )}

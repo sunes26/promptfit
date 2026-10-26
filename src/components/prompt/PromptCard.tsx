@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { ToolTag } from "@/components/ui/Tag";
+import { cn } from "@/components/ui/cn";
 import type { PromptEntry } from "@/lib/content";
 import { fillTemplate } from "./fillTemplate";
 import { PromptCopyButton } from "./PromptCopyButton";
@@ -20,8 +21,10 @@ export type PromptItem = Pick<
 
 export interface PromptCardProps {
   prompt: PromptItem;
-  /** 제목을 눌렀을 때 서랍으로 열기(없으면 상세 페이지로 이동) */
+  /** 카드를 눌렀을 때 서랍으로 열기(없으면 제목 링크로 상세 페이지로 이동) */
   onOpen?: (slug: string) => void;
+  /** 서랍이 이 템플릿을 보여 주는 중이면 테두리를 강조한다 */
+  selected?: boolean;
 }
 
 /** 새 탭·Ctrl/Cmd 클릭은 브라우저 기본 동작에 맡기고, 일반 클릭만 가로챈다. */
@@ -36,11 +39,17 @@ export function openOnPlainClick(
 }
 
 /** 템플릿 카드: 제목·분류, 원문 앞 3줄(빈칸은 형광펜), 도구 태그와 복사 버튼. */
-export function PromptCard({ prompt, onOpen }: PromptCardProps) {
+export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps) {
   const preview = previewTemplate(prompt.template, PREVIEW_LINES);
   const href = `/prompts/${prompt.slug}`;
   return (
-    <article className="flex h-full flex-col rounded-card border border-border-default bg-bg-card px-4 pb-3 pt-4 hover:border-border-strong">
+    <article
+      data-prompt-card=""
+      className={cn(
+        "relative flex h-full flex-col rounded-card border bg-bg-card px-4 pb-3 pt-4",
+        selected ? "border-accent ring-1 ring-accent" : "border-border-default hover:border-border-strong",
+      )}
+    >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-label text-text-secondary">{prompt.category}</p>
@@ -49,13 +58,18 @@ export function PromptCard({ prompt, onOpen }: PromptCardProps) {
               href={href}
               prefetch={false}
               onClick={(e) => openOnPlainClick(e, prompt.slug, onOpen)}
-              className="inline-flex min-h-11 items-center hover:text-accent hover:underline"
+              className={cn(
+                "inline-flex min-h-11 items-center hover:text-accent hover:underline",
+                onOpen && "after:absolute after:inset-0 after:rounded-card",
+              )}
             >
               {prompt.title}
             </Link>
           </h3>
         </div>
-        <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} size="sm" />
+        <div className="relative z-10">
+          <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} size="sm" />
+        </div>
       </header>
       <p className="mt-1 flex-1 whitespace-pre-wrap text-body-sm leading-7 text-text-primary">
         <TemplateText template={preview.text} variables={prompt.variables} />
@@ -69,11 +83,13 @@ export function PromptCard({ prompt, onOpen }: PromptCardProps) {
             </li>
           ))}
         </ul>
-        <PromptCopyButton
-          text={fillTemplate(prompt.template, {}, prompt.variables)}
-          promptId={prompt.id}
-          tool={prompt.tools[0] ?? "etc"}
-        />
+        <div className="relative z-10 shrink-0 whitespace-nowrap">
+          <PromptCopyButton
+            text={fillTemplate(prompt.template, {}, prompt.variables)}
+            promptId={prompt.id}
+            tool={prompt.tools[0] ?? "etc"}
+          />
+        </div>
       </footer>
     </article>
   );

@@ -31,10 +31,7 @@ export default function PromptsPage() {
         <Breadcrumb items={[{ label: "홈", href: "/" }, { label: "프롬프트 템플릿" }]} />
         <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-prose">
-            <h1 className="text-h1 font-bold text-text-primary">
-              프롬프트 템플릿
-              <span className="ml-3 align-middle text-body font-normal text-text-secondary">{prompts.length}개</span>
-            </h1>
+            <h1 className="text-h1 font-bold text-text-primary">프롬프트 템플릿</h1>
             <p className="mt-3 text-body text-text-secondary">
               노란 [빈칸]만 내 상황으로 채우면 바로 쓸 수 있어요. 복사해서 쓰던 AI에 붙여 넣으세요.
             </p>

@@ -136,13 +136,31 @@ test("(b) 템플릿: 목록 보기 → Claude로 거르기 → 서랍 → 빈칸
   expect(copied).toContain("거래처 박 과장님께 보낼 사과 메일을 써 줘.");
   expect(copied).toContain("상황: 납품이 이틀 늦어짐");
   expect(copied).toContain("[다시 보내는 날짜]");
-  await expect(drawer.getByText("빈칸 1개가 남아 있어요.", { exact: false })).toBeVisible();
+  await expect(drawer.getByText("빈칸 2개가 남아 있어요.", { exact: false })).toBeVisible();
   // 입력한 값은 주소에 남지 않는다.
   expect(page.url()).not.toContain("%EB%B0%95");
 
+  // 서랍은 화면을 어둡게 하지 않는다
+  await expect(page.getByTestId("overlay-backdrop")).toHaveCount(0);
+
   await page.keyboard.press("Escape");
-  await expect(drawer).toBeHidden();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page).toHaveURL(/\/prompts$/);
+
+  // 넓은 화면: 서랍이 열린 채로 다른 카드를 누르면 내용만 바뀌고, 닫으면 바로 목록으로 돌아간다
+  if (!isMobile(page)) {
+    await page.getByRole("group", { name: "보기 방식" }).getByRole("button", { name: "카드" }).click();
+    await page.getByRole("complementary", { name: "필터" }).getByRole("checkbox", { name: "Claude" }).uncheck();
+    await page.getByRole("group", { name: "분류로 거르기" }).getByRole("button", { name: /^전체/ }).click();
+    await page.getByRole("link", { name: "엑셀 수식 만들기" }).click();
+    await expect(page.getByRole("dialog", { name: "엑셀 수식 만들기" })).toBeVisible();
+    await page.getByRole("link", { name: "업무 사과 메일" }).click();
+    await expect(page.getByRole("dialog", { name: "업무 사과 메일" })).toBeVisible();
+    await expect(page).toHaveURL(/\/prompts\?p=apology-email$/);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/prompts$/);
+  }
 });
 
 test("(c) 검색: 회의룩 → 혹시 회의록 → 결과", async ({ page }) => {

@@ -15,12 +15,12 @@ export interface PromptDrawerProps {
   onClose: () => void;
 }
 
-/** 목록에서 연 템플릿 상세(오른쪽 서랍 560). 정식 주소는 /prompts/[slug]. */
+/** 목록에서 연 템플릿 상세(오른쪽 서랍 560, 뒤 화면은 어둡게 하지 않음). 정식 주소는 /prompts/[slug]. */
 export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
   if (!prompt) return null;
   const href = `/prompts/${prompt.slug}`;
   return (
-    <Drawer open={open} onClose={onClose} title={prompt.title}>
+    <Drawer open={open} onClose={onClose} title={prompt.title} dim={false} keepOpenSelector="[data-prompt-card]">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="text-label font-medium text-text-secondary">{prompt.category}</span>
         <ul className="flex flex-wrap gap-1.5" aria-label="사용할 수 있는 도구">
