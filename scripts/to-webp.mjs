@@ -1,23 +1,29 @@
 // 사용법: pnpm img:webp incoming/<slug> public/img/guides/<slug>
-// 입력 폴더 바로 아래의 png·jpg(하위 폴더는 보지 않음)를 가로 1600px 이하 webp로 바꾸고,
-// 300KB를 넘으면 품질을 낮춰 다시 만든다. 사진의 회전 정보(EXIF)를 반영한다.
+// 입력 폴더 바로 아래의 png·jpg(하위 폴더는 보지 않음)를 가로 1600px 이하 webp로 바꾼다.
+// 무손실을 먼저 쓰고 300KB를 넘으면 손실 압축으로 줄인다. 사진의 회전 정보(EXIF)를 반영한다.
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
 const MAX_WIDTH = 1600;
 const MAX_BYTES = 300 * 1024;
-const QUALITIES = [82, 72, 62, 52];
+// 화면 캡처는 글자가 많아 손실 압축을 하면 글자 테두리가 뭉개진다.
+// 먼저 무손실로 만들고, 300KB를 넘을 때만 높은 품질부터 손실 압축을 시도한다.
+const ATTEMPTS = [{ lossless: true }, { quality: 92 }, { quality: 85 }, { quality: 78 }];
+
+function label(attempt) {
+  return attempt.lossless ? "무손실" : `q${attempt.quality}`;
+}
 
 async function convert(input, output) {
   let result;
-  for (const quality of QUALITIES) {
+  for (const attempt of ATTEMPTS) {
     const buffer = await sharp(input)
       .rotate()
       .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality })
+      .webp(attempt.lossless ? { lossless: true, effort: 6 } : { quality: attempt.quality, smartSubsample: true })
       .toBuffer();
-    result = { buffer, quality };
+    result = { buffer, quality: label(attempt) };
     if (buffer.length <= MAX_BYTES) break;
   }
   fs.writeFileSync(output, result.buffer);
@@ -55,7 +61,7 @@ async function main() {
       const over = r.bytes > MAX_BYTES;
       failed ||= over;
       process.stdout.write(
-        `${over ? "넘음" : "완료"} ${output}  ${r.width}x${r.height}  ${Math.round(r.bytes / 1024)}KB  q${r.quality}\n`,
+        `${over ? "넘음" : "완료"} ${output}  ${r.width}x${r.height}  ${Math.round(r.bytes / 1024)}KB  ${r.quality}\n`,
       );
     } catch (error) {
       failed = true;
