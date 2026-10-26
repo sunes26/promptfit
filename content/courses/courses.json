@@ -24,7 +24,7 @@
       { "order": 7, "title": "대화로 다듬기", "goal": "다시 묻지 않고 수정 요청으로 답을 고쳐요", "minutes": 8, "quizCount": 2 },
       { "order": 8, "title": "파일·사진 올려서 물어보기", "goal": "PDF 요약, 표 읽기, 사진 설명을 맡겨요", "minutes": 10, "quizCount": 2 },
       { "order": 9, "title": "AI가 틀릴 때: 환각과 팩트체크", "goal": "그럴듯한 틀린 답을 가려내고 출처를 확인해요", "minutes": 10, "quizCount": 3 },
-      { "order": 10, "title": "안전하게 쓰기와 다음 단계", "goal": "개인정보를 지키고 다음 코스를 골라요", "minutes": 7, "quizCount": 3 }
+      { "order": 10, "title": "안전하게 쓰기와 다음 단계", "goal": "개인정보를 지키고 나만의 프롬프트를 완성해요", "minutes": 10, "quizCount": 3 }
     ],
     "next": "intermediate"
   },
