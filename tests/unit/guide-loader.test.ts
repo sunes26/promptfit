@@ -3,9 +3,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const FIXTURE = path.join("tests", "fixtures", "content");
 
-async function loadContentModule() {
+async function loadContentModule(dir: string = FIXTURE) {
   vi.resetModules();
-  vi.stubEnv("CONTENT_DIR", FIXTURE);
+  vi.stubEnv("CONTENT_DIR", dir);
   return import("@/lib/content");
 }
 
@@ -32,5 +32,15 @@ describe("guide loader groups", () => {
   it("returns every group when no filter is given", async () => {
     const { getGuides } = await loadContentModule();
     expect(new Set(getGuides().map((g) => g.group))).toEqual(new Set(["basics", "chatgpt"]));
+  });
+
+  it("rejects a guide in an unknown folder", async () => {
+    const { getGuides } = await loadContentModule(path.join("tests", "fixtures", "content-bad-folder"));
+    expect(() => getGuides()).toThrow(/가이드 폴더 이름이 잘못됐어요/);
+  });
+
+  it("rejects a tool-folder guide that does not tag that tool", async () => {
+    const { getGuides } = await loadContentModule(path.join("tests", "fixtures", "content-tool-mismatch"));
+    expect(() => getGuides()).toThrow(/tools에 chatgpt가 없어요/);
   });
 });

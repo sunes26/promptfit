@@ -73,11 +73,17 @@ export function getLesson(course: string, slug: string): PublicLesson | undefine
 
 export type GuideEntry = GuideMeta & { rel: string; group: GuideGroupId; headings: Heading[] };
 
-/** content/guides/<묶음>/<slug>.mdx 의 <묶음> 부분. 모르는 폴더면 빌드를 멈춘다. */
-function groupOf(rel: string): GuideGroupId {
+/**
+ * content/guides/<묶음>/<slug>.mdx 의 <묶음> 부분. 모르는 폴더면 빌드를 멈춘다.
+ * 도구 폴더(basics가 아닌 묶음)의 글은 그 도구를 tools에 가져야 한다.
+ */
+function groupOf(rel: string, tools: readonly string[]): GuideGroupId {
   const folder = rel.split("/")[1] ?? "";
   if (!isGuideGroup(folder)) {
     throw new Error(`가이드 폴더 이름이 잘못됐어요: ${rel} (쓸 수 있는 폴더: ${GUIDE_GROUPS.join(", ")})`);
+  }
+  if (folder !== "basics" && !tools.includes(folder)) {
+    throw new Error(`${rel}: ${folder} 폴더의 가이드인데 tools에 ${folder}가 없어요`);
   }
   return folder;
 }
@@ -89,7 +95,7 @@ export function getGuides(group?: GuideGroupId): GuideEntry[] {
     .map((f) => ({
       ...f.meta,
       rel: f.rel,
-      group: groupOf(f.rel),
+      group: groupOf(f.rel, f.meta.tools),
       headings: extractHeadings(f.body),
     }))
     .filter((g) => !group || g.group === group)
