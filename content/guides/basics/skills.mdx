@@ -7,7 +7,7 @@ tools: [claude, chatgpt, gemini]
 level: 중급
 category: 확장 기능
 lastVerified: 2026-10-26
-status: review
+status: approved
 audience:
   who: 같은 작업을 자주 맡기는 분
   prepare: Claude 계정(무료 계정도 돼요)
@@ -30,9 +30,13 @@ audience:
 
 | 도구 | 누가 쓸 수 있나 | 스킬이 있는 곳(웹) |
 | --- | --- | --- |
-| Claude | Free·Pro·Max·Team·Enterprise 모두(Team·Enterprise는 관리자가 먼저 켜야 해요) | 왼쪽 메뉴 "사용자 정의" > "스킬" |
-| ChatGPT | Business·Enterprise·Healthcare·Edu 요금제만(회사·학교 관리자가 켜야 보일 수 있어요) | 왼쪽 메뉴 "Plugins" > "Skills" 탭 |
-| Gemini | 만 18세 이상 개인 Google 계정(유료 요금제 없어도 돼요) | 왼쪽 메뉴 "맞춤설정" > "스킬" |
+| Claude | Free·Pro·Max·Team·Enterprise 모두(Team·Enterprise는 관리자가 먼저 켜야 해요) | 왼쪽 메뉴 "사용자 지정" > "Skills" |
+| ChatGPT | Business·Enterprise·Healthcare·Edu 요금제만 | 회사·학교 관리자가 켜 주면 보여요 |
+| Gemini | 만 18세 이상 개인 Google 계정(유료 요금제 없어도 돼요) | 왼쪽 메뉴 "더보기" > "맞춤설정" > "스킬" 탭 |
+
+<Figure src="/img/guides/features-gemini/skills.webp" alt="Gemini 맞춤설정의 스킬 탭. 위에 탐색·커넥터·스킬 탭, 오른쪽에 검색창과 만들기 버튼, 아래에 글쓰기 스타일 맞추기·회의 준비 같은 추천 스킬과 + 버튼이 보여요" caption="Gemini 맞춤설정의 스킬 탭이에요." width={800} height={955} />
+
+Gemini의 Gem(나만의 맞춤 AI)은 2026년 11월 17일부터 자동으로 스킬로 옮겨져요. 옮겨지기 전까지는 Gem을 그대로 쓸 수 있어요.
 
 요금제별 차이는 [Claude 공식 요금제 페이지](https://claude.com/pricing)와 [무료로 쓰는 법과 요금제 비교](/guides/basics/free-and-pricing)에서 볼 수 있어요.
 
@@ -46,7 +50,7 @@ audience:
 | 프로젝트(자료와 대화를 한곳에 모아 두는 방) | 그 프로젝트 안의 대화만 | 한 가지 업무의 자료를 모아 둘 때 |
 | 스킬 | 모든 대화(필요할 때만 꺼내 씀) | 여러 곳에서 반복하는 일 |
 
-프롬프트를 잘 쓰는 법은 [프롬프트 기초](/guides/basics/prompt-basics)를, 프로젝트는 [Claude 프로젝트 가이드](/guides/claude/projects-knowledge)를 보세요.
+프롬프트를 잘 쓰는 법은 [프롬프트 기초](/guides/basics/prompt-basics)를, 프로젝트는 [Claude 기능 가이드](/guides/claude/features)를 보세요.
 
 ## 3. 스킬 켜고 써 보기
 
@@ -54,23 +58,23 @@ Claude에는 엑셀, 워드, 파워포인트, PDF 파일을 만드는 기본 스
 
 <Steps>
 <Step title="파일 만들기 기능 켜기">
-왼쪽 아래 내 이름을 누르고 "설정"에 들어가요. "기능" 탭에서 "코드 실행 및 파일 생성"을 켜요. 화면에 따라 "파일 생성 및 편집"이라고 보일 수 있어요. 회사 계정(Team·Enterprise)이라면 이 설정과 스킬을 관리자가 먼저 켜 줘야 해요.
+왼쪽 아래 내 이름을 누르고 "설정"에 들어가요. "기능"에서 "코드 실행 및 파일 생성" 아래 "클라우드에서 코드 실행"을 켜요. 스킬을 쓰려면 이 설정이 꼭 필요해요. 회사 계정(Team·Enterprise)이라면 이 설정과 스킬을 관리자가 먼저 켜 줘야 해요.
 </Step>
 <Step title="스킬 화면 열기">
-왼쪽 메뉴에서 "사용자 정의"를 누르고 "스킬"로 들어가요.
+설정 창 왼쪽 "사용자 지정" 아래의 "Skills"를 눌러요. 왼쪽 메뉴의 "사용자 지정"으로 들어가도 돼요.
 </Step>
-<Step title="스킬 켜기">
-쓰고 싶은 스킬 옆의 스위치를 눌러요. 스위치 색이 바뀌면 켜진 거예요.
+<Step title="스킬 목록 살펴보기">
+"Anthropic 및 파트너 제공" 목록에 기본 스킬이 보여요. 이름과 설명은 영어로 나와요. 꺼진 스킬이 있으면 켜 두세요.
 </Step>
 <Step title="평소처럼 부탁하기">
 예: "이번 달 지출을 정리한 엑셀 파일을 만들어 줘." 스킬 이름을 따로 말하지 않아도 Claude가 알아서 골라 써요.
 </Step>
 </Steps>
 
-{/* 스크린샷: skills-settings.png — Claude 웹 "사용자 정의 > 스킬" 화면. 기본 스킬 목록과 켜고 끄는 스위치가 보여야 함 */}
+<Figure src="/img/guides/skills/skills-settings.webp" alt="Claude 설정 창의 Skills 화면. 왼쪽 사용자 지정 아래 Skills가 선택돼 있고, 오른쪽에 내 항목·탐색 탭과 + 추가 버튼, Anthropic 및 파트너 제공 스킬 목록(skill-creator 등)이 보여요" caption="Claude 설정의 Skills 화면이에요." width={1026} height={800} />
 
 <Callout type="info">
-Claude가 답하는 동안 화면에 스킬 이름이 보이면 그 스킬을 쓰는 중이에요.
+Claude가 답하는 과정에 스킬 이름이 보이면 그 스킬을 쓰고 있다는 뜻이에요.
 </Callout>
 
 ## 4. 나만의 스킬 만들기
@@ -80,7 +84,7 @@ Claude가 답하는 동안 화면에 스킬 이름이 보이면 그 스킬을 �
 1. 새 대화를 열고 아래처럼 부탁해요.
 2. Claude가 묻는 질문에 평소 내 방식대로 답해요. 쓰던 양식이나 예시 파일이 있으면 함께 올려요.
 3. Claude가 스킬을 다 만들면 화면에 나오는 안내(저장 버튼 등)를 따라 내 스킬로 저장해요.
-4. "사용자 정의" > "스킬"에서 새 스킬이 켜져 있는지 확인하고, 비슷한 일을 시켜 시험해요.
+4. "사용자 지정" > "Skills"의 "내 항목"에서 새 스킬이 켜져 있는지 확인하고, 비슷한 일을 시켜 시험해요.
 
 <PromptBlock tool="claude">
 <mark>스킬을 하나 만들고 싶어.</mark>
@@ -91,7 +95,7 @@ Claude가 답하는 동안 화면에 스킬 이름이 보이면 그 스킬을 �
 
 결과가 마음에 안 들면 "주간 보고 스킬의 말투를 더 짧게 고쳐 줘"처럼 말하면 돼요.
 
-컴퓨터 파일 다루기에 익숙하다면 직접 만들어 올릴 수도 있어요. SKILL.md라는 설명 파일을 폴더에 넣고, 그 폴더를 ZIP(여러 파일을 하나로 묶은 압축 파일)으로 묶어요. 그다음 "스킬" 화면에서 "+" > "+ 스킬 만들기" > "스킬 업로드"를 차례로 눌러 올려요.
+컴퓨터 파일 다루기에 익숙하다면 직접 만들어 올릴 수도 있어요. SKILL.md라는 설명 파일을 폴더에 넣고, 그 폴더를 ZIP(여러 파일을 하나로 묶은 압축 파일)으로 묶어요. 그다음 "Skills" 화면 오른쪽 위 "+ 추가"를 눌러 ZIP 파일을 올려요.
 
 ## 5. 쓸 때 주의할 점
 

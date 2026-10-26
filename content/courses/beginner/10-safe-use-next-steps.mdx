@@ -9,7 +9,7 @@ minutes: 7
 tools: [chatgpt, claude, gemini]
 level: 초급
 lastVerified: 2026-10-26
-status: review
+status: approved
 outcomes:
   - "AI 채팅창에 넣으면 안 되는 정보와 바꿔 쓰는 법"
   - "대화가 AI 학습에 쓰이지 않게 꺼 두는 설정"
@@ -26,11 +26,11 @@ quiz:
   - id: q2
     question: ChatGPT에서 내 대화가 학습에 쓰이지 않게 하려면 무엇을 끄나요?
     options:
-      - { id: a, text: "\"모두를 위한 모델 개선\"" }
+      - { id: a, text: "\"모델 개선을 위한 데이터 학습 허용\"" }
       - { id: b, text: 알림 }
       - { id: c, text: 다크 모드 }
     answerId: a
-    explanation: "\"설정\" → \"데이터 제어\"의 \"모두를 위한 모델 개선\"을 끄면 새 대화가 학습에 쓰이지 않아요."
+    explanation: "\"설정\" → \"데이터 제어\"의 \"모델 개선을 위한 데이터 학습 허용\"을 끄면 새 대화가 학습에 쓰이지 않아요."
   - id: q3
     question: 학습 설정을 끈 뒤에도 지켜야 할 것은?
     options:
@@ -58,19 +58,15 @@ AI 채팅창은 내 일기장이 아니에요. AI 회사로 보내는 편지라�
 
 ## 꺼 둘 설정
 
-세 도구 모두 기본 상태에서는 내 대화가 AI를 가르치는 데(학습) 쓰일 수 있어요. 아래 설정을 끄면 앞으로의 대화는 학습에 쓰이지 않아요.
+세 도구 모두 설정이 켜져 있으면 내 대화가 AI를 가르치는 데(학습) 쓰일 수 있어요. 아래 설정을 끄면 앞으로의 대화는 학습에 쓰이지 않아요.
 
 | 도구 | 끄는 곳(컴퓨터 인터넷 창 기준) |
 | --- | --- |
-| ChatGPT | 왼쪽 아래 내 이름 → "설정" → "데이터 제어" → "모두를 위한 모델 개선" 끄기 |
-| Claude | 왼쪽 아래 내 이름 → "설정" → "개인정보 보호" → Claude 개선을 돕는 스위치(영어 화면: "Help improve Claude") 끄기 |
-| Gemini | 왼쪽 아래 "설정 및 도움말" → "활동" → 위쪽 "사용" 버튼을 눌러 "사용 중지" 고르기 |
+| ChatGPT | 왼쪽 메뉴 "설정"(로그인했다면 왼쪽 아래 내 이름 → "설정") → "데이터 제어" → "모델 개선을 위한 데이터 학습 허용" 끄기 |
+| Claude | 왼쪽 아래 내 이름 → "설정" → "개인정보보호" → "Help improve our AI models" 끄기(한국어 화면에서도 영어로 나와요) |
+| Gemini | 주소창에 myactivity.google.com/product/gemini 입력 → "활동 기록 보관"을 "사용 중지"로 바꾸기 |
 
-{/* 스크린샷: beginner-10-chatgpt-data-controls.png — ChatGPT "설정" 창의 "데이터 제어"에서 "모두를 위한 모델 개선" 스위치가 보이는 화면 */}
-
-<Callout type="warning">
-Claude와 Gemini의 메뉴 이름은 실제 화면과 조금 다를 수 있어요. 비슷한 이름을 찾으면 돼요. Claude는 영어로 "Help improve our AI models"라고 나오기도 해요.
-</Callout>
+<Figure src="/img/guides/privacy-settings/privacy-chatgpt.webp" alt="ChatGPT 설정 창의 데이터 제어 칸. 맨 위 '모델 개선을 위한 데이터 학습 허용' 스위치가 켜져 있어요" caption="맨 위 스위치를 눌러 꺼요. 로그인 전 화면이에요." width={832} height={506} />
 
 설정을 꺼도 대화는 한동안 저장돼요(Gemini는 최대 72시간). 안전 점검 때 사람이 볼 수도 있어요. 답 아래 엄지 모양 버튼(좋아요·싫어요)을 누르면 그 대화는 학습에 쓰일 수 있어요. 그래서 위 표의 정보는 설정과 상관없이 넣지 마세요.
 

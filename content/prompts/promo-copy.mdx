@@ -7,7 +7,7 @@ tools: [chatgpt, claude, gemini]
 level: 초급
 category: 글쓰기·SNS
 lastVerified: 2026-10-26
-status: review
+status: approved
 template: |
   {{channel}}에 올릴 홍보 문구를 {{count}}개 써 줘.
   알릴 것: {{product}}
@@ -32,6 +32,6 @@ variables:
 
 ## 결과 예시
 
-"겉은 바삭, 속은 촉촉. 소금빵 나왔어요" 같은 한 줄 문구부터 서너 줄짜리 친근한 소개 글까지, 말투가 다른 문구가 개수만큼 나와요. 문구마다 "#소금빵 #동네빵집 #신메뉴"처럼 해시태그(#이 붙은 검색어) 3개가 붙어요. 알려 주지 않은 가격은 보통 "확인 필요"로 나와요. 직접 채워요. AI가 지어 낸 숫자는 지워요. 마음에 드는 문구가 없으면 "더 짧게"처럼 이어서 부탁하면 돼요([대화로 다듬기](/courses/beginner/refine-in-conversation)).
+"겉은 바삭, 속은 촉촉. 소금빵 나왔어요" 같은 한 줄 문구부터 서너 줄짜리 친근한 소개 글까지, 말투가 다른 문구가 개수만큼 나와요. 문구마다 "#소금빵 #동네빵집 #신메뉴"처럼 해시태그(#이 붙은 검색어) 3개가 붙어요. 알려 주지 않은 가격은 보통 "확인 필요"로 나오니 직접 채우고, AI가 지어 낸 숫자가 보이면 지워요. 마음에 드는 문구가 없으면 "더 짧게"처럼 이어서 부탁하면 돼요([대화로 다듬기](/courses/beginner/refine-in-conversation)).
 
-{/* 출처: 사실 주장 없음(도구 기능·요금·한도 언급 없음). 해시태그 3개는 인스타그램 게시물당 해시태그 5개 제한(2025-12 @creators 발표, socialmediatoday.com/news/instagram-implements-new-limits-on-hashtag-use/808309/) 안쪽. 검수 2026-10-26 */}
+{/* 출처: 사실 주장 없음(도구 기능·요금·한도 언급 없음, 일반 채팅만 씀). "복사" 버튼 이름은 src/components/content/CopyButton.tsx 기본값. 해시태그 개수(3개)는 SNS별 개수 제한에 기대지 않는 적은 수로 잡음. 검수 2026-10-26 */}

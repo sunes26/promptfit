@@ -1,9 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildSearchIndex } from "@/lib/search/build-index";
 import { runSearch, vocabularySources } from "@/lib/search/query";
 import { buildVocabulary, COMMON_TERMS, suggestTerms } from "@/lib/search/typo";
 import { expandQuery } from "@/lib/search/synonyms";
 
+// 실제로 공개되는 글(approved)만으로 검색 품질을 본다. 초안은 운영 빌드에서 빠지기 때문이다.
+vi.stubEnv("CONTENT_SHOW_DRAFTS", "0");
 const index = buildSearchIndex();
 
 /** [검색어, 상위 3위 안에 있어야 할 문서 id] */
@@ -22,15 +24,15 @@ const CASES: ReadonlyArray<readonly [string, string]> = [
   ["지피티 회의록", "guide-chatgpt-meeting-notes"],
   ["챗지피티 가입", "beginner-02"],
   ["gpt 회의록 정리", "guide-chatgpt-meeting-notes"],
-  ["클로드 프로젝트", "guide-claude-projects"],
-  ["claude project", "guide-claude-projects"],
-  ["제미나이 딥리서치", "guide-gemini-deep-research"],
-  ["gemini 리서치 보고서", "guide-gemini-deep-research"],
+  ["클로드 프로젝트", "guide-claude-features"],
+  ["claude project", "guide-claude-features"],
+  ["제미나이 딥리서치", "guide-gemini-features"],
+  ["gemini 리서치 보고서", "guide-gemini-features"],
   ["좋은 질문 구체적으로", "beginner-03"],
   ["AI 처음 시작", "beginner-01"],
   ["chatgtp 회의록", "guide-chatgpt-meeting-notes"],
   ["회의룩 정리", "prompt-meeting-minutes"],
-  ["gemeni 딥리서치", "guide-gemini-deep-research"],
+  ["gemeni 딥리서치", "guide-gemini-features"],
 ];
 
 describe("검색어 품질(실제 콘텐츠 인덱스)", () => {

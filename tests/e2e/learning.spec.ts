@@ -28,7 +28,7 @@ async function passLessonOne(page: Page): Promise<void> {
   await expect(page.getByText("2문항 중 1문항 맞았어요")).toBeVisible();
   await expect(page.getByText("오답", { exact: true })).toBeVisible();
   await expect(page.getByText("왜 틀렸나요")).toBeVisible();
-  await expect(page.getByText("글을 읽고 정리하거나 초안을 쓰는 일은")).toBeVisible();
+  await expect(page.getByText("글을 읽고 정리하거나 새 글을 쓰는 일이")).toBeVisible();
 
   await page.getByRole("button", { name: "틀린 문제 다시 풀기" }).click();
   await expect(page.getByRole("heading", { name: /대화형 AI가 가장 잘하는 일은/ })).toBeFocused();
