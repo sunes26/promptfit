@@ -1,0 +1,105 @@
+---
+id: guide-basics-skills
+slug: skills
+title: "스킬이란 무엇이고 어떻게 쓰나"
+description: "자주 맡기는 일을 '스킬'로 저장해 두면 AI가 매번 같은 방식으로 처리해요. Claude를 중심으로 켜는 법, 만드는 법, 주의할 점을 정리했어요."
+tools: [claude, chatgpt, gemini]
+level: 중급
+category: 확장 기능
+lastVerified: 2026-10-26
+status: review
+audience:
+  who: 같은 작업을 자주 맡기는 분
+  prepare: Claude 계정(무료 계정도 돼요)
+  time: 약 15분
+---
+
+스킬(skill)은 AI에게 주는 "일하는 방법 설명서"예요. 한 번 만들어 두면 비슷한 일을 시킬 때마다 AI가 알아서 꺼내 써요.
+
+<Callout type="info">
+2026년 10월 기준 내용이에요. 메뉴 이름과 지원 요금제는 자주 바뀌니 공식 안내를 함께 확인하세요.
+</Callout>
+
+## 1. 스킬이란
+
+새로 온 직원에게 건네는 업무 매뉴얼을 떠올려 보세요. 스킬도 같아요. "보고서는 이 순서로, 이 말투로" 같은 방법을 파일로 적어 AI에게 맡겨 두는 거예요.
+
+- 스킬에는 지시문, 예시, 참고 자료를 담을 수 있어요.
+- AI는 질문을 보고 맞는 스킬이 있으면 스스로 골라 써요.
+- 세 AI 모두 스킬이 있어요. 이 글은 Claude를 기준으로 설명해요.
+
+| 도구 | 누가 쓸 수 있나 | 스킬이 있는 곳(웹) |
+| --- | --- | --- |
+| Claude | Free·Pro·Max·Team·Enterprise 모두(Team·Enterprise는 관리자가 먼저 켜야 해요) | 왼쪽 메뉴 "사용자 정의" > "스킬" |
+| ChatGPT | Business·Enterprise·Healthcare·Edu 요금제만(회사·학교 관리자가 켜야 보일 수 있어요) | 왼쪽 메뉴 "Plugins" > "Skills" 탭 |
+| Gemini | 만 18세 이상 개인 Google 계정(유료 요금제 없어도 돼요) | 왼쪽 메뉴 "맞춤설정" > "스킬" |
+
+요금제별 차이는 [Claude 공식 요금제 페이지](https://claude.com/pricing)와 [무료로 쓰는 법과 요금제 비교](/guides/basics/free-and-pricing)에서 볼 수 있어요.
+
+## 2. 프롬프트·프로젝트와 무엇이 다른가
+
+셋 다 AI에게 일하는 방식을 알려 줘요. 차이는 어디까지 쓰이느냐예요.
+
+| 구분 | 어디에 적용되나 | 이럴 때 좋아요 |
+| --- | --- | --- |
+| 프롬프트(AI에게 보내는 질문이나 부탁) | 지금 그 대화 한 번 | 한 번만 할 일 |
+| 프로젝트(자료와 대화를 한곳에 모아 두는 방) | 그 프로젝트 안의 대화만 | 한 가지 업무의 자료를 모아 둘 때 |
+| 스킬 | 모든 대화(필요할 때만 꺼내 씀) | 여러 곳에서 반복하는 일 |
+
+프롬프트를 잘 쓰는 법은 [프롬프트 기초](/guides/basics/prompt-basics)를, 프로젝트는 [Claude 프로젝트 가이드](/guides/claude/projects-knowledge)를 보세요.
+
+## 3. 스킬 켜고 써 보기
+
+Claude에는 엑셀, 워드, 파워포인트, PDF 파일을 만드는 기본 스킬이 들어 있어요. 이것부터 켜 보세요.
+
+<Steps>
+<Step title="파일 만들기 기능 켜기">
+왼쪽 아래 내 이름을 누르고 "설정"에 들어가요. "기능" 탭에서 "코드 실행 및 파일 생성"을 켜요. 화면에 따라 "파일 생성 및 편집"이라고 보일 수 있어요. 회사 계정(Team·Enterprise)이라면 이 설정과 스킬을 관리자가 먼저 켜 줘야 해요.
+</Step>
+<Step title="스킬 화면 열기">
+왼쪽 메뉴에서 "사용자 정의"를 누르고 "스킬"로 들어가요.
+</Step>
+<Step title="스킬 켜기">
+쓰고 싶은 스킬 옆의 스위치를 눌러요. 스위치 색이 바뀌면 켜진 거예요.
+</Step>
+<Step title="평소처럼 부탁하기">
+예: "이번 달 지출을 정리한 엑셀 파일을 만들어 줘." 스킬 이름을 따로 말하지 않아도 Claude가 알아서 골라 써요.
+</Step>
+</Steps>
+
+{/* 스크린샷: skills-settings.png — Claude 웹 "사용자 정의 > 스킬" 화면. 기본 스킬 목록과 켜고 끄는 스위치가 보여야 함 */}
+
+<Callout type="info">
+Claude가 답하는 동안 화면에 스킬 이름이 보이면 그 스킬을 쓰는 중이에요.
+</Callout>
+
+## 4. 나만의 스킬 만들기
+
+가장 쉬운 방법은 Claude와 대화하며 만드는 거예요. 파일을 직접 만들 줄 몰라도 돼요.
+
+1. 새 대화를 열고 아래처럼 부탁해요.
+2. Claude가 묻는 질문에 평소 내 방식대로 답해요. 쓰던 양식이나 예시 파일이 있으면 함께 올려요.
+3. Claude가 스킬을 다 만들면 화면에 나오는 안내(저장 버튼 등)를 따라 내 스킬로 저장해요.
+4. "사용자 정의" > "스킬"에서 새 스킬이 켜져 있는지 확인하고, 비슷한 일을 시켜 시험해요.
+
+<PromptBlock tool="claude">
+<mark>스킬을 하나 만들고 싶어.</mark>
+나는 매주 월요일에 팀 주간 보고를 써.
+보고는 <mark>결정 · 진행 · 막힌 일</mark> 세 칸으로 나누고, 칸마다 3줄 이하로 적어.
+이 방식을 스킬로 만들어 주고, 필요한 게 있으면 먼저 물어봐 줘.
+</PromptBlock>
+
+결과가 마음에 안 들면 "주간 보고 스킬의 말투를 더 짧게 고쳐 줘"처럼 말하면 돼요.
+
+컴퓨터 파일 다루기에 익숙하다면 직접 만들어 올릴 수도 있어요. SKILL.md라는 설명 파일을 폴더에 넣고, 그 폴더를 ZIP(여러 파일을 하나로 묶은 압축 파일)으로 묶어요. 그다음 "스킬" 화면에서 "+" > "+ 스킬 만들기" > "스킬 업로드"를 차례로 눌러 올려요.
+
+## 5. 쓸 때 주의할 점
+
+- **믿을 수 있는 곳의 스킬만 올려요.** 나쁜 스킬은 AI가 엉뚱한 일을 하게 만들 수 있어요. 동료가 준 것도 내용을 먼저 열어 봐요.
+- **비밀번호·주민번호 같은 개인정보는 넣지 않아요.** 스킬은 여러 대화에서 계속 쓰여요.
+- **한 스킬에는 한 가지 일만 담아요.** "언제 쓰는지"를 분명히 적어야 AI가 제때 꺼내 써요.
+- **결과는 늘 확인해요.** 스킬을 써도 AI는 틀릴 수 있어요. 숫자와 날짜는 원문과 대조해요.
+
+다른 서비스와 AI를 잇는 기능은 [플러그인·커넥터 정리](/guides/basics/connectors)에서, 낯선 용어는 [AI 용어 사전](/guides/basics/glossary)에서 찾아보세요.
+
+{/* 출처: https://support.claude.com/en/articles/12512180-using-skills-in-claude, https://support.claude.com/ko/articles/12512180-using-skills-in-claude, https://support.claude.com/en/articles/12512198-how-to-create-custom-skills, https://academy.claude.com/tutorials/how-to-create-a-skill-with-claude-through-conversation, https://help.openai.com/en/articles/20001066-skills-in-chatgpt, https://support.google.com/gemini/answer/17094296?hl=ko&co=GENIE.Platform%3DDesktop, https://support.google.com/gemini/answer/18560919?hl=en */}

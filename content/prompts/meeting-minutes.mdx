@@ -2,17 +2,18 @@
 id: prompt-meeting-minutes
 slug: meeting-minutes
 title: "회의록 정리"
-description: "회의 메모를 결정 사항과 담당자별 할 일 표로 정리하는 프롬프트."
+description: "회의 메모를 붙여 넣으면 결정된 것 요약과 담당자별 할 일 표로 정리해 줘요."
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 업무
-lastVerified: 2026-10-20
-status: approved
+lastVerified: 2026-10-26
+status: review
 template: |
   아래 회의록을 {{reader}}용으로 정리해 줘.
   결정된 것 {{lines}}줄로 먼저 요약하고,
   담당자별 할 일은 표(담당자 | 할 일 | 마감일)로 줘.
   마감일이 없으면 "미정"이라고 적어 줘.
+  회의록에 없는 내용은 지어내지 말아 줘.
 
   [회의록 붙여넣기]
 variables:
@@ -22,8 +23,26 @@ variables:
 
 ## 언제 쓰나요
 
-회의가 끝나고 정리에 시간이 오래 걸릴 때 써요. 초급 3강 「구체적으로 묻기」에서 배운 4가지가 모두 들어 있어요.
+회의는 끝났는데 메모가 뒤죽박죽일 때 써요. 누가 무엇을 언제까지 하는지가 표 한 장으로 정리돼요.
 
-## 확인할 것
+## 쓰는 순서
 
-결정 사항과 마감일은 AI가 지어낼 수 있어요. 공유 전에 원문과 대조하세요.
+1. 빈칸에 읽을 사람과 결정 줄 수를 적어요.
+2. 복사해서 AI 채팅창에 붙여 넣어요.
+3. 맨 아래 "[회의록 붙여넣기]"를 지우고, 그 자리에 회의 메모를 붙여 넣어 보내요.
+4. 결과를 원래 메모와 한 줄씩 맞춰 봐요. AI가 없던 마감일이나 담당자를 지어낼 때가 있어요([AI가 틀릴 때](/courses/beginner/hallucination-fact-check)).
+
+## 결과 예시
+
+> **결정된 것**
+>
+> 1. 신제품 발표는 11월 셋째 주로 한다.
+> 2. 예산은 지난번과 같게 한다.
+> 3. 다음 회의는 다음 주 화요일에 한다.
+>
+> | 담당자 | 할 일 | 마감일 |
+> | --- | --- | --- |
+> | 김민수 | 발표 자료 초안 | 11월 5일 |
+> | 이지은 | 장소 알아보기 | 미정 |
+
+{/* 출처: https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on , https://support.google.com/gemini/answer/14143489 , https://gemini.google.com/faq , https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth (2026-10-26 대조) */}

@@ -1,0 +1,128 @@
+---
+id: beginner-07
+slug: refine-in-conversation
+title: "대화로 다듬기"
+description: "첫 답이 마음에 안 들 때 처음부터 다시 묻지 않아도 돼요. 같은 대화창에서 고칠 곳을 콕 집고, 남길 것을 말해서 답을 다듬는 법을 배워요."
+course: beginner
+order: 7
+minutes: 8
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-10-26
+status: review
+outcomes:
+  - "첫 답을 버리지 않고 같은 대화창에서 이어서 고치는 이유"
+  - "고칠 곳 콕 집기: 어디를, 어떻게 바꿀지 말하기"
+  - "남길 것 말하기: 바꾸지 말아야 할 부분 지키기"
+quiz:
+  - id: q1
+    question: 메일 초안이 너무 딱딱할 때 이어서 보낼 말로 가장 좋은 것은?
+    options:
+      - { id: a, text: 다시 써 줘 }
+      - { id: b, text: "말투만 부드럽게 바꿔 줘. 날짜와 장소는 그대로 둬." }
+      - { id: c, text: 새 대화창을 열고 처음부터 다시 묻기 }
+    answerId: b
+    explanation: 바꿀 곳(말투)과 남길 것(날짜·장소)을 함께 말해서, 좋은 부분은 지키고 필요한 곳만 고쳐져요.
+  - id: q2
+    question: "\"남길 것 말하기\"가 필요한 까닭은?"
+    options:
+      - { id: a, text: AI가 답을 더 빨리 쓰게 하려고 }
+      - { id: b, text: 고치는 김에 마음에 든 부분까지 바뀌는 걸 막으려고 }
+      - { id: c, text: 대화 기록을 지우려고 }
+    answerId: b
+    explanation: AI는 고쳐 달라는 말을 들으면 다른 곳까지 손대기 쉬워요. 그대로 둘 곳을 말하면 그 부분은 지켜져요.
+---
+
+<Concept>
+
+## 첫 답은 초안이에요
+
+첫 답이 딱 맞게 나오는 일은 드물어요. 첫 답은 초안(처음 써 본 글)이에요. 같은 대화창에서 이어서 고쳐 달라고 하면 돼요.
+
+같은 대화창 안에서는 AI가 앞에서 나눈 말을 같이 보고 답해요. 그래서 "아까 그 메일"이라고만 해도 알아들어요. 새 대화창을 열면 방금 받은 초안을 이어받지 못해서 처음부터 다시 설명해야 해요. 기억 기능(지난 대화를 기억해 두는 설정)이 켜져 있으면 지난 대화를 조금 참고하기도 하지만, 초안을 고칠 때는 같은 대화창이 가장 확실해요.
+
+양복 수선과 비슷해요. 소매만 길면 소매만 줄이지, 새 옷을 맞추지 않잖아요.
+
+## 고칠 곳 콕 집기, 남길 것 말하기
+
+"다시 해 줘", "더 잘 써 줘"는 어디를 고칠지 알려 주지 않아요. 그러면 AI가 전부 새로 써서 마음에 들던 부분까지 바뀌기도 해요.
+
+| 할 일 | 이렇게 말해요 | 예시 |
+| --- | --- | --- |
+| 고칠 곳 콕 집기 | 어디를 + 어떻게 | 둘째 문단을 3줄로 줄여 줘 |
+| 남길 것 말하기 | 바꾸지 말 부분 | 날짜와 장소는 그대로 둬 |
+
+한 번에 한두 가지씩 고치면 무엇이 바뀌었는지 보기 쉬워요.
+
+</Concept>
+
+<Example>
+
+회의 안내 메일 초안을 받았어요. "목요일 오후 2시, 3층 회의실"은 맞았지만 너무 길고 딱딱했어요. 이 초안을 두 가지 방법으로 각각 고쳐 달라고 해 봤어요.
+
+<ChatDemo tone="before" label="전 · 막연하게 다시 해 달라고 했을 때">
+  <Chat role="me">별로야. 다시 써 줘.</Chat>
+  <Chat role="ai" tool="chatgpt">
+안녕하세요, 팀원 여러분!
+
+이번 주 금요일 오후 4시에 3층 회의실에서 하반기 계획 회의를 열려고 해요. 바쁘시겠지만 꼭 참석해 주세요. 회의 전에 각 팀의 목표를 미리 생각해 와 주시면 좋겠습니다. 회의가 끝나면 간단한 다과도 준비해 두겠습니다.
+
+감사합니다.
+
+</Chat>
+</ChatDemo>
+
+새로 써 주긴 했지만 여전히 길어요. "목요일 오후 2시"가 "금요일 오후 4시"로 바뀌었고, 없던 다과 이야기도 생겼어요.
+
+<ChatDemo tone="after" label="후 · 고칠 곳과 남길 것을 말했을 때">
+  <Chat role="me">방금 쓴 메일에서 <mark>둘째 문단을 3줄 이내로 줄이고</mark>, <mark>말투를 조금 부드럽게</mark> 바꿔 줘. <mark>날짜·시간·장소는 그대로 둬.</mark></Chat>
+  <Chat role="ai" tool="chatgpt">
+안녕하세요, 팀원 여러분.
+
+이번 주 목요일 오후 2시, 3층 회의실에서 하반기 계획 회의가 있어요.
+각 팀 목표를 한 가지씩 생각해 와 주세요.
+시간 되시는 분은 모두 함께해 주시면 좋겠어요.
+
+감사합니다.
+
+</Chat>
+</ChatDemo>
+
+말한 곳만 바뀌었어요. 둘째 문단은 3줄로 줄었고, 날짜·시간·장소는 처음 초안 그대로예요.
+
+</Example>
+
+<Practice>
+
+업무 메일 초안을 받아서 세 번 이어 고쳐 볼게요. 모두 같은 대화창에서 해요.
+
+<Steps>
+  <Step title="초안 받기">아래 첫 번째 프롬프트의 '복사' 버튼을 눌러요. ChatGPT·Claude·Gemini 중 쓰는 곳의 화면 아래 글 쓰는 칸에 붙여 넣고 보내요. [ ] 안은 내 상황에 맞게 바꿔요.</Step>
+  <Step title="첫 번째 고치기: 길이">같은 대화창에 "둘째 문단을 3줄 이내로 줄여 줘. 날짜·시간·장소는 그대로 둬."라고 보내요.</Step>
+  <Step title="두 번째 고치기: 말투">"말투를 조금 더 부드럽게 바꿔 줘. 나머지 내용은 그대로 둬."라고 보내요.</Step>
+  <Step title="세 번째 고치기: 마무리">아래 두 번째 프롬프트를 보내요. 남길 것이 그대로인지 마지막으로 확인해요.</Step>
+</Steps>
+
+<PromptBlock tool="chatgpt">
+<mark>[팀원들]</mark>에게 보낼 회의 안내 메일을 써 줘.
+날짜와 시간은 <mark>[이번 주 목요일 오후 2시]</mark>,
+장소는 <mark>[3층 회의실]</mark>,
+안건은 <mark>[하반기 계획]</mark>이야.
+</PromptBlock>
+
+<PromptBlock tool="chatgpt">
+맨 끝에 <mark>"참석이 어려우면 수요일까지 알려 주세요"</mark>라는 문장을 넣어 줘.
+<mark>그 밖의 내용은 바꾸지 마.</mark>
+</PromptBlock>
+
+<Callout type="info">
+고치다가 더 나빠졌다면 "바로 앞의 답으로 되돌려 줘"라고 해도 돼요. 앞의 답이 같은 대화창에 남아 있어서 AI가 다시 찾아봐요.
+</Callout>
+
+<Callout type="warning">
+대화가 아주 길어지면 AI가 앞부분을 놓칠 수 있어요. 남길 것을 매번 짧게 다시 말해 주면 안전해요.
+</Callout>
+
+</Practice>
+
+{/* 출처: https://platform.claude.com/docs/en/build-with-claude/context-windows, https://help.openai.com/en/articles/8590148-memory-faq, https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context, https://support.google.com/gemini/answer/16598469, https://workspace.google.com/blog/productivity-collaboration/because-you-asked-take-prompting-to-the-next-level */}

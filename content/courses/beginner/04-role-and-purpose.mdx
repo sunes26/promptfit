@@ -1,0 +1,119 @@
+---
+id: beginner-04
+slug: role-and-purpose
+title: "역할과 목적 알려 주기"
+description: "\"너는 ~야\", \"~하려고 해\" 한 줄만 붙여도 답의 수준과 말투가 달라져요. AI에게 역할을 주고 목적을 밝혀서 내게 맞는 답을 받는 법을 배워요."
+course: beginner
+order: 4
+minutes: 8
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-10-26
+status: review
+outcomes:
+  - "역할 주기: \"너는 ~야\"로 답의 수준과 말투 정하기"
+  - "목적 밝히기: \"~하려고 해\"로 답에 담길 내용 정하기"
+  - "역할과 목적을 한 질문에 같이 쓰기"
+quiz:
+  - id: q1
+    question: "\"너는 초등학교 선생님이야\"라는 말은 무엇에 해당할까요?"
+    options:
+      - { id: a, text: 역할 }
+      - { id: b, text: 목적 }
+      - { id: c, text: 형식 }
+    answerId: a
+    explanation: "\"너는 ~야\"는 AI가 어떤 사람처럼 답할지 정해 주는 역할이에요."
+  - id: q2
+    question: 다음 중 목적을 밝힌 말은 무엇일까요?
+    options:
+      - { id: a, text: 너는 은행 직원이야 }
+      - { id: b, text: 어머니께 설명해 드리려고 해 }
+      - { id: c, text: 표로 정리해 줘 }
+    answerId: b
+    explanation: 답을 어디에 쓸지 알려 주는 말이 목적이에요. 그래야 AI가 무엇을 담을지 정해요.
+  - id: q3
+    question: 어려운 말이 많은 답이 왔어요. 이어서 보낼 말로 가장 좋은 것은?
+    options:
+      - { id: a, text: 다시 해 줘 }
+      - { id: b, text: 너무 어려워 }
+      - { id: c, text: "너는 중학교 선생님이야. 중학생도 알게 다시 설명해 줘" }
+    answerId: c
+    explanation: 역할과 듣는 사람을 콕 집어 말해야 그 수준에 맞춰 고쳐 줘요.
+---
+
+<Concept>
+
+## 역할을 주면 말투와 수준이 바뀌어요
+
+같은 질문도 누가 답하느냐에 따라 달라져요. 의사는 전문 용어로, 동네 약사는 쉬운 말로 설명하지요. AI도 마찬가지예요.
+
+질문 앞에 "너는 ~야"라고 한 줄만 붙여 보세요. 그 사람처럼 답의 수준과 말투를 맞춰 줘요.
+
+- 너는 초등학교 선생님이야 → 쉬운 말과 비유로 설명
+- 너는 20년 차 은행 직원이야 → 실제 상담하듯 차근차근 안내
+- 너는 꼼꼼한 교정 담당자(글 고치는 사람)야 → 맞춤법과 어색한 문장을 찾아 줌
+
+## 목적을 밝히면 담을 내용이 정해져요
+
+AI는 내가 이 답을 어디에 쓸지 몰라요. "~하려고 해"처럼 목적을 말해 주면 꼭 필요한 내용만 골라 담아요.
+
+| 목적 | 달라지는 답 |
+| --- | --- |
+| 어머니께 설명해 드리려고 해 | 쉬운 말, 생활 속 예 |
+| 회사 발표 자료에 넣으려고 해 | 핵심만 짧게, 숫자 위주 |
+| 손주 숙제를 도와주려고 해 | 아이 눈높이, 단계별 설명 |
+
+둘을 같이 쓰면 효과가 더 커요. 질문 앞에 "너는 ~야. ~하려고 해." 두 문장을 붙이면 돼요.
+
+</Concept>
+
+<Example>
+
+같은 질문을 두 가지로 물어봤어요. 색칠한 부분이 역할과 목적이에요. 답이 어떻게 달라졌는지 비교해 보세요.
+
+<ChatDemo tone="before" label="전 · 질문만 했을 때">
+  <Chat role="me">인플레이션이 뭐야?</Chat>
+  <Chat role="ai" tool="chatgpt">
+인플레이션은 일정 기간 동안 재화와 서비스의 전반적인 물가 수준이 지속적으로 상승하는 현상을 말합니다. 주요 원인으로는 수요 견인, 비용 인상, 통화량 증가 등이 있으며, 화폐의 구매력이 하락하는 결과를 가져옵니다.
+
+</Chat>
+</ChatDemo>
+
+<ChatDemo tone="after" label="후 · 역할과 목적을 알려 줬을 때">
+  <Chat role="me"><mark>너는 초등학교 선생님이야.</mark> <mark>70대 어머니께 설명해 드리려고 해.</mark> 인플레이션이 뭔지 어려운 말 없이 3줄로 알려 줘.</Chat>
+  <Chat role="ai" tool="chatgpt">
+1. 인플레이션은 물건값이 전반적으로 계속 오르는 걸 말해요.
+2. 예전에 1,000원이던 라면이 몇 년 뒤 1,500원이 되는 식이에요.
+3. 그래서 같은 돈으로 살 수 있는 물건이 점점 줄어들어요.
+
+</Chat>
+</ChatDemo>
+
+"구매력", "통화량" 같은 어려운 말이 사라졌어요. 대신 라면값 같은 생활 속 예가 들어가서 어머니께 그대로 읽어 드려도 돼요.
+
+</Example>
+
+<Practice>
+
+이번에는 AI에게 선생님 역할을 주고, 궁금했던 어려운 말을 물어봐요.
+
+<Steps>
+  <Step title="부탁 글 복사하기">아래 상자 맨 밑의 "복사" 버튼을 눌러요. AI에게 보내는 이런 글을 "프롬프트"라고 해요.</Step>
+  <Step title="빈칸 채우기">ChatGPT·Claude·Gemini 중 쓰는 곳의 입력창(화면 아래 글 쓰는 칸)에 붙여 넣어요. [어려운 말]을 괄호까지 지우고 궁금한 말을 넣은 뒤 보내요(예: 금리, 연말정산).</Step>
+  <Step title="답 확인하기">어려운 말 없이 생활 속 예로 설명했는지 봐요. 아직 어렵다면 "더 쉽게, 비유 하나 넣어서 다시 설명해 줘"라고 이어서 보내요.</Step>
+</Steps>
+
+<PromptBlock tool="chatgpt">
+<mark>너는 친절한 초등학교 선생님이야.</mark>
+<mark>뉴스를 보다가 모르는 말이 나와서 이해하고 싶어.</mark>
+[어려운 말]이 뭔지 어려운 단어 없이 설명해 줘.
+생활 속 예를 하나 들어 주고, 3줄 이내로 써 줘.
+</PromptBlock>
+
+<Callout type="warning">
+역할은 말투와 수준을 바꿔 줄 뿐, 답이 늘 맞는다는 뜻은 아니에요. "너는 의사야"라고 해도 AI는 진짜 의사가 아니에요. 건강·돈·법처럼 중요한 일은 꼭 전문가에게 다시 확인하세요.
+</Callout>
+
+</Practice>
+
+{/* 출처: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (Give Claude a role, Add context to improve performance) · https://developers.openai.com/api/docs/guides/prompt-engineering (Identity, Context) · https://support.google.com/gemini/answer/15235603 (Persona, Task, Context, Format) */}

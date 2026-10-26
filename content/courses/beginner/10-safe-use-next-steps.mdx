@@ -1,0 +1,139 @@
+---
+id: beginner-10
+slug: safe-use-next-steps
+title: "안전하게 쓰기와 다음 단계"
+description: "AI 채팅창에 넣으면 안 되는 정보, 꺼 두면 좋은 학습 설정, 그리고 초급 코스를 마친 뒤 이어서 볼 글을 정리해요."
+course: beginner
+order: 10
+minutes: 7
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-10-26
+status: review
+outcomes:
+  - "AI 채팅창에 넣으면 안 되는 정보와 바꿔 쓰는 법"
+  - "대화가 AI 학습에 쓰이지 않게 꺼 두는 설정"
+  - "나만의 프롬프트를 만들어 저장하고 다음 공부 고르기"
+quiz:
+  - id: q1
+    question: AI 채팅창에 그대로 넣어도 괜찮은 것은?
+    options:
+      - { id: a, text: 고객 전화번호 }
+      - { id: b, text: 회사 내부 매출 자료 }
+      - { id: c, text: 이름을 "고객A"로 바꾼 문의 내용 }
+    answerId: c
+    explanation: 누구인지 알 수 없게 바꾼 내용은 넣어도 돼요. 전화번호와 회사 내부 자료는 빼야 해요.
+  - id: q2
+    question: ChatGPT에서 내 대화가 학습에 쓰이지 않게 하려면 무엇을 끄나요?
+    options:
+      - { id: a, text: "\"모두를 위한 모델 개선\"" }
+      - { id: b, text: 알림 }
+      - { id: c, text: 다크 모드 }
+    answerId: a
+    explanation: "\"설정\" → \"데이터 제어\"의 \"모두를 위한 모델 개선\"을 끄면 새 대화가 학습에 쓰이지 않아요."
+  - id: q3
+    question: 학습 설정을 끈 뒤에도 지켜야 할 것은?
+    options:
+      - { id: a, text: 이제 무엇이든 넣어도 된다 }
+      - { id: b, text: 민감한 정보는 여전히 넣지 않는다 }
+      - { id: c, text: 대화를 매일 지운다 }
+    answerId: b
+    explanation: 설정을 꺼도 대화는 한동안 저장되고, 안전 점검 때 사람이 볼 수도 있어요. 민감한 정보는 처음부터 넣지 않는 게 가장 안전해요.
+---
+
+<Concept>
+
+## 넣으면 안 되는 정보
+
+AI 채팅창은 내 일기장이 아니에요. AI 회사로 보내는 편지라고 생각하세요. 아래 정보는 넣지 마세요.
+
+| 넣지 말 것 | 예시 |
+| --- | --- |
+| 나를 알아볼 수 있는 정보 | 주민등록번호, 전화번호, 집 주소 |
+| 돈·계정 정보 | 계좌·카드 번호, 비밀번호 |
+| 남의 개인정보 | 고객·동료 이름과 연락처 |
+| 회사 기밀 | 공개 전 매출, 계약서, 내부 문서 |
+
+꼭 물어야 한다면 이름은 "고객A", 숫자는 "[금액]"처럼 바꿔서 넣으세요. 회사 자료는 회사 규칙부터 확인하세요.
+
+## 꺼 둘 설정
+
+세 도구 모두 기본 상태에서는 내 대화가 AI를 가르치는 데(학습) 쓰일 수 있어요. 아래 설정을 끄면 앞으로의 대화는 학습에 쓰이지 않아요.
+
+| 도구 | 끄는 곳(컴퓨터 인터넷 창 기준) |
+| --- | --- |
+| ChatGPT | 왼쪽 아래 내 이름 → "설정" → "데이터 제어" → "모두를 위한 모델 개선" 끄기 |
+| Claude | 왼쪽 아래 내 이름 → "설정" → "개인정보 보호" → Claude 개선을 돕는 스위치(영어 화면: "Help improve Claude") 끄기 |
+| Gemini | 왼쪽 아래 "설정 및 도움말" → "활동" → 위쪽 "사용" 버튼을 눌러 "사용 중지" 고르기 |
+
+{/* 스크린샷: beginner-10-chatgpt-data-controls.png — ChatGPT "설정" 창의 "데이터 제어"에서 "모두를 위한 모델 개선" 스위치가 보이는 화면 */}
+
+<Callout type="warning">
+Claude와 Gemini의 메뉴 이름은 실제 화면과 조금 다를 수 있어요. 비슷한 이름을 찾으면 돼요. Claude는 영어로 "Help improve our AI models"라고 나오기도 해요.
+</Callout>
+
+설정을 꺼도 대화는 한동안 저장돼요(Gemini는 최대 72시간). 안전 점검 때 사람이 볼 수도 있어요. 답 아래 엄지 모양 버튼(좋아요·싫어요)을 누르면 그 대화는 학습에 쓰일 수 있어요. 그래서 위 표의 정보는 설정과 상관없이 넣지 마세요.
+
+</Concept>
+
+<Example>
+
+같은 문의 메일을 두 가지로 부탁해 봤어요. 무엇을 바꿨는지 보세요.
+
+<ChatDemo tone="before" label="전 · 개인정보를 그대로 넣었을 때">
+  <Chat role="me">김영희 고객(010-1234-5678, 서울시 OO구 OO로 12)이 환불을 요청했어. 답장 메일 써 줘.</Chat>
+  <Chat role="ai" tool="chatgpt">
+김영희 고객님, 안녕하세요. 환불 요청 잘 받았습니다. 확인 후 등록하신 010-1234-5678로 연락드리겠습니다.
+
+</Chat>
+</ChatDemo>
+
+<ChatDemo tone="after" label="후 · 누구인지 모르게 바꿨을 때">
+  <Chat role="me"><mark>[고객 이름]</mark> 고객이 환불을 요청했어. 정중한 답장 메일을 5줄 이내로 써 줘. 연락처 자리는 <mark>[연락처]</mark>로 비워 둬.</Chat>
+  <Chat role="ai" tool="chatgpt">
+[고객 이름] 고객님, 안녕하세요.
+환불 요청 잘 받았습니다.
+주문 내역을 확인한 뒤 3일 안에 처리 결과를 알려 드리겠습니다.
+궁금한 점은 [연락처]로 편하게 문의해 주세요.
+감사합니다.
+
+</Chat>
+</ChatDemo>
+
+답의 질은 거의 같아요. 이름과 연락처는 메일을 보내기 전에 내가 직접 채우면 돼요.
+
+</Example>
+
+<Practice>
+
+지금까지 배운 것(구체적으로·역할과 목적·형식·예시)을 한데 모아요. 자주 쓸 나만의 프롬프트(AI에게 보내는 부탁 글)를 만들어 봐요.
+
+<Steps>
+  <Step title="프롬프트 복사하기">아래 프롬프트 상자의 "복사" 버튼을 눌러요.</Step>
+  <Step title="빈칸 채우기">[ ] 안의 글을 내 일에 맞게 바꿔요. 이름·번호 같은 개인정보는 넣지 않아요.</Step>
+  <Step title="AI에게 보내 보기">ChatGPT·Claude·Gemini 중 쓰는 곳의 입력창에 붙여 넣고(휴대폰은 입력창을 길게 눌러 "붙여넣기") 답이 마음에 드는지 봐요. 아쉬우면 빈칸을 더 구체적으로 고쳐요.</Step>
+  <Step title="저장해 두기">마음에 들면 휴대폰 메모나 컴퓨터 메모장에 제목을 붙여 저장해요. 다음부터는 복사해서 바로 써요.</Step>
+</Steps>
+
+<PromptBlock tool="chatgpt">
+너는 <mark>[역할: 친절한 업무 도우미]</mark>야.
+<mark>[목적: 매주 팀장님께 보내는 업무 보고]</mark>를 위해
+아래 내용을 <mark>[형식: 3줄 요약 + 할 일 목록]</mark>으로 정리해 줘.
+말투는 <mark>[말투: 공손하게]</mark>, 길이는 <mark>[길이: 한 화면 안]</mark>으로.
+
+[정리할 내용 붙여넣기]
+</PromptBlock>
+
+## 다음 단계 고르기
+
+초급 코스를 모두 마쳤어요. 다음에 볼 글은 하고 싶은 일에 따라 골라요.
+
+- 질문을 더 잘 쓰고 싶다면: [프롬프트 기본](/guides/basics/prompt-basics)
+- 어떤 AI를 쓸지 고민이라면: [어떤 AI를 쓸까](/guides/basics/which-ai)
+- 설정을 더 꼼꼼히 챙기려면: [개인정보 설정](/guides/basics/privacy-settings)
+
+업무에 바로 쓰는 중급 코스는 준비 중이에요.
+
+</Practice>
+
+{/* 출처: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt, https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings, https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training, https://support.google.com/gemini/answer/13594961, https://support.google.com/gemini/answer/13278892 */}

@@ -1,0 +1,129 @@
+---
+id: beginner-05
+slug: output-format
+title: "원하는 형식으로 받기"
+description: "AI 답이 길게 줄글로만 나와 읽기 힘들었나요? 표·목록 같은 형식, 줄 수 같은 길이, 존댓말 같은 말투를 정해서 바로 쓸 수 있는 답을 받는 법을 배워요."
+course: beginner
+order: 5
+minutes: 8
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-10-26
+status: review
+outcomes:
+  - "표·목록·문단처럼 형식 이름을 대서 답의 모양 정하기"
+  - "줄 수·개수·글자 수로 답의 길이 정하기"
+  - "존댓말·쉬운 말처럼 답의 말투 정하기"
+quiz:
+  - id: q1
+    question: 두 제품의 가격·무게를 한눈에 비교하고 싶어요. 어떤 형식을 부탁하면 좋을까요?
+    options:
+      - { id: a, text: 긴 문단 }
+      - { id: b, text: 표 }
+      - { id: c, text: 시 한 편 }
+    answerId: b
+    explanation: 표는 같은 항목을 나란히 놓아 줘서 비교할 때 가장 보기 쉬워요.
+  - id: q2
+    question: 다음 중 답의 "길이"를 정하는 말은?
+    options:
+      - { id: a, text: 3줄로 }
+      - { id: b, text: 존댓말로 }
+      - { id: c, text: 번호 목록으로 }
+    answerId: a
+    explanation: "\"3줄로\"는 분량을 정해요. 존댓말은 말투, 번호 목록은 형식이에요."
+  - id: q3
+    question: 어르신께 보낼 안내문을 부탁할 때 말투를 정하는 말로 가장 알맞은 것은?
+    options:
+      - { id: a, text: 표로 정리해 줘 }
+      - { id: b, text: 5문장 이내로 }
+      - { id: c, text: 어려운 말 없이 정중한 존댓말로 }
+    answerId: c
+    explanation: 말투는 누가 읽을지에 맞춰 정해요. 쉬운 말과 존댓말을 함께 적으면 그대로 맞춰 줘요.
+---
+
+<Concept>
+
+## 답의 모양은 내가 정할 수 있어요
+
+AI는 따로 말하지 않으면 알아서 모양을 골라요. 그래서 줄글이 길게 나오기도 하고, 목록이 너무 잘게 나뉘기도 해요. 식당에서 "덜 맵게, 곱빼기로" 하고 주문하듯, 원하는 모양을 미리 말하면 돼요. 정할 것은 세 가지예요.
+
+## 1. 형식 이름 대기
+
+받고 싶은 모양의 이름을 그대로 적어요.
+
+| 이렇게 말하면 | 이럴 때 좋아요 |
+| --- | --- |
+| 표로 | 여러 가지를 나란히 비교할 때 |
+| 번호 목록으로 | 순서대로 따라 할 때 |
+| • 점 목록으로 | 할 일·준비물을 늘어놓을 때 |
+| 문단으로 | 편지·소개 글처럼 이어 읽을 때 |
+
+표라면 칸 이름까지 정해 주면 더 좋아요. 예: "제품·가격·무게 칸으로 된 표로"
+
+## 2. 길이 정하기
+
+"짧게"보다 숫자로 말해야 정확해요. "3줄로", "5가지만", "200자 안팎으로"처럼요. AI는 글자 수를 정확히 맞추지 못할 때가 많아요. 신청서 칸처럼 글자 수가 꼭 맞아야 한다면, 받은 뒤 직접 세어 보세요.
+
+## 3. 말투 정하기
+
+누가 읽을지에 맞춰 말투를 적어요. "정중한 존댓말로", "친구에게 말하듯 편하게", "어려운 말 없이 쉽게"처럼요. 3강에서 배운 "누구에게(읽을 사람)"와 함께 쓰면 더 잘 맞아요.
+
+</Concept>
+
+<Example>
+
+두 에어프라이어를 비교해 달라고 했어요. 형식을 정하기 전과 후를 보세요.
+
+<ChatDemo tone="before" label="전 · 형식을 정하지 않았을 때">
+  <Chat role="me">에어프라이어 A는 12만 원, 5리터, 4.2kg이고 B는 15만 원, 7리터, 5.8kg이야. 둘이 뭐가 달라?</Chat>
+  <Chat role="ai" tool="claude">
+두 제품은 가격, 용량, 무게에서 차이가 있습니다. A는 12만 원으로 B보다 3만 원 저렴하며, 용량은 5리터로 B의 7리터보다 작습니다. 무게는 A가 4.2kg으로 B의 5.8kg보다 가벼워 옮기기 쉽습니다. 반면 B는 용량이 커서 한 번에 많은 양을 조리할 수 있다는 장점이 있습니다. 따라서 어떤 제품이 더 좋은지는 사용 목적과 가족 수, 예산 등을 종합적으로 고려하여…
+
+</Chat>
+</ChatDemo>
+
+<ChatDemo tone="after" label="후 · 형식·길이·말투를 정했을 때">
+  <Chat role="me">에어프라이어 A는 12만 원, 5리터, 4.2kg이고 B는 15만 원, 7리터, 5.8kg이야. <mark>제품·가격·용량·무게 칸으로 된 표</mark>로 비교해 줘. 표 아래에 어떤 집에 맞는지 <mark>제품마다 한 줄씩</mark>, <mark>쉬운 존댓말로</mark> 써 줘.</Chat>
+  <Chat role="ai" tool="claude">
+| 제품 | 가격 | 용량 | 무게 |
+| --- | --- | --- | --- |
+| A | 12만 원 | 5리터 | 4.2kg |
+| B | 15만 원 | 7리터 | 5.8kg |
+
+- A: 1~2명이 살고, 가볍게 옮겨 쓰고 싶은 집에 맞아요.
+- B: 식구가 많아서 한 번에 많이 굽는 집에 맞아요.
+
+</Chat>
+</ChatDemo>
+
+표로 나오니 차이가 한눈에 보여요. 결론도 한 줄씩이라 고르기 쉬워요.
+
+</Example>
+
+<Practice>
+
+내가 궁금한 두 제품으로 비교표를 만들어 봐요.
+
+<Steps>
+  <Step title="제품 정보 모으기">쇼핑몰이나 제조사 홈페이지에서 두 제품의 가격·크기 같은 정보를 메모해요.</Step>
+  <Step title="부탁 글 복사하기">아래 상자 맨 밑의 "복사" 버튼을 눌러 부탁 글(프롬프트)을 복사해요.</Step>
+  <Step title="AI 채팅창에 붙여 넣기">ChatGPT·Claude·Gemini 중 쓰는 곳의 입력창(글 쓰는 칸)에 붙여 넣어요. 대괄호 [ ] 부분은 지우고 그 자리에 내 정보를 넣은 뒤 보내요. 처음이라면 [첫 대화 강의](/courses/beginner/first-chat)부터 보세요.</Step>
+  <Step title="답 확인하기">표와 한 줄 결론이 나왔는지 봐요. 칸이 더 필요하면 "배송비 칸도 넣어 줘"처럼 이어서 말해요.</Step>
+</Steps>
+
+<PromptBlock tool="claude">
+아래 두 제품을 <mark>제품·가격·[비교할 항목] 칸으로 된 표</mark>로 비교해 줘.
+표 아래에 어떤 사람에게 맞는지 <mark>제품마다 한 줄씩</mark> 써 줘.
+<mark>쉬운 존댓말로</mark> 써 줘.
+
+제품 A: [제품 이름과 정보 붙여넣기]
+제품 B: [제품 이름과 정보 붙여넣기]
+</PromptBlock>
+
+<Callout type="info">
+제품 정보는 내가 직접 넣어 주세요. 정보 없이 이름만 주면 AI가 가격이나 크기를 틀리게 말할 수 있어요. 사기 전에는 판매 페이지에서 한 번 더 확인하세요.
+</Callout>
+
+</Practice>
+
+{/* 출처: https://ai.google.dev/gemini-api/docs/prompting-strategies (응답 형식: 표·글머리 목록·문단 지정), https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (Control the format of responses, Communication style and verbosity), https://developers.openai.com/api/docs/guides/prompt-engineering (instructions로 말투·형식 지정) — 2026-10-26 대조 */}

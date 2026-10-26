@@ -1,0 +1,100 @@
+---
+id: guide-basics-prompt-basics
+slug: prompt-basics
+title: "프롬프트 잘 쓰는 법: 기본 5가지"
+description: "AI에게 무엇을 어떻게 물어야 할지 막막하다면 이 5가지만 기억하세요. 구체적으로 묻기, 역할과 목적, 형식, 예시, 대화로 다듬기를 한 장 체크리스트로 정리했어요."
+tools: [chatgpt, claude, gemini]
+level: 초급
+category: 프롬프트
+lastVerified: 2026-10-26
+status: review
+audience:
+  who: 질문을 어떻게 써야 할지 막막한 분
+  prepare: 쓰는 AI 하나(ChatGPT, Claude, Gemini 중 아무거나)
+  time: 약 10분
+---
+
+프롬프트(AI에게 보내는 질문이나 부탁)는 식당 주문과 비슷해요. "밥 주세요"보다 "김치찌개 하나, 덜 맵게"라고 해야 원하는 음식이 나와요. 아래 5가지는 ChatGPT, Claude, Gemini 어디에서나 통해요. 질문은 화면 아래 입력 칸에 써서 보내면 돼요.
+
+## 1. 구체적으로 묻기
+
+짧게 물으면 AI가 빈칸을 마음대로 채워요. 그래서 두루뭉술한 답이 와요. 질문에 다음 네 가지를 넣어 보세요.
+
+- **무엇을**: 할 일 (요약, 메일 쓰기, 설명)
+- **누구에게**: 읽을 사람 (팀장님, 초등학생 손주)
+- **어떤 형식으로**: 모양 (표, 목록, 문단)
+- **얼마나**: 길이 (3줄, 200자)
+
+아래 예시에서 색칠한 부분이 이 네 가지예요.
+
+<PromptBlock>
+<mark>손주 생일 축하 문자</mark>를 써 줘. <mark>초등학교 3학년</mark>이 읽을 거야. <mark>3줄</mark>로, 다정한 말투로.
+</PromptBlock>
+
+더 자세한 내용은 [3강: 좋은 질문의 기본](/courses/beginner/be-specific)에서 배워요.
+
+## 2. 역할과 목적 알려 주기
+
+AI에게 역할을 주면 말투와 답의 수준이 달라져요. "너는 여행 가이드야"처럼 한 줄이면 돼요. 목적도 함께 알려 주세요. "부모님과 함께 가려고 해"라고 하면 거기에 맞춰 답해 줘요.
+
+<PromptBlock>
+<mark>너는 친절한 여행 가이드야.</mark> 부산 1박 2일 일정을 짜 줘. <mark>70대 부모님과 함께 가서 많이 걷지 않으려고 해.</mark>
+</PromptBlock>
+
+자세한 방법은 [4강: 역할과 목적 알려 주기](/courses/beginner/role-and-purpose)에 있어요.
+
+## 3. 원하는 형식 정하기
+
+같은 내용도 표로 받을지, 글로 받을지에 따라 쓰기 편한 정도가 달라요. 원하는 모양을 먼저 말해 주세요.
+
+| 이렇게 말하면 | 이렇게 받아요 |
+| --- | --- |
+| "날짜와 할 일을 표로 정리해 줘" | 칸이 나뉜 표 |
+| "번호 목록 5개로" | 1~5번 목록 |
+| "200자 안으로" | 짧은 문단 |
+| "제목 하나, 본문 3줄" | 바로 옮겨 쓸 수 있는 글 |
+
+더 많은 형식은 [5강: 원하는 형식으로 받기](/courses/beginner/output-format)에서 볼 수 있어요.
+
+## 4. 예시 보여 주기
+
+말로 설명하기 어려운 느낌은 예시 하나로 보여 주는 게 빨라요. 예시를 1~2개 주면 AI가 그 모양과 말투를 따라 해요. 다만 예시가 너무 많거나 다 비슷하면 AI가 예시 내용까지 그대로 베낄 수 있어요.
+
+<PromptBlock>
+가게 안내 문구를 3개 더 써 줘. 아래 예시와 같은 길이와 말투로.
+
+예시: <mark>"오늘도 갓 구운 빵이 기다려요. 오전 8시에 문 열어요."</mark>
+</PromptBlock>
+
+예시를 고르는 요령은 [6강: 예시 보여 주고 따라 하게 하기](/courses/beginner/give-examples)에 정리해 뒀어요.
+
+## 5. 대화로 다듬기
+
+첫 답이 마음에 들지 않아도 처음부터 다시 물을 필요는 없어요. 지금 이야기하던 그 화면(대화창)에서 고칠 점만 말하면 돼요. AI가 앞의 대화를 보고 이어서 고쳐 줘요.
+
+- "더 짧게 줄여 줘."
+- "두 번째 문장은 빼 줘."
+- "좀 더 공손한 말투로 바꿔 줘."
+
+고칠 점이 많을 때는 한두 가지씩 나눠 말하면 AI가 더 잘 고쳐요. 자세한 방법은 [7강: 대화로 다듬기](/courses/beginner/refine-in-conversation)에서 배워요.
+
+## 한눈에 보는 점검표
+
+질문을 보내기 전에 아래 표를 한 번 훑어보세요. 모두 넣을 필요는 없어요. 답이 아쉬울 때 빠진 칸을 하나씩 채우면 돼요.
+
+| 확인할 것 | 이렇게 쓰면 돼요 |
+| --- | --- |
+| 무엇을 해 달라고 했나요? | "요약해 줘", "메일을 써 줘" |
+| 누가 읽나요? | 팀장님, 손주, 동네 이웃 |
+| 역할과 목적을 줬나요? | "너는 여행 가이드야", "부모님과 함께 가려고" |
+| 모양과 길이를 정했나요? | 표, 목록 5개, 200자 |
+| 예시가 필요한가요? | 따라 했으면 하는 문장 1~2개 |
+| 마음에 안 들면? | 같은 대화창에서 "더 짧게"처럼 고쳐 달라고 하기 |
+
+<Callout type="info">
+AI는 틀린 내용을 그럴듯하게 말할 때가 있어요. 날짜·숫자·이름은 꼭 한 번 더 확인하세요. 방법은 [9강: AI가 틀릴 때](/courses/beginner/hallucination-fact-check)에 있어요.
+</Callout>
+
+조금 더 배우고 싶다면 [프롬프트 잘 쓰는 법: 심화](/guides/basics/prompt-advanced)로 넘어가세요.
+
+{/* 출처: https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt, https://openai.com/academy/prompting/, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, https://ai.google.dev/gemini-api/docs/prompting-strategies */}
