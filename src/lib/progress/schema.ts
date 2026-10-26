@@ -1,0 +1,112 @@
+import type { BookmarkItem, LastPosition, LessonProgress, ProgressState, TabId } from "./types";
+
+/*
+ * 브라우저 저장값 검사기. 진도 저장소는 거의 모든 페이지의 클라이언트 번들에 들어가므로
+ * zod 대신 작은 손글씨 검사기를 쓴다. 형식이 틀리면 ProgressParseError를 던진다.
+ */
+export class ProgressParseError extends Error {
+  constructor(path: string) {
+    super(`진도 데이터 형식이 올바르지 않아요: ${path}`);
+    this.name = "ProgressParseError";
+  }
+}
+
+type Rec = Record<string, unknown>;
+
+const TABS: readonly TabId[] = ["concept", "example", "practice", "quiz"];
+const BOOKMARK_TYPES: readonly BookmarkItem["type"][] = ["lesson", "guide", "prompt"];
+
+function fail(path: string): never {
+  throw new ProgressParseError(path);
+}
+
+function obj(v: unknown, path: string): Rec {
+  if (typeof v !== "object" || v === null || Array.isArray(v)) fail(path);
+  return v as Rec;
+}
+
+function str(v: unknown, path: string): string {
+  if (typeof v !== "string") fail(path);
+  return v;
+}
+
+function optStr(v: unknown, path: string): string | undefined {
+  return v === undefined ? undefined : str(v, path);
+}
+
+function arr(v: unknown, path: string): unknown[] {
+  if (!Array.isArray(v)) fail(path);
+  return v;
+}
+
+function oneOf<T extends string>(v: unknown, options: readonly T[], path: string): T {
+  if (typeof v !== "string" || !(options as readonly string[]).includes(v)) fail(path);
+  return v as T;
+}
+
+function record<T>(v: unknown, path: string, item: (x: unknown, p: string) => T): Record<string, T> {
+  const o = obj(v, path);
+  return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, item(x, `${path}.${k}`)]));
+}
+
+function lastQuiz(v: unknown, path: string): LessonProgress["lastQuiz"] {
+  if (v === undefined) return undefined;
+  const o = obj(v, path);
+  return {
+    answers: record(o.answers, `${path}.answers`, str),
+    correctIds: arr(o.correctIds, `${path}.correctIds`).map((x, i) => str(x, `${path}.correctIds.${i}`)),
+    at: str(o.at, `${path}.at`),
+  };
+}
+
+function lesson(v: unknown, path: string): LessonProgress {
+  const o = obj(v, path);
+  const quiz = lastQuiz(o.lastQuiz, `${path}.lastQuiz`);
+  const passed = optStr(o.quizPassedAt, `${path}.quizPassedAt`);
+  const completed = optStr(o.completedAt, `${path}.completedAt`);
+  return {
+    lessonId: str(o.lessonId, `${path}.lessonId`),
+    courseId: str(o.courseId, `${path}.courseId`),
+    tabsSeen: arr(o.tabsSeen, `${path}.tabsSeen`).map((x, i) => oneOf(x, TABS, `${path}.tabsSeen.${i}`)),
+    ...(passed !== undefined ? { quizPassedAt: passed } : {}),
+    ...(completed !== undefined ? { completedAt: completed } : {}),
+    ...(quiz !== undefined ? { lastQuiz: quiz } : {}),
+  };
+}
+
+function position(v: unknown, path: string): LastPosition {
+  const o = obj(v, path);
+  if (typeof o.order !== "number" || !Number.isFinite(o.order)) fail(`${path}.order`);
+  return {
+    lessonId: str(o.lessonId, `${path}.lessonId`),
+    lessonSlug: str(o.lessonSlug, `${path}.lessonSlug`),
+    lessonTitle: str(o.lessonTitle, `${path}.lessonTitle`),
+    order: o.order,
+    tab: oneOf(o.tab, TABS, `${path}.tab`),
+    at: str(o.at, `${path}.at`),
+  };
+}
+
+function bookmark(v: unknown, path: string): BookmarkItem {
+  const o = obj(v, path);
+  return {
+    type: oneOf(o.type, BOOKMARK_TYPES, `${path}.type`),
+    id: str(o.id, `${path}.id`),
+    href: str(o.href, `${path}.href`),
+    title: str(o.title, `${path}.title`),
+    at: str(o.at, `${path}.at`),
+  };
+}
+
+export function parseProgress(raw: unknown): ProgressState {
+  const o = obj(raw, "$");
+  if (o.version !== 1) fail("$.version");
+  return {
+    version: 1,
+    lessons: record(o.lessons, "$.lessons", lesson),
+    lastPosition: record(o.lastPosition, "$.lastPosition", position),
+    badges: record(o.badges, "$.badges", (x, p) => ({ earnedAt: str(obj(x, p).earnedAt, `${p}.earnedAt`) })),
+    waitlist: arr(o.waitlist, "$.waitlist").map((x, i) => str(x, `$.waitlist.${i}`)),
+    bookmarks: arr(o.bookmarks, "$.bookmarks").map((x, i) => bookmark(x, `$.bookmarks.${i}`)),
+  };
+}

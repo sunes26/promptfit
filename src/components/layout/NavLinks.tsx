@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/components/ui/cn";
+
+export interface NavItem {
+  readonly href: string;
+  readonly label: string;
+}
+
+interface NavLinksProps {
+  items: readonly NavItem[];
+  orientation?: "horizontal" | "vertical";
+  onNavigate?: () => void;
+  className?: string;
+}
+
+export function isActivePath(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** 현재 경로를 받아 그리는 순수 부품. Suspense 대체 화면(pathname=null)으로도 쓴다. */
+export function NavLinksView({
+  items,
+  orientation = "horizontal",
+  onNavigate,
+  className,
+  pathname,
+}: NavLinksProps & { pathname: string | null }) {
+  const vertical = orientation === "vertical";
+
+  return (
+    <ul className={cn("flex", vertical ? "flex-col" : "items-center gap-1", className)}>
+      {items.map((item) => {
+        const active = isActivePath(pathname, item.href);
+        return (
+          <li key={item.href} className={vertical ? undefined : "h-[68px]"}>
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "relative flex min-h-11 items-center text-body-sm",
+                vertical ? "px-5 py-3" : "h-full px-3",
+                active ? "font-bold text-accent" : "font-medium text-text-primary hover:text-accent",
+                active &&
+                  (vertical
+                    ? "bg-accent-weak"
+                    : "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-accent"),
+              )}
+            >
+              {item.label}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/**
+ * 현재 위치 표시가 있는 메뉴. usePathname은 빌드 때 모르는 경로에서 멈출 수 있으므로
+ * 레이아웃에서는 <Suspense fallback={<NavLinksView pathname={null} />}> 안에 둔다.
+ */
+export function NavLinks(props: NavLinksProps) {
+  const pathname = usePathname();
+  return <NavLinksView {...props} pathname={pathname} />;
+}

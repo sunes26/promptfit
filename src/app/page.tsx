@@ -1,69 +1,126 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { Container } from "@/components/layout/Container";
+import { CourseRequestBlock } from "@/components/home/CourseRequestBlock";
+import { CourseSection, type CourseRow } from "@/components/home/CourseSection";
+import { GuideSection } from "@/components/home/GuideSection";
+import { Hero } from "@/components/home/Hero";
+import { PromptTeaser } from "@/components/home/PromptTeaser";
+import { StartSteps, type StartStep } from "@/components/home/StartSteps";
+import { AdSlot } from "@/components/ui/AdSlot";
+import { getCourse, getGuides, getLessons, getPrompts } from "@/lib/content";
+import { JsonLd, absoluteUrl, websiteJsonLd } from "@/lib/seo/jsonld";
+import { SITE } from "@/lib/site";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: { absolute: SITE.title },
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", title: SITE.title, description: SITE.description },
+};
+
+const COURSE = "beginner";
+
+function organizationJsonLd(): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE.name,
+    alternateName: SITE.nameEn,
+    url: SITE.url,
+    logo: absoluteUrl("/icon.svg"),
+  };
+}
+
+export default function HomePage() {
+  const course = getCourse(COURSE);
+  const lessons = getLessons(COURSE);
+  const guides = getGuides();
+  const prompts = getPrompts();
+
+  const outline = course?.outline ?? [];
+  const totalLessons = outline.length;
+  const totalQuiz = outline.reduce((sum, o) => sum + o.quizCount, 0);
+  const totalMinutes = outline.reduce((sum, o) => sum + o.minutes, 0);
+
+  const lessonByOrder = new Map(lessons.map((l) => [l.order, l]));
+  const hrefFor = (order: number): string => {
+    const l = lessonByOrder.get(order);
+    return l ? `/courses/${COURSE}/${l.slug}` : `/courses/${COURSE}`;
+  };
+
+  const rows: CourseRow[] = outline.slice(0, 4).map((o) => ({
+    order: o.order,
+    title: o.title,
+    minutes: o.minutes,
+    quizCount: o.quizCount,
+    href: hrefFor(o.order),
+  }));
+
+  const first = outline[0];
+  const steps: StartStep[] = [
+    {
+      title: "초급 코스 1강 듣기",
+      text: first ? `${first.goal}` : "AI가 뭘 잘하고 못하는지 알아봐요",
+      href: hrefFor(1),
+      linkLabel: "1강 보기",
+      time: first ? `약 ${first.minutes}분` : "약 6분",
+    },
+    {
+      title: "내 AI 도구 고르기",
+      text: "내가 쓸 AI 도구의 가이드를 골라요",
+      href: "/guides",
+      linkLabel: "도구 가이드 보기",
+      time: "약 1분",
+    },
+    {
+      title: "템플릿 하나 써 보기",
+      text: "빈칸만 채워 ChatGPT에 붙여 넣어 봐요",
+      href: "/prompts",
+      linkLabel: "템플릿 보기",
+      time: "약 3분",
+    },
+  ];
+
+  const stats = `초급 코스 ${totalLessons}강 · 퀴즈 ${totalQuiz}문항 · 약 ${totalMinutes}분 · 가이드 ${guides.length}편 · 템플릿 ${prompts.length}개 · 가입 없이 무료`;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
+      <Hero
+        firstLessonHref={hrefFor(1)}
+        previewLesson={lessonByOrder.get(3)}
+        stats={stats}
+        quickLinks={prompts.slice(0, 4).map((p) => ({ label: p.title, href: `/prompts/${p.slug}` }))}
+      />
+      <StartSteps steps={steps} />
+      {course ? (
+        <CourseSection
+          rows={rows}
+          total={totalLessons}
+          summary={course.description}
+          meta={`${totalLessons}강 · 퀴즈 ${totalQuiz}문항 · 약 ${totalMinutes}분 · 무료`}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      ) : null}
+      <GuideSection
+        totalCount={guides.length}
+        tools={[...new Set(guides.map((g) => g.tool))]}
+        rows={guides.slice(0, 4).map((g) => ({
+          tool: g.tool,
+          slug: g.slug,
+          title: g.title,
+          level: g.level,
+          lastVerified: g.lastVerified,
+        }))}
+      />
+      <Container>
+        <AdSlot size="leaderboard" className="mx-auto" />
+      </Container>
+      <PromptTeaser
+        rows={prompts.slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, description: p.description }))}
+      />
+      <Container className="pb-12 md:pb-16">
+        <CourseRequestBlock />
+      </Container>
+    </>
   );
 }

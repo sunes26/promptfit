@@ -1,0 +1,30 @@
+---
+id: prompt-apology-email
+slug: apology-email
+title: "업무 사과 메일"
+description: "실수나 지연을 알리는 사과 메일 초안. 사과 → 원인 → 대책 → 약속 순서로, 변명 없이 짧게."
+tools: [chatgpt, claude, gemini]
+level: 초급
+category: 메일
+lastVerified: 2026-10-21
+status: approved
+template: |
+  {{receiver}}께 보낼 사과 메일을 써 줘.
+  상황: {{situation}}
+  다시 보내는 날짜: {{date}}
+  순서는 사과 → 원인 한 줄 → 대책 → 약속으로, 변명 없이 5줄 이내로 써 줘.
+variables:
+  - { key: receiver, label: 받는 사람, placeholder: 거래처 김 과장님, required: true }
+  - { key: situation, label: 상황, placeholder: 납품이 하루 늦어짐(포장 불량), required: true }
+  - { key: date, label: 다시 보내는 날짜, placeholder: 10월 28일 오전, required: false }
+---
+
+## 언제 쓰나요
+
+납품 지연, 일정 변경, 실수를 알려야 할 때 써요. 사과 메일은 짧고 구체적일수록 신뢰를 얻어요.
+
+## 쓰는 순서
+
+1. 받는 사람과 상황을 구체적으로 적어요.
+2. 복사해서 AI 채팅창에 보내요.
+3. 받은 초안에서 날짜와 대책이 사실과 맞는지 확인하고 보내요.
