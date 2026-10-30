@@ -159,10 +159,10 @@ export function PromptFilter({ prompts }: PromptFilterProps) {
             {visible.map((p) => (
               <li key={p.id}>
                 <div className="pv-card h-full">
-                  <PromptCard prompt={p} onOpen={openPrompt} />
+                  <PromptCard prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
                 </div>
                 <div className="pv-row">
-                  <PromptRow prompt={p} onOpen={openPrompt} />
+                  <PromptRow prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
                 </div>
               </li>
             ))}

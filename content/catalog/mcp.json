@@ -1,0 +1,498 @@
+{
+  "lastVerified": "2026-10-30",
+  "categories": [
+    "문서·파일",
+    "검색·조사",
+    "디자인",
+    "자동화",
+    "웹·브라우저",
+    "내 컴퓨터",
+    "개발"
+  ],
+  "stars": {
+    "punkpeye/awesome-mcp-servers": 97056,
+    "modelcontextprotocol/servers": 91686,
+    "upstash/context7": 63933,
+    "microsoft/playwright-mcp": 38834,
+    "github/github-mcp-server": 34074,
+    "wonderwhy-er/DesktopCommanderMCP": 10169,
+    "microsoft/markitdown": 192946,
+    "ChromeDevTools/chrome-devtools-mcp": 54468,
+    "DayuanJiang/next-ai-draw-io": 36498,
+    "ahujasid/mcp-for-blender": 32748,
+    "czlonkowski/n8n-mcp": 23169,
+    "GLips/Figma-Context-MCP": 16109,
+    "DeusData/codebase-memory-mcp": 47815,
+    "oraios/serena": 30859,
+    "googleapis/mcp-toolbox": 16759,
+    "CoplayDev/unity-mcp": 15547,
+    "apify/apify-mcp-server": 13858,
+    "awslabs/mcp": 9851,
+    "CursorTouch/Windows-MCP": 10741,
+    "firecrawl/firecrawl-mcp-server": 7724,
+    "jgraph/drawio-mcp": 5736,
+    "exa-labs/exa-mcp-server": 5201,
+    "haris-musa/excel-mcp-server": 4269,
+    "chrisryugj/korean-law-mcp": 2819,
+    "54yyyu/zotero-mcp": 5644,
+    "antvis/mcp-server-chart": 4408,
+    "blazickjp/arxiv-mcp-server": 3242,
+    "MarkusPfundstein/mcp-obsidian": 4511
+  },
+  "licenses": {
+    "punkpeye/awesome-mcp-servers": "MIT",
+    "upstash/context7": "MIT",
+    "microsoft/playwright-mcp": "Apache-2.0",
+    "github/github-mcp-server": "MIT",
+    "wonderwhy-er/DesktopCommanderMCP": "MIT",
+    "microsoft/markitdown": "MIT",
+    "ChromeDevTools/chrome-devtools-mcp": "Apache-2.0",
+    "DayuanJiang/next-ai-draw-io": "Apache-2.0",
+    "ahujasid/mcp-for-blender": "MIT",
+    "czlonkowski/n8n-mcp": "MIT",
+    "GLips/Figma-Context-MCP": "MIT",
+    "DeusData/codebase-memory-mcp": "MIT",
+    "oraios/serena": "GPL-3.0",
+    "googleapis/mcp-toolbox": "Apache-2.0",
+    "CoplayDev/unity-mcp": "MIT",
+    "apify/apify-mcp-server": "MIT",
+    "awslabs/mcp": "Apache-2.0",
+    "CursorTouch/Windows-MCP": "MIT",
+    "firecrawl/firecrawl-mcp-server": "MIT",
+    "jgraph/drawio-mcp": "Apache-2.0",
+    "exa-labs/exa-mcp-server": "MIT",
+    "haris-musa/excel-mcp-server": "MIT",
+    "chrisryugj/korean-law-mcp": "MIT",
+    "54yyyu/zotero-mcp": "MIT",
+    "antvis/mcp-server-chart": "MIT",
+    "blazickjp/arxiv-mcp-server": "Apache-2.0",
+    "MarkusPfundstein/mcp-obsidian": "MIT"
+  },
+  "repos": [
+    {
+      "name": "punkpeye/awesome-mcp-servers",
+      "origin": "community",
+      "description": "MCP 서버를 분야별로 모아 둔 목록이에요. 찾는 MCP가 있는지 여기서 먼저 봐요."
+    },
+    {
+      "name": "modelcontextprotocol/servers",
+      "origin": "official",
+      "description": "MCP를 만든 팀의 예시 서버예요. 파일, 웹 페이지 가져오기, 기억하기 등이 있어요."
+    },
+    {
+      "name": "microsoft/playwright-mcp",
+      "origin": "official",
+      "description": "AI가 웹 브라우저를 직접 열고 눌러 보게 해요. Microsoft가 만들었어요."
+    },
+    {
+      "name": "github/github-mcp-server",
+      "origin": "official",
+      "description": "GitHub 저장소·이슈·PR을 AI와 연결해요. GitHub가 만들었어요."
+    }
+  ],
+  "items": [
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "category": "개발",
+      "description": "저장소의 코드와 이슈, PR을 읽고 정리해요.",
+      "example": "열린 이슈 중 급한 것 3개만 골라 줘",
+      "origin": "official",
+      "repo": "github/github-mcp-server",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
+      "slug": "playwright",
+      "name": "Playwright",
+      "category": "웹·브라우저",
+      "description": "AI가 웹 브라우저를 열고 직접 눌러 보며 확인해요.",
+      "example": "이 쇼핑몰에서 장바구니 담기가 되는지 눌러 봐 줘",
+      "origin": "official",
+      "repo": "microsoft/playwright-mcp",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ]
+    },
+    {
+      "slug": "context7",
+      "name": "Context7",
+      "category": "개발",
+      "description": "프로그램 사용법을 최신 공식 문서에서 찾아 줘요.",
+      "example": "Next.js 최신 문서 기준으로 이 코드를 고쳐 줘",
+      "origin": "official",
+      "repo": "upstash/context7",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ]
+    },
+    {
+      "origin": "official",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "markitdown",
+      "name": "MarkItDown",
+      "category": "문서·파일",
+      "description": "워드·엑셀·PPT·PDF 같은 파일을 AI가 읽기 쉬운 글(마크다운)로 바꿔 줘요.",
+      "example": "이 PDF를 읽기 쉬운 글로 바꿔서 요약해 줘",
+      "repo": "microsoft/markitdown",
+      "path": "packages/markitdown-mcp"
+    },
+    {
+      "origin": "official",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "chrome-devtools",
+      "name": "Chrome DevTools",
+      "category": "웹·브라우저",
+      "description": "AI가 크롬 브라우저를 열어 페이지를 살펴보고, 느리거나 깨진 곳을 찾아 줘요.",
+      "example": "내 홈페이지가 왜 느리게 열리는지 크롬으로 확인해 줘",
+      "repo": "ChromeDevTools/chrome-devtools-mcp"
+    },
+    {
+      "origin": "official",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ],
+      "slug": "firecrawl",
+      "name": "Firecrawl",
+      "category": "검색·조사",
+      "description": "웹 검색과 페이지 내용 가져오기, 사이트 전체 읽기를 해 줘요. 주소로 연결하면 키 없이 무료 한도로 써요.",
+      "example": "이 사이트의 요금 안내 페이지를 모두 읽고 정리해 줘",
+      "repo": "firecrawl/firecrawl-mcp-server"
+    },
+    {
+      "origin": "official",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ],
+      "slug": "exa",
+      "name": "Exa 검색",
+      "category": "검색·조사",
+      "description": "AI용 검색엔진 Exa로 웹을 검색하고 페이지를 읽어요. 키 없이 바로 쓸 수 있고, 키를 넣으면 한도가 늘어요.",
+      "example": "올해 나온 전기차 보조금 기사들을 찾아 정리해 줘",
+      "repo": "exa-labs/exa-mcp-server"
+    },
+    {
+      "origin": "official",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ],
+      "slug": "drawio-official",
+      "name": "draw.io (공식)",
+      "category": "디자인",
+      "description": "draw.io가 직접 만든 MCP예요. 말로 설명하면 draw.io 그림을 그려서 바로 고칠 수 있게 줘요.",
+      "example": "고객 환불 처리 과정을 순서도로 그려 줘",
+      "repo": "jgraph/drawio-mcp"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "drawio",
+      "name": "draw.io 그림",
+      "category": "디자인",
+      "description": "말로 설명하면 draw.io 순서도·구성도를 그리고 고쳐 줘요.",
+      "example": "회원가입 과정을 순서도로 그려 줘",
+      "repo": "DayuanJiang/next-ai-draw-io",
+      "path": "packages/mcp-server"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "excel",
+      "name": "Excel",
+      "category": "문서·파일",
+      "description": "엑셀 프로그램이 없어도 엑셀 파일을 만들고 수식·차트·피벗 표를 넣어요.",
+      "example": "월별 매출 표를 엑셀로 만들고 차트도 넣어 줘",
+      "repo": "haris-musa/excel-mcp-server"
+    },
+    {
+      "origin": "community",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ],
+      "slug": "korean-law",
+      "name": "한국 법령·판례",
+      "category": "검색·조사",
+      "description": "법제처 법령·판례·자치법규를 찾고, AI 답에 나온 법 조문이 맞는지 확인해요. 키 없이도 공용 한도로 써요.",
+      "example": "주택 임대차 계약 갱신 요구권에 관한 법 조문을 찾아 줘",
+      "repo": "chrisryugj/korean-law-mcp"
+    },
+    {
+      "slug": "filesystem",
+      "name": "파일 시스템",
+      "category": "내 컴퓨터",
+      "description": "내 컴퓨터 폴더의 파일을 읽고 정리해요.",
+      "example": "다운로드 폴더 파일을 종류별로 나눠 줘",
+      "origin": "official",
+      "repo": "modelcontextprotocol/servers",
+      "path": "src/filesystem",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ]
+    },
+    {
+      "slug": "fetch",
+      "name": "웹 페이지 가져오기",
+      "category": "웹·브라우저",
+      "description": "웹 페이지 내용을 가져와서 읽기 쉽게 정리해요.",
+      "example": "이 기사 링크를 읽고 세 줄로 요약해 줘",
+      "origin": "official",
+      "repo": "modelcontextprotocol/servers",
+      "path": "src/fetch",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ]
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "windows-mcp",
+      "name": "Windows 조작",
+      "category": "내 컴퓨터",
+      "description": "AI가 윈도우 화면을 보고 클릭하고 글자를 입력해 PC를 대신 조작해요. 윈도우 PC에서만 돼요.",
+      "example": "메모장을 열고 오늘 할 일을 적어 줘",
+      "repo": "CursorTouch/Windows-MCP"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "blender",
+      "name": "Blender",
+      "category": "디자인",
+      "description": "3D 프로그램 블렌더를 말로 조작하고, 3D 모델을 찾아 넣어 줘요. 일부 기능은 유료예요.",
+      "example": "책상 위에 커피잔이 있는 장면을 만들어 줘",
+      "repo": "ahujasid/mcp-for-blender"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "figma-context",
+      "name": "Figma 화면 읽기",
+      "category": "디자인",
+      "description": "피그마 디자인의 배치 정보를 읽어 웹 화면 코드로 옮기게 도와줘요. 피그마 토큰이 필요해요.",
+      "example": "이 피그마 화면을 그대로 웹페이지로 만들어 줘",
+      "repo": "GLips/Figma-Context-MCP"
+    },
+    {
+      "origin": "official",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "chart",
+      "name": "차트 그리기",
+      "category": "디자인",
+      "description": "숫자 데이터를 주면 막대·선·원·마인드맵 등 25가지가 넘는 차트로 그려 줘요.",
+      "example": "올해 월별 방문자 수를 선 그래프로 그려 줘",
+      "repo": "antvis/mcp-server-chart"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "n8n",
+      "name": "n8n 자동화",
+      "category": "자동화",
+      "description": "업무 자동화 도구 n8n의 기능을 알고, 작업 흐름을 대신 짜 줘요.",
+      "example": "새 메일이 오면 슬랙으로 알려 주는 흐름을 만들어 줘",
+      "repo": "czlonkowski/n8n-mcp"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "zotero",
+      "name": "Zotero 논문 서재",
+      "category": "검색·조사",
+      "description": "내 Zotero 서재에서 논문을 찾고, 요약하고 메모를 정리해요. Zotero 7 앱이 필요해요.",
+      "example": "내 서재에서 기후 변화 논문만 찾아 요약해 줘",
+      "repo": "54yyyu/zotero-mcp"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "arxiv",
+      "name": "arXiv 논문",
+      "category": "검색·조사",
+      "description": "논문 사이트 arXiv에서 논문을 찾아 읽고, 인용 정보(BibTeX)를 가져와요.",
+      "example": "최근 음성 인식 논문을 찾아 요약해 줘",
+      "repo": "blazickjp/arxiv-mcp-server"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "obsidian",
+      "name": "Obsidian",
+      "category": "문서·파일",
+      "description": "옵시디언 보관함의 노트를 찾고 고쳐요. 옵시디언 Local REST API 플러그인이 필요해요.",
+      "example": "옵시디언에서 회의 태그가 붙은 노트를 정리해 줘",
+      "repo": "MarkusPfundstein/mcp-obsidian"
+    },
+    {
+      "slug": "memory",
+      "name": "기억하기",
+      "category": "내 컴퓨터",
+      "description": "대화에서 알려 준 사실을 저장해 두고 다음에 꺼내 써요.",
+      "example": "내가 채식을 한다는 걸 기억해 둬",
+      "origin": "official",
+      "repo": "modelcontextprotocol/servers",
+      "path": "src/memory",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ]
+    },
+    {
+      "slug": "git",
+      "name": "Git",
+      "category": "개발",
+      "description": "내 컴퓨터의 Git 저장소 기록을 읽고 바뀐 내용을 알려 줘요.",
+      "example": "어제부터 바뀐 파일을 정리해 줘",
+      "origin": "official",
+      "repo": "modelcontextprotocol/servers",
+      "path": "src/git",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ]
+    },
+    {
+      "slug": "desktop-commander",
+      "name": "Desktop Commander",
+      "category": "내 컴퓨터",
+      "description": "AI가 내 컴퓨터에서 명령을 실행하고 파일을 고쳐요. 권한이 커서 조심해서 써요.",
+      "example": "이 폴더의 사진 파일 이름을 날짜순으로 바꿔 줘",
+      "origin": "community",
+      "repo": "wonderwhy-er/DesktopCommanderMCP",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ]
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "codebase-memory",
+      "name": "Codebase Memory",
+      "category": "개발",
+      "description": "내 코드와 문서를 서로 이어진 지도로 기억해 두고 빠르게 찾아 줘요.",
+      "example": "로그인 처리 코드가 어디 있는지 찾아 줘",
+      "repo": "DeusData/codebase-memory-mcp"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "serena",
+      "name": "Serena",
+      "category": "개발",
+      "description": "코드를 뜻으로 찾아보고 필요한 부분만 정확히 고쳐요.",
+      "example": "이 함수를 쓰는 곳을 모두 찾아 줘",
+      "repo": "oraios/serena"
+    },
+    {
+      "origin": "official",
+      "connection": "remote",
+      "tools": [
+        "claude",
+        "chatgpt"
+      ],
+      "slug": "apify",
+      "name": "Apify",
+      "category": "웹·브라우저",
+      "description": "SNS·검색 결과·지도·쇼핑몰 같은 웹사이트에서 정보를 모아 줘요. Apify 계정이 필요하고 많이 쓰면 유료예요.",
+      "example": "이 지역 카페 목록과 평점을 모아 줘",
+      "repo": "apify/apify-mcp-server"
+    },
+    {
+      "origin": "official",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "mcp-toolbox",
+      "name": "MCP Toolbox (데이터베이스)",
+      "category": "개발",
+      "description": "여러 데이터베이스를 AI와 연결해 데이터를 묻고 살펴보게 해요.",
+      "example": "지난달 주문 수를 데이터베이스에서 세어 줘",
+      "repo": "googleapis/mcp-toolbox"
+    },
+    {
+      "origin": "community",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "unity",
+      "name": "Unity",
+      "category": "개발",
+      "description": "게임 엔진 유니티를 AI가 조작해 장면과 에셋(게임 재료)을 다뤄요.",
+      "example": "바닥과 공 하나가 있는 장면을 만들어 줘",
+      "repo": "CoplayDev/unity-mcp"
+    },
+    {
+      "origin": "official",
+      "connection": "local",
+      "tools": [
+        "claude"
+      ],
+      "slug": "aws",
+      "name": "AWS",
+      "category": "개발",
+      "description": "아마존 클라우드(AWS)의 여러 서비스를 다루는 MCP 서버 모음이에요. AWS 계정이 필요해요.",
+      "example": "AWS 공식 문서에서 S3 사용법을 찾아 줘",
+      "repo": "awslabs/mcp"
+    }
+  ]
+}

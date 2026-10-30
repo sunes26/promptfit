@@ -1,0 +1,188 @@
+{
+  "lastVerified": "2026-10-30",
+  "categories": ["메일·일정", "문서·파일", "메신저·협업", "디자인", "생활·여가", "개발"],
+  "items": [
+    {
+      "slug": "gmail",
+      "name": "Gmail",
+      "maker": "Google",
+      "category": "메일·일정",
+      "description": "메일을 찾아 읽고 요약하고, 답장 초안을 써요.",
+      "example": "거래처 메일 중 아직 답장 안 한 것만 골라 줘",
+      "support": {
+        "claude": { "status": "free", "note": "무료 요금제에서도 돼요. 메일 보내기·답장은 기본적으로 실행 전에 승인을 물어요." },
+        "chatgpt": { "status": "yes", "note": "앱마다 되는 요금제가 달라요. 대화에서 메일 보내기는 웹에서 Plus 이상 요금제만 돼요." },
+        "gemini": { "status": "free", "app": "Google Workspace", "note": "Gemini 앱 활동을 켜 두고, Gmail 설정의 '다른 Google 제품의 스마트 기능'도 켜야 해요." }
+      }
+    },
+    {
+      "slug": "google-drive",
+      "name": "Google Drive",
+      "maker": "Google",
+      "category": "문서·파일",
+      "description": "드라이브의 문서·시트를 찾아 읽고 요약해요.",
+      "example": "드라이브에서 3분기 예산 시트를 찾아 요약해 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "yes", "note": "구글 문서·시트·슬라이드도 함께 다뤄요. 앱마다 되는 요금제가 달라요." },
+        "gemini": { "status": "free", "app": "Google Workspace" }
+      }
+    },
+    {
+      "slug": "google-calendar",
+      "name": "Google Calendar",
+      "maker": "Google",
+      "category": "메일·일정",
+      "description": "일정을 확인하고 비어 있는 시간을 찾거나 새 일정을 잡아요.",
+      "example": "다음 주에 1시간 비는 시간을 찾아 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "yes" },
+        "gemini": { "status": "free", "app": "Google Workspace" }
+      }
+    },
+    {
+      "slug": "notion",
+      "name": "Notion",
+      "maker": "Notion",
+      "category": "문서·파일",
+      "description": "노션 페이지를 찾아 읽고, 새 페이지나 할 일을 만들어요.",
+      "example": "지난주 회의록 페이지를 찾아서 할 일만 뽑아 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "yes" },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "maker": "Slack",
+      "category": "메신저·협업",
+      "description": "채널 대화를 찾아 읽고 핵심만 정리해요.",
+      "example": "마케팅 채널에서 어제 정한 것만 정리해 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "yes" },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "canva",
+      "name": "Canva",
+      "maker": "Canva",
+      "category": "디자인",
+      "description": "캔바 디자인을 찾고, 새 디자인 초안을 만들어요.",
+      "example": "가을 바자회 안내 포스터 초안을 만들어 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "free" },
+        "gemini": { "status": "english", "note": "영어·프랑스어·힌디어·인도네시아어·포르투갈어로 쓸 때만 돼요. 한국어는 아직 안 돼요. 캔바 계정이 필요해요." }
+      }
+    },
+    {
+      "slug": "figma",
+      "name": "Figma",
+      "maker": "Figma",
+      "category": "디자인",
+      "description": "피그마 디자인을 읽고 화면 내용을 정리해요.",
+      "example": "이 화면에 있는 버튼 문구를 표로 정리해 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "free" },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "maker": "Spotify",
+      "category": "생활·여가",
+      "description": "듣고 싶은 분위기를 말하면 음악과 팟캐스트를 골라 줘요.",
+      "example": "비 오는 날 듣기 좋은 노래를 골라 줘",
+      "support": {
+        "claude": { "status": "free", "note": "로그인하지 않아도 추천을 받을 수 있어요." },
+        "chatgpt": { "status": "free", "note": "처음 부탁할 때 Spotify 계정 연결을 물어요." },
+        "gemini": { "status": "mobile", "note": "Gemini 모바일 앱에서만 돼요. 개인 계정만 연결할 수 있어요." }
+      }
+    },
+    {
+      "slug": "microsoft-365",
+      "name": "Microsoft 365",
+      "maker": "Microsoft",
+      "category": "메일·일정",
+      "description": "회사·학교 계정의 Outlook 메일·일정, OneDrive 파일, Teams 대화를 찾아요.",
+      "example": "이번 주 Teams에서 나에게 온 요청만 정리해 줘",
+      "support": {
+        "claude": { "status": "work", "note": "회사·학교 계정만 돼요(outlook.com 같은 개인 계정은 안 돼요). 처음에 회사 관리자의 동의가 필요해요." },
+        "chatgpt": { "status": "yes", "app": "Outlook·SharePoint·Teams", "note": "Outlook 메일·일정, SharePoint(OneDrive 포함), Teams를 각각 따로 연결해요." },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "dropbox",
+      "name": "Dropbox",
+      "maker": "Dropbox",
+      "category": "문서·파일",
+      "description": "드롭박스에 있는 파일을 찾아 읽고 정리해요.",
+      "example": "드롭박스에서 지난달 계약서 파일을 찾아 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "paid", "note": "Go 이상 요금제에서 돼요." },
+        "gemini": { "status": "region", "note": "미국에서 영어로 쓸 때만 되고, 만 18세 이상이어야 해요." }
+      }
+    },
+    {
+      "slug": "atlassian",
+      "name": "Jira·Confluence",
+      "maker": "Atlassian",
+      "category": "메신저·협업",
+      "description": "Jira 이슈와 Confluence 문서를 찾아 읽고 정리해요.",
+      "example": "이번 주에 나에게 배정된 Jira 이슈를 정리해 줘",
+      "support": {
+        "claude": { "status": "free", "app": "Atlassian", "note": "Atlassian 커넥터 하나로 Jira와 Confluence를 함께 써요." },
+        "chatgpt": { "status": "yes", "app": "Atlassian" },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "trello",
+      "name": "Trello",
+      "maker": "Atlassian",
+      "category": "메신저·협업",
+      "description": "트렐로 보드의 카드를 찾아 읽고, 할 일을 정리해요.",
+      "example": "트렐로 보드에서 이번 주 마감인 카드만 골라 줘",
+      "support": {
+        "claude": { "status": "free" },
+        "chatgpt": { "status": "yes" },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "booking",
+      "name": "Booking.com",
+      "maker": "Booking.com",
+      "category": "생활·여가",
+      "description": "여행지와 날짜를 말하면 묵을 숙소를 찾아 줘요.",
+      "example": "다음 달 부산에서 묵을 바다 보이는 숙소를 찾아 줘",
+      "support": {
+        "claude": { "status": "free", "note": "로그인하지 않아도 숙소를 찾을 수 있어요." },
+        "chatgpt": { "status": "free" },
+        "gemini": { "status": "no" }
+      }
+    },
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "maker": "GitHub",
+      "category": "개발",
+      "description": "저장소의 코드와 이슈, PR을 읽고 물어볼 수 있어요.",
+      "example": "이 저장소에서 로그인 코드가 어디 있는지 알려 줘",
+      "support": {
+        "claude": { "status": "no", "note": "커넥터 목록에는 없고, 대화창 '+'의 'GitHub에서 추가'로 저장소 파일을 가져올 수 있어요." },
+        "chatgpt": { "status": "yes" },
+        "gemini": { "status": "free", "note": "웹과 Windows 앱에서 되고, 만 18세 이상이어야 해요." }
+      }
+    }
+  ]
+}

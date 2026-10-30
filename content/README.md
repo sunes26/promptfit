@@ -100,3 +100,14 @@ variables:
 - [ ] 링크가 모두 열린다
 - [ ] 퀴즈 정답이 하나뿐이고 해설이 정답 이유를 말한다
 - [ ] 이미지 alt가 내용을 설명한다
+
+## 커넥터 아이콘 출처
+
+`public/img/connectors/<slug>.svg`는 각 회사 로고(상표)를 그대로 쓴 SVG예요. 바꿀 때도 아래 출처에서 받아요.
+
+- svgl (MIT): https://github.com/pheralb/svgl `static/library/` 커밋 f9b726c
+  - gmail, google-drive(drive), google-calendar, notion, slack, canva, figma, spotify, microsoft-365(microsoft-office), dropbox, atlassian, trello, github(github_light)
+- Simple Icons (CC0): https://github.com/simple-icons/simple-icons 16.36.0
+  - booking(bookingdotcom, 브랜드 색 #003A9A를 넣음)
+
+로고는 각 회사의 상표예요. 서비스를 가리키는 용도로만 쓰고, 모양·색을 바꾸지 않아요.

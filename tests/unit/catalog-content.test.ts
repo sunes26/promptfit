@@ -1,0 +1,122 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { getConnectorCatalog, getMcpCatalog, getSkillCatalog } from "@/lib/catalog";
+
+describe("catalog content", () => {
+  const catalogs = [
+    ["mcp", getMcpCatalog()],
+    ["skills", getSkillCatalog()],
+  ] as const;
+
+  it.each(catalogs)("%s has unique slugs and known categories", (_, catalog) => {
+    const slugs = catalog.items.map((i) => i.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const item of catalog.items) expect(catalog.categories).toContain(item.category);
+  });
+
+  it.each(catalogs)("%s shows four repos in the strip", (_, catalog) => {
+    expect(catalog.repos).toHaveLength(4);
+  });
+
+  it.each(catalogs)("%s links GitHub items to github.com and app items inside the site", (_, catalog) => {
+    for (const item of catalog.items) {
+      if (item.external) expect(item.href).toMatch(/^https:\/\/github\.com\//);
+      else expect(item.href).toMatch(/^\/guides\//);
+    }
+  });
+
+  it.each(catalogs)("%s has a star count for every repo it shows", (_, catalog) => {
+    for (const repo of catalog.repos) expect(repo.stars).not.toBeNull();
+    for (const item of catalog.items) {
+      if (item.sourceLabel.includes("/")) expect(item.stars).not.toBeNull();
+    }
+  });
+
+  it("gives Claude Code install prompts to GitHub items only", () => {
+    const mcp = getMcpCatalog().items;
+    expect(mcp.find((i) => i.slug === "playwright")?.installPrompt).toBe(
+      "이 MCP 서버를 설치하고 연결해 줘: https://github.com/microsoft/playwright-mcp",
+    );
+    for (const item of [...mcp, ...getSkillCatalog().items]) {
+      if (item.installPrompt) expect(item.installPrompt).toContain(item.href);
+    }
+  });
+
+  it("gives every skill an install prompt", () => {
+    const skills = getSkillCatalog().items;
+    expect(skills.find((i) => i.slug === "humanizer")?.installPrompt).toBe(
+      "이 스킬을 설치해 줘: https://github.com/blader/humanizer",
+    );
+    expect(skills.every((i) => i.installPrompt !== null)).toBe(true);
+  });
+
+  it("builds MCP card labels", () => {
+    const github = getMcpCatalog().items.find((i) => i.slug === "github");
+    expect(github?.subtitle).toBe("주소로 직접 추가");
+    expect(github?.sourceLabel).toBe("github/github-mcp-server · ★ 3.4만");
+    expect(github?.tags.map((t) => t.label)).toEqual(["Claude", "ChatGPT"]);
+  });
+
+  it("lists only MCP servers, not app connectors", () => {
+    const items = getMcpCatalog().items;
+    expect(items.every((i) => (i.facets.connection ?? []).every((c) => c !== "connector"))).toBe(true);
+    expect(items.every((i) => i.external)).toBe(true);
+  });
+
+  it("builds skill card labels", () => {
+    const writer = getSkillCatalog().items.find((i) => i.slug === "content-research-writer");
+    expect(writer?.subtitle).toBe("content-research-writer");
+    expect(writer?.href).toBe("https://github.com/ComposioHQ/awesome-claude-skills/tree/master/content-research-writer");
+    expect(writer?.tags.map((t) => t.label)).toEqual(["Claude 앱", "Claude Code", "다른 AI"]);
+  });
+
+  it("leaves out Anthropic skills that Claude.ai already includes", () => {
+    const skills = getSkillCatalog();
+    expect(skills.items.some((i) => i.sourceLabel.startsWith("anthropics/skills"))).toBe(false);
+    expect(skills.repos.map((r) => r.name)).toContain("anthropics/skills");
+  });
+
+  describe("connectors", () => {
+    const connectors = getConnectorCatalog();
+
+    it("has unique slugs, known categories and three AI support cells per item", () => {
+      const slugs = connectors.items.map((i) => i.slug);
+      expect(new Set(slugs).size).toBe(slugs.length);
+      for (const item of connectors.items) {
+        expect(connectors.categories).toContain(item.category);
+        expect(item.support?.map((s) => s.tool)).toEqual(["claude", "chatgpt", "gemini"]);
+      }
+    });
+
+    it("labels support states for the card", () => {
+      const notion = connectors.items.find((i) => i.slug === "notion");
+      expect(notion?.support?.map((s) => s.label)).toEqual(["무료", "됨", "없음"]);
+      const canva = connectors.items.find((i) => i.slug === "canva");
+      expect(canva?.support?.[2].label).toBe("한국어 안 됨");
+    });
+
+    it("builds filter facets from supported AIs and free plans", () => {
+      const notion = connectors.items.find((i) => i.slug === "notion");
+      expect(notion?.facets.ai).toEqual(["claude", "chatgpt"]);
+      expect(notion?.facets.free).toEqual(["free"]);
+      const ms = connectors.items.find((i) => i.slug === "microsoft-365");
+      expect(ms?.facets.free).toEqual([]);
+    });
+
+    it("has a logo file for every connector", () => {
+      for (const item of connectors.items) {
+        expect(item.icon).toBe(`/img/connectors/${item.slug}.svg`);
+        expect(fs.existsSync(path.join(process.cwd(), "public", item.icon ?? ""))).toBe(true);
+      }
+    });
+
+    it("links every connector to the connectors guide and shows the maker", () => {
+      for (const item of connectors.items) {
+        expect(item.href).toBe("/guides/basics/connectors");
+        expect(item.external).toBe(false);
+      }
+      expect(connectors.items.find((i) => i.slug === "gmail")?.subtitle).toBe("Google");
+    });
+  });
+});

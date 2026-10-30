@@ -42,9 +42,9 @@ export function NavLinksView({
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex min-h-11 items-center text-body-sm",
+                "relative flex min-h-11 items-center whitespace-nowrap text-body-sm",
                 vertical ? "px-5 py-3" : "h-full px-3",
-                active ? "font-bold text-accent" : "font-medium text-text-primary hover:text-accent",
+                active ? "font-bold text-accent" : "font-semibold text-text-primary hover:text-accent",
                 active &&
                   (vertical
                     ? "bg-accent-weak"

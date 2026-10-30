@@ -10,7 +10,7 @@
 | --- | --- |
 | 프레임워크 | Next.js 16.4 (App Router, Cache Components, Turbopack) · React 19.3 · TypeScript |
 | 스타일 | Tailwind CSS v4 — 디자인 토큰은 Figma 변수와 1:1 (`src/app/globals.css`) |
-| 글꼴 | IBM Plex Sans KR(본문), Nanum Pen Script(빨간펜 표시) — `next/font`로 자체 호스팅 |
+| 글꼴 | Pretendard Variable(본문, npm `pretendard` 글자 조각 CSS), Nanum Pen Script(빨간펜 표시, `next/font`) — 모두 자체 호스팅 |
 | 콘텐츠 | 저장소의 MDX (`content/`) + zod 형식 검사 |
 | 테스트 | Vitest(단위) · Playwright(E2E) |
 | 예정 | Supabase(DB·로그인, P3), Vercel(배포) |

@@ -10,10 +10,14 @@ export interface CopyButtonProps {
   /** 분석 이벤트에 붙는 도구 이름 */
   tool?: string;
   label?: string;
+  /** 같은 버튼이 여러 개일 때 무엇을 복사하는지 알려 주는 읽기용 이름 */
+  ariaLabel?: string;
   className?: string;
+  /** primary면 파란 채움 버튼(주요 동작) */
+  variant?: "surface" | "primary";
 }
 
-export function CopyButton({ text, tool = "etc", label = "복사", className }: CopyButtonProps) {
+export function CopyButton({ text, tool = "etc", label = "복사", ariaLabel, className, variant = "surface" }: CopyButtonProps) {
   const { status, copy } = useCopy();
 
   const onClick = async () => {
@@ -29,9 +33,13 @@ export function CopyButton({ text, tool = "etc", label = "복사", className }: 
       <button
         type="button"
         onClick={onClick}
+        aria-label={ariaLabel}
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-control bg-bg-surface px-4 text-body-sm font-medium text-text-primary hover:bg-bg-surface-2",
-          status === "failed" && "text-pen-red",
+          "inline-flex min-h-11 items-center gap-2 rounded-control px-4 text-body-sm font-medium",
+          variant === "primary"
+            ? "bg-accent text-text-inverse hover:bg-accent-strong"
+            : "bg-bg-surface text-text-primary hover:bg-bg-surface-2",
+          status === "failed" && (variant === "primary" ? "bg-pen-red hover:bg-pen-red" : "text-pen-red"),
           className,
         )}
       >

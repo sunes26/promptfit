@@ -6,7 +6,7 @@ const urls = sitemap().map((e) => e.url);
 
 describe("sitemap", () => {
   it("홈·목록·정적 문서를 포함한다", () => {
-    for (const p of ["/", "/courses", "/guides", "/prompts", "/privacy", "/terms"]) {
+    for (const p of ["/", "/courses", "/guides", "/prompts", "/connectors", "/mcp", "/skills", "/privacy", "/terms"]) {
       expect(urls).toContain(absoluteUrl(p));
     }
   });

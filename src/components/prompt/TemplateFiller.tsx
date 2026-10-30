@@ -1,14 +1,11 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
-import { useState, type MouseEvent } from "react";
-import { copyText } from "@/components/content/copy-text";
-import { buildOpenTarget, TOOL_LABEL, type PromptTool } from "@/components/content/prompt-links";
-import { buttonClasses } from "@/components/ui/Button";
+import { useState } from "react";
+import type { PromptTool } from "@/components/content/prompt-links";
 import { Input } from "@/components/ui/Input";
-import { track } from "@/lib/analytics";
 import { countBlanks, fillSegments, fillTemplate } from "./fillTemplate";
 import { PromptCopyButton } from "./PromptCopyButton";
+import { ToolOpenLink } from "./ToolOpenLink";
 
 export interface FillerVariable {
   key: string;
@@ -37,19 +34,15 @@ export function TemplateFiller({ promptId, template, variables, tools }: Templat
   const primaryTool = tools[0] ?? "etc";
   const openTools = OPENABLE.filter((t) => tools.includes(t));
 
-  const onOpen = async (event: MouseEvent<HTMLAnchorElement>, tool: PromptTool): Promise<void> => {
-    track("open_in_tool", { tool });
-    const target = buildOpenTarget(tool, filled);
-    if (!target.copyFirst || !target.url) return;
-    event.preventDefault();
-    await copyText(filled);
-    window.open(target.url, "_blank", "noopener,noreferrer");
-  };
-
   return (
     <div className="flex flex-col gap-5">
       {variables.length > 0 ? (
-        <form onSubmit={(e) => e.preventDefault()} aria-label="빈칸 채우기" className="flex flex-col gap-4" autoComplete="off">
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          aria-label="빈칸 채우기"
+          className="flex flex-col gap-4"
+          autoComplete="off"
+        >
           {variables.map((v) => (
             <Input
               key={v.key}
@@ -67,7 +60,10 @@ export function TemplateFiller({ promptId, template, variables, tools }: Templat
         </form>
       ) : null}
 
-      <section aria-label="미리보기" className="overflow-hidden rounded-chat border border-border-default bg-bg-card">
+      <section
+        aria-label="미리보기"
+        className="overflow-hidden rounded-chat border border-border-default bg-bg-card"
+      >
         <p className="whitespace-pre-wrap px-5 pb-4 pt-5 text-body-sm leading-7 text-text-primary">
           {segments.map((part, i) =>
             part.kind === "filled" ? (
@@ -83,25 +79,22 @@ export function TemplateFiller({ promptId, template, variables, tools }: Templat
             ),
           )}
         </p>
-        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2 border-t border-border-default px-3 py-3">
-          {openTools.map((tool) => {
-            const target = buildOpenTarget(tool, filled);
-            return target.url ? (
-              <a
-                key={tool}
-                href={target.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => onOpen(e, tool)}
-                className={buttonClasses("ghost", "md", false, "text-accent")}
-              >
-                <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
-                {TOOL_LABEL[tool]}에서 열기
-                <span className="sr-only">{target.copyFirst ? "(복사한 뒤 새 창)" : "(새 창)"}</span>
-              </a>
-            ) : null;
-          })}
-          <PromptCopyButton text={filled} promptId={promptId} tool={primaryTool} onCopied={() => setTried(true)} />
+        <div className="flex flex-wrap items-center gap-2 border-t border-border-default bg-bg-surface px-4 py-3">
+          {openTools.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="AI에서 열기">
+              {openTools.map((tool) => (
+                <ToolOpenLink key={tool} tool={tool} text={filled} />
+              ))}
+            </div>
+          ) : null}
+          <PromptCopyButton
+            text={filled}
+            promptId={promptId}
+            tool={primaryTool}
+            variant="primary"
+            className="ml-auto"
+            onCopied={() => setTried(true)}
+          />
         </div>
       </section>
 

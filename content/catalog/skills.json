@@ -1,0 +1,502 @@
+{
+  "lastVerified": "2026-10-30",
+  "categories": [
+    "글쓰기",
+    "업무",
+    "조사·공부",
+    "개발"
+  ],
+  "stars": {
+    "obra/superpowers": 308832,
+    "anthropics/skills": 184857,
+    "ComposioHQ/awesome-claude-skills": 78303,
+    "blader/humanizer": 62454,
+    "alirezarezvani/claude-skills": 28994,
+    "addyosmani/agent-skills": 111808,
+    "Leonxlnx/taste-skill": 105748,
+    "tt-a1i/archify": 91574,
+    "mvanhorn/last30days-skill": 65925,
+    "kepano/obsidian-skills": 50413,
+    "virgiliojr94/book-to-skill": 36528,
+    "nidhinjs/prompt-master": 15263
+  },
+  "licenses": {
+    "obra/superpowers": "MIT",
+    "blader/humanizer": "MIT",
+    "alirezarezvani/claude-skills": "MIT",
+    "addyosmani/agent-skills": "MIT",
+    "Leonxlnx/taste-skill": "MIT",
+    "tt-a1i/archify": "Apache-2.0",
+    "mvanhorn/last30days-skill": "MIT",
+    "kepano/obsidian-skills": "MIT",
+    "virgiliojr94/book-to-skill": "MIT",
+    "nidhinjs/prompt-master": "MIT"
+  },
+  "repos": [
+    {
+      "name": "anthropics/skills",
+      "origin": "official",
+      "description": "Anthropic이 만든 공식 스킬. 워드·엑셀·PPT·PDF 만들기가 들어 있어요."
+    },
+    {
+      "name": "obra/superpowers",
+      "origin": "community",
+      "description": "개발할 때 계획 → 테스트 → 검토 순서를 지키게 해 줘요."
+    },
+    {
+      "name": "ComposioHQ/awesome-claude-skills",
+      "origin": "community",
+      "description": "쓸 만한 스킬을 모아 둔 목록이에요. 직접 만든 스킬도 30여 개 있어요."
+    },
+    {
+      "name": "alirezarezvani/claude-skills",
+      "origin": "community",
+      "description": "업무·조사·마케팅 등 여러 분야의 스킬을 한곳에 모았어요."
+    }
+  ],
+  "items": [
+    {
+      "slug": "humanizer",
+      "name": "AI 말투 지우기",
+      "english": "humanizer",
+      "category": "글쓰기",
+      "description": "AI가 쓴 티가 나는 글을 뜻은 두고 자연스럽게 고쳐요. 영어 글 기준이에요.",
+      "example": "이 글이 딱딱해. 자연스럽게 고쳐 줘",
+      "origin": "community",
+      "repo": "blader/humanizer",
+      "platforms": [
+        "claude-app",
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "AI가 쓴 티가 나는 글을 사람이 쓴 것처럼 고쳐 써 줘요.",
+          "글의 내용은 그대로 두고, 위키백과 기준의 AI 말투 26가지를 찾아 고쳐요.",
+          "내 글 2~3문단을 함께 주면 그 말투에 맞춰 다듬어 줘요.",
+          "파일 경로를 알려 주면 코드·링크는 두고 문장만 고쳐요."
+        ],
+        "before": [
+          "Claude Code에서 플러그인으로 설치하려면 2.1.142 이상 버전이 필요해요.",
+          "AI 탐지기(AI가 썼는지 가려내는 프로그램)를 피하는 도구가 아니에요. 고친 글도 대부분 탐지된다고 밝히고 있어요.",
+          "이름·숫자·날짜 같은 사실은 지어내지 않아요. 필요한 정보가 없으면 먼저 물어봐요."
+        ],
+        "firstPrompt": "/humanizer\n[다듬을 글 붙여 넣기]",
+        "firstHint": "첫 줄에 /humanizer를 쓰고, 다음 줄에 다듬을 글을 붙여 넣어요.",
+        "check": "첫 수정본, 아직 남은 AI 말투 목록, 최종 수정본이 차례로 나오면 잘 된 거예요.",
+        "updated": "2026-09-28"
+      }
+    },
+    {
+      "slug": "prompt-master",
+      "name": "프롬프트 대신 쓰기",
+      "english": "prompt-master",
+      "category": "글쓰기",
+      "description": "ChatGPT·미드저니 같은 AI 도구에 넣을 프롬프트를 그 도구에 맞게 써 주거나 고쳐 줘요.",
+      "example": "미드저니에 넣을 가을 풍경 그림 프롬프트를 써 줘",
+      "origin": "community",
+      "repo": "nidhinjs/prompt-master",
+      "platforms": [
+        "claude-app",
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "Claude, ChatGPT, Midjourney 같은 AI 도구에 넣을 요청문을 써 줘요.",
+          "내가 쓴 어설픈 요청문을 붙여 넣으면 더 정확하게 고쳐 줘요.",
+          "꼭 필요한 정보가 빠졌으면 최대 3개까지만 질문해요.",
+          "결과를 바로 복사해 붙여 넣을 수 있는 한 덩어리로 줘요."
+        ],
+        "before": [
+          "특정 AI 도구에 쓸 프롬프트(AI에게 주는 요청문)를 써 달라고 분명히 부탁할 때만 작동해요. 일반 대화, 코딩, 문서 작성에는 쓰이지 않아요.",
+          "README는 Claude.ai에 ZIP으로 올리는 방법을 권하고, Claude Code 폴더에 직접 넣는 방법은 권하지 않는다고 적혀 있어요."
+        ],
+        "firstPrompt": "/prompt-master\n[어떤 AI에게 무엇을 시키고 싶은지 적기]",
+        "firstHint": "어떤 AI 도구에 쓸지와 하고 싶은 일을 함께 적어요.",
+        "check": "복사할 수 있는 요청문 한 덩어리와 '🎯 Target' 한 줄 설명이 나오면 잘 된 거예요.",
+        "updated": "2026-10-21"
+      }
+    },
+    {
+      "slug": "content-research-writer",
+      "name": "자료 찾아 글쓰기",
+      "english": "content-research-writer",
+      "category": "조사·공부",
+      "description": "자료를 찾아 출처를 달고, 목차부터 함께 다듬으며 글을 써요.",
+      "example": "걷기 운동의 좋은 점을 출처 있는 블로그 글로 같이 써 줘",
+      "origin": "community",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "path": "content-research-writer",
+      "platforms": [
+        "claude-app",
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "블로그 글, 뉴스레터, 기사 같은 글의 개요를 함께 짜 줘요.",
+          "주제에 맞는 자료를 찾아 출처(인용 표시)를 달아 줘요.",
+          "글의 첫 문장(도입부)을 더 끌리게 고칠 안을 여러 개 줘요.",
+          "한 단락씩 쓸 때마다 좋은 점과 고칠 점을 알려 줘요."
+        ],
+        "before": [
+          "글마다 전용 폴더를 만들고, 그 폴더에서 Claude Code를 여는 방법을 안내해요.",
+          "인용하기 전에 출처가 맞는지 직접 확인하라고 권해요."
+        ],
+        "firstPrompt": "[주제]에 대한 글의 개요를 같이 만들어 줘",
+        "firstHint": "[주제] 자리에 쓰고 싶은 글의 주제를 넣어요.",
+        "check": "도입부, 서론, 본문 단락, 결론, 조사할 거리 목록이 담긴 개요가 나오면 잘 된 거예요.",
+        "updated": "2025-10-17"
+      }
+    },
+    {
+      "slug": "last30days",
+      "name": "요즘 반응 조사",
+      "english": "last30days",
+      "category": "조사·공부",
+      "description": "최근 30일 동안 레딧·유튜브·X 등에서 사람들이 어떤 이야기를 하는지 모아 정리해요. 주로 영어권 글이에요.",
+      "example": "요즘 사람들이 무선 이어폰에 대해 뭐라고 하는지 찾아 줘",
+      "origin": "community",
+      "repo": "mvanhorn/last30days-skill",
+      "path": "skills/last30days",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "Reddit, X, YouTube, 해커뉴스 같은 곳에서 최근 30일 동안의 반응을 모아 줘요.",
+          "추천 수나 좋아요 같은 실제 반응이 많은 순서로 정리해 줘요.",
+          "\"A vs B\"처럼 물으면 여러 도구나 제품을 비교해 정리해 줘요.",
+          "지금 뜨는 주제를 찾아서 순위로 보여 줄 수 있어요."
+        ],
+        "before": [
+          "Python 3.12 이상이 필요하고, X 검색에는 Node.js도 쓰여요.",
+          "Reddit·해커뉴스·Polymarket·GitHub는 설정 없이 바로 돼요. X·TikTok 같은 곳은 API 키(서비스를 쓰기 위한 열쇠)나 브라우저 로그인이 필요하고, 처음 실행하면 설정 안내가 먼저 나와요.",
+          "조사 결과는 기본적으로 문서 폴더 안의 Last30Days 폴더에 저장돼요."
+        ],
+        "firstPrompt": "/last30days 요즘 AI 영상 도구 반응",
+        "firstHint": "/last30days 뒤에 한 칸 띄우고 궁금한 주제를 적어 보내요.",
+        "check": "첫 줄에 '🌐 last30days' 표시가 나오고 그 아래 'What I learned:' 요약이 보이면 잘 된 거예요.",
+        "updated": "2026-10-25"
+      }
+    },
+    {
+      "slug": "archify",
+      "name": "흐름도 그리기",
+      "english": "archify",
+      "category": "업무",
+      "description": "아이디어나 일의 흐름을 설명하면 보기 좋은 도표(흐름도·타임라인 등)로 그려 줘요.",
+      "example": "우리 가게 주문이 들어와서 배달되기까지 흐름을 그림으로 그려 줘",
+      "origin": "community",
+      "repo": "tt-a1i/archify",
+      "path": "archify",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "말로 설명하면 구성도, 흐름도, 순서도 같은 그림을 그려 줘요.",
+          "결과를 브라우저에서 바로 여는 HTML 파일 하나로 만들어 줘요.",
+          "어두운/밝은 화면 전환과 PNG 같은 이미지 저장이 돼요.",
+          "질문에 대한 답을 결론부터 정리한 한 페이지로 만들어 줘요."
+        ],
+        "before": [
+          "Node.js 18 이상이 필요해요.",
+          "대시보드(여러 숫자를 한눈에 보는 현황판)를 만드는 용도는 아니에요.",
+          "결과 파일은 지금 작업 중인 폴더 안의 .archify 폴더에 저장돼요."
+        ],
+        "firstPrompt": "Archify로 그려 줘: 손님 주문 → 주방 조리 → 음식 내가기 → 계산",
+        "firstHint": "'Archify로'를 앞에 붙이고, 단계를 화살표로 이어서 적어요.",
+        "check": "답변 맨 앞에 HTML 파일 링크가 나오고, 링크를 열었을 때 그림이 보이면 잘 된 거예요.",
+        "updated": "2026-10-25"
+      }
+    },
+    {
+      "slug": "meeting-insights-analyzer",
+      "name": "회의 습관 돌아보기",
+      "english": "meeting-insights-analyzer",
+      "category": "업무",
+      "description": "회의 녹취록을 읽고 말버릇, 말을 끊는 습관 같은 점을 짚어 줘요.",
+      "example": "이 회의 녹취록에서 내가 고치면 좋을 점을 알려 줘",
+      "origin": "community",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "path": "meeting-insights-analyzer",
+      "platforms": [
+        "claude-app",
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "회의 기록을 읽고 내 말버릇과 대화 습관을 찾아 줘요.",
+          "내가 말한 비율, 끼어든 횟수, 군말 횟수를 세어 줘요.",
+          "갈등을 피한 순간을 시간과 실제 발언으로 짚어 줘요.",
+          "여러 회의를 비교해서 나아진 점을 보여 줘요."
+        ],
+        "before": [
+          "회의 녹취록(말을 글로 옮긴 기록, .txt·.md·.vtt·.srt·.docx 파일)을 한 폴더에 모은 뒤, 그 폴더에서 Claude Code를 열어야 해요.",
+          "민감한 회의 기록은 내 컴퓨터 안에만 두라고 안내해요."
+        ],
+        "firstPrompt": "이 폴더의 회의 기록을 모두 분석해서 내가 갈등을 피한 순간을 알려 줘",
+        "firstHint": "회의 기록을 모아 둔 폴더에서 Claude Code를 열고 보내요.",
+        "check": "핵심 패턴, 강점, 개선할 점, 말하기 통계가 정리되어 나오면 잘 된 거예요.",
+        "updated": "2025-10-17"
+      }
+    },
+    {
+      "slug": "tailored-resume-generator",
+      "name": "맞춤 이력서",
+      "english": "tailored-resume-generator",
+      "category": "글쓰기",
+      "description": "채용 공고를 읽고 거기에 맞춰 내 이력서를 다시 써 줘요.",
+      "example": "이 공고에 맞게 내 이력서를 고쳐 줘",
+      "origin": "community",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "path": "tailored-resume-generator",
+      "platforms": [
+        "claude-app",
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "채용 공고에서 필요한 경력, 기술, 핵심 단어를 뽑아 줘요.",
+          "내 경력을 공고에 맞게 다시 배치한 이력서를 써 줘요.",
+          "ATS(회사가 쓰는 자동 서류 검토 프로그램)에 맞는 단어를 넣어 줘요.",
+          "부족한 점과 면접 준비 요령도 함께 알려 줘요."
+        ],
+        "before": [
+          "채용 공고 전문과 내 경력(또는 지금 쓰는 이력서)을 직접 붙여 넣어야 해요.",
+          "결과는 마크다운이나 일반 텍스트로 나오고, 워드·PDF는 서식 요령만 알려 줘요.",
+          "제출하기 전에 결과를 꼭 읽어 보고, 사실과 다르거나 알리고 싶지 않은 내용은 고치세요."
+        ],
+        "firstPrompt": "이 채용 공고에 맞춰 내 이력서를 고쳐 줘. 공고: [붙여 넣기] 내 이력서: [붙여 넣기]",
+        "firstHint": "[붙여 넣기] 자리에 공고와 이력서 내용을 넣어서 보내요.",
+        "check": "공고에 맞춘 이력서와 추가 조언이 함께 나오면 잘 된 거예요.",
+        "updated": "2026-01-11"
+      }
+    },
+    {
+      "slug": "file-organizer",
+      "name": "파일 정리",
+      "english": "file-organizer",
+      "category": "업무",
+      "description": "컴퓨터 폴더를 살펴 겹치는 파일을 찾고, 정리 방법을 제안해요.",
+      "example": "다운로드 폴더를 정리하는 방법을 제안해 줘",
+      "origin": "community",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "path": "file-organizer",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "폴더 안에 어떤 파일이 있는지 살펴보고 정리해서 알려 줘요.",
+          "같은 파일이 여러 개 있으면 찾아서 어느 것을 남길지 추천해요.",
+          "파일 종류나 날짜에 맞춰 새 폴더 구조를 제안해요.",
+          "허락을 받은 뒤 파일을 옮기고 이름을 바꿔 정리해요."
+        ],
+        "before": [
+          "실제로 파일을 옮기거나 지우기 전에 정리 계획을 먼저 보여 주고 허락을 받아요. 지우는 일은 항상 따로 한 번 더 물어봐요.",
+          "처음에는 다운로드 폴더처럼 어지러운 폴더 하나로 작게 시작하라고 안내해요."
+        ],
+        "firstPrompt": "내 다운로드 폴더를 정리해 줘",
+        "firstHint": "정리할 폴더 이름을 넣어 말하면 먼저 질문과 계획을 보여 줘요.",
+        "check": "정리 계획을 보여 준 뒤, 끝나면 새로 만든 폴더 수와 옮긴 파일 수를 요약해 줘요.",
+        "updated": "2025-10-17"
+      }
+    },
+    {
+      "slug": "obsidian-markdown",
+      "name": "옵시디언 노트 쓰기",
+      "english": "obsidian-markdown",
+      "category": "업무",
+      "description": "메모 앱 옵시디언의 형식(링크·태그·강조 상자)에 맞춰 노트를 써 줘요.",
+      "example": "오늘 회의 메모를 옵시디언 노트로 정리해 줘",
+      "origin": "community",
+      "repo": "kepano/obsidian-skills",
+      "path": "skills/obsidian-markdown",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "옵시디언(Obsidian)에서 쓰는 형식에 맞게 메모(.md 파일)를 만들고 고쳐요.",
+          "[[메모 이름]] 형식의 링크로 메모끼리 서로 이어 줘요.",
+          "다른 메모, 그림, PDF 내용을 메모 안에 바로 넣어 보여 줘요.",
+          "강조 상자(콜아웃), 태그, 메모 맨 위 속성 정보를 넣어 줘요."
+        ],
+        "before": [
+          "옵시디언(Obsidian)에서만 쓰는 문법을 다뤄요. 제목, 굵은 글씨 같은 일반 마크다운은 따로 설명하지 않아요.",
+          "직접 설치할 때는 이 저장소 내용을 옵시디언 보관함(vault) 맨 위 폴더의 .claude 폴더에 넣어요."
+        ],
+        "firstPrompt": "옵시디언 메모를 하나 만들어 줘. 제목은 '프로젝트 알파', 태그는 project로 해 줘",
+        "firstHint": "옵시디언 보관함 폴더에서 Claude Code를 켠 뒤 부탁해요.",
+        "check": "옵시디언의 읽기 보기에서 메모가 제대로 보이면 성공이에요.",
+        "updated": "2026-03-22"
+      }
+    },
+    {
+      "slug": "book-to-skill",
+      "name": "책을 스킬로",
+      "english": "book-to-skill",
+      "category": "조사·공부",
+      "description": "책이나 문서 파일을 읽고 핵심 원칙과 방법을 뽑아, 공부하고 꺼내 쓸 수 있는 스킬로 만들어요.",
+      "example": "이 책 PDF를 공부용 스킬로 만들어 줘",
+      "origin": "community",
+      "repo": "virgiliojr94/book-to-skill",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "PDF, EPUB, DOCX 같은 책이나 문서를 스킬로 바꿔 줘요.",
+          "책의 핵심 방법, 원칙, 피해야 할 점을 뽑아 장별 파일로 정리해요.",
+          "용어집, 기법 모음, 한 장짜리 요약표(치트시트)도 만들어요.",
+          "만들기 전에 쓸 토큰(사용량) 양과 걸릴 시간을 미리 알려 줘요."
+        ],
+        "before": [
+          "문서에서 글을 뽑을 때 Python 프로그램을 실행해요. 파일 종류에 따라 추가 도구가 필요할 수 있어요(MOBI 파일은 Calibre 앱).",
+          "사진으로 찍거나 스캔한 PDF는 글자를 읽을 수 없어서, 먼저 글자 인식(OCR)을 해야 해요.",
+          "남이 쓴 책으로 만든 스킬은 저작권 때문에 공개로 나누지 말고 혼자만 써야 해요."
+        ],
+        "firstPrompt": "/book-to-skill ./my-book.pdf",
+        "firstHint": "my-book.pdf 자리에 내 책 파일 경로를 넣어 보내요.",
+        "check": "'Skill created' 메시지와 함께 SKILL.md, chapters 폴더, glossary.md 같은 파일 목록이 나오면 성공이에요.",
+        "updated": "2026-09-29"
+      }
+    },
+    {
+      "slug": "brainstorming",
+      "name": "아이디어 다듬기",
+      "english": "brainstorming",
+      "category": "개발",
+      "description": "새로 만들기 전에 질문을 주고받으며 무엇을 만들지 먼저 정리해요.",
+      "example": "동아리 출석 앱을 만들고 싶어. 먼저 같이 정리해 줘",
+      "origin": "community",
+      "repo": "obra/superpowers",
+      "path": "skills/brainstorming",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "무언가 만들기 전에 정말 원하는 것과 그 이유를 질문으로 알아내요.",
+          "질문은 한 번에 하나씩, 쉬운 말로 물어봐요.",
+          "만드는 방법 두세 가지를 장단점과 함께 보여 주고 하나를 추천해요.",
+          "합의한 내용을 설계 문서로 써서 확인을 받아요."
+        ],
+        "before": [
+          "Superpowers 플러그인에 들어 있는 스킬이라서 플러그인을 설치해야 써요.",
+          "설계 문서를 승인하기 전에는 코드를 짜는 등 실제로 만드는 일을 시작하지 않아요."
+        ],
+        "firstPrompt": "우리 동네 빵집 홈페이지를 만들고 싶어. 같이 브레인스토밍해 줘",
+        "firstHint": "만들고 싶은 것을 한 줄로 말하고, 이어지는 질문에 답해요.",
+        "check": "질문이 끝나면 만드는 방법 몇 가지를 보여 주고, 설계 문서를 승인해 달라고 해요.",
+        "updated": "2026-10-21"
+      }
+    },
+    {
+      "slug": "systematic-debugging",
+      "name": "차근차근 오류 잡기",
+      "english": "systematic-debugging",
+      "category": "개발",
+      "description": "오류가 나면 바로 고치지 않고, 원인부터 차례로 찾게 해요.",
+      "example": "이 오류 원인을 먼저 찾아 줘",
+      "origin": "community",
+      "repo": "obra/superpowers",
+      "path": "skills/systematic-debugging",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "버그를 고치기 전에 근본 원인(문제의 진짜 이유)부터 찾아요.",
+          "오류 메시지를 끝까지 읽고, 문제를 다시 일으켜 확인해요.",
+          "원인 추측(가설)을 하나씩 세우고 아주 작은 변경으로 시험해요.",
+          "고치기 전에 실패하는 테스트를 먼저 만들고, 고친 뒤 다시 확인해요."
+        ],
+        "before": [
+          "코드에서 생긴 버그, 테스트 실패, 빌드 실패 같은 기술 문제에 쓰는 스킬이에요.",
+          "세 번 넘게 고쳐도 안 되면 더 고치지 않고 멈춰요. 그다음 구조(설계)를 사용자와 함께 의논하도록 되어 있어요.",
+          "Superpowers 묶음에 들어 있는 스킬이에요. 같은 묶음의 테스트 스킬, 완료 확인 스킬과 함께 쓰도록 되어 있어요."
+        ],
+        "firstPrompt": "테스트가 실패해. 고치기 전에 원인부터 차근차근 찾아 줘: [오류 메시지]",
+        "firstHint": "[오류 메시지] 자리에 화면에 뜬 오류를 그대로 붙여 넣어요.",
+        "check": "고치기 전에 'X가 원인이라고 생각해요, 이유는 Y예요'처럼 가설을 먼저 말하면 잘 작동한 거예요.",
+        "updated": "2026-10-10"
+      }
+    },
+    {
+      "slug": "taste-skill",
+      "name": "세련된 웹 디자인",
+      "english": "taste-skill",
+      "category": "개발",
+      "description": "웹페이지를 만들 때 잘 만든 사이트들을 참고해 흔하지 않은 디자인을 잡고, 화면을 보며 다듬어요.",
+      "example": "동네 꽃집 소개 페이지를 세련되게 만들어 줘",
+      "origin": "community",
+      "repo": "Leonxlnx/taste-skill",
+      "path": "skills/taste-skill",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "랜딩 페이지·포트폴리오 같은 웹페이지와 대시보드 화면을 디자인해요.",
+          "20가지 디자인 방향 중 3개를 뽑아 주제에 맞는 하나를 골라요.",
+          "공개 자료실에서 쓸 수 있는 사진을 찾아 출처와 함께 넣어요.",
+          "실제 브라우저에서 화면 폭 3가지로 검사하고 스스로 고쳐요."
+        ],
+        "before": [
+          "Node 22 이상과 Chrome·Edge·Chromium 중 하나가 설치돼 있어야 해요.",
+          "API 키는 필요 없어요. 다만 사진을 찾으려면 인터넷에 연결돼 있어야 해요.",
+          "페이지 하나를 만드는 데 30~45분쯤 걸리고, 토큰(AI 사용량 단위)이 수십만 개 들어요."
+        ],
+        "firstPrompt": "우리 가게를 소개하는 랜딩 페이지를 만들어 줘. 가게 이름은 '[가게 이름]'이야",
+        "firstHint": "가게나 서비스 이름과 무엇을 하는 곳인지 한 줄로 적어요.",
+        "check": "끝나면 고른 디자인 방향, 사진 출처 목록, 출시 전에 바꿔야 할 예시 내용을 알려 줘요.",
+        "updated": "2026-10-24"
+      }
+    },
+    {
+      "slug": "code-review-and-quality",
+      "name": "코드 검토",
+      "english": "code-review-and-quality",
+      "category": "개발",
+      "description": "바꾼 코드를 합치기 전에 여러 기준으로 꼼꼼히 검토해요.",
+      "example": "이번에 바꾼 코드를 검토해 줘",
+      "origin": "community",
+      "repo": "addyosmani/agent-skills",
+      "path": "skills/code-review-and-quality",
+      "platforms": [
+        "claude-code",
+        "other"
+      ],
+      "details": {
+        "can": [
+          "코드를 정확성·읽기 쉬움·구조·보안·성능 5가지 면에서 검토해요.",
+          "지적마다 '반드시 고칠 것', '선택 사항' 같은 중요도를 붙여 줘요.",
+          "바뀐 내용이 너무 크면 작게 나누라고 알려 줘요.",
+          "더는 안 쓰는 코드를 찾아 보여 주고, 지우기 전에 먼저 물어봐요."
+        ],
+        "before": [
+          "검토할 코드가 있어야 해요. 이미 만든 코드나 바뀐 내용(diff, PR)이 필요해요.",
+          "이 스킬 하나만 설치하면 저장소에 함께 있는 공용 점검표(references 폴더)는 따라오지 않아요. 그래도 스킬은 작동해요."
+        ],
+        "firstPrompt": "방금 바꾼 코드를 합치기 전에 5가지 기준으로 검토해 줘",
+        "firstHint": "검토받을 코드가 있는 프로젝트에서 이 문장을 보내요.",
+        "check": "검토 결과가 점검표 형식으로 나오고, 끝에 '승인'이나 '수정 요청' 판정이 붙어 있으면 잘 된 거예요.",
+        "updated": "2026-09-26"
+      }
+    }
+  ]
+}

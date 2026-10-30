@@ -42,10 +42,9 @@
   --color-tool-etc: #8a63d2;
 
   /* 글꼴 (next/font 변수와 연결) */
-  --font-sans: var(--font-plex-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-pen: var(--font-nanum-pen), var(--font-plex-kr), cursive;
-  /* 500 굵기 파일은 받지 않으므로 font-medium은 600으로 그린다(src/app/fonts.ts 참고). */
-  --font-weight-medium: 600;
+  /* Pretendard는 작은 글씨도 Windows 100% 배율에서 또렷하게 그려진다. 가변 글꼴이라 모든 굵기를 쓴다. */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-pen: var(--font-nanum-pen), "Pretendard Variable", cursive;
 
   /* 글자 크기 — Figma 텍스트 스타일 */
   --text-display: 56px;
