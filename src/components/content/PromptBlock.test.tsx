@@ -48,16 +48,16 @@ describe("PromptBlock", () => {
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });
 
-  it("URL이 2000자를 넘으면 '복사 후 열기'로 바뀐다", () => {
+  it("URL이 2000자를 넘으면 복사한 뒤 연다", () => {
     const long = "가".repeat(400);
     expect(buildOpenTarget("claude", long)).toMatchObject({ copyFirst: true, label: "복사 후 열기" });
     render(<PromptBlock tool="claude" text={long} />);
-    expect(screen.getByRole("link", { name: /복사 후 열기/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /복사한 뒤 새 창/ })).toBeInTheDocument();
   });
 
-  it("Gemini는 미리 채우지 않고 '복사 후 열기'만 보여 준다", () => {
+  it("Gemini는 미리 채우지 않고 복사한 뒤 연다", () => {
     render(<PromptBlock tool="gemini" text="질문" />);
-    expect(screen.getByRole("link", { name: /복사 후 열기/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /복사한 뒤 새 창/ })).toHaveAttribute(
       "href",
       "https://gemini.google.com/app",
     );

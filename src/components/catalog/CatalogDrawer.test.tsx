@@ -138,6 +138,15 @@ describe("CatalogDrawer", () => {
     expect(screen.getByText(/맞춤설정 → 커넥터에서 Google Workspace/)).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "ChatGPT" })).toBeNull();
     expect(screen.getByText(/ChatGPT에는 공식 커넥터가 없어요/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Claude에서 연결하러 가기/ })).toHaveAttribute(
+      "href",
+      "https://claude.ai/customize/connectors",
+    );
+    expect(screen.getByRole("link", { name: /Gemini에서 연결하러 가기/ })).toHaveAttribute(
+      "href",
+      "https://gemini.google.com/apps",
+    );
+    expect(screen.queryByRole("link", { name: /ChatGPT에서 연결하러 가기/ })).toBeNull();
     expect(screen.getByText("2026년 10월 26일 공식 안내 기준")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /커넥터 연결 가이드 보기/ })).toHaveAttribute(
       "href",

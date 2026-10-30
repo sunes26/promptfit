@@ -93,7 +93,7 @@ describe("catalog content", () => {
       const notion = connectors.items.find((i) => i.slug === "notion");
       expect(notion?.support?.map((s) => s.label)).toEqual(["무료", "됨", "없음"]);
       const canva = connectors.items.find((i) => i.slug === "canva");
-      expect(canva?.support?.[2].label).toBe("영어만");
+      expect(canva?.support?.[2].label).toBe("한국어 안 됨");
     });
 
     it("builds filter facets from supported AIs and free plans", () => {

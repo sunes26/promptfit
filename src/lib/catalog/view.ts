@@ -48,7 +48,7 @@ export const SUPPORT_LABEL: Record<SupportStatus, string> = {
   paid: "유료",
   work: "회사 계정",
   mobile: "모바일 앱",
-  english: "영어만",
+  english: "한국어 안 됨",
   region: "미국만",
   no: "없음",
 };

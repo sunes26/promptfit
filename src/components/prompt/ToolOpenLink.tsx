@@ -14,6 +14,8 @@ export interface ToolOpenLinkProps {
   text: string;
   /** chip: 미리보기 아래 둥근 버튼, tag: 카드의 작은 도구 태그 */
   size?: "chip" | "tag";
+  /** 미리 정한 열기 주소(있으면 이 주소로 바로 연다) */
+  openUrl?: string;
   className?: string;
 }
 
@@ -23,8 +25,8 @@ const SIZE: Record<NonNullable<ToolOpenLinkProps["size"]>, string> = {
 };
 
 /** 도구 이름 + ↗ 링크. 누르면 그 AI가 새 창으로 열리고 입력칸에 글이 채워진다(못 채우면 복사 후 열기). */
-export function ToolOpenLink({ tool, text, size = "chip", className }: ToolOpenLinkProps) {
-  const target = buildOpenTarget(tool, text);
+export function ToolOpenLink({ tool, text, size = "chip", openUrl, className }: ToolOpenLinkProps) {
+  const target = buildOpenTarget(tool, text, openUrl);
   if (!target.url) return <ToolTag tool={tool} className={className} />;
   const name = TOOL_LABEL[tool];
 

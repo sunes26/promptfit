@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-10-26",
+  "lastVerified": "2026-10-30",
   "categories": [
     "글쓰기",
     "업무",
@@ -7,18 +7,18 @@
     "개발"
   ],
   "stars": {
-    "obra/superpowers": 305149,
-    "anthropics/skills": 183806,
-    "ComposioHQ/awesome-claude-skills": 77950,
-    "blader/humanizer": 60662,
-    "alirezarezvani/claude-skills": 28724,
-    "addyosmani/agent-skills": 110559,
-    "Leonxlnx/taste-skill": 102587,
-    "tt-a1i/archify": 89323,
-    "mvanhorn/last30days-skill": 65483,
-    "kepano/obsidian-skills": 50100,
-    "virgiliojr94/book-to-skill": 36108,
-    "nidhinjs/prompt-master": 15070
+    "obra/superpowers": 308832,
+    "anthropics/skills": 184857,
+    "ComposioHQ/awesome-claude-skills": 78303,
+    "blader/humanizer": 62454,
+    "alirezarezvani/claude-skills": 28994,
+    "addyosmani/agent-skills": 111808,
+    "Leonxlnx/taste-skill": 105748,
+    "tt-a1i/archify": 91574,
+    "mvanhorn/last30days-skill": 65925,
+    "kepano/obsidian-skills": 50413,
+    "virgiliojr94/book-to-skill": 36528,
+    "nidhinjs/prompt-master": 15263
   },
   "licenses": {
     "obra/superpowers": "MIT",

@@ -1,10 +1,18 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/components/ui/cn";
 import type { CatalogSupport, SupportTool } from "@/lib/catalog/view";
 
 export const TOOL_NAME: Record<SupportTool, string> = { claude: "Claude", chatgpt: "ChatGPT", gemini: "Gemini" };
 const TOOL_DOT: Record<SupportTool, string> = { claude: "bg-tool-claude", chatgpt: "bg-tool-chatgpt", gemini: "bg-tool-gemini" };
+
+/** AI별 커넥터 화면 주소. 공식 도움말에서 확인(2026-10-30). 서비스별 바로가기 주소는 공식으로 안내되지 않아 목록 화면으로 보낸다. */
+export const CONNECT_URL: Record<SupportTool, string> = {
+  claude: "https://claude.ai/customize/connectors",
+  chatgpt: "https://chatgpt.com/plugins",
+  gemini: "https://gemini.google.com/apps",
+};
 
 /** 커넥터 카드 아래의 Claude·ChatGPT·Gemini 지원 칸 3개 */
 export function SupportCells({ support }: { support: readonly CatalogSupport[] }) {
@@ -54,6 +62,16 @@ export function ConnectorSteps({ name, support }: { name: string; support: reado
           </div>
           <p className="mt-2 text-body-sm text-text-primary">{howTo(s.tool, s.app ?? name)}</p>
           {s.note ? <p className="mt-1.5 text-caption text-text-secondary">{s.note}</p> : null}
+          <a
+            href={CONNECT_URL[s.tool]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-control border border-border-default bg-bg-card px-3 text-body-sm font-medium text-text-primary hover:border-border-strong"
+          >
+            {TOOL_NAME[s.tool]}에서 연결하러 가기
+            <ArrowUpRight aria-hidden="true" size={15} strokeWidth={2} className="text-text-tertiary" />
+            <span className="sr-only">(새 창)</span>
+          </a>
         </section>
       ))}
       {missing.length > 0 ? (
