@@ -33,7 +33,8 @@ export function buildOpenTarget(tool: PromptTool, text: string, openUrl?: string
   if (tool === "gemini") return { url: "https://gemini.google.com/app", ...afterCopy };
   if (tool === "etc") return { url: null, ...open };
 
-  const base = tool === "chatgpt" ? "https://chatgpt.com/?q=" : "https://claude.ai/new?q=";
+  // ChatGPT: ?q=는 바로 전송되고 ?prompt=는 입력칸에 채우기만 한다
+  const base = tool === "chatgpt" ? "https://chatgpt.com/?prompt=" : "https://claude.ai/new?q=";
   const url = base + encodeURIComponent(text);
   if (url.length > MAX_URL_LENGTH) {
     return { url: base.split("?")[0], ...afterCopy };

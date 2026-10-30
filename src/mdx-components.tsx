@@ -7,6 +7,7 @@ import { Step, Steps } from "@/components/content/Steps";
 import { Concept, Example, Practice } from "@/components/learn/LessonSections";
 import { Figure } from "@/components/content/Figure";
 import { PromptBlock } from "@/components/content/PromptBlock";
+import { asPromptParagraph } from "@/components/content/prompt-text";
 
 function isExternal(href: string): boolean {
   return /^https?:\/\//.test(href);
@@ -49,17 +50,18 @@ function MdxImage({ src, alt, width, height }: ComponentPropsWithoutRef<"img">) 
 
 const components: MDXComponents = {
   h2: (props) => (
-    <h2
-      {...props}
-      className="mb-4 mt-12 scroll-mt-24 text-h3 font-semibold text-text-primary first:mt-0"
-    />
+    <h2 {...props} className="mb-4 mt-12 scroll-mt-24 text-h3 font-semibold text-text-primary first:mt-0" />
   ),
-  h3: (props) => (
-    <h3 {...props} className="mb-3 mt-9 scroll-mt-24 text-h4 font-semibold text-text-primary" />
+  h3: (props) => <h3 {...props} className="mb-3 mt-9 scroll-mt-24 text-h4 font-semibold text-text-primary" />,
+  p: asPromptParagraph((props: ComponentPropsWithoutRef<"p">) => (
+    <p {...props} className="my-4 text-body text-text-primary" />
+  )),
+  ul: (props) => (
+    <ul {...props} className="my-4 list-disc space-y-2 pl-6 text-body marker:text-text-tertiary" />
   ),
-  p: (props) => <p {...props} className="my-4 text-body text-text-primary" />,
-  ul: (props) => <ul {...props} className="my-4 list-disc space-y-2 pl-6 text-body marker:text-text-tertiary" />,
-  ol: (props) => <ol {...props} className="my-4 list-decimal space-y-2 pl-6 text-body marker:text-text-tertiary" />,
+  ol: (props) => (
+    <ol {...props} className="my-4 list-decimal space-y-2 pl-6 text-body marker:text-text-tertiary" />
+  ),
   li: (props) => <li {...props} className="pl-1 text-body" />,
   a: MdxLink,
   strong: (props) => <strong {...props} className="font-semibold" />,

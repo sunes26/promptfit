@@ -11,12 +11,14 @@ export interface PromptCopyButtonProps {
   tool: string;
   label?: string;
   className?: string;
+  /** primary면 파란 채움 버튼(주요 동작) */
+  variant?: "surface" | "primary";
   /** 복사가 끝난 뒤(성공 여부) 알림 */
   onCopied?: (ok: boolean) => void;
 }
 
 /** 템플릿 복사 버튼. 분석에는 도구와 템플릿 id만 보낸다(입력한 값은 보내지 않는다). */
-export function PromptCopyButton({ text, promptId, tool, label = "복사", className, onCopied }: PromptCopyButtonProps) {
+export function PromptCopyButton({ text, promptId, tool, label = "복사", className, variant = "surface", onCopied }: PromptCopyButtonProps) {
   const { status, copy } = useCopy();
 
   const onClick = async (): Promise<void> => {
@@ -34,8 +36,11 @@ export function PromptCopyButton({ text, promptId, tool, label = "복사", class
         type="button"
         onClick={onClick}
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-control bg-bg-surface px-4 text-body-sm font-medium text-text-primary hover:bg-bg-surface-2",
-          status === "failed" && "text-pen-red",
+          "inline-flex min-h-11 items-center gap-2 rounded-control px-4 text-body-sm font-medium",
+          variant === "primary"
+            ? "bg-accent text-text-inverse hover:bg-accent-strong"
+            : "bg-bg-surface text-text-primary hover:bg-bg-surface-2",
+          status === "failed" && (variant === "primary" ? "bg-pen-red hover:bg-pen-red" : "text-pen-red"),
           className,
         )}
       >

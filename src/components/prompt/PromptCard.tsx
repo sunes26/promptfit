@@ -3,11 +3,11 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
-import { ToolTag } from "@/components/ui/Tag";
 import { cn } from "@/components/ui/cn";
 import type { PromptEntry } from "@/lib/content";
 import { fillTemplate } from "./fillTemplate";
 import { PromptCopyButton } from "./PromptCopyButton";
+import { ToolOpenLink } from "./ToolOpenLink";
 import { previewTemplate } from "./template";
 import { TemplateText } from "./TemplateText";
 
@@ -76,10 +76,10 @@ export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps
         {preview.truncated ? <span className="text-text-tertiary"> …</span> : null}
       </p>
       <footer className="mt-3 flex items-end justify-between gap-2">
-        <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label="사용할 수 있는 도구">
+        <ul className="relative z-10 flex min-w-0 flex-wrap gap-1.5" aria-label="사용할 수 있는 도구">
           {prompt.tools.map((tool) => (
             <li key={tool}>
-              <ToolTag tool={tool} />
+              <ToolOpenLink tool={tool} text={fillTemplate(prompt.template, {}, prompt.variables)} size="tag" />
             </li>
           ))}
         </ul>

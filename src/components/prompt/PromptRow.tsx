@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
-import { ToolTag } from "@/components/ui/Tag";
 import { cn } from "@/components/ui/cn";
 import { fillTemplate } from "./fillTemplate";
 import { openOnPlainClick, type PromptItem } from "./PromptCard";
 import { PromptCopyButton } from "./PromptCopyButton";
+import { ToolOpenLink } from "./ToolOpenLink";
 import { previewTemplate } from "./template";
 import { TemplateText } from "./TemplateText";
 
@@ -45,10 +45,10 @@ export function PromptRow({ prompt, onOpen, selected = false }: PromptRowProps) 
             </Link>
           </h3>
           <span className="text-label text-text-secondary">{prompt.category}</span>
-          <ul className="flex w-full flex-wrap gap-1.5 md:w-auto" aria-label="사용할 수 있는 도구">
+          <ul className="relative z-10 flex w-full flex-wrap gap-1.5 md:w-auto" aria-label="사용할 수 있는 도구">
             {prompt.tools.map((tool) => (
               <li key={tool}>
-                <ToolTag tool={tool} />
+                <ToolOpenLink tool={tool} text={blankText} size="tag" />
               </li>
             ))}
           </ul>
