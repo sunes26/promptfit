@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
-import { GuideList, type GuideGroup } from "@/components/guide/GuideList";
 import { toLevel } from "@/components/guide/GuideMeta";
+import { GuideStepList, type GuideStepItem } from "@/components/guide/GuideStepList";
+import { GUIDE_GROUP_IMAGE, isPhoto } from "@/components/guide/guide-visuals";
+import { cn } from "@/components/ui/cn";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { getGuides } from "@/lib/content";
 import {
@@ -27,13 +30,21 @@ export function generateStaticParams(): { tool: GuideGroupId }[] {
   return GUIDE_GROUPS.filter((g) => groups.has(g)).map((tool) => ({ tool }));
 }
 
+interface GuideGroup {
+  id: GuideGroupId;
+  description: string;
+  items: readonly GuideStepItem[];
+}
+
 function resolve(param: string): GuideGroup | undefined {
   if (!isGuideGroup(param)) return undefined;
   const items = getGuides(param).map((g) => ({
     slug: g.slug,
     title: g.title,
+    description: g.description,
     level: toLevel(g.level),
     lastVerified: g.lastVerified,
+    time: g.audience.time,
   }));
   if (items.length === 0) return undefined;
   return { id: param, description: GUIDE_GROUP_DESCRIPTION[param], items };
@@ -64,7 +75,7 @@ export default async function GuideGroupPage({ params }: GroupPageProps) {
   const path = guideGroupPath(group.id);
 
   return (
-    <Container className="py-10 md:py-14">
+    <Container className="pb-14 pt-4 md:pb-[72px] md:pt-5">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "홈", path: "/" },
@@ -73,18 +84,44 @@ export default async function GuideGroupPage({ params }: GroupPageProps) {
         ])}
       />
       <Breadcrumb items={[{ label: "홈", href: "/" }, { label: "AI 도구 가이드", href: "/guides" }, { label }]} />
-      <div className="mt-4 max-w-prose">
-        <h1 className="text-h1 font-bold text-text-primary">{label} 가이드</h1>
-        <p className="mt-3 text-body-sm text-text-secondary">{describe(group)}</p>
-        <p className="mt-6 text-body-sm">
-          <Link href="/guides" className="link">
-            다른 가이드도 보기
-          </Link>
-        </p>
-      </div>
-      <div className="mt-8">
-        <GuideList groups={[group]} />
-      </div>
+      <header className="mt-2 grid items-center gap-6 pb-8 md:mt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,380px)] md:gap-10 md:pb-10">
+        <div className="min-w-0">
+          <h1 className="text-[28px] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-h1">
+            {label} 가이드
+          </h1>
+          <p className="mt-3 max-w-[560px] text-body-sm text-text-secondary md:mt-3.5 md:text-body">{describe(group)}</p>
+          <p className="mt-4 text-body-sm">
+            <Link href="/guides" className="link">
+              다른 가이드도 보기
+            </Link>
+          </p>
+        </div>
+        <GroupVisual id={group.id} />
+      </header>
+      <GuideStepList group={group.id} items={group.items} />
     </Container>
+  );
+}
+
+/** 시안 33:134: 380×230 둥근 사진. 모바일에서는 낮게 줄인다. */
+function GroupVisual({ id }: { id: GuideGroupId }) {
+  const image = GUIDE_GROUP_IMAGE[id];
+  const photo = isPhoto(id);
+  return (
+    <div
+      className={cn(
+        "relative h-[180px] overflow-hidden rounded-chat md:h-[230px] md:rounded-[22px]",
+        !photo && "bg-bg-surface",
+      )}
+    >
+      <Image
+        src={image.src}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 380px, 100vw"
+        fetchPriority="high"
+        className={photo ? "object-cover" : "object-contain p-4"}
+      />
+    </div>
   );
 }

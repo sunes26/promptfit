@@ -32,7 +32,7 @@ export function ErrorReportButton({ guideId, guideTitle, path, lastVerified }: E
           setOpen(true);
         }}
         onPointerEnter={() => setMounted(true)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border-strong bg-bg-card px-4 text-body-sm font-semibold text-text-primary hover:bg-bg-surface"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-button border border-border-strong bg-bg-card px-5 text-body-sm font-bold text-text-primary transition-colors hover:border-text-tertiary sm:min-h-11 sm:w-auto sm:rounded-control"
       >
         <Flag aria-hidden="true" strokeWidth={1.75} className="size-4" />
         정보가 틀렸어요

@@ -21,22 +21,28 @@ export interface GuideMetaProps {
   tools: readonly Tool[];
   level: string;
   lastVerified: string;
+  /** 걸리는 시간(예: "약 10분"). 없으면 그리지 않는다. */
+  time?: string;
   /** 북마크에 쓸 콘텐츠 정보. 없으면 저장 버튼을 그리지 않는다. */
   bookmark?: { id: string; href: string; title: string };
 }
 
-export function GuideMeta({ tools, level, lastVerified, bookmark }: GuideMetaProps) {
+/** 시안 33:226: "5분 · 날짜" 한 줄 + 도구·수준 태그. */
+export function GuideMeta({ tools, level, lastVerified, time, bookmark }: GuideMetaProps) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-body-sm text-text-secondary">
-      {tools.map((tool) => (
-        <ToolTag key={tool} tool={tool} />
-      ))}
-      <LevelTag level={toLevel(level)} />
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-caption text-text-secondary">
       <span>
+        {time ? `${time} · ` : null}
         마지막 확인{" "}
         <time dateTime={lastVerified} className="tabular-nums">
           {formatDate(lastVerified)}
         </time>
+      </span>
+      <span className="flex flex-wrap items-center gap-1.5">
+        {tools.map((tool) => (
+          <ToolTag key={tool} tool={tool} />
+        ))}
+        <LevelTag level={toLevel(level)} />
       </span>
       {bookmark ? (
         <BookmarkButton type="guide" id={bookmark.id} href={bookmark.href} title={bookmark.title} size="sm" className="sm:ml-auto" />

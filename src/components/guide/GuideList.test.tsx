@@ -8,7 +8,7 @@ const GROUPS: GuideGroup[] = [
   {
     id: "chatgpt",
     description: "설명 하나",
-    items: [{ slug: "a", title: "첫 가이드", level: "beginner", lastVerified: "2026-10-20" }],
+    items: [{ slug: "a", title: "첫 가이드", level: "beginner", lastVerified: "2026-10-20", time: "약 15분" }],
   },
   {
     id: "claude",
@@ -23,12 +23,17 @@ const GROUPS: GuideGroup[] = [
 ];
 
 describe("GuideList", () => {
-  it("renders numbered rows with links and dates", () => {
+  it("renders rows with links, dates and reading time", () => {
     render(<GuideList groups={GROUPS} />);
     expect(screen.getByRole("link", { name: /첫 가이드/ }).getAttribute("href")).toBe("/guides/chatgpt/a");
-    expect(screen.getByText("1.1")).toBeTruthy();
-    expect(screen.getByText("2.1")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "ChatGPT" })).toBeTruthy();
     expect(screen.getByText("2026.10.19")).toBeTruthy();
+    expect(screen.getByText("약 15분")).toBeTruthy();
+  });
+
+  it("renders the time only for guides that have one", () => {
+    render(<GuideList groups={GROUPS} />);
+    expect(screen.queryByText(/분$/, { selector: "span" })?.textContent).toBe("약 15분");
   });
 
   it("filters by tool tab", () => {
@@ -43,6 +48,5 @@ describe("GuideList", () => {
     render(<GuideList groups={GROUPS} />);
     expect(screen.getByRole("button", { name: "AI 기초" })).toBeTruthy();
     expect(screen.getByRole("link", { name: /AI 용어 사전/ }).getAttribute("href")).toBe("/guides/basics/glossary");
-    expect(screen.getByText("3.1")).toBeTruthy();
   });
 });
