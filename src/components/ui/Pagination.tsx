@@ -23,7 +23,7 @@ function buildSlots(page: number, total: number): PageSlot[] {
   return slots;
 }
 
-const cell = "grid size-11 place-items-center rounded-control text-body-sm";
+const cell = "grid size-11 place-items-center rounded-button text-body-sm font-medium transition-colors";
 
 export function Pagination({ page, totalPages, hrefFor, ariaLabel = "페이지 이동" }: PaginationProps) {
   if (totalPages <= 1) return null;
@@ -57,7 +57,7 @@ export function Pagination({ page, totalPages, hrefFor, ariaLabel = "페이지 �
                 className={clsx(
                   cell,
                   slot === page
-                    ? "bg-accent font-semibold text-text-inverse"
+                    ? "bg-bg-inverse font-bold text-text-inverse"
                     : "text-text-secondary hover:bg-bg-surface",
                 )}
               >

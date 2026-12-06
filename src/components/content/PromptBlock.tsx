@@ -18,15 +18,12 @@ export function PromptBlock({ tool = "chatgpt", children, text, openUrl }: Promp
 
   return (
     <NoAdsZone>
-      <div
-        className="my-6 overflow-hidden rounded-chat border border-border-default bg-bg-card"
-        role="group"
-        aria-label="프롬프트"
-      >
-        <div className="whitespace-pre-wrap px-5 pb-4 pt-5 text-body leading-7 text-text-primary sm:px-5 [&_p]:m-0 [&_p+p]:mt-4">
+      {/* 시안 33:235·31:302: 잉크 바탕 상자. 본문은 흰 90%(대비 약 13:1), 머리줄 라벨은 text-disabled(6.4:1). */}
+      <div data-surface="dark" className="my-6 overflow-hidden rounded-card bg-bg-inverse" role="group" aria-label="프롬프트">
+        <PromptActions text={plain} tool={tool} openUrl={openUrl} />
+        <div className="whitespace-pre-wrap px-5 pb-[22px] pt-3 text-body-sm leading-[1.85] text-text-inverse/90 [&_p]:m-0 [&_p+p]:mt-4">
           {text !== undefined ? <HighlightedText text={text} /> : children}
         </div>
-        <PromptActions text={plain} tool={tool} openUrl={openUrl} />
       </div>
     </NoAdsZone>
   );

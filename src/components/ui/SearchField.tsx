@@ -36,7 +36,7 @@ export function SearchField({
       <Search
         aria-hidden="true"
         strokeWidth={1.75}
-        className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-text-secondary"
+        className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-text-secondary"
       />
       <input
         id={inputId}
@@ -44,20 +44,20 @@ export function SearchField({
         value={value}
         placeholder={placeholder}
         onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
-        className="min-h-11 w-full appearance-none rounded-control border border-border-default bg-bg-surface pl-10 pr-24 text-body-sm text-text-primary placeholder:text-text-tertiary [&::-webkit-search-cancel-button]:hidden"
+        className="min-h-12 w-full appearance-none rounded-full border border-border-input bg-bg-search pl-11 pr-24 text-body-sm text-text-primary transition-shadow placeholder:text-text-placeholder focus:border-accent focus:bg-bg-card focus:shadow-focus focus:outline-none focus:ring-1 focus:ring-accent [&::-webkit-search-cancel-button]:hidden"
       />
-      <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+      <div className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-1">
         {value ? (
           <button
             type="button"
             onClick={() => onChange("")}
             aria-label="검색어 지우기"
-            className="grid size-11 place-items-center rounded-control text-text-secondary hover:text-text-primary"
+            className="grid size-11 place-items-center rounded-full text-text-secondary hover:text-text-primary"
           >
             <X aria-hidden="true" strokeWidth={1.75} className="size-[18px]" />
           </button>
         ) : shortcutHint ? (
-          <kbd className="mr-1.5 rounded-control border border-border-default bg-bg-card px-2 py-0.5 font-sans text-label text-text-secondary">
+          <kbd className="mr-2.5 rounded-md border border-border-default bg-bg-card px-2 py-0.5 font-sans text-label text-text-secondary">
             {shortcutHint}
           </kbd>
         ) : null}

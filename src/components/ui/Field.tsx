@@ -31,10 +31,10 @@ export function Field({ label, id, required, hint, error, className, children }:
 
   return (
     <div className={clsx("flex flex-col gap-1.5", className)}>
-      <label htmlFor={controlId} className="text-label font-semibold text-text-primary">
+      <label htmlFor={controlId} className="text-label font-bold text-text-primary">
         {label}
         {required ? (
-          <span aria-hidden="true" className="ml-0.5 text-pen-red">
+          <span aria-hidden="true" className="ml-0.5 text-error-strong">
             *
           </span>
         ) : null}
@@ -52,8 +52,8 @@ export function Field({ label, id, required, hint, error, className, children }:
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="flex items-start gap-1.5 text-caption text-pen-red">
-          <AlertCircle size={16} strokeWidth={1.75} aria-hidden="true" className="mt-[3px] shrink-0" />
+        <p id={errorId} className="flex items-start gap-1.5 text-label leading-[1.5] text-error-strong">
+          <AlertCircle size={16} strokeWidth={1.75} aria-hidden="true" className="mt-px shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}
@@ -61,12 +61,16 @@ export function Field({ label, id, required, hint, error, className, children }:
   );
 }
 
-/** Input·Textarea·Select가 공유하는 테두리/초점 클래스 */
+/**
+ * Input·Textarea·Select가 공유하는 테두리/초점 클래스 (키트 29:5: 높이 48·모서리 12).
+ * 테두리는 시안 #D5DBE8(1.4:1) 대신 3:1을 넘는 border-input을 쓴다(입력칸 경계 대비).
+ * 초점·오류는 테두리 1px + 같은 색 ring 1px로 2px처럼 보이게 해서 글자가 밀리지 않는다.
+ */
 export const CONTROL_BASE =
-  "w-full rounded-control border bg-bg-card text-body-sm text-text-primary placeholder:text-text-tertiary " +
-  "focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent " +
-  "disabled:cursor-not-allowed disabled:bg-bg-surface disabled:text-text-tertiary";
+  "w-full rounded-button border bg-bg-card text-body-sm text-text-primary placeholder:text-text-placeholder " +
+  "transition-shadow focus:border-accent focus:shadow-focus focus:outline-none focus:ring-1 focus:ring-accent " +
+  "disabled:cursor-not-allowed disabled:bg-bg-surface disabled:text-text-disabled";
 
 export function controlBorder(hasError: boolean): string {
-  return hasError ? "border-pen-red" : "border-border-strong";
+  return hasError ? "border-error ring-1 ring-error focus:border-error focus:ring-error" : "border-border-input";
 }

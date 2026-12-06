@@ -20,7 +20,7 @@ export function TocList({ items, activeId, percent, topHref = "#top" }: TocListP
   return (
     <nav aria-label="이 글의 목차" className="text-body-sm">
       <div className="flex items-baseline justify-between text-caption">
-        <p className="font-semibold text-text-primary">이 글의 목차</p>
+        <p className="font-bold text-text-primary">이 글의 목차</p>
         <p className="text-text-secondary">{value}% 읽음</p>
       </div>
       <div
@@ -29,11 +29,11 @@ export function TocList({ items, activeId, percent, topHref = "#top" }: TocListP
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={value}
-        className="mt-2 h-0.5 w-full bg-border-default"
+        className="mt-2 h-1 w-full overflow-hidden rounded-full bg-bg-surface-2"
       >
-        <div className="h-full bg-accent" style={{ width: `${value}%` }} />
+        <div className="h-full rounded-full bg-accent" style={{ width: `${value}%` }} />
       </div>
-      <ol className="mt-3">
+      <ol className="mt-3 border-l border-border-default">
         {items.map((item) => {
           const active = item.id === activeId;
           return (
@@ -42,10 +42,10 @@ export function TocList({ items, activeId, percent, topHref = "#top" }: TocListP
                 href={`#${item.id}`}
                 aria-current={active ? "location" : undefined}
                 className={clsx(
-                  "-ml-px flex min-h-11 items-center border-l py-2 pr-2 leading-snug",
+                  "-ml-px flex min-h-11 items-center border-l-2 py-2 pr-2 leading-snug transition-colors",
                   item.level === 3 ? "pl-7" : "pl-4",
                   active
-                    ? "border-l-2 border-accent font-semibold text-accent"
+                    ? "border-accent font-bold text-accent"
                     : "border-border-default text-text-secondary hover:text-text-primary",
                 )}
               >

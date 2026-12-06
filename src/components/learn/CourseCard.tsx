@@ -1,65 +1,69 @@
-import { Check } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import Image from "next/image";
+import Link from "next/link";
+import type { CourseMeta } from "@/lib/content/schema";
 import { CourseCardProgress } from "./CourseCardProgress";
 import type { LessonRef } from "./course-progress";
+import { courseMetaParts } from "./course-stats";
+import { courseImage } from "./course-visual";
 import { WaitlistButton } from "./WaitlistButton";
-import { LevelTag } from "@/components/ui/Tag";
-import type { CourseMeta } from "@/lib/content/schema";
-import { courseMetaText, toTagLevel } from "./course-stats";
-
-const SHOWN_OUTCOMES = 2;
 
 export interface CourseCardProps {
   course: CourseMeta;
-  /** 공개된 강의 목록. 진도 점을 칠할 때 쓴다. */
+  /** 공개된 강의 목록. 진행 막대를 칠할 때 쓴다. */
   lessons?: readonly LessonRef[];
 }
 
+/** 코스 목록 카드(시안 31:52). 제목 링크가 카드 전체를 덮는다. 호버 효과는 두지 않는다. */
 export function CourseCard({ course, lessons }: CourseCardProps) {
   const open = course.status === "open";
-  const shown = course.outcomes.slice(0, SHOWN_OUTCOMES);
-  const rest = course.outcomes.length - shown.length;
+  const image = courseImage(course.level);
   const headingId = `course-${course.slug}-title`;
 
   return (
     <article
       aria-labelledby={headingId}
-      className="flex h-full flex-col rounded-card border border-border-default bg-bg-card p-6"
+      className="relative flex h-full flex-col overflow-hidden rounded-panel border border-border-default bg-bg-card shadow-card"
     >
-      <div className="flex items-center justify-between gap-2">
-        <LevelTag level={toTagLevel(course.level)} />
-        {open ? null : <Badge>준비 중</Badge>}
+      <div className="relative h-[150px] shrink-0 bg-bg-surface md:h-[200px]">
+        <Image
+          src={image.src}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className="object-cover object-right-bottom"
+        />
+        <span className="absolute left-4 top-4 rounded-full bg-bg-card px-[11px] py-1.5 text-label font-bold leading-none text-text-primary">
+          {course.level}
+        </span>
       </div>
-      <h2 id={headingId} className="mt-4 text-h3 font-bold text-text-primary">
-        {course.title}
-      </h2>
-      <p className="mt-3 text-body-sm text-text-secondary">{course.summary}</p>
-      <p className="mt-4 text-caption text-text-secondary">{courseMetaText(course)}</p>
 
-      <CourseCardProgress course={course} lessons={lessons} />
-
-      <div className="mt-5 border-t border-border-default pt-4">
-        <p className="text-caption font-semibold text-text-secondary">수료하면 할 수 있어요</p>
-        <ul className="mt-2 flex flex-col gap-1.5">
-          {shown.map((o) => (
-            <li key={o.title} className="flex items-start gap-2 text-body-sm text-text-primary">
-              <Check aria-hidden="true" strokeWidth={2} className="mt-1 size-4 shrink-0 text-success" />
-              {o.title}
-            </li>
+      <div className="flex flex-1 flex-col gap-2.5 px-5 py-5 md:px-6 md:py-[22px]">
+        <h3 id={headingId} className="text-h3 font-bold text-text-primary">
+          <Link
+            href={`/courses/${course.slug}`}
+            className="after:absolute after:inset-0 after:rounded-panel after:content-['']"
+          >
+            {course.title}
+          </Link>
+        </h3>
+        <p className="hidden text-body-sm text-text-secondary md:block">{course.summary}</p>
+        <p className="flex flex-wrap gap-x-3.5 gap-y-1 pt-1 text-label text-text-tertiary">
+          {courseMetaParts(course).map((part) => (
+            <span key={part}>{part}</span>
           ))}
-        </ul>
-        {rest > 0 ? <p className="mt-2 text-caption text-text-tertiary">외 {rest}가지</p> : null}
-      </div>
-
-      <div className="mt-auto pt-6">
-        {open ? (
-          <Button href={`/courses/${course.slug}`} className="w-full">
-            코스 자세히 보기
-          </Button>
-        ) : (
-          <WaitlistButton courseId={course.slug} />
-        )}
+          {open ? (
+            <span className="font-bold text-teal-strong">무료</span>
+          ) : (
+            <span className="font-bold text-text-secondary">준비 중</span>
+          )}
+        </p>
+        <div className="mt-auto">
+          {open ? (
+            <CourseCardProgress course={course} lessons={lessons} />
+          ) : (
+            <WaitlistButton courseId={course.slug} className="relative z-10 pt-2" />
+          )}
+        </div>
       </div>
     </article>
   );

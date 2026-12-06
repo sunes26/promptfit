@@ -8,7 +8,7 @@ import type { CatalogDetails, CatalogSimilar } from "@/lib/catalog/view";
 export function CanList({ items }: { items: readonly string[] }) {
   return (
     <section className="mt-8">
-      <h3 className="text-h4 font-semibold text-text-primary">할 수 있는 일</h3>
+      <h3 className="text-h4 font-bold text-text-primary">할 수 있는 일</h3>
       <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 text-body-sm text-text-primary marker:text-text-tertiary">
         {items.map((line) => (
           <li key={line}>{line}</li>
@@ -18,12 +18,12 @@ export function CanList({ items }: { items: readonly string[] }) {
   );
 }
 
-/** 쓰기 전에 알아 둘 것: 노란 상자. 내용이 없으면 그리지 않는다 */
+/** 쓰기 전에 알아 둘 것: 옅은 파랑 상자. 내용이 없으면 그리지 않는다 */
 export function BeforeBox({ items }: { items: readonly string[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="mt-5 rounded-card bg-highlight-weak px-4 py-3.5">
-      <h3 className="text-body font-semibold text-text-primary">쓰기 전에 알아 둘 것</h3>
+    <section className="mt-5 rounded-card bg-accent-weak px-5 py-4">
+      <h3 className="text-body font-bold text-text-primary">쓰기 전에 알아 둘 것</h3>
       <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-body-sm text-text-primary">
         {items.map((line) => (
           <li key={line}>{line}</li>
@@ -37,9 +37,9 @@ export function BeforeBox({ items }: { items: readonly string[] }) {
 export function FirstTry({ details }: { details: CatalogDetails }) {
   return (
     <section className="mt-8">
-      <h3 className="text-h4 font-semibold text-text-primary">설치한 뒤 처음 해 보기</h3>
+      <h3 className="text-h4 font-bold text-text-primary">설치한 뒤 처음 해 보기</h3>
       <p className="mt-2 text-body-sm text-text-secondary">{details.firstHint}</p>
-      <p className="mt-3 whitespace-pre-line break-all rounded-card bg-bg-surface px-4 py-3 text-body-sm font-medium text-text-primary">
+      <p className="mt-3 whitespace-pre-line break-all rounded-card bg-bg-surface px-5 py-4 text-body-sm font-medium text-text-primary">
         {details.firstPrompt}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -47,7 +47,6 @@ export function FirstTry({ details }: { details: CatalogDetails }) {
           text={details.firstPrompt}
           tool="claude"
           label="첫 부탁 복사"
-          className="border border-border-strong bg-bg-card"
         />
         {details.check ? <p className="min-w-0 flex-1 text-caption text-text-secondary">{details.check}</p> : null}
       </div>
@@ -70,7 +69,7 @@ export function SimilarList({
   if (items.length === 0) return null;
   return (
     <section className="mt-8">
-      <h3 className="text-label text-text-secondary">
+      <h3 className="text-label font-bold text-text-secondary">
         비슷한 {kindLabel} · {category}
       </h3>
       <ul className="mt-1">
@@ -79,11 +78,11 @@ export function SimilarList({
             <button
               type="button"
               onClick={() => onSelect(s.slug)}
-              className="flex min-h-11 w-full items-center gap-3 py-3 text-left hover:text-accent"
+              className="flex min-h-11 w-full items-center gap-3 py-3 text-left hover:text-accent-strong"
             >
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-body-sm font-semibold">{s.name}</span>
+                  <span className="text-body-sm font-bold">{s.name}</span>
                   <span className="text-caption text-text-secondary">{s.subtitle}</span>
                 </span>
                 <span className="mt-0.5 block text-caption text-text-secondary">{s.description}</span>

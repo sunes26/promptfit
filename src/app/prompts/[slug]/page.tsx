@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { Container } from "@/components/layout/Container";
 import { TemplateView } from "@/components/prompt/TemplateView";
+import { Badge } from "@/components/ui/Badge";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { ToolTag } from "@/components/ui/Tag";
-import { getPrompt, getPrompts } from "@/lib/content";
+import { getPrompt, getPrompts, type PromptEntry } from "@/lib/content";
 import { loadMdx } from "@/lib/content/mdx";
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 
@@ -36,6 +35,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+/** 왼쪽 열 머리말(4안 33:424): 분류 배지, 제목, 설명, 마지막 확인 날짜. */
+function PromptIntro({ prompt }: { prompt: PromptEntry }) {
+  return (
+    <header className="flex flex-col gap-4 md:gap-5">
+      <div className="flex flex-wrap gap-1.5">
+        <Badge variant="success">{prompt.category}</Badge>
+        {prompt.variables.length > 0 ? <Badge variant="neutral">빈칸 {prompt.variables.length}개</Badge> : null}
+      </div>
+      <h1 className="text-h1 font-bold text-text-primary">{prompt.title}</h1>
+      <div>
+        <p className="text-body text-text-secondary">{prompt.description}</p>
+        <p className="mt-2 text-caption text-text-secondary">
+          빈칸을 채우면 <span className="lg:hidden">아래</span>
+          <span className="hidden lg:inline">오른쪽</span> 프롬프트가 바로 바뀌어요. 마지막 확인{" "}
+          <time dateTime={prompt.lastVerified}>{prompt.lastVerified.replaceAll("-", ".")}</time>
+        </p>
+      </div>
+    </header>
+  );
+}
+
 export default async function PromptPage({ params }: PageProps) {
   const { slug } = await params;
   const prompt = getPrompt(slug);
@@ -43,7 +63,7 @@ export default async function PromptPage({ params }: PageProps) {
   const Body = await loadMdx(prompt.rel);
   const path = `/prompts/${prompt.slug}`;
   return (
-    <div className="py-8 md:py-12">
+    <div className="pt-5 md:pb-16">
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -62,38 +82,19 @@ export default async function PromptPage({ params }: PageProps) {
         ]}
       />
       <Container>
-        <article className="max-w-prose">
-          <Breadcrumb
-            items={[
-              { label: "홈", href: "/" },
-              { label: "프롬프트 템플릿", href: "/prompts" },
-              { label: prompt.title },
-            ]}
-          />
-          <header className="mt-4">
-            <div className="flex items-start justify-between gap-3">
-              <h1 className="text-h1 font-bold text-text-primary">{prompt.title}</h1>
-              <BookmarkButton type="prompt" id={prompt.id} href={path} title={prompt.title} size="md" />
+        <Breadcrumb
+          items={[
+            { label: "홈", href: "/" },
+            { label: "프롬프트 템플릿", href: "/prompts" },
+            { label: prompt.title },
+          ]}
+        />
+        <article className="mt-5">
+          <TemplateView prompt={prompt} intro={<PromptIntro prompt={prompt} />}>
+            <div className="mt-14 max-w-prose border-t border-border-default pt-10 md:mt-16">
+              <Body />
             </div>
-            <p className="mt-3 text-body text-text-secondary">{prompt.description}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="text-label font-medium text-text-secondary">{prompt.category}</span>
-              <ul className="flex flex-wrap gap-2" aria-label="사용할 수 있는 도구">
-                {prompt.tools.map((tool) => (
-                  <li key={tool}>
-                    <ToolTag tool={tool} />
-                  </li>
-                ))}
-              </ul>
-              <p className="text-caption text-text-secondary">
-                마지막 확인 <time dateTime={prompt.lastVerified}>{prompt.lastVerified.replaceAll("-", ".")}</time>
-              </p>
-            </div>
-          </header>
-          <TemplateView prompt={prompt} />
-          <div className="mt-10">
-            <Body />
-          </div>
+          </TemplateView>
         </article>
       </Container>
     </div>

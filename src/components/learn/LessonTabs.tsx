@@ -83,7 +83,7 @@ export function LessonTabs({
               className={clsx(
                 "relative -mb-px inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-2 text-body-sm md:flex-none md:px-5",
                 active
-                  ? "border-accent font-semibold text-accent"
+                  ? "border-accent font-bold text-accent-strong"
                   : "border-transparent text-text-secondary hover:text-text-primary",
               )}
             >
@@ -92,7 +92,7 @@ export function LessonTabs({
                 aria-hidden="true"
                 strokeWidth={1.75}
                 className={clsx(
-                  "size-3.5 shrink-0 text-success md:static md:size-[18px]",
+                  "size-3.5 shrink-0 text-teal-strong md:static md:size-[18px]",
                   tab.done ? "absolute right-1 top-1.5" : "hidden md:invisible md:block",
                 )}
               />

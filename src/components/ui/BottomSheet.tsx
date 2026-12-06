@@ -24,13 +24,13 @@ export function BottomSheet({ open, onClose, title, meta, children, className }:
       labelledBy={titleId}
       placement="bottom"
       panelClassName={clsx(
-        "flex max-h-[85dvh] w-full flex-col rounded-t-chat pb-[env(safe-area-inset-bottom)] shadow-popover",
+        "flex max-h-[85dvh] w-full flex-col rounded-t-panel pb-[env(safe-area-inset-bottom)] shadow-popover",
         className,
       )}
     >
-      <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-control bg-border-strong" />
+      <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-border-strong" />
       <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-3">
-        <h2 id={titleId} className="text-h4 font-semibold text-text-primary">
+        <h2 id={titleId} className="text-h4 font-bold text-text-primary">
           {title}
         </h2>
         <div className="flex items-center gap-1">

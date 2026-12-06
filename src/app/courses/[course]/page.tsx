@@ -1,16 +1,15 @@
-import { Award } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { CourseHero } from "@/components/learn/CourseHero";
 import { CourseOutcomes } from "@/components/learn/CourseOutcomes";
 import type { LessonRef } from "@/components/learn/course-progress";
+import { CourseRelated, type CourseRelatedLink } from "@/components/learn/CourseRelated";
 import { CourseRoadmap } from "@/components/learn/CourseRoadmap";
+import { NextCourseWaitlist } from "@/components/learn/NextCourseWaitlist";
 import { lessonCount } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { Button } from "@/components/ui/Button";
-import { WaitlistButton } from "@/components/learn/WaitlistButton";
-import { getCourse, getCourses, getLessons } from "@/lib/content";
+import { getCourse, getCourses, getLessons, type CourseMeta } from "@/lib/content";
 import { isCourseIndexable } from "@/lib/seo/indexable";
 import { courseJsonLd, JsonLd } from "@/lib/seo/jsonld";
 
@@ -34,6 +33,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     robots: isCourseIndexable(course) ? undefined : { index: false, follow: true },
     openGraph: { type: "website", title: course.title, description: course.description, url: path },
   };
+}
+
+function relatedLinks(next: CourseMeta | undefined): CourseRelatedLink[] {
+  const nextLink = next
+    ? [{ href: `/courses/${next.slug}`, label: `다음 코스: ${next.title}${next.status === "coming-soon" ? " (준비 중)" : ""}` }]
+    : [];
+  return [
+    ...nextLink,
+    { href: "/prompts", label: "프롬프트 템플릿 보기" },
+    { href: "/guides", label: "AI 도구 가이드 보기" },
+  ];
 }
 
 export default async function CoursePage({ params }: PageProps) {
@@ -60,10 +70,10 @@ export default async function CoursePage({ params }: PageProps) {
       />
       <CourseHero course={course} lessons={refs} />
 
-      <Container className="grid gap-10 py-10 md:grid-cols-[1fr_360px] md:gap-12 md:py-14">
+      <Container className="grid gap-10 pb-16 pt-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:pb-[72px]">
         <section aria-labelledby="roadmap-title">
-          <h2 id="roadmap-title" className="text-h2 font-bold text-text-primary">
-            로드맵
+          <h2 id="roadmap-title" className="text-h3 font-bold text-text-primary md:text-h2">
+            강의 목록
           </h2>
           <p className="mt-2 text-body-sm text-text-secondary">
             {open
@@ -74,44 +84,10 @@ export default async function CoursePage({ params }: PageProps) {
           <AdSlot size="leaderboard" className="mt-10" />
         </section>
 
-        <div className="flex flex-col gap-5 md:self-start">
+        <div className="flex flex-col gap-5 lg:self-start">
           <CourseOutcomes outcomes={course.outcomes} />
-
-          <aside aria-label="수료 배지" className="flex items-center gap-4 rounded-card bg-bg-surface p-5">
-            <span
-              aria-hidden="true"
-              className="grid size-16 shrink-0 place-items-center rounded-card border border-border-default bg-highlight-weak text-text-tertiary opacity-70"
-            >
-              <Award strokeWidth={1.75} className="size-8" />
-            </span>
-            <div>
-              <p className="text-body-sm font-semibold text-text-primary">{course.title} 수료</p>
-              <p className="text-caption text-text-secondary">
-                {lessonCount(course)}강을 모두 마치면 프로필에 배지가 생겨요.
-              </p>
-            </div>
-          </aside>
-
-          {next ? (
-            <section
-              aria-labelledby="next-title"
-              className="rounded-card border border-border-default bg-bg-card p-5"
-            >
-              <p className="text-caption text-text-tertiary">다음 코스</p>
-              <h2 id="next-title" className="mt-2 text-body-sm font-semibold text-text-primary">
-                {next.title}
-                {next.status === "coming-soon" ? " · 준비 중" : ""}
-              </h2>
-              <p className="mt-2 text-body-sm text-text-secondary">{next.summary}</p>
-              {next.status === "coming-soon" ? (
-                <WaitlistButton courseId={next.id} className="mt-4" />
-              ) : (
-                <Button href={`/courses/${next.slug}`} variant="secondary" className="mt-4 w-full">
-                  코스 자세히 보기
-                </Button>
-              )}
-            </section>
-          ) : null}
+          {next && next.status !== "open" ? <NextCourseWaitlist next={next} /> : null}
+          <CourseRelated links={relatedLinks(next)} />
         </div>
       </Container>
     </>

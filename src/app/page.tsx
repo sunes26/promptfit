@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { CourseRequestBlock } from "@/components/home/CourseRequestBlock";
-import { CourseSection, type CourseRow } from "@/components/home/CourseSection";
-import { GuideSection } from "@/components/home/GuideSection";
 import { Hero } from "@/components/home/Hero";
-import { PromptTeaser } from "@/components/home/PromptTeaser";
-import { StartSteps, type StartStep } from "@/components/home/StartSteps";
+import { LearnCards, type CourseFacts } from "@/components/home/LearnCards";
+import { NoticeBar, type Notice } from "@/components/home/NoticeBar";
+import { PromptLibrary } from "@/components/home/PromptLibrary";
+import { SpecialFeatures } from "@/components/home/SpecialFeatures";
+import { StartCta } from "@/components/home/StartCta";
+import { TemplateRail, type RailItem } from "@/components/home/TemplateRail";
+import { ToolStrip } from "@/components/home/ToolStrip";
+import { FEATURED_PROMPTS, featureFirst } from "@/components/home/prompt-images";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { getCourse, getGuides, getLessons, getPrompts } from "@/lib/content";
+import { getCourse, getGuides, getLessons, getPrompts, type CourseMeta, type GuideEntry, type PromptEntry } from "@/lib/content";
+import { guidePath } from "@/lib/content/guide-groups";
 import { JsonLd, absoluteUrl, websiteJsonLd } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/site";
 
@@ -31,16 +36,39 @@ function organizationJsonLd(): object {
   };
 }
 
+function courseFacts(course: CourseMeta | undefined): CourseFacts | undefined {
+  const outline = course?.outline ?? [];
+  if (outline.length === 0) return undefined;
+  return {
+    lessons: outline.length,
+    quizzes: outline.reduce((sum, o) => sum + o.quizCount, 0),
+    minutes: outline.reduce((sum, o) => sum + o.minutes, 0),
+  };
+}
+
+function latestNotice(guides: readonly GuideEntry[]): Notice | undefined {
+  const g = guides[0]; // getGuides()는 lastVerified 최신순
+  return g ? { href: guidePath(g), text: `「${g.title}」 가이드 내용을 다시 확인했어요`, date: g.lastVerified } : undefined;
+}
+
+function templateItems(prompts: readonly PromptEntry[]): RailItem[] {
+  return prompts.map((p) => ({
+    key: p.slug,
+    href: `/prompts/${p.slug}`,
+    title: p.title,
+    meta: `${p.category} · 템플릿`,
+    text: p.description,
+    foot: "복사 가능",
+    avatarSlug: p.slug,
+  }));
+}
+
 export default function HomePage() {
   const course = getCourse(COURSE);
   const lessons = getLessons(COURSE);
   const guides = getGuides();
-  const prompts = getPrompts();
-
-  const outline = course?.outline ?? [];
-  const totalLessons = outline.length;
-  const totalQuiz = outline.reduce((sum, o) => sum + o.quizCount, 0);
-  const totalMinutes = outline.reduce((sum, o) => sum + o.minutes, 0);
+  const prompts = featureFirst(getPrompts(), FEATURED_PROMPTS);
+  const facts = courseFacts(course);
 
   const lessonByOrder = new Map(lessons.map((l) => [l.order, l]));
   const hrefFor = (order: number): string => {
@@ -48,80 +76,50 @@ export default function HomePage() {
     return l ? `/courses/${COURSE}/${l.slug}` : `/courses/${COURSE}`;
   };
 
-  const rows: CourseRow[] = outline.slice(0, 4).map((o) => ({
-    order: o.order,
-    title: o.title,
-    minutes: o.minutes,
-    quizCount: o.quizCount,
+  const lessonItems: RailItem[] = (course?.outline ?? []).map((o) => ({
+    key: `lesson-${o.order}`,
     href: hrefFor(o.order),
+    title: o.title,
+    meta: `${course?.title ?? "초급 코스"} · ${o.order}강`,
+    text: o.goal,
+    foot: `약 ${o.minutes}분 · 퀴즈 ${o.quizCount}문항`,
+    order: o.order,
   }));
 
-  const first = outline[0];
-  const steps: StartStep[] = [
-    {
-      title: "초급 코스 1강 듣기",
-      text: first ? `${first.goal}` : "AI가 뭘 잘하고 못하는지 알아봐요",
-      href: hrefFor(1),
-      linkLabel: "1강 보기",
-      time: first ? `약 ${first.minutes}분` : "약 6분",
-    },
-    {
-      title: "내 AI 도구 고르기",
-      text: "내가 쓸 AI 도구의 가이드를 골라요",
-      href: "/guides",
-      linkLabel: "도구 가이드 보기",
-      time: "약 1분",
-    },
-    {
-      title: "템플릿 하나 써 보기",
-      text: "빈칸만 채워 ChatGPT에 붙여 넣어 봐요",
-      href: "/prompts",
-      linkLabel: "템플릿 보기",
-      time: "약 3분",
-    },
-  ];
-
-  const stats = `초급 코스 ${totalLessons}강 · 퀴즈 ${totalQuiz}문항 · 약 ${totalMinutes}분 · 가이드 ${guides.length}편 · 템플릿 ${prompts.length}개 · 가입 없이 무료`;
+  const badge = facts
+    ? `초급 코스 ${facts.lessons}강 · 템플릿 ${prompts.length}개 무료 공개`
+    : `템플릿 ${prompts.length}개 무료 공개`;
 
   return (
     <>
       <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
-      <Hero
-        firstLessonHref={hrefFor(1)}
-        previewLesson={lessonByOrder.get(3)}
-        stats={stats}
-        quickLinks={prompts.slice(0, 4).map((p) => ({ label: p.title, href: `/prompts/${p.slug}` }))}
+      <Hero firstLessonHref={hrefFor(1)} badge={badge} />
+      <LearnCards
+        course={facts}
+        promptCount={prompts.length}
+        courseHref={`/courses/${COURSE}`}
+        quizHref={`${hrefFor(1)}#quiz`}
       />
-      <StartSteps steps={steps} />
-      {course ? (
-        <CourseSection
-          rows={rows}
-          total={totalLessons}
-          summary={course.description}
-          meta={`${totalLessons}강 · 퀴즈 ${totalQuiz}문항 · 약 ${totalMinutes}분 · 무료`}
-        />
-      ) : null}
-      <GuideSection
-        totalCount={guides.length}
-        groups={[...new Set(guides.map((g) => g.group))]}
-        rows={guides.slice(0, 4).map((g) => ({
-          group: g.group,
-          tools: g.tools,
-          slug: g.slug,
-          title: g.title,
-          level: g.level,
-          lastVerified: g.lastVerified,
+      <NoticeBar notice={latestNotice(guides)} />
+      <PromptLibrary
+        prompts={prompts.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          description: p.description,
+          category: p.category,
+          blankCount: p.variables.length,
         }))}
       />
-      <Container>
+      <TemplateRail templates={templateItems(prompts)} lessons={lessonItems} />
+      <SpecialFeatures />
+      <Container className="pb-12">
         <AdSlot size="leaderboard" className="mx-auto" />
       </Container>
-      <PromptTeaser
-        rows={prompts.slice(0, 3).map((p) => ({ slug: p.slug, title: p.title, description: p.description }))}
-      />
+      <StartCta href={hrefFor(1)} />
       <Container className="pb-12 md:pb-16">
         <CourseRequestBlock />
       </Container>
+      <ToolStrip />
     </>
   );
 }

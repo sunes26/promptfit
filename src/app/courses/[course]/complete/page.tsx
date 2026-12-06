@@ -46,6 +46,8 @@ export default async function CourseCompletePage({ params }: PageProps) {
         title: nextMeta.title,
         summary: nextMeta.summary,
         open: nextMeta.status === "open",
+        level: nextMeta.level,
+        lessonCount: nextMeta.outline.length,
       }
     : undefined;
 
@@ -59,7 +61,7 @@ export default async function CourseCompletePage({ params }: PageProps) {
           { label: "수료" },
         ]}
       />
-      <div className="mt-6">
+      <div className="mt-8 md:mt-12">
         <CourseCompleteView
           input={{
             courseId: course.slug,

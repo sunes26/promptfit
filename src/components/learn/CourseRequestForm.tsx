@@ -1,84 +1,72 @@
 "use client";
 
 import { AlertCircle, Check } from "lucide-react";
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef } from "react";
 import clsx from "clsx";
-import { COURSE_REQUEST_MESSAGES } from "@/lib/course-request-shared";
+import {
+  REQUEST_MAX_LENGTH as MAX_LENGTH,
+  REQUEST_TOOLS as TOOLS,
+  useCourseRequestForm,
+  type CourseRequestSubmit,
+} from "./useCourseRequestForm";
 
-export interface CourseRequestValue {
-  text: string;
-  tools: readonly string[];
-}
+export type { CourseRequestValue } from "./useCourseRequestForm";
 
 export interface CourseRequestFormProps {
-  onSubmit?: (value: CourseRequestValue) => void | Promise<void>;
+  onSubmit?: CourseRequestSubmit;
   popularTopics?: readonly string[];
 }
 
-const TOOLS = ["ChatGPT", "Claude", "Gemini", "이미지·영상 AI", "코딩 AI", "잘 모르겠어요"] as const;
-const UNSURE = "잘 모르겠어요";
 const DEFAULT_TOPICS = ["엑셀 자동화", "PPT 만들기", "영상 자막", "블로그 글쓰기", "논문 요약"] as const;
-const MIN_LENGTH = 5;
-const MAX_LENGTH = 300;
 
 const chipClass = "inline-flex min-h-11 items-center rounded-control border px-3.5 text-caption font-medium";
 
+function SentMessage({ onReset }: { onReset: () => void }) {
+  const titleRef = useRef<HTMLParagraphElement>(null);
+  // 보낸 뒤 폼이 사라지므로 초점을 접수 안내로 옮긴다(키보드·화면 읽기 사용자가 제자리를 잃지 않게).
+  useEffect(() => titleRef.current?.focus(), []);
+  return (
+    <div role="status" className="flex flex-col items-start gap-3 py-4">
+      <span className="grid size-8 place-items-center rounded-full bg-accent text-text-inverse">
+        <Check aria-hidden="true" strokeWidth={2.25} className="size-4" />
+      </span>
+      <p ref={titleRef} tabIndex={-1} className="text-h4 font-semibold text-text-primary">
+        요청을 받았어요
+      </p>
+      <p className="text-body-sm text-text-secondary">많이 요청된 주제부터 만들게요. 알려 주셔서 고마워요.</p>
+      <button
+        type="button"
+        onClick={onReset}
+        className={clsx(chipClass, "border-border-strong bg-bg-card text-text-primary")}
+      >
+        하나 더 보내기
+      </button>
+    </div>
+  );
+}
+
+/** 홈 화면의 큰 코스 요청 폼. 코스 목록은 같은 규칙의 CourseRequestBand를 쓴다. */
 export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: CourseRequestFormProps) {
   const uid = useId();
   const textId = `${uid}-text`;
   const errorId = `${uid}-error`;
-  const [text, setText] = useState("");
-  const [tools, setTools] = useState<readonly string[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
-  const [pending, setPending] = useState(false);
+  const { text, tools, error, sent, pending, setText, toggleTool, addTopic, handleSubmit, reset } =
+    useCourseRequestForm(onSubmit);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const refocusText = useRef(false);
 
-  function toggleTool(tool: string) {
-    setTools((prev) => {
-      if (prev.includes(tool)) return prev.filter((t) => t !== tool);
-      return tool === UNSURE ? [tool] : [...prev.filter((t) => t !== UNSURE), tool];
-    });
-  }
-
-  function addTopic(topic: string) {
-    setText((prev) => {
-      const next = prev.trim() ? `${prev.trim()} ${topic}` : topic;
-      return next.slice(0, MAX_LENGTH);
-    });
-    setError(null);
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    if (String(form.get("website") ?? "") !== "") {
-      // 봇이 채운 숨은 칸: 성공한 것처럼 보이되 아무것도 보내지 않는다.
-      setSent(true);
-      return;
+  // "하나 더 보내기"로 폼이 다시 그려지면 입력칸으로 초점을 돌려준다.
+  useEffect(() => {
+    if (!sent && refocusText.current) {
+      refocusText.current = false;
+      textRef.current?.focus();
     }
-    const trimmed = text.trim();
-    if (trimmed.length < MIN_LENGTH) {
-      setError(COURSE_REQUEST_MESSAGES.tooShort);
-      return;
-    }
-    setError(null);
-    setPending(true);
-    try {
-      await onSubmit?.({ text: trimmed, tools });
-      setSent(true);
-    } catch (err: unknown) {
-      // 전송 함수가 던진 Error.message는 사용자에게 보여 줄 문장이다(400·429 안내 포함).
-      setError(err instanceof Error && err.message ? err.message : COURSE_REQUEST_MESSAGES.server);
-    } finally {
-      setPending(false);
-    }
-  }
+  }, [sent]);
 
-  function reset() {
-    setText("");
-    setTools([]);
-    setSent(false);
-  }
+  const sendAnother = () => {
+    refocusText.current = true;
+    reset();
+  };
 
   return (
     <section className="rounded-card bg-bg-surface px-4 py-10 md:px-10 md:py-14">
@@ -107,20 +95,7 @@ export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: 
 
         <div className="rounded-card border border-border-default bg-bg-card p-5 md:p-6">
           {sent ? (
-            <div role="status" className="flex flex-col items-start gap-3 py-4">
-              <span className="grid size-8 place-items-center rounded-full bg-accent text-text-inverse">
-                <Check aria-hidden="true" strokeWidth={2.25} className="size-4" />
-              </span>
-              <p className="text-h4 font-semibold text-text-primary">요청을 받았어요</p>
-              <p className="text-body-sm text-text-secondary">많이 요청된 주제부터 만들게요. 알려 주셔서 고마워요.</p>
-              <button
-                type="button"
-                onClick={reset}
-                className={clsx(chipClass, "border-border-strong bg-bg-card text-text-primary")}
-              >
-                하나 더 보내기
-              </button>
-            </div>
+            <SentMessage onReset={sendAnother} />
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
               <div>
@@ -128,6 +103,7 @@ export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: 
                   어떤 걸 배우고 싶나요?
                 </label>
                 <textarea
+                  ref={textRef}
                   id={textId}
                   name="text"
                   value={text}
@@ -139,7 +115,7 @@ export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: 
                   aria-describedby={error ? errorId : undefined}
                   className={clsx(
                     "mt-2 block min-h-28 w-full resize-y rounded-control border bg-bg-card px-3.5 py-3 text-body-sm text-text-primary placeholder:text-text-tertiary",
-                    error ? "border-pen-red" : "border-border-strong",
+                    error ? "border-pen-red" : "border-border-input",
                   )}
                 />
                 {error ? (
@@ -171,7 +147,7 @@ export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: 
                         className={clsx(
                           chipClass,
                           on
-                            ? "border-accent bg-accent-weak text-accent"
+                            ? "border-accent bg-accent-weak text-accent-strong"
                             : "border-border-default bg-bg-card text-text-primary",
                         )}
                       >

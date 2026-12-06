@@ -31,8 +31,8 @@ afterEach(cleanup);
 describe("ContinueBand", () => {
   it("진도가 없으면 손님용 안내를 보여 준다", () => {
     renderBand();
-    expect(screen.getByText("처음이세요? 초급 1강부터 시작하세요")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "초급 1강 시작하기" })).toHaveAttribute(
+    expect(screen.getByRole("heading", { name: "처음이라면 여기서 시작해요" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "코스 시작" })).toHaveAttribute(
       "href",
       "/courses/beginner/what-is-ai",
     );

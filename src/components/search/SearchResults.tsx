@@ -1,6 +1,7 @@
 import { Chip } from "@/components/ui/Chip";
 import { TYPE_LABEL, TYPE_ORDER, type SearchDocType, type SearchHit } from "@/lib/search/options";
 import { DidYouMean } from "./DidYouMean";
+import { SearchMoreHelp } from "./SearchMoreHelp";
 import { SearchResultItem } from "./SearchResultItem";
 
 export type TypeFilter = "all" | SearchDocType;
@@ -33,7 +34,7 @@ export function SearchResults({ query, highlight, hits, suggestions, filter, onF
 
   return (
     <div className="mt-6">
-      <h2 className="text-h3 font-bold text-text-primary">
+      <h2 className="text-h4 font-bold text-text-primary">
         검색어 &apos;{query}&apos; <span aria-hidden="true">·</span> {hits.length}개
       </h2>
       <DidYouMean query={query} suggestions={suggestions} />
@@ -53,14 +54,13 @@ export function SearchResults({ query, highlight, hits, suggestions, filter, onF
       <p className="sr-only" role="status" aria-live="polite">
         검색 결과 {shown}개를 보여 주고 있어요.
       </p>
-      <div className="mt-6 space-y-10">
+      <div className="mt-8 space-y-8">
         {groups.map(({ type, items }) => (
           <section key={type} aria-labelledby={`result-${type}`}>
-            <h3 id={`result-${type}`} className="text-h4 font-semibold text-text-primary">
-              {TYPE_LABEL[type]}
-              <span className="ml-2 text-body-sm font-normal text-text-secondary">{items.length}개</span>
+            <h3 id={`result-${type}`} className="text-caption font-bold text-text-secondary">
+              {TYPE_LABEL[type]} <span className="tabular-nums">{items.length}</span>개
             </h3>
-            <ul className="mt-3 divide-y divide-border-default rounded-card border border-border-default">
+            <ul className="mt-3 flex flex-col gap-3">
               {items.map((h) => (
                 <SearchResultItem key={h.id} hit={h} query={highlight} />
               ))}
@@ -68,6 +68,7 @@ export function SearchResults({ query, highlight, hits, suggestions, filter, onF
           </section>
         ))}
       </div>
+      <SearchMoreHelp />
     </div>
   );
 }

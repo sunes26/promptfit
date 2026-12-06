@@ -35,4 +35,33 @@ describe("Button", () => {
     render(<Button size="lg">크게</Button>);
     expect(screen.getByRole("button", { name: "크게" }).className).toContain("min-h-13");
   });
+
+  it("white variant uses a white fill with accent-strong text (blue banners)", () => {
+    render(
+      <Button href="/courses" variant="white">
+        코스 보러 가기
+      </Button>,
+    );
+    const el = screen.getByRole("link", { name: "코스 보러 가기" });
+    expect(el.className).toContain("bg-bg-card");
+    expect(el.className).toContain("text-accent-strong");
+  });
+
+  it("teal variant uses teal-strong with white text", () => {
+    render(<Button variant="teal">요청</Button>);
+    const el = screen.getByRole("button", { name: "요청" });
+    expect(el.className).toContain("bg-teal-strong");
+    expect(el.className).toContain("text-text-inverse");
+  });
+
+  it("disabled overrides the variant colors", () => {
+    render(
+      <Button variant="teal" disabled>
+        꺼짐
+      </Button>,
+    );
+    const el = screen.getByRole("button", { name: "꺼짐" });
+    expect(el.className).not.toContain("bg-teal-strong");
+    expect(el.className).toContain("bg-bg-surface-2");
+  });
 });

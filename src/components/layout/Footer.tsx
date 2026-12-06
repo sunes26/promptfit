@@ -17,16 +17,23 @@ interface FooterLink {
   emphasis?: boolean;
 }
 
+/** 4안 푸터(31:106): 배우기 / 쓰기 / 정책. 실제로 있는 경로만 건다. */
 const COLUMNS: readonly FooterColumn[] = [
   {
-    title: "학습",
+    title: "배우기",
     links: [
       { href: "/courses", label: "학습 코스" },
       { href: "/guides", label: "AI 도구 가이드" },
-      { href: "/prompts", label: "프롬프트 템플릿" },
       { href: "/connectors", label: "커넥터" },
       { href: "/mcp", label: "MCP" },
       { href: "/skills", label: "스킬" },
+    ],
+  },
+  {
+    title: "쓰기",
+    links: [
+      { href: "/prompts", label: "프롬프트 템플릿" },
+      { href: "/search", label: "검색" },
     ],
   },
   {
@@ -39,57 +46,65 @@ const COLUMNS: readonly FooterColumn[] = [
     ],
   },
   {
-    title: "정보",
+    title: "정책",
     links: [
-      { href: "/about", label: "프롬핏 소개" },
-      { href: "/contact", label: "문의하기" },
       { href: "/terms", label: "이용약관" },
       { href: "/privacy", label: "개인정보처리방침", emphasis: true },
-      { href: "/policy", label: "운영정책" },
     ],
   },
 ];
 
+function FooterNavColumn({ column }: { column: FooterColumn }) {
+  return (
+    <div className="md:w-[150px]">
+      <h2 className="text-caption font-bold leading-none text-text-primary">{column.title}</h2>
+      <ul className="mt-2 md:mt-3">
+        {column.links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              className={cn(
+                "flex min-h-11 items-center text-caption leading-none transition-colors hover:text-accent md:min-h-0 md:py-[5px]",
+                link.emphasis ? "font-bold text-text-primary" : "text-text-secondary",
+              )}
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Footer() {
   const columns = COLUMNS.filter((col) => !col.community || isEnabled("COMMUNITY"));
   return (
-    <footer className="border-t border-border-default bg-bg-surface">
-      <Container className="py-12">
-        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
-          <div>
-            <Logo />
-            <p className="mt-3 text-body-sm text-text-secondary">
-              AI를 처음 쓰는 사람부터 개발자까지,
+    <footer className="bg-bg-surface">
+      <Container className="py-8 md:py-11">
+        <div className="flex flex-col gap-8 md:flex-row md:gap-[60px]">
+          <div className="min-w-0 flex-1">
+            <Logo showMark={false} compact />
+            <p className="mt-3 text-label leading-[1.7] text-text-secondary">
+              처음 쓰는 사람을 위한 무료 프롬프트 학습 서비스.
+              {isEnabled("ADS") ? (
+                <>
+                  <br />
+                  광고로 운영해요.
+                </>
+              ) : null}
+            </p>
+            <p className="mt-3 text-[11px] leading-[1.6] text-text-secondary">
+              © 2026 PromptFit. All rights reserved.
               <br />
-              최신 AI 사용법을 무료로 배우는 곳
+              도구 이름과 로고는 각 회사의 상표이며, 프롬핏은 공식 파트너가 아닙니다.
             </p>
           </div>
-          <nav aria-label="푸터 메뉴" className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3">
+          <nav aria-label="푸터 메뉴" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 md:flex md:gap-[60px]">
             {columns.map((col) => (
-              <div key={col.title}>
-                <h2 className="text-label text-text-tertiary">{col.title}</h2>
-                <ul className="mt-2">
-                  {col.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={cn(
-                          "flex min-h-11 items-center text-body-sm hover:text-accent",
-                          link.emphasis ? "font-semibold text-text-primary" : "text-text-secondary",
-                        )}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <FooterNavColumn key={col.title} column={col} />
             ))}
           </nav>
-        </div>
-        <div className="mt-10 flex flex-col gap-2 border-t border-border-default pt-6 text-caption text-text-tertiary md:flex-row md:justify-between">
-          <p>© 2026 프롬핏. 모든 콘텐츠는 무료로 공개됩니다.</p>
-          <p>도구 이름과 로고는 각 회사의 상표이며, 프롬핏은 공식 파트너가 아닙니다.</p>
         </div>
       </Container>
     </footer>

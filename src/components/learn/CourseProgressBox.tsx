@@ -2,61 +2,61 @@
 
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import clsx from "clsx";
-import { lessonHref, TAB_LABEL, type CourseProgressInput } from "./course-progress";
+import { lessonHref, TAB_LABEL, type CourseProgressInput, type CourseView } from "./course-progress";
 import { useCourseProgress } from "./useCourseProgress";
 
 export interface CourseProgressBoxProps {
   input: CourseProgressInput;
 }
 
-/** 코스 상세 위쪽 "내 진행 상황". 손님·진행 중 모두 같은 높이. */
+interface PrimaryAction {
+  href: string;
+  label: string;
+}
+
+function primaryAction(input: CourseProgressInput, view: CourseView): PrimaryAction | undefined {
+  const first = input.lessons[0];
+  if (view.complete) return { href: `/courses/${input.courseSlug}/complete`, label: "수료 확인하기" };
+  if (view.hasProgress && view.resume) {
+    return {
+      href: lessonHref(input.courseSlug, view.resume.lesson, view.resume.tab),
+      label: `${view.resume.lesson.order}강 이어서 듣기`,
+    };
+  }
+  return first ? { href: lessonHref(input.courseSlug, first), label: "1강 시작하기" } : undefined;
+}
+
+/** 코스 상세 히어로의 진행 막대와 행동 버튼(시안 31:163·31:167). 손님·진행 중 모두 같은 높이. */
 export function CourseProgressBox({ input }: CourseProgressBoxProps) {
   const view = useCourseProgress(input);
   const first = input.lessons[0];
-  const resume = view.resume;
-
-  let href: string | undefined;
-  let label = "1강 시작하기";
-  if (view.complete) {
-    href = `/courses/${input.courseSlug}/complete`;
-    label = "수료 확인하기";
-  } else if (view.hasProgress && resume) {
-    href = lessonHref(input.courseSlug, resume.lesson, resume.tab);
-    label = `${resume.lesson.order}강 이어서 듣기`;
-  } else if (first) {
-    href = lessonHref(input.courseSlug, first);
-  }
+  const primary = primaryAction(input, view);
+  const showRestart = Boolean(first) && view.hasProgress && !view.complete;
+  const resumeTab = view.hasProgress && !view.complete ? view.resume?.tab : undefined;
 
   return (
-    <aside aria-label="내 진행 상황" className="rounded-card border border-border-default bg-bg-card p-6">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-body-sm font-semibold text-text-primary">내 진행 상황</h2>
-        <p
-          className={clsx(
-            "text-body-sm font-semibold",
-            view.hasProgress ? "text-accent" : "text-text-primary",
-          )}
-        >
-          {view.done} / {view.total}강
+    <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full max-w-[420px] flex-col gap-2">
+        <ProgressBar value={view.done} max={view.total} label={`${input.courseTitle} 진행률`} />
+        <p className="min-h-5 text-caption text-text-secondary">
+          <span>{`${view.done} / ${view.total}강 완료`}</span>
+          {resumeTab && view.resume ? (
+            <span>{` · ${view.resume.lesson.order}강 「${TAB_LABEL[resumeTab]}」 탭에서 멈췄어요`}</span>
+          ) : null}
         </p>
       </div>
-      <ProgressBar
-        value={view.done}
-        max={view.total}
-        label={`${input.courseTitle} 진행률`}
-        className="mt-3"
-      />
-      <p className="mt-2 min-h-5 text-caption text-text-secondary">
-        {view.hasProgress && resume?.tab && !view.complete
-          ? `${resume.lesson.order}강 「${TAB_LABEL[resume.tab]}」 탭에서 멈췄어요.`
-          : "이 브라우저에 진도가 저장돼요"}
-      </p>
-      {href ? (
-        <Button href={href} size="lg" className="mt-4 w-full">
-          {label}
-        </Button>
-      ) : null}
-    </aside>
+      <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+        {primary ? (
+          <Button href={primary.href} size="lg" className="w-full sm:w-auto">
+            {primary.label}
+          </Button>
+        ) : null}
+        {showRestart && first ? (
+          <Button href={lessonHref(input.courseSlug, first)} variant="secondary" size="lg" className="w-full sm:w-auto">
+            처음부터
+          </Button>
+        ) : null}
+      </div>
+    </div>
   );
 }

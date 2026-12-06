@@ -4,6 +4,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { directionParticle } from "@/lib/search/josa";
 import { POPULAR_SEARCHES, searchHref } from "@/lib/search/popular";
 import { DidYouMean } from "./DidYouMean";
+import { SearchMoreHelp } from "./SearchMoreHelp";
 import { SearchTermLinks } from "./SearchTermLinks";
 
 const BROWSE = [
@@ -51,7 +52,7 @@ export function SearchNoResults({ query, suggestions, suggestionCount }: SearchN
   const first = suggestions[0];
   return (
     <div className="mt-6">
-      <h2 className="text-h2 font-bold text-text-primary">
+      <h2 className="text-h4 font-bold text-text-primary">
         검색어 &apos;{query}&apos; <span aria-hidden="true">·</span> 0개
       </h2>
       <DidYouMean query={query} suggestions={suggestions} />
@@ -88,6 +89,7 @@ export function SearchNoResults({ query, suggestions, suggestionCount }: SearchN
         </h3>
         <SearchTermLinks terms={POPULAR_SEARCHES} />
       </section>
+      <SearchMoreHelp />
     </div>
   );
 }

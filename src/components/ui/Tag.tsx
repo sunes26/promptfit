@@ -17,7 +17,7 @@ const LEVEL_LABEL: Record<Level, string> = {
 };
 
 const BASE =
-  "inline-flex items-center gap-1.5 rounded-control border border-border-default bg-bg-card px-2.5 py-1 text-label font-medium text-text-secondary";
+  "inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-card px-2.5 py-1 text-label font-medium leading-none text-text-secondary";
 
 interface ToolTagProps {
   tool: Tool;

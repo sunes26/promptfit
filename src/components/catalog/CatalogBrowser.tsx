@@ -103,31 +103,30 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
 
   return (
     <>
-      <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-        <div className="max-w-prose">{heading}</div>
-        <div role="search" className="w-full md:w-80">
-          <label htmlFor={search.id} className="mb-1.5 block text-caption font-semibold text-text-primary">
-            {search.label}
-          </label>
-          <div className="relative">
-            <Search
-              aria-hidden="true"
-              strokeWidth={1.75}
-              className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-text-secondary"
-            />
-            <input
-              id={search.id}
-              type="search"
-              value={query}
-              onChange={(e) => change(setQuery)(e.target.value)}
-              placeholder={search.placeholder}
-              className="min-h-11 w-full appearance-none rounded-control border border-border-default bg-bg-surface pl-10 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary"
-            />
-          </div>
+      <div className="mt-4 max-w-prose">{heading}</div>
+      {/* 4안 템플릿 목록(33:315)처럼 제목 아래 넓은 검색창 */}
+      <div role="search" className="mt-7">
+        <label htmlFor={search.id} className="sr-only">
+          {search.label}
+        </label>
+        <div className="relative">
+          <Search
+            aria-hidden="true"
+            strokeWidth={1.75}
+            className="pointer-events-none absolute left-[22px] top-1/2 size-[18px] -translate-y-1/2 text-text-secondary"
+          />
+          <input
+            id={search.id}
+            type="search"
+            value={query}
+            onChange={(e) => change(setQuery)(e.target.value)}
+            placeholder={search.placeholder}
+            className="min-h-13 w-full appearance-none rounded-card border border-border-input bg-bg-card pl-[52px] pr-[22px] text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+          />
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="분류">
+      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="분류">
         <Chip selected={category === null} onClick={() => change(setCategory)(null)}>
           전체 {items.length}
         </Chip>
@@ -138,14 +137,14 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
         ))}
       </div>
 
-      <div className="mt-6 border-t border-border-default pt-6">{middle}</div>
+      <div className="mt-8 border-t border-border-default pt-8">{middle}</div>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-[200px_1fr]">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
         <aside className="hidden md:block" aria-label="필터">
           {filters("desk")}
         </aside>
-        <details className="rounded-card border border-border-default px-4 md:hidden">
-          <summary className="flex min-h-11 cursor-pointer items-center text-body-sm font-semibold text-text-primary">
+        <details className="rounded-card border border-border-default bg-bg-card px-4 md:hidden">
+          <summary className="flex min-h-11 cursor-pointer items-center text-body-sm font-bold text-text-primary">
             필터·정렬
           </summary>
           {filters("mobile")}
@@ -177,7 +176,7 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
               />
             </div>
           ) : (
-            <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+            <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
               {pageItems.map((item, i) => (
                 <CardSlot key={item.slug} withAd={showAd && i === AD_AFTER - 1}>
                   <CatalogCard item={item} copy={copy} onOpen={detailLabel ? openDetail : undefined} selected={openSlug === item.slug} />
@@ -211,7 +210,8 @@ function CardSlot({ withAd, children }: { withAd: boolean; children: ReactNode }
   );
 }
 
-const PAGE_CELL = "grid size-11 place-items-center rounded-control text-body-sm";
+// 공용 Pagination(ui)과 같은 모양: 모서리 12, 현재 쪽은 잉크 채움
+const PAGE_CELL = "grid size-11 place-items-center rounded-button text-body-sm font-medium transition-colors";
 
 function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: number; onPage: (p: number) => void }) {
   const go = (p: number) => {
@@ -241,7 +241,7 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
               onClick={() => go(p)}
               className={cn(
                 PAGE_CELL,
-                p === page ? "bg-accent font-semibold text-text-inverse" : "text-text-secondary hover:bg-bg-surface",
+                p === page ? "bg-bg-inverse font-bold text-text-inverse" : "text-text-secondary hover:bg-bg-surface",
               )}
             >
               {p}

@@ -33,7 +33,7 @@ export function Select({
             className={clsx(
               CONTROL_BASE,
               controlBorder(Boolean(error)),
-              "h-11 appearance-none pl-3.5 pr-10",
+              "h-12 appearance-none pl-4 pr-11",
               className,
             )}
           >
@@ -43,7 +43,7 @@ export function Select({
             size={20}
             strokeWidth={1.75}
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary"
+            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-text-secondary"
           />
         </div>
       )}
