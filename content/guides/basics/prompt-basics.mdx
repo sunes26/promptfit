@@ -2,11 +2,11 @@
 id: guide-basics-prompt-basics
 slug: prompt-basics
 title: "프롬프트 잘 쓰는 법: 기본 5가지"
-description: "AI에게 무엇을 어떻게 물어야 할지 막막하다면 이 5가지만 기억하세요. 구체적으로 묻기, 역할과 목적, 형식, 예시, 대화로 다듬기를 한 장 점검표로 정리했어요."
+description: "AI에게 무엇을 어떻게 물어야 할지 막막하다면 이 5가지만 기억하세요. 구체적으로 묻기, 목적과 상황, 형식, 예시, 대화로 다듬기를 한 장 점검표로 정리했어요."
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 프롬프트
-lastVerified: 2026-10-26
+lastVerified: 2026-12-06
 status: approved
 audience:
   who: 질문을 어떻게 써야 할지 막막한 분
@@ -18,7 +18,7 @@ audience:
 
 ## 1. 구체적으로 묻기
 
-짧게 물으면 AI가 빈칸을 마음대로 채워요. 그래서 두루뭉술한 답이 와요. 질문에 다음 네 가지를 넣어 보세요.
+짧게 물으면 AI가 빈칸을 마음대로 채워요. 그래서 두루뭉술한 답이 와요. 질문에 다음 네 가지를 넣어 보세요. 왜 묻는지(목적)는 바로 아래 2번에서 따로 볼게요.
 
 - **무엇을**: 할 일 (요약, 메일 쓰기, 설명)
 - **누구에게**: 읽을 사람 (팀장님, 초등학생 손주)
@@ -33,13 +33,15 @@ audience:
 
 더 자세한 내용은 [3강: 좋은 질문의 기본](/courses/beginner/be-specific)에서 배워요.
 
-## 2. 역할과 목적 알려 주기
+## 2. 목적과 상황 알려 주기
 
-AI에게 역할을 주면 말투와 답의 수준이 달라져요. "너는 여행 가이드야"처럼 한 줄이면 돼요. 목적도 함께 알려 주세요. "부모님과 함께 가려고 해"라고 하면 거기에 맞춰 답해 줘요.
+AI는 이 답을 어디에 쓸지, 내 사정이 어떤지 몰라요. "~하려고 해"로 목적을 말하고, 내 상황을 한두 줄 붙여 주세요. 그러면 거기에 맞는 내용을 골라 담아요.
 
 <PromptBlock>
-<mark>너는 친절한 여행 가이드야.</mark> 부산 1박 2일 일정을 짜 줘. <mark>70대 부모님과 함께 가서 많이 걷지 않으려고 해.</mark>
+부산 1박 2일 일정을 짜 줘. <mark>70대 부모님을 모시고 가는 가족 여행이야.</mark> <mark>부모님이 오래 걷기 힘드셔서, 이동은 줄이고 쉬는 시간을 넉넉히 넣으려고 해.</mark>
 </PromptBlock>
+
+"너는 여행 가이드야" 같은 역할은 꼭 넣지 않아도 돼요. 역할은 말투와 관점을 바꿀 뿐, 답을 더 정확하게 만들어 주지는 않아요. 말투를 바꾸고 싶을 때만 맨 앞에 한 줄 덧붙이세요.
 
 자세한 방법은 [4강: 역할과 목적 알려 주기](/courses/beginner/role-and-purpose)에 있어요.
 
@@ -86,7 +88,7 @@ AI에게 역할을 주면 말투와 답의 수준이 달라져요. "너는 여�
 | --- | --- |
 | 무엇을 해 달라고 했나요? | "요약해 줘", "메일을 써 줘" |
 | 누가 읽나요? | 팀장님, 손주, 동네 이웃 |
-| 역할과 목적을 줬나요? | "너는 여행 가이드야", "부모님과 함께 가려고" |
+| 목적과 상황을 말했나요? | "부모님을 모시고 가려고 해", "오래 걷기 힘드셔" |
 | 모양과 길이를 정했나요? | 표, 목록 5개, 200자 |
 | 예시가 필요한가요? | 따라 했으면 하는 문장 1~2개 |
 | 마음에 안 들면? | 같은 대화창에서 "더 짧게"처럼 고쳐 달라고 하기 |
@@ -97,4 +99,4 @@ AI는 틀린 내용을 그럴듯하게 말할 때가 있어요. 날짜·숫자·
 
 조금 더 배우고 싶다면 [프롬프트 잘 쓰는 법: 심화](/guides/basics/prompt-advanced)로 넘어가세요.
 
-{/* 출처: https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt, https://openai.com/academy/prompting/, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, https://ai.google.dev/gemini-api/docs/prompting-strategies */}
+{/* 출처: https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt, https://openai.com/academy/prompting/, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices, https://ai.google.dev/gemini-api/docs/prompting-strategies, https://learnprompting.org/docs/basics/roles (역할의 정확도 효과, 2026-12-06 대조) */}

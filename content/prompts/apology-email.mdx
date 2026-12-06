@@ -6,20 +6,24 @@ description: "실수나 지연을 알리는 사과 메일 초안. 제목까지 �
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 메일
-lastVerified: 2026-10-26
+lastVerified: 2026-12-06
 status: approved
 template: |
   {{receiver}}께 보낼 사과 메일을 써 줘.
   상황: {{situation}}
+  받는 사람과의 관계, 일의 무게: {{relationship}}
   다시 보내는 날짜: {{date}}
   보내는 사람: {{sender}}
   메일 제목 1개와 본문을 써 줘.
   본문은 짧은 인사 → 사과 → 원인 한 줄 → 대책 → 다시 보내는 날짜 약속 → 맺음 인사 순서로, 변명 없이 7줄 이내로 써 줘.
-  말투는 정중한 업무 메일 말투로 해 줘.
-  [ ]로 감싼 칸이 그대로 남아 있으면 아직 정하지 않은 내용이야. 날짜가 그렇다면 날짜를 지어내지 말고 "확정되는 대로 알려 드리겠습니다"로 쓰고, 보내는 사람이 그렇다면 맨 끝에 [이름]만 남겨 줘.
+  말투는 정중한 업무 메일 말투로 하고, 관계와 일의 무게에 맞춰 사과하는 정도를 정해 줘.
+  [ ]로 감싼 칸이 그대로 남아 있으면 아직 정하지 않은 내용이야. 날짜가 그렇다면 날짜를 지어내지 말고 "확정되는 대로 알려 드리겠습니다"로 쓰고, 보내는 사람이 그렇다면 맨 끝에 [이름]만 남겨 줘. 관계 칸이 그렇다면 평범한 거래처에 보내는 말투로 써 줘.
+  상황만으로는 원인이나 대책을 알 수 없어 메일이 크게 달라질 것 같으면, 쓰기 전에 꼭 필요한 것만 3개까지 먼저 물어봐 줘. 물어볼 게 없으면 바로 써 줘.
+  다 쓴 뒤 보여 주기 전에 본문이 7줄 이내인지, 변명처럼 읽히는 문장이 없는지, 내가 알려 주지 않은 날짜나 약속이 들어가지 않았는지 스스로 점검하고 고친 결과만 보여 줘.
 variables:
   - { key: receiver, label: 받는 사람, placeholder: 거래처 김 과장님, required: true }
   - { key: situation, label: 상황, placeholder: 납품이 하루 늦어짐(포장 불량), required: true }
+  - { key: relationship, label: 관계·일의 무게, placeholder: 오래 거래한 곳·처음 생긴 지연, required: false }
   - { key: date, label: 다시 보내는 날짜, placeholder: 10월 28일 오전, required: false }
   - { key: sender, label: 보내는 사람, placeholder: ○○상사 이영희, required: false }
 ---
@@ -32,9 +36,11 @@ variables:
 
 1. 받는 사람과 상황을 적어요. "늦어짐"보다 "하루 늦어짐(포장 불량)"처럼 구체적으로요.
 2. 다시 보낼 날짜가 정해졌으면 적어요. 비워 두면 날짜를 지어내지 말고 "확정되는 대로 알려 드리겠습니다"로 쓰라고 AI에게 부탁해요.
-3. 보내는 사람(회사와 이름)을 적으면 맺음말에 들어가요. 비워 두면 끝에 [이름] 자리만 남겨 달라고 부탁해요.
-4. "복사"를 눌러 AI 채팅창에 붙여 넣고 AI에게 보내요.
-5. 말투를 바꾸고 싶으면 "조금 더 정중하게 바꿔 줘"처럼 이어서 부탁해요.
+3. "관계·일의 무게"에는 상대가 어떤 사이인지, 일이 얼마나 큰지 적어요. 예를 들어 "오래 거래한 곳, 처음 생긴 지연"처럼요. 이 칸이 있으면 AI가 사과를 얼마나 무겁게 할지 정하기 쉬워요. 비워 둬도 돼요.
+4. 보내는 사람(회사와 이름)을 적으면 맺음말에 들어가요. 비워 두면 끝에 [이름] 자리만 남겨 달라고 부탁해요.
+5. "복사"를 눌러 AI 채팅창에 붙여 넣고 AI에게 보내요.
+6. 원인이나 대책을 몰라서 AI가 먼저 질문할 수도 있어요. 아는 만큼 답하면 돼요. 바로 받고 싶으면 "모르는 건 빼고 써 줘"라고 보내요.
+7. 말투를 바꾸고 싶으면 "조금 더 정중하게 바꿔 줘"처럼 이어서 부탁해요.
 
 ## 결과 예시
 
@@ -52,3 +58,5 @@ variables:
 </Callout>
 
 {/* 출처: 사실 주장 없음(도구 기능·요금·한도 언급 없음). "복사" 버튼은 사이트 부품(src/components/prompt/PromptCopyButton.tsx) 기준. 보내기 전 확인 권고 근거: https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on . 검수 2026-10-26 */}
+
+{/* 2026-12-06 손질 근거(docs/research/2026-12-06-prompt-research.md 3-3, 아이디어만 참고하고 문장은 새로 씀): 먼저 묻기(3개까지), 관계·일의 무게 칸(목적 말하기), 보내기 전 스스로 점검 — https://www.youtube.com/watch?v=KCc5xTbLBKY , https://github.com/nidhinjs/prompt-master , https://www.youtube.com/watch?v=3EchTw4UVs8 , https://www.youtube.com/watch?v=NDVAXNHUlio , https://github.com/microsoft/generative-ai-for-beginners */}

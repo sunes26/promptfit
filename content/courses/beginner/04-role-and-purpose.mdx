@@ -2,74 +2,85 @@
 id: beginner-04
 slug: role-and-purpose
 title: "역할과 목적 알려 주기"
-description: "\"너는 ~야\", \"~하려고 해\" 한 줄만 붙여도 답의 수준과 말투가 달라져요. AI에게 역할을 주고 목적을 밝혀서 내게 맞는 답을 받는 법을 배워요."
+description: "\"~하려고 해\" 한 줄과 내 상황 한 줄이면 답에 담길 내용이 달라져요. 목적과 상황을 먼저 알리고, \"너는 ~야\" 같은 역할은 말투를 바꾸고 싶을 때만 쓰는 법을 배워요."
 course: beginner
 order: 4
 minutes: 8
 tools: [chatgpt, claude, gemini]
 level: 초급
-lastVerified: 2026-10-26
+lastVerified: 2026-12-06
 status: approved
 outcomes:
-  - "역할 주기: \"너는 ~야\"로 답의 수준과 말투 정하기"
   - "목적 밝히기: \"~하려고 해\"로 답에 담길 내용 정하기"
-  - "역할과 목적을 한 질문에 같이 쓰기"
+  - "상황 알려 주기: 내가 아는 것과 조건을 솔직하게 말하기"
+  - "역할(\"너는 ~야\")은 말투와 관점을 바꾸고 싶을 때만 덧붙이기"
 quiz:
   - id: q1
-    question: "\"너는 초등학교 선생님이야\"라는 말은 무엇에 해당할까요?"
-    options:
-      - { id: a, text: 역할 }
-      - { id: b, text: 목적 }
-      - { id: c, text: 형식 }
-    answerId: a
-    explanation: "\"너는 ~야\"는 AI가 어떤 사람처럼 답할지 정해 주는 역할이에요."
-  - id: q2
     question: 다음 중 목적을 밝힌 말은 무엇일까요?
     options:
-      - { id: a, text: 너는 은행 직원이야 }
-      - { id: b, text: 어머니께 설명해 드리려고 해 }
+      - { id: a, text: 너는 경제 전문가야 }
+      - { id: b, text: 회사 발표 자료 한 장에 넣으려고 해 }
       - { id: c, text: 표로 정리해 줘 }
     answerId: b
-    explanation: 답을 어디에 쓸지 알려 주는 말이 목적이에요. 그래야 AI가 무엇을 담을지 정해요.
-  - id: q3
-    question: 어려운 말이 많은 답이 왔어요. 이어서 보낼 말로 가장 좋은 것은?
+    explanation: 답을 어디에 쓸지 알려 주는 말이 목적이에요. 그래야 AI가 무엇을 담고 무엇을 뺄지 정해요.
+  - id: q2
+    question: "\"나는 경제를 잘 모르고, 화면 없이 말로만 발표해\"는 무엇에 해당할까요?"
     options:
-      - { id: a, text: 다시 해 줘 }
-      - { id: b, text: 너무 어려워 }
-      - { id: c, text: "너는 중학교 선생님이야. 중학생도 알게 다시 설명해 줘" }
+      - { id: a, text: 역할 }
+      - { id: b, text: 형식 }
+      - { id: c, text: 상황 }
     answerId: c
-    explanation: 역할과 듣는 사람을 콕 집어 말해야 그 수준에 맞춰 고쳐 줘요.
+    explanation: 내가 아는 것과 조건을 알려 주는 말이 상황이에요. AI는 이걸 보고 설명의 수준과 쓰는 말을 맞춰요.
+  - id: q3
+    question: "\"너는 ~야\"처럼 역할을 주면 무엇이 달라질까요?"
+    options:
+      - { id: a, text: 답이 늘 정확해져요 }
+      - { id: b, text: 말투와 바라보는 관점이 달라져요 }
+      - { id: c, text: 사실을 따로 확인하지 않아도 돼요 }
+    answerId: b
+    explanation: 역할은 말투와 관점을 바꿀 뿐, 답을 더 정확하게 만들어 주지는 않아요. 중요한 내용은 여전히 확인해야 해요.
 ---
 
 <Concept>
-
-## 역할을 주면 말투와 수준이 바뀌어요
-
-같은 질문도 누가 답하느냐에 따라 달라져요. 의사는 전문 용어로, 동네 약사는 쉬운 말로 설명하지요. AI도 마찬가지예요.
-
-질문 앞에 "너는 ~야"라고 한 줄만 붙여 보세요. 그 사람처럼 답의 수준과 말투를 맞춰 줘요.
-
-- 너는 초등학교 선생님이야 → 쉬운 말과 비유로 설명
-- 너는 20년 차 은행 직원이야 → 실제 상담하듯 차근차근 안내
-- 너는 꼼꼼한 교정 담당자(글 고치는 사람)야 → 맞춤법과 어색한 문장을 찾아 줌
 
 ## 목적을 밝히면 담을 내용이 정해져요
 
 AI는 내가 이 답을 어디에 쓸지 몰라요. "~하려고 해"처럼 목적을 말해 주면 꼭 필요한 내용만 골라 담아요.
 
+같은 "인플레이션이 뭐야?"도 목적에 따라 좋은 답이 달라요.
+
 | 목적 | 달라지는 답 |
 | --- | --- |
-| 어머니께 설명해 드리려고 해 | 쉬운 말, 생활 속 예 |
-| 회사 발표 자료에 넣으려고 해 | 핵심만 짧게, 숫자 위주 |
-| 손주 숙제를 도와주려고 해 | 아이 눈높이, 단계별 설명 |
+| 회사 발표 자료 한 장에 넣으려고 해 | 제목 하나와 짧은 항목 3개 |
+| 뉴스를 이해하려고 해 | 원인과 생활에 미치는 영향 |
+| 시험 공부를 하려고 해 | 정확한 뜻과 꼭 외울 용어 |
 
-둘을 같이 쓰면 효과가 더 커요. 질문 앞에 "너는 ~야. ~하려고 해." 두 문장을 붙이면 돼요.
+3강에서 본 "누구에게"는 결과를 읽을 사람이에요. 목적은 그 결과로 내가 하려는 일이에요. 읽는 사람이 없는 일, 예를 들어 내가 발표할 때 쓸 자료나 혼자 공부할 정리에도 목적은 있어요.
+
+## 상황을 솔직하게 알려 주세요
+
+목적과 함께 내 상황을 한두 줄 붙이면 더 잘 맞춰요. 상황은 내가 이미 아는 것, 쓸 수 있는 시간, 지켜야 할 조건 같은 거예요.
+
+- 나는 이 분야를 처음 공부해
+- 발표는 화면 없이 말로만 해
+- 5분 안에 끝내야 해
+
+Claude를 만든 회사 Anthropic의 프롬프트 담당자들도 대담 영상에서, "너는 전문가야"라고 꾸미기보다 실제 상황을 있는 그대로 설명하는 편이 낫다고 말했어요.
+
+## 역할은 말투를 바꾸고 싶을 때만
+
+"너는 ~야"라고 역할을 주는 방법도 있어요. 역할은 답의 말투와 바라보는 관점을 바꿔요. 꼭 넣어야 하는 건 아니에요.
+
+- 너는 친절한 초등학교 선생님이야 → 쉬운 말과 비유로 설명 (말투)
+- 너는 깐깐한 심사위원이야 → 좋은 점보다 약한 점을 먼저 짚음 (관점)
+
+다만 역할을 준다고 답이 더 정확해지지는 않아요. 프롬프트 공부 자료로 유명한 Learn Prompting도 최신 AI에서는 역할이 정답률을 올리는 효과가 약하다고 밝혀요. 그래서 순서는 목적과 상황이 먼저, 역할은 필요할 때 덧붙이는 거예요.
 
 </Concept>
 
 <Example>
 
-같은 질문을 두 가지로 물어본 예예요. 색칠한 부분이 역할과 목적이에요. 답이 어떻게 달라졌는지 비교해 보세요.
+같은 질문을 두 가지로 물어본 예예요. 색칠한 부분이 목적과 상황이에요. 역할은 넣지 않았어요.
 
 <ChatDemo tone="before" label="전 · 질문만 했을 때">
   <Chat role="me">인플레이션이 뭐야?</Chat>
@@ -79,41 +90,42 @@ AI는 내가 이 답을 어디에 쓸지 몰라요. "~하려고 해"처럼 목�
 </Chat>
 </ChatDemo>
 
-<ChatDemo tone="after" label="후 · 역할과 목적을 알려 줬을 때">
-  <Chat role="me"><mark>너는 초등학교 선생님이야.</mark> <mark>70대 어머니께 설명해 드리려고 해.</mark> 인플레이션이 뭔지 어려운 말 없이 3줄로 알려 줘.</Chat>
+<ChatDemo tone="after" label="후 · 목적과 상황을 알려 줬을 때">
+  <Chat role="me"><mark>회사 발표 자료 한 장에 인플레이션 설명을 넣으려고 해.</mark> <mark>나는 경제를 잘 몰라서, 발표할 때 내가 소리 내어 설명할 수 있어야 해.</mark> 제목 하나와 짧은 항목 3개로 정리해 줘.</Chat>
   <Chat role="ai" tool="chatgpt">
-1. 인플레이션은 물건값이 전반적으로 계속 오르는 걸 말해요.
-2. 예전에 1,000원이던 라면이 몇 년 뒤 1,500원이 되는 식이에요.
-3. 그래서 같은 돈으로 살 수 있는 물건이 점점 줄어들어요.
+**인플레이션: 물건값이 계속 오르는 것**
+- 물건과 서비스의 값이 전반적으로 오래 오르는 현상
+- 예: 작년 1,000원이던 물건이 올해 1,050원이면 5% 오른 것
+- 같은 돈으로 살 수 있는 물건이 줄어듦
 
 </Chat>
 </ChatDemo>
 
-"구매력", "통화량" 같은 어려운 말이 사라졌어요. 대신 라면값 같은 생활 속 예가 들어가서 어머니께 그대로 읽어 드려도 돼요.
+긴 문단이 발표 자료에 바로 옮길 수 있는 제목과 항목 3개로 바뀌었어요. "구매력", "통화량" 같은 말도 빠져서 경제를 잘 몰라도 소리 내어 설명할 수 있어요.
 
 </Example>
 
 <Practice>
 
-이번에는 AI에게 선생님 역할을 주고, 궁금했던 어려운 말을 물어봐요.
+이번에는 목적과 상황을 넣어서, 궁금했던 어려운 말을 물어봐요.
 
 <Steps>
   <Step title="부탁 글 복사하기">아래 상자 맨 밑의 "복사" 버튼을 눌러요. AI에게 보내는 이런 글을 "프롬프트"라고 해요.</Step>
-  <Step title="빈칸 채우기">ChatGPT·Claude·Gemini 중 쓰는 곳의 입력창(글 쓰는 칸)에 붙여 넣어요. [어려운 말]을 괄호까지 지우고 궁금한 말을 넣은 뒤 보내요(예: 금리, 연말정산).</Step>
-  <Step title="답 확인하기">어려운 말 없이 생활 속 예로 설명했는지 봐요. 아직 어렵다면 "더 쉽게, 비유 하나 넣어서 다시 설명해 줘"라고 이어서 보내요.</Step>
+  <Step title="빈칸 채우기">ChatGPT·Claude·Gemini 중 쓰는 곳의 입력창(글 쓰는 칸)에 붙여 넣어요. [어려운 말] 두 군데를 괄호까지 지우고 궁금한 말을 넣은 뒤 보내요(예: 금리, 연말정산). 첫 두 줄은 내 상황에 맞게 바꿔도 돼요.</Step>
+  <Step title="답 확인하고 역할 붙여 보기">말로 설명하기 좋게 짧게 나왔는지 봐요. 말투를 더 부드럽게 하고 싶다면 맨 앞에 "너는 친절한 초등학교 선생님이야."를 붙여 다시 보내고, 무엇이 달라지는지 비교해 봐요.</Step>
 </Steps>
 
 <PromptBlock tool="chatgpt">
-<mark>너는 친절한 초등학교 선생님이야.</mark>
-<mark>뉴스를 보다가 모르는 말이 나와서 이해하고 싶어.</mark>
-[어려운 말]이 뭔지 어려운 단어 없이 설명해 줘.
-생활 속 예를 하나 들어 주고, 3줄 이내로 써 줘.
+<mark>내일 회의에서 [어려운 말]을 한두 문장으로 소개하려고 해.</mark>
+<mark>나는 이 분야를 잘 모르고, 자료 없이 말로만 할 거야.</mark>
+[어려운 말]이 뭔지 소리 내어 말하기 좋게 3문장 이내로 알려 줘.
+생활 속 예를 하나 넣어 줘.
 </PromptBlock>
 
 <Callout type="warning">
-역할은 말투와 수준을 바꿔 줄 뿐, 답이 늘 맞는다는 뜻은 아니에요. "너는 의사야"라고 해도 AI는 진짜 의사가 아니에요. 건강·돈·법처럼 중요한 일은 꼭 전문가에게 다시 확인하세요.
+역할은 말투와 관점을 바꿔 줄 뿐, 답이 늘 맞는다는 뜻은 아니에요. "너는 의사야"라고 해도 AI는 진짜 의사가 아니에요. 건강·돈·법처럼 중요한 일은 꼭 전문가에게 다시 확인하세요.
 </Callout>
 
 </Practice>
 
-{/* 출처: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (Give Claude a role, Add context to improve performance) · https://developers.openai.com/api/docs/guides/prompt-engineering (Identity, Context) · https://support.google.com/gemini/answer/15235603 (Persona, Task, Context, Format) · 입력창 위치는 2026-10-26 incoming/ui-notes.md 화면 확인 */}
+{/* 출처: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview · https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (Add context to improve performance) · https://www.youtube.com/watch?v=T9aRN5JkmL8 (역할극보다 상황을 솔직히 설명) · https://learnprompting.org/docs/basics/roles (역할은 말투에 효과, 정확도 효과는 최신 모델에서 약함) · https://developers.openai.com/api/docs/guides/prompt-engineering (Context) · https://support.google.com/gemini/answer/15235603 (Task, Context, Format) · 입력창 위치는 2026-10-26 incoming/ui-notes.md 화면 확인 · 2026-12-06 대조 */}
