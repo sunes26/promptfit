@@ -4,31 +4,29 @@ import { cn } from "@/components/ui/cn";
 
 interface LogoProps {
   className?: string;
+  /** false면 파란 P 상자 없이 글자만 (푸터) */
+  showMark?: boolean;
 }
 
-export function Logo({ className }: LogoProps) {
+/** 4안 로고: 파란 사각(모바일 28·r8 / 데스크톱 32·r9)에 흰 "P" + "프롬핏" 아주 굵게. */
+export function Logo({ className, showMark = true }: LogoProps) {
   return (
     <Link
       href="/"
       aria-label={`${SITE.name} 홈`}
-      className={cn("inline-flex min-h-11 items-center gap-2", className)}
+      className={cn("inline-flex min-h-11 items-center gap-2.5", className)}
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex size-7 items-center justify-center rounded-control bg-accent"
-      >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path
-            d="M3.5 4.5 7 8l-3.5 3.5"
-            stroke="#fff"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path d="M9 11.5h3.5" stroke="#fff" strokeWidth="1.75" strokeLinecap="round" />
-        </svg>
+      {showMark ? (
+        <span
+          aria-hidden="true"
+          className="inline-flex size-7 items-center justify-center rounded-[8px] bg-accent text-base font-black leading-none text-text-inverse md:size-8 md:rounded-[9px] md:text-lg"
+        >
+          P
+        </span>
+      ) : null}
+      <span className="text-[19px] font-black leading-none tracking-[-0.03em] text-text-primary md:text-[22px]">
+        {SITE.name}
       </span>
-      <span className="text-h4 font-bold tracking-tight text-text-primary">{SITE.name}</span>
     </Link>
   );
 }

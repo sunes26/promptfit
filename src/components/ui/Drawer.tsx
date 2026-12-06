@@ -46,7 +46,7 @@ export function Drawer({ open, onClose, title, children, className, side = "righ
             <OverlayCloseButton onClick={onClose} className="-mr-2" />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 pt-2 md:px-8">
-            <h2 id={titleId} className="flex items-center gap-2.5 text-h3 font-semibold text-text-primary">
+            <h2 id={titleId} className="flex items-center gap-2.5 text-h3 font-bold text-text-primary">
               {titleIcon}
               {title}
             </h2>
@@ -56,7 +56,7 @@ export function Drawer({ open, onClose, title, children, className, side = "righ
       ) : (
         <>
           <div className="flex items-center justify-between gap-4 border-b border-border-default px-6 py-3">
-            <h2 id={titleId} className="text-h4 font-semibold text-text-primary">
+            <h2 id={titleId} className="text-h4 font-bold text-text-primary">
               {title}
             </h2>
             <OverlayCloseButton onClick={onClose} className="-mr-2" />

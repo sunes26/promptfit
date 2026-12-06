@@ -32,23 +32,23 @@ export function NavLinksView({
   const vertical = orientation === "vertical";
 
   return (
-    <ul className={cn("flex", vertical ? "flex-col" : "items-center gap-1", className)}>
+    <ul className={cn("flex", vertical ? "flex-col py-2" : "items-center gap-2 2xl:gap-5", className)}>
       {items.map((item) => {
         const active = isActivePath(pathname, item.href);
         return (
-          <li key={item.href} className={vertical ? undefined : "h-[68px]"}>
+          <li key={item.href} className={vertical ? undefined : "h-[76px]"}>
             <Link
               href={item.href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex min-h-11 items-center whitespace-nowrap text-body-sm",
+                "relative flex min-h-11 items-center whitespace-nowrap text-body-sm leading-none transition-colors",
                 vertical ? "px-5 py-3" : "h-full px-3",
-                active ? "font-bold text-accent" : "font-semibold text-text-primary hover:text-accent",
+                active ? "font-bold text-accent" : "font-medium text-text-primary hover:text-accent",
                 active &&
                   (vertical
                     ? "bg-accent-weak"
-                    : "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-accent"),
+                    : "after:absolute after:left-1/2 after:top-[calc(50%+14px)] after:h-[3px] after:w-5 after:-translate-x-1/2 after:rounded-[2px] after:bg-accent"),
               )}
             >
               {item.label}

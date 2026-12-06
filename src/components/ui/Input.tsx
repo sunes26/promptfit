@@ -34,7 +34,7 @@ export function Input({
               size={20}
               strokeWidth={1.75}
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-tertiary"
             />
           ) : null}
           <input
@@ -45,8 +45,8 @@ export function Input({
             className={clsx(
               CONTROL_BASE,
               controlBorder(Boolean(error)),
-              "h-11 px-3.5",
-              isSearch && "pl-10",
+              "h-12 px-4",
+              isSearch && "pl-11",
               className,
             )}
           />

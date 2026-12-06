@@ -1,39 +1,56 @@
 @import "tailwindcss";
 
 /*
- * 디자인 토큰 — Figma "프롬핏 - 웹 디자인 (PC)" 변수·텍스트 스타일과 1:1.
- * 이름 규칙: Figma `text/primary` → `--color-text-primary` → Tailwind `text-text-primary`.
+ * 디자인 토큰 — Figma 4안 "프롬핏 디자인 시스템"(XrkOfIa3dDfgNzYVEw9MOt, 노드 29:5).
+ * 파랑(Primary) + 틸(Accent), 흰 바탕, 옅은 그림자. 기존 토큰 이름은 유지하고 값만 4안으로 바꿨다.
+ * 이름 규칙: `--color-text-primary` → Tailwind `text-text-primary`.
  */
 @theme {
   /* 바탕 */
   --color-bg-page: #ffffff;
-  --color-bg-surface: #f4f5f7;
-  --color-bg-surface-2: #eceef1;
-  --color-bg-inverse: #15171c;
+  --color-bg-surface: #f4f6fa; /* Surface */
+  --color-bg-surface-2: #e8ecf4; /* Line 면 */
+  --color-bg-inverse: #16203a; /* Ink */
   --color-bg-card: #ffffff;
+  --color-bg-mint: #eaf6f5;
+  --color-bg-lavender: #eeeafd;
+  --color-bg-search: #f2f5fa;
 
   /* 선 */
-  --color-border-default: #e2e4e8;
-  --color-border-strong: #c9cdd3;
+  --color-border-default: #e8ecf4; /* Line */
+  --color-border-strong: #d5dbe8; /* 입력·아웃라인 버튼 */
 
-  /* 글자 */
-  --color-text-primary: #15171c;
-  --color-text-secondary: #454a53;
-  --color-text-tertiary: #6b717b;
+  /* 글자 (시안의 #8A93A6·#9AA3B5는 흰 바탕 대비가 AA 미달이라 tertiary는 한 단계 진하게) */
+  --color-text-primary: #16203a; /* Ink */
+  --color-text-secondary: #5b6478; /* Gray */
+  --color-text-tertiary: #6b7488;
+  --color-text-placeholder: #8a93a6;
+  --color-text-disabled: #9aa3b5;
   --color-text-inverse: #ffffff;
 
-  /* 파란 볼펜 = 행동(버튼·링크·현재 위치) */
-  --color-accent: #2147d3;
-  --color-accent-strong: #1a38a8;
-  --color-accent-weak: #eaf0ff;
-  --color-accent-border: #b8c8f5;
+  /* Primary 파랑 = 행동(버튼·링크·현재 위치) */
+  --color-accent: #2f6bf2;
+  --color-accent-strong: #1f55d6;
+  --color-accent-weak: #eef3ff; /* 선택 상태 바탕 */
+  --color-accent-badge: #e8f0ff; /* NEW 배지 */
+  --color-accent-border: #b9ccfa;
 
-  /* 빨간펜 = 표시·오답·주의, 형광펜 = 핵심 강조 */
-  --color-pen-red: #e0352b;
-  --color-pen-red-weak: #fdecea;
-  --color-highlight: #ffe45c;
-  --color-highlight-weak: #fff7c2;
-  --color-success: #1f8a4c;
+  /* Accent 틸 = 정답·완료·무료 */
+  --color-teal: #0e9f8e;
+  --color-teal-strong: #0a7c6f; /* 작은 글자용(대비 AA) */
+  --color-teal-weak: #e1f5f2;
+
+  /* 상태 */
+  --color-warning: #ff6b3d;
+  --color-error: #e5484d;
+  --color-error-strong: #c9343a;
+  --color-error-weak: #fdecec;
+  /* 예전 이름(빨간펜·형광펜) — 화면에서는 오류색·옅은 강조로 쓴다 */
+  --color-pen-red: #c9343a; /* 작은 오류 글자에 쓰여 AA 대비를 맞춘 error-strong 값 */
+  --color-pen-red-weak: #fdecec;
+  --color-highlight: #d9e6ff;
+  --color-highlight-weak: #eef3ff;
+  --color-success: #0a7c6f;
 
   /* 도구 점 색 */
   --color-tool-chatgpt: #10a37f;
@@ -41,57 +58,62 @@
   --color-tool-gemini: #4a7bea;
   --color-tool-etc: #8a63d2;
 
-  /* 글꼴 (next/font 변수와 연결) */
-  /* Pretendard는 작은 글씨도 Windows 100% 배율에서 또렷하게 그려진다. 가변 글꼴이라 모든 굵기를 쓴다. */
+  /* 글꼴: Pretendard Variable(가변, 45~920) */
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-pen: var(--font-nanum-pen), "Pretendard Variable", cursive;
 
-  /* 글자 크기 — Figma 텍스트 스타일 */
-  --text-display: 56px;
-  --text-display--line-height: 68px;
-  --text-display--letter-spacing: -0.025em;
-  --text-h1: 44px;
-  --text-h1--line-height: 56px;
-  --text-h1--letter-spacing: -0.02em;
+  /* 글자 크기 — 4안 키트: Display 60 / H1 40 / H2 32 / H3 21 / Body 16 / Caption 12 */
+  --text-display: 60px;
+  --text-display--line-height: 1.3;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 40px;
+  --text-h1--line-height: 1.3;
+  --text-h1--letter-spacing: -0.03em;
   --text-h2: 32px;
-  --text-h2--line-height: 42px;
-  --text-h2--letter-spacing: -0.012em;
-  --text-h3: 24px;
-  --text-h3--line-height: 34px;
-  --text-h3--letter-spacing: -0.005em;
-  --text-h4: 20px;
-  --text-h4--line-height: 30px;
-  --text-body-lg: 19px;
-  --text-body-lg--line-height: 32px;
-  --text-body: 17px;
-  --text-body--line-height: 28px;
-  --text-body-sm: 16px;
-  --text-body-sm--line-height: 26px;
-  --text-caption: 14px;
-  --text-caption--line-height: 22px;
-  --text-label: 13px;
-  --text-label--line-height: 18px;
+  --text-h2--line-height: 1.3;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: 21px;
+  --text-h3--line-height: 1.4;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h4: 18px;
+  --text-h4--line-height: 1.5;
+  --text-h4--letter-spacing: -0.01em;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 1.8;
+  --text-body: 16px;
+  --text-body--line-height: 1.75;
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 1.7;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.6;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
   --text-pen: 26px;
   --text-pen--line-height: 28px;
 
-  /* 모서리: 버튼·입력·태그 6 / 카드·표·패널 8 / 채팅 입력창·말풍선 14 */
-  --radius-control: 6px;
-  --radius-card: 8px;
-  --radius-chat: 14px;
+  /* 모서리: 입력 10 / 버튼 12 / 카드 14 / 큰 패널 18 / 이미지 카드 26 */
+  --radius-control: 10px;
+  --radius-button: 12px;
+  --radius-card: 14px;
+  --radius-chat: 18px;
+  --radius-panel: 18px;
+  --radius-image: 26px;
 
-  /* 그림자: 모달·드롭다운만 */
-  --shadow-card: 0 2px 8px rgb(18 23 28 / 0.06);
-  --shadow-popover: 0 12px 32px rgb(18 23 28 / 0.12);
+  /* 그림자: 카드는 아주 옅게 */
+  --shadow-card: 0 8px 24px rgb(0 0 0 / 0.05);
+  --shadow-image: 0 8px 24px rgb(0 0 0 / 0.1);
+  --shadow-popover: 0 12px 32px rgb(22 32 58 / 0.12);
+  --shadow-focus: 0 0 8px rgb(0 0 0 / 0.15);
 
-  /* 레이아웃 */
-  --container-content: 1200px;
+  /* 레이아웃: 1440 기준 좌우 72 → 본문 1296 */
+  --container-content: 1296px;
   --container-prose: 720px;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 84px; /* 고정 헤더 높이 + 여백 (목차 앵커) */
+    scroll-padding-top: 92px; /* 고정 헤더 높이(76) + 여백 (목차 앵커) */
   }
   body {
     background: var(--color-bg-page);
@@ -101,6 +123,11 @@
     line-height: var(--text-body--line-height);
     word-break: keep-all;
     overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -144,35 +171,43 @@
     display: block;
   }
 
-  /* 형광펜: 핵심 구절·[빈칸] */
+  /* 강조·[빈칸]: 옅은 파랑 바탕 + 진한 파랑 글자(4안). 형광펜 노랑은 쓰지 않는다. */
   .hl,
   mark {
-    background: linear-gradient(transparent 12%, var(--color-highlight) 12%, var(--color-highlight) 92%, transparent 92%);
-    padding: 0 2px;
-    color: var(--color-text-primary);
+    background: var(--color-accent-weak);
+    color: var(--color-accent-strong);
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 4px;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  /* 빨간펜 표시: 10자 안팎 짧은 메모에만 */
+  /* 짧은 메모(예: "누가 볼 거예요?"): 손글씨 대신 굵은 작은 글씨 */
   .pen {
-    font-family: var(--font-pen);
-    font-size: var(--text-pen);
-    line-height: var(--text-pen--line-height);
-    color: var(--color-pen-red);
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    font-weight: 700;
+    color: var(--color-accent-strong);
   }
-  /* 빨간펜 밑줄 */
+  /* 짚어 주는 밑줄: 파랑 실선 */
   .pen-underline {
-    text-decoration: underline wavy var(--color-pen-red);
-    text-decoration-thickness: 1.5px;
+    text-decoration: underline solid var(--color-accent);
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
   .link {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
+    font-weight: 500;
     text-decoration: underline;
+    text-decoration-color: var(--color-accent-border);
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
   .link:hover {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
   }
 }
 

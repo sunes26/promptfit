@@ -34,14 +34,14 @@ export function MobileMenu({ items }: MobileMenuProps) {
         aria-controls={panelId}
         aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex size-11 items-center justify-center rounded-control text-text-primary"
+        className="inline-flex size-11 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-bg-surface"
       >
-        {open ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+        {open ? <X size={22} strokeWidth={2} aria-hidden="true" /> : <Menu size={22} strokeWidth={2} aria-hidden="true" />}
       </button>
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border-default bg-bg-page shadow-popover"
+        className="absolute inset-x-0 top-full rounded-b-panel border-b border-border-default bg-bg-page shadow-popover"
       >
         <Suspense
           fallback={<NavLinksView items={items} orientation="vertical" pathname={null} />}

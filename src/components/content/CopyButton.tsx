@@ -35,11 +35,12 @@ export function CopyButton({ text, tool = "etc", label = "복사", ariaLabel, cl
         onClick={onClick}
         aria-label={ariaLabel}
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-control px-4 text-body-sm font-medium",
+          "inline-flex min-h-11 items-center gap-2 rounded-button px-4 text-body-sm font-bold transition-colors",
           variant === "primary"
             ? "bg-accent text-text-inverse hover:bg-accent-strong"
-            : "bg-bg-surface text-text-primary hover:bg-bg-surface-2",
-          status === "failed" && (variant === "primary" ? "bg-pen-red hover:bg-pen-red" : "text-pen-red"),
+            : "border border-border-strong bg-bg-card text-text-primary hover:bg-bg-surface",
+          status === "copied" && variant === "surface" && "border-teal text-teal-strong",
+          status === "failed" && (variant === "primary" ? "bg-error-strong hover:bg-error-strong" : "text-error-strong"),
           className,
         )}
       >

@@ -42,7 +42,7 @@ export function UserMenu({ nickname }: UserMenuProps) {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border-default py-1 pl-1 pr-3 text-caption text-text-primary hover:bg-bg-surface"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border-default py-1 pl-1 pr-3 text-caption font-medium text-text-primary transition-colors hover:bg-bg-surface"
       >
         <span aria-hidden="true" className="size-8 rounded-full bg-accent-weak" />
         <span>{nickname}</span>
@@ -51,14 +51,14 @@ export function UserMenu({ nickname }: UserMenuProps) {
       <ul
         id={menuId}
         hidden={!open}
-        className="absolute right-0 top-full z-40 mt-2 w-44 rounded-card border border-border-default bg-bg-card py-1 shadow-popover"
+        className="absolute right-0 top-full z-40 mt-2 w-44 rounded-card border border-border-default bg-bg-card p-1 shadow-popover"
       >
         {MENU_ITEMS.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-4 text-body-sm text-text-primary hover:bg-bg-surface"
+              className="flex min-h-11 items-center rounded-control px-3 text-body-sm text-text-primary hover:bg-bg-surface"
             >
               {item.label}
             </Link>

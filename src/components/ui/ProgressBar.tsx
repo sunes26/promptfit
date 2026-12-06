@@ -19,9 +19,9 @@ export function ProgressBar({ value, max = 100, label, className }: ProgressBarP
       aria-valuenow={clamped}
       aria-valuemin={0}
       aria-valuemax={safeMax}
-      className={cn("h-1.5 w-full overflow-hidden rounded-[3px] bg-bg-surface-2", className)}
+      className={cn("h-2 w-full overflow-hidden rounded-full bg-bg-surface-2", className)}
     >
-      <div className="h-full rounded-[3px] bg-accent" style={{ width: `${percent}%` }} />
+      <div className="h-full rounded-full bg-accent" style={{ width: `${percent}%` }} />
     </div>
   );
 }

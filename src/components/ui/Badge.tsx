@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "./cn";
 
-export type BadgeVariant = "neutral" | "accent" | "success" | "danger";
+/**
+ * neutral·accent·success·danger는 기존 이름. new(NEW 파랑)·free(무료 틸)는 4안 키트의 알약 배지.
+ * 작은 글자(11px)라 대비 AA를 맞추려고 시안보다 한 단계 진한 글자(accent-strong·teal-strong)를 쓴다.
+ */
+export type BadgeVariant = "neutral" | "accent" | "success" | "danger" | "new" | "free";
 
 export interface BadgeProps {
   variant?: BadgeVariant;
@@ -11,16 +15,18 @@ export interface BadgeProps {
 
 const VARIANT: Record<BadgeVariant, string> = {
   neutral: "bg-bg-surface text-text-secondary",
-  accent: "bg-accent-weak text-accent",
-  success: "bg-bg-surface text-success",
-  danger: "bg-pen-red-weak text-pen-red",
+  accent: "bg-accent-weak text-accent-strong",
+  success: "bg-teal-weak text-teal-strong",
+  danger: "bg-error-weak text-error-strong",
+  new: "bg-accent-badge text-accent-strong font-black tracking-wide",
+  free: "bg-teal-weak text-teal-strong font-black",
 };
 
 export function Badge({ variant = "neutral", children, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-control px-2 py-0.5 text-label font-medium",
+        "inline-flex items-center rounded-full px-[11px] py-1.5 text-[11px] font-bold leading-none",
         VARIANT[variant],
         className,
       )}

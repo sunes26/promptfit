@@ -19,7 +19,7 @@ export function PromptBlock({ tool = "chatgpt", children, text, openUrl }: Promp
   return (
     <NoAdsZone>
       <div
-        className="my-6 overflow-hidden rounded-chat border border-border-default bg-bg-card"
+        className="my-6 overflow-hidden rounded-card border border-border-default bg-bg-surface"
         role="group"
         aria-label="프롬프트"
       >

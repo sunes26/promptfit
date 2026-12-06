@@ -39,11 +39,11 @@ export function Breadcrumb({ items, baseUrl }: BreadcrumbProps) {
             <Fragment key={`${item.label}-${index}`}>
               <li className="flex items-center">
                 {isLast || !item.href ? (
-                  <span aria-current={isLast ? "page" : undefined} className="text-text-primary">
+                  <span aria-current={isLast ? "page" : undefined} className="font-medium text-text-primary">
                     {item.label}
                   </span>
                 ) : (
-                  <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-accent">
+                  <Link href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-accent">
                     {item.label}
                   </Link>
                 )}

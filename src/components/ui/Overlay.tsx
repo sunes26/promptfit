@@ -159,7 +159,7 @@ export function OverlayCloseButton({ onClick, className }: OverlayCloseButtonPro
       type="button"
       onClick={onClick}
       className={clsx(
-        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control px-2 text-caption text-text-secondary hover:text-text-primary",
+        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-button px-2 text-caption text-text-secondary transition-colors hover:bg-bg-surface hover:text-text-primary",
         className,
       )}
     >
