@@ -76,7 +76,7 @@ const components: MDXComponents = {
   blockquote: (props) => (
     <blockquote
       {...props}
-      className="my-6 border-l-4 border-border-strong pl-5 text-body text-text-secondary [&>p]:my-2"
+      className="my-6 border-l-2 border-border-strong pl-5 text-body text-text-secondary [&>p]:my-2"
     />
   ),
   code: (props) => (
