@@ -3,12 +3,10 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Search, SearchX } from "lucide-react";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { cn } from "@/components/ui/cn";
 import { isEnabled } from "@/lib/flags";
 import {
-  countByCategory,
   filterCatalog,
   sortCatalog,
   type CatalogCardData,
@@ -28,7 +26,6 @@ export interface CatalogBrowserProps {
   /** 분류 칩과 목록 사이(도움말, 모음 영역) */
   middle?: ReactNode;
   items: readonly CatalogCardData[];
-  categories: readonly string[];
   groups: readonly FilterGroup[];
   sorts: readonly SortOption[];
   search: { id: string; label: string; placeholder: string };
@@ -42,9 +39,18 @@ export interface CatalogBrowserProps {
 type Selected = Record<string, readonly string[]>;
 
 /** 검색·분류 칩·체크박스·정렬·쪽 나누기를 브라우저에서 처리하는 MCP·스킬 목록. */
-export function CatalogBrowser({ heading, middle, items, categories, groups, sorts, search, copy, detailLabel, detailNote }: CatalogBrowserProps) {
+export function CatalogBrowser({
+  heading,
+  middle,
+  items,
+  groups,
+  sorts,
+  search,
+  copy,
+  detailLabel,
+  detailNote,
+}: CatalogBrowserProps) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string | null>(null);
   const [selected, setSelected] = useState<Selected>({});
   const [sort, setSort] = useState<CatalogSort>(sorts[0]?.value ?? "popular");
   const [page, setPage] = useState(1);
@@ -56,10 +62,9 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
   };
   const detailItem = items.find((i) => i.slug === lastSlug) ?? null;
 
-  const chips = useMemo(() => countByCategory(items, categories), [items, categories]);
   const visible = useMemo(
-    () => sortCatalog(filterCatalog(items, { category, query, facets: selected }), sort),
-    [items, category, query, selected, sort],
+    () => sortCatalog(filterCatalog(items, { category: null, query, facets: selected }), sort),
+    [items, query, selected, sort],
   );
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const current = Math.min(page, totalPages);
@@ -81,7 +86,6 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
   };
   const reset = () => {
     setSelected({});
-    setCategory(null);
     setQuery("");
     setSort(sorts[0]?.value ?? "popular");
     setPage(1);
@@ -126,18 +130,8 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="분류">
-        <Chip selected={category === null} onClick={() => change(setCategory)(null)}>
-          전체 {items.length}
-        </Chip>
-        {chips.map((c) => (
-          <Chip key={c.name} selected={category === c.name} onClick={() => change(setCategory)(c.name)}>
-            {c.name} {c.count}
-          </Chip>
-        ))}
-      </div>
 
-      <div className="mt-8 border-t border-border-default pt-8">{middle}</div>
+      {middle ? <div className="mt-8 border-t border-border-default pt-8">{middle}</div> : null}
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
         <aside className="hidden md:block" aria-label="필터">
@@ -153,7 +147,7 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
         <div>
           <div className="flex items-center justify-between text-body-sm text-text-secondary">
             <p aria-live="polite">
-              {category ?? "전체"} · {sortLabel} · {visible.length}개
+              전체 · {sortLabel} · {visible.length}개
             </p>
             {visible.length > 0 ? (
               <p className="tabular-nums">
@@ -218,20 +212,33 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
     onPage(p);
     document.getElementById("main")?.scrollIntoView({ block: "start" });
   };
+  const arrow = (dir: "prev" | "next") => {
+    const prev = dir === "prev";
+    const Icon = prev ? ChevronLeft : ChevronRight;
+    return (
+      <button
+        type="button"
+        aria-label={prev ? "이전 페이지" : "다음 페이지"}
+        disabled={prev ? page <= 1 : page >= totalPages}
+        onClick={() => go(prev ? page - 1 : page + 1)}
+        className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
+      >
+        <Icon aria-hidden="true" strokeWidth={1.75} className="size-5" />
+      </button>
+    );
+  };
   return (
     <nav aria-label="페이지 이동" className="mt-8">
-      <ul className="flex items-center gap-1">
-        <li>
-          <button
-            type="button"
-            aria-label="이전 페이지"
-            disabled={page <= 1}
-            onClick={() => go(page - 1)}
-            className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
-          >
-            <ChevronLeft aria-hidden="true" strokeWidth={1.75} className="size-5" />
-          </button>
-        </li>
+      {/* 휴대폰: 쪽 번호가 많으면 화면을 넘치므로 "3 / 9"로 줄여 보여 준다 */}
+      <div className="flex items-center gap-3 sm:hidden">
+        {arrow("prev")}
+        <p className="text-body-sm font-medium text-text-secondary">
+          <span className="font-bold text-text-primary">{page}</span> / {totalPages}
+        </p>
+        {arrow("next")}
+      </div>
+      <ul className="hidden items-center gap-1 sm:flex">
+        <li>{arrow("prev")}</li>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <li key={p}>
             <button
@@ -248,17 +255,7 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
             </button>
           </li>
         ))}
-        <li>
-          <button
-            type="button"
-            aria-label="다음 페이지"
-            disabled={page >= totalPages}
-            onClick={() => go(page + 1)}
-            className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
-          >
-            <ChevronRight aria-hidden="true" strokeWidth={1.75} className="size-5" />
-          </button>
-        </li>
+        <li>{arrow("next")}</li>
       </ul>
     </nav>
   );

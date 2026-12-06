@@ -11,12 +11,13 @@ import { RepoStrip } from "./RepoStrip";
 export interface CatalogPageProps {
   title: string;
   path: string;
+  /** 줄바꿈(
+)은 그대로 보인다 */
   intro: string;
   catalog: Catalog;
   /** 칩 아래 한 줄 도움말(두 번째 줄은 안전 안내) */
-  help: readonly [string, string];
   stripTitle: string;
-  /** 저장소 모음 대신 넣을 영역(커넥터: AI별 메뉴) */
+  /** 저장소 모음 대신 넣을 영역. 없으면 저장소 모음, null이면 아무것도 넣지 않는다(커넥터) */
   strip?: ReactNode;
   browser: Pick<CatalogBrowserProps, "groups" | "sorts" | "search" | "copy" | "detailLabel" | "detailNote">;
   nextStep: NextStepBandProps;
@@ -30,7 +31,6 @@ export function CatalogPage({
   path,
   intro,
   catalog,
-  help,
   stripTitle,
   strip,
   browser,
@@ -50,20 +50,13 @@ export function CatalogPage({
         <CatalogBrowser
           {...browser}
           items={catalog.items}
-          categories={catalog.categories}
           heading={
             <>
               <h1 className="text-h2 font-bold text-text-primary md:text-h1">{title}</h1>
-              <p className="mt-3 text-body text-text-secondary">{intro}</p>
+              <p className="mt-3 whitespace-pre-line text-body text-text-secondary">{intro}</p>
             </>
           }
-          middle={
-            <>
-              <p className="text-body-sm text-text-primary">{help[0]}</p>
-              <p className="mt-2 text-body-sm text-text-secondary">{help[1]}</p>
-              {strip ?? <RepoStrip title={stripTitle} repos={catalog.repos} />}
-            </>
-          }
+          middle={strip === undefined ? <RepoStrip title={stripTitle} repos={catalog.repos} /> : strip}
         />
         {/* 4안 템플릿 목록의 "원하는 템플릿이 없나요?" 패널(33:371)과 같은 모양 */}
         <div className="mt-12 flex flex-col items-start gap-4 rounded-panel bg-bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">

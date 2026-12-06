@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ToolMark } from "@/components/ui/ToolLogo";
 import { cn } from "@/components/ui/cn";
 import type { Tool } from "@/components/ui/Tag";
 
@@ -62,7 +63,7 @@ export function Chat({ role, tool = "chatgpt", children }: ChatProps) {
   return (
     <div data-chat-role="ai" className="min-w-0 self-start">
       <div className="mb-1.5 flex items-center gap-1.5 text-label text-text-secondary">
-        <span aria-hidden="true" className={cn("size-2 rounded-full", meta.dot)} />
+        <ToolMark tool={tool} dotClass={meta.dot} />
         <span>{meta.name}</span>
         <span className="sr-only"> 답변</span>
       </div>

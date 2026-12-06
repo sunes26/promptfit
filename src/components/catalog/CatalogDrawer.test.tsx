@@ -21,8 +21,12 @@ const base: CatalogCardData = {
   href: "https://github.com/blader/humanizer",
   external: true,
   installPrompt: "이 스킬을 설치해 줘: https://github.com/blader/humanizer",
+  level: "beginner",
   details: {
+    forWho: "AI로 쓴 영어 글을 자연스럽게 다듬고 싶은 분",
     can: ["AI 말투 26가지를 찾아 고쳐요."],
+    steps: ["다듬을 글을 붙여 넣어요.", "고친 글을 받아요."],
+    result: "AI 말투를 고친 최종 글",
     before: ["영어 글 기준이에요."],
     firstPrompt: "/humanizer\n[다듬을 글 붙여 넣기]",
     firstHint: "첫 줄에 /humanizer를 써요.",
@@ -62,6 +66,10 @@ describe("CatalogDrawer", () => {
     expect(screen.getByRole("heading", { name: "쓰기 전에 알아 둘 것" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "설치한 뒤 처음 해 보기" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "첫 부탁 복사" })).toBeInTheDocument();
+    expect(screen.getByText("AI로 쓴 영어 글을 자연스럽게 다듬고 싶은 분")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "이렇게 써요" })).toBeInTheDocument();
+    expect(screen.getByText("AI 말투를 고친 최종 글")).toBeInTheDocument();
+    expect(screen.queryByText("초보자")).toBeNull();
     expect(screen.getByText("최종 수정본이 나오면 잘 된 거예요.")).toBeInTheDocument();
   });
 
@@ -113,13 +121,14 @@ describe("CatalogDrawer", () => {
       href: "/guides/basics/connectors",
       external: false,
       installPrompt: null,
+      level: null,
       details: null,
       icon: "/img/connectors/gmail.svg",
-      facets: { ai: ["claude", "gemini"], free: ["free"] },
+      facets: { ai: ["claude", "gemini"], category: ["메일·일정"] },
       support: [
-        { tool: "claude", status: "free", label: "무료", app: null, note: "무료 요금제에서도 돼요." },
+        { tool: "claude", status: "free", label: "가능", app: null, note: "무료 요금제에서도 돼요." },
         { tool: "chatgpt", status: "no", label: "없음", app: null, note: null },
-        { tool: "gemini", status: "free", label: "무료", app: "Google Workspace", note: null },
+        { tool: "gemini", status: "free", label: "가능", app: "Google Workspace", note: null },
       ],
     };
     render(

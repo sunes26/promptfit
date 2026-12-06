@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/components/ui/cn";
 import type { PromptEntry } from "@/lib/content";
-import { categoryImage, isPhoto } from "./categoryImage";
 import { fillTemplate } from "./fillTemplate";
 import { PromptCopyButton } from "./PromptCopyButton";
 import { ToolOpenLink } from "./ToolOpenLink";
@@ -48,24 +46,7 @@ export function PromptBadges({ prompt }: { prompt: PromptItem }) {
   );
 }
 
-function CardImage({ category }: { category: string }) {
-  const image = categoryImage(category);
-  const photo = isPhoto(image);
-  return (
-    <div className={cn("relative h-[170px] shrink-0 overflow-hidden", !photo && "bg-bg-surface")}>
-      <Image
-        src={image.src}
-        width={image.width}
-        height={image.height}
-        alt=""
-        sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
-        className={cn("size-full", photo ? "object-cover" : "object-contain p-3")}
-      />
-    </div>
-  );
-}
-
-/** 템플릿 카드(4안 33:331): 분류 그림, 분류·빈칸 배지, 제목·설명, 도구 열기 링크와 복사. */
+/** 템플릿 카드(4안 33:331, 그림 없음): 분류·빈칸 배지와 저장, 제목·설명, 도구 열기 링크와 복사. */
 export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps) {
   const href = `/prompts/${prompt.slug}`;
   const blankText = fillTemplate(prompt.template, {}, prompt.variables);
@@ -73,16 +54,17 @@ export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps
     <article
       data-prompt-card=""
       className={cn(
-        "relative flex h-full flex-col overflow-hidden rounded-panel border bg-bg-card shadow-card",
+        "@container relative flex h-full flex-col overflow-hidden rounded-panel border bg-bg-card shadow-card",
         selected ? "border-accent ring-1 ring-accent" : "border-border-default",
       )}
     >
-      <CardImage category={prompt.category} />
-      <div className="absolute right-3 top-3 z-10">
-        <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} iconOnly />
-      </div>
       <div className="flex flex-1 flex-col gap-2.5 px-[22px] pb-4 pt-5">
-        <PromptBadges prompt={prompt} />
+        <div className="flex items-start justify-between gap-2">
+          <PromptBadges prompt={prompt} />
+          <div className="relative z-10 -mr-2 -mt-2 shrink-0">
+            <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} iconOnly />
+          </div>
+        </div>
         <h3 className="text-h3 font-bold text-text-primary">
           <Link
             href={href}
@@ -97,10 +79,11 @@ export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps
           </Link>
         </h3>
         <p className="line-clamp-2 flex-1 text-caption text-text-secondary">{prompt.description}</p>
-        <footer className="mt-2 flex items-end justify-between gap-2">
-          <ul className="relative z-10 flex min-w-0 flex-wrap gap-1.5" aria-label="사용할 수 있는 도구">
+        {/* 도구 태그는 늘 한 줄. 카드가 좁으면(24rem 미만) 복사 버튼을 아래 줄로 내린다. */}
+        <footer className="mt-2 flex flex-col items-end gap-2 @[24rem]:flex-row @[24rem]:justify-between">
+          <ul className="relative z-10 flex min-w-0 flex-nowrap gap-1 self-start @[24rem]:self-end" aria-label="사용할 수 있는 도구">
             {prompt.tools.map((tool) => (
-              <li key={tool}>
+              <li key={tool} className="shrink-0 whitespace-nowrap">
                 <ToolOpenLink tool={tool} text={blankText} size="tag" />
               </li>
             ))}

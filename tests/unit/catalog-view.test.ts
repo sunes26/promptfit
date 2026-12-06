@@ -22,6 +22,7 @@ function card(over: Partial<CatalogCardData>): CatalogCardData {
     href: "/",
     external: false,
     installPrompt: null,
+    level: null,
     details: null,
     similar: [],
     support: null,
