@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { LearningRecord } from "@/components/me/LearningRecord";
+import { MeStats } from "@/components/me/MeStats";
 import type { MeCourse } from "@/components/me/types";
 import { getCourses, getLessons } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "내 학습 기록",
+  title: "내 학습",
   description: "이 브라우저에 저장된 진도, 배지, 북마크를 모아 봐요.",
   alternates: { canonical: "/me" },
   robots: { index: false, follow: false },
@@ -30,11 +31,16 @@ function buildCourses(): MeCourse[] {
 
 export default function MePage() {
   return (
-    <Container className="pb-16 pt-10 md:pt-14">
-      <h1 className="text-h2 font-bold text-text-primary md:text-h1">내 학습 기록</h1>
-      <p className="mt-3 max-w-prose text-body text-text-secondary">
-        지금은 이 브라우저에 저장된 기록이에요. 로그인 기능이 열리면 계정에 옮겨 드려요.
-      </p>
+    <Container className="pb-16 pt-3 md:pb-[72px] md:pt-7">
+      <header className="flex flex-col gap-3 pb-4 md:flex-row md:items-center md:gap-10 md:pb-8">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-h2 font-bold text-text-primary md:text-h1">내 학습</h1>
+          <p className="mt-1 text-body-sm text-text-secondary md:mt-2.5 md:text-body">
+            이어서 배울 강의와 저장한 북마크를 모아 봤어요. 기록은 이 브라우저에만 저장돼요.
+          </p>
+        </div>
+        <MeStats />
+      </header>
       <LearningRecord courses={buildCourses()} />
     </Container>
   );
