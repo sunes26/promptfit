@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function SearchRoute() {
   return (
-    <div className="py-8 md:py-12">
+    <div className="pb-12 pt-5 md:pb-[72px] md:pt-7">
       <Container>
         <h1 className="text-h1 font-bold text-text-primary">검색</h1>
         <Suspense fallback={<SearchFallback />}>

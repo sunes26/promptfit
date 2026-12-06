@@ -89,8 +89,8 @@ export function SearchPage() {
   }, [run, trimmed]);
 
   return (
-    <div ref={root} className="mt-6" onFocusCapture={load} onKeyDown={onKeyDown}>
-      <div className="max-w-prose">
+    <div ref={root} className="mt-4" onFocusCapture={load} onKeyDown={onKeyDown}>
+      <div>
         <SearchField
           value={query}
           onChange={onChange}

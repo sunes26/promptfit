@@ -4,12 +4,13 @@ import { SearchX, SlidersHorizontal } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { PromptTool } from "@/components/content/prompt-links";
 import { Button } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ViewToggle, type ViewMode } from "@/components/ui/ViewToggle";
 import dynamic from "next/dynamic";
 import { PromptCard, type PromptItem } from "./PromptCard";
-import { PromptFilters, type CategoryCount } from "./PromptFilters";
+import { PromptFilterBar } from "./PromptFilterBar";
+import type { CategoryCount } from "./PromptFilters";
+import { PromptRequestCard } from "./PromptRequestCard";
 import { PromptRow } from "./PromptRow";
 import {
   closePrompt,
@@ -45,7 +46,7 @@ function countCategories(prompts: readonly PromptItem[]): CategoryCount[] {
   return [...counts].map(([name, count]) => ({ name, count }));
 }
 
-/** 필터(도구·분류)·보기 전환·서랍을 묶은 /prompts 본문. 거르기는 모두 클라이언트에서 한다. */
+/** 필터(분류 칩·도구)·보기 전환·서랍을 묶은 /prompts 본문. 거르기는 모두 클라이언트에서 한다. */
 export function PromptFilter({ prompts }: PromptFilterProps) {
   const [tools, setTools] = useState<readonly string[]>([]);
   const [category, setCategory] = useState<string | null>(null);
@@ -89,93 +90,73 @@ export function PromptFilter({ prompts }: PromptFilterProps) {
   const filtersActive = tools.length > 0 || category !== null;
 
   return (
-    <div data-prompt-view={view} className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
-      <aside aria-label="필터" className="hidden lg:block">
-        <div className="mb-4 flex min-h-11 items-center justify-between border-b border-border-default">
-          <h2 className="text-body-sm font-semibold text-text-primary">필터</h2>
-          {filtersActive ? (
-            <button type="button" onClick={reset} className="link inline-flex min-h-11 items-center text-caption">
-              필터 초기화
-            </button>
-          ) : null}
-        </div>
-        <PromptFilters idPrefix="side" {...filterProps} />
-      </aside>
+    <div data-prompt-view={view}>
+      <PromptFilterBar
+        categories={categories}
+        total={toolFiltered.length}
+        activeCategory={category}
+        onCategory={setCategory}
+        selectedTools={tools}
+        onToggleTool={toggleTool}
+        filtersActive={filtersActive}
+        onReset={reset}
+      />
 
-      <div className="min-w-0">
-        <div className="flex items-center justify-between gap-3">
-          <p role="status" aria-live="polite" className="text-body-sm text-text-secondary">
-            템플릿 <span className="font-semibold tabular-nums text-text-primary">{visible.length}</span>개
-          </p>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              className="lg:hidden"
-              leadingIcon={<SlidersHorizontal size={16} strokeWidth={1.75} aria-hidden="true" />}
-              onClick={() => {
-                setSheetMounted(true);
-                setSheetOpen(true);
-              }}
-              aria-haspopup="dialog"
-            >
-              필터{filtersActive ? " 적용 중" : ""}
-            </Button>
-            <ViewToggle value={view} onChange={setViewMode} />
-          </div>
-        </div>
-
-        {categories.length > 1 || category !== null ? (
-          <div
-            role="group"
-            aria-label="분류로 거르기"
-            className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+      <div className="mt-6 flex items-center justify-between gap-3">
+        <p role="status" aria-live="polite" className="text-body-sm text-text-secondary">
+          템플릿 <span className="font-semibold tabular-nums text-text-primary">{visible.length}</span>개
+        </p>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="secondary"
+            className="lg:hidden"
+            leadingIcon={<SlidersHorizontal size={16} strokeWidth={1.75} aria-hidden="true" />}
+            onClick={() => {
+              setSheetMounted(true);
+              setSheetOpen(true);
+            }}
+            aria-haspopup="dialog"
           >
-            <Chip selected={category === null} onClick={() => setCategory(null)} className="shrink-0">
-              전체<span className="ml-1.5 tabular-nums opacity-80">{toolFiltered.length}</span>
-            </Chip>
-            {categories.map((c) => (
-              <Chip key={c.name} selected={category === c.name} onClick={() => setCategory(c.name)} className="shrink-0">
-                {c.name}
-                <span className="ml-1.5 tabular-nums opacity-80">{c.count}</span>
-              </Chip>
-            ))}
-          </div>
-        ) : null}
-
-        <p className="mt-4 text-body-sm text-text-secondary">빈칸만 채워서 붙여 넣으면 돼요</p>
-
-        <h2 className="sr-only">템플릿 목록</h2>
-        {visible.length === 0 ? (
-          <div className="mt-6">
-            <EmptyState
-              icon={SearchX}
-              title="조건에 맞는 템플릿이 없어요"
-              text="도구나 분류를 바꿔 보세요."
-              action={<Button variant="secondary" onClick={reset}>필터 지우기</Button>}
-            />
-          </div>
-        ) : (
-          <ul className="prompt-view mt-6">
-            {visible.map((p) => (
-              <li key={p.id}>
-                <div className="pv-card h-full">
-                  <PromptCard prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
-                </div>
-                <div className="pv-row">
-                  <PromptRow prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+            필터{filtersActive ? " 적용 중" : ""}
+          </Button>
+          <ViewToggle value={view} onChange={setViewMode} />
+        </div>
       </div>
+
+      <h2 className="sr-only">템플릿 목록</h2>
+      {visible.length === 0 ? (
+        <div className="mt-6">
+          <EmptyState
+            icon={SearchX}
+            title="조건에 맞는 템플릿이 없어요"
+            text="도구나 분류를 바꿔 보세요."
+            action={<Button variant="secondary" onClick={reset}>필터 지우기</Button>}
+          />
+        </div>
+      ) : (
+        <ul className="prompt-view mt-5">
+          {visible.map((p) => (
+            <li key={p.id}>
+              <div className="pv-card h-full">
+                <PromptCard prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
+              </div>
+              <div className="pv-row">
+                <PromptRow prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
+              </div>
+            </li>
+          ))}
+          <li className="pv-extra">
+            <PromptRequestCard />
+          </li>
+        </ul>
+      )}
 
       {sheetMounted ? (
         <MobileFilterSheet
-        open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        resultCount={visible.length}
-        {...filterProps}
+          open={sheetOpen}
+          onClose={() => setSheetOpen(false)}
+          resultCount={visible.length}
+          {...filterProps}
         />
       ) : null}
       {lastShown ? <PromptDrawer prompt={lastShown} open={selected !== null} onClose={closePrompt} /> : null}
