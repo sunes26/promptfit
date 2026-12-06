@@ -13,16 +13,13 @@ export const metadata: Metadata = {
 };
 
 export default function McpPage() {
+  const catalog = getMcpCatalog();
   return (
     <CatalogPage
       title="MCP"
       path="/mcp"
       intro="MCP 서버는 AI에 다른 프로그램을 끼워 쓰게 해 주는 연결 프로그램이에요. GitHub에 공개된 MCP 서버 중 많이 쓰는 것을 골라, 무엇을 시킬 수 있는지와 설치하는 법을 모았어요."
-      catalog={getMcpCatalog()}
-      help={[
-        "지메일·노션처럼 AI 앱 설정에서 바로 켜는 커넥터는 MCP 서버와 달라서 여기서는 다루지 않아요(AI 도구 가이드의 커넥터 글에서 볼 수 있어요). 카드의 설치 문장을 Claude Code에 붙여 넣으면 MCP 서버를 알아서 설치해 줘요.",
-        "믿을 수 있는 곳에서 만든 MCP 서버만 연결하세요. 연결하면 AI가 그 프로그램으로 내 파일이나 계정의 자료를 읽고 고칠 수 있어요.",
-      ]}
+      catalog={catalog}
       stripTitle="많이 쓰는 MCP 모음"
       browser={{
         search: { id: "mcp-q", label: "MCP 찾기", placeholder: "예: GitHub, 브라우저" },
@@ -38,20 +35,9 @@ export default function McpPage() {
             ],
           },
           {
-            id: "connection",
-            label: "연결 방식",
-            options: [
-              { value: "remote", label: "주소로 직접 추가" },
-              { value: "local", label: "내 컴퓨터에 설치" },
-            ],
-          },
-          {
-            id: "origin",
-            label: "만든 곳",
-            options: [
-              { value: "official", label: "공식 (만든 회사·MCP 팀)" },
-              { value: "community", label: "GitHub 커뮤니티" },
-            ],
+            id: "category",
+            label: "분야",
+            options: catalog.categories.map((c) => ({ value: c, label: c })),
           },
         ],
         sorts: [

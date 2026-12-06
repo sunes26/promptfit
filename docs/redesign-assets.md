@@ -19,3 +19,7 @@
 | question-bubble | 29:3 | 물음표 말풍선 |
 
 확인할 점: 사진 3종은 실존 인물처럼 보여 오해 소지가 없는지, 생성 도구 약관상 표기가 필요한지.
+
+## Tool logos (`src/components/ui/ToolLogo.tsx`)
+
+ChatGPT (OpenAI), Claude and Google Gemini marks come from Simple Icons 15.22.0 (CC0 for the SVG data). The trademarks belong to OpenAI, Anthropic and Google; they are used only to name the tool next to its guide link, as the footer notice says. Before launch, check each company's brand guidelines (colour, clear space, no modification). The Gemini gradient is our own approximation.

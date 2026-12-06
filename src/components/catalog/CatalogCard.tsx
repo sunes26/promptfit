@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ToolMark } from "@/components/ui/ToolLogo";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { CatalogCardData } from "@/lib/catalog/view";
@@ -92,7 +93,7 @@ export function CatalogCard({ item, copy, onOpen, selected = false }: CatalogCar
             <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label={copy.tagsLabel}>
               {item.tags.map((tag) => (
                 <li key={tag.label} className={CATALOG_TAG}>
-                  <span aria-hidden="true" className={cn("size-2 rounded-full", tag.dot)} />
+                  <ToolMark tool={tag.logo} dotClass={tag.dot} />
                   {tag.label}
                 </li>
               ))}

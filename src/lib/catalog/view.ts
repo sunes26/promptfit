@@ -8,12 +8,19 @@ export type CatalogSort = "popular" | "stars" | "name";
 
 export interface CatalogTag {
   label: string;
-  /** 점 색 클래스. 예: bg-tool-claude */
+  /** 점 색 클래스. 예: bg-tool-claude (로고가 없을 때) */
   dot: string;
+  /** 로고를 보여 줄 도구(chatgpt·claude·gemini). 없으면 점 */
+  logo?: "chatgpt" | "claude" | "gemini";
 }
 
+export type CatalogLevel = "beginner" | "intermediate" | "advanced" | "expert";
+
 export interface CatalogDetails {
+  forWho: string;
   can: string[];
+  steps: string[];
+  result: string;
   before: string[];
   firstPrompt: string;
   firstHint: string;
@@ -35,7 +42,7 @@ export type SupportStatus = "free" | "yes" | "paid" | "work" | "mobile" | "engli
 export interface CatalogSupport {
   tool: SupportTool;
   status: SupportStatus;
-  /** 칸에 보이는 짧은 말. 예: 무료, 됨, 없음 */
+  /** 칸에 보이는 짧은 말. 예: 가능, 유료, 없음 */
   label: string;
   /** 상세 탭에서 그 AI 메뉴에 띄울 앱 이름(없으면 카드 이름) */
   app: string | null;
@@ -43,8 +50,9 @@ export interface CatalogSupport {
 }
 
 export const SUPPORT_LABEL: Record<SupportStatus, string> = {
-  free: "무료",
-  yes: "됨",
+  // free·yes는 화면에서 같은 "가능"으로 보인다. 무료 여부는 상태값으로 남겨 "무료 요금제에서 되는 것만" 필터에 쓴다.
+  free: "가능",
+  yes: "가능",
   paid: "유료",
   work: "회사 계정",
   mobile: "모바일 앱",
@@ -71,6 +79,8 @@ export interface CatalogCardData {
   external: boolean;
   /** Claude Code에 붙여 넣으면 설치해 주는 부탁 문장. 설정 화면에서 연결하는 공식 커넥터는 null */
   installPrompt: string | null;
+  /** 누구에게 맞는지(화면에는 안 보이고 추천 순서에만 쓴다) */
+  level: CatalogLevel | null;
   /** 상세 탭 내용(스킬만) */
   details: CatalogDetails | null;
   /** 같은 분류의 다른 항목(최대 2개) */

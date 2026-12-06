@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { ToolMark } from "@/components/ui/ToolLogo";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
@@ -10,11 +11,6 @@ export const TOOL_NAME: Record<SupportTool, string> = {
   claude: "Claude",
   chatgpt: "ChatGPT",
   gemini: "Gemini",
-};
-const TOOL_DOT: Record<SupportTool, string> = {
-  claude: "bg-tool-claude",
-  chatgpt: "bg-tool-chatgpt",
-  gemini: "bg-tool-gemini",
 };
 
 /** AI별 커넥터 화면 주소. 공식 도움말에서 확인(2026-10-30). 서비스별 바로가기 주소는 공식으로 안내되지 않아 목록 화면으로 보낸다. */
@@ -31,7 +27,7 @@ export function SupportCells({ support }: { support: readonly CatalogSupport[] }
       {support.map((s) => (
         <li key={s.tool} className="rounded-control bg-bg-surface px-2.5 py-2">
           <span className="flex items-center gap-1.5 text-label text-text-secondary">
-            <span aria-hidden="true" className={cn("size-2 rounded-full", TOOL_DOT[s.tool])} />
+            <ToolMark tool={s.tool} />
             {TOOL_NAME[s.tool]}
           </span>
           <span
@@ -65,9 +61,9 @@ export function ConnectorSteps({ name, support }: { name: string; support: reado
       {usable.map((s) => (
         <section key={s.tool} className="rounded-card border border-border-default bg-bg-card p-5">
           <div className="flex items-center gap-2">
-            <span aria-hidden="true" className={cn("size-2 rounded-full", TOOL_DOT[s.tool])} />
+            <ToolMark tool={s.tool} className="size-4" />
             <h4 className="text-body font-bold text-text-primary">{TOOL_NAME[s.tool]}</h4>
-            <Badge variant={s.status === "free" ? "free" : "neutral"}>{s.label}</Badge>
+            <Badge variant="neutral">{s.label}</Badge>
           </div>
           <p className="mt-2 text-body-sm text-text-primary">{howTo(s.tool, s.app ?? name)}</p>
           {s.note ? <p className="mt-1.5 text-caption text-text-secondary">{s.note}</p> : null}

@@ -1,4 +1,5 @@
 import { cn } from "./cn";
+import { ToolMark } from "@/components/ui/ToolLogo";
 
 export type Tool = "chatgpt" | "claude" | "gemini" | "etc";
 export type Level = "beginner" | "intermediate" | "advanced";
@@ -28,7 +29,7 @@ export function ToolTag({ tool, className }: ToolTagProps) {
   const meta = TOOL_META[tool];
   return (
     <span className={cn(BASE, className)}>
-      <span aria-hidden="true" className={cn("size-2 rounded-full", meta.dot)} />
+      <ToolMark tool={tool} dotClass={meta.dot} />
       {meta.label}
     </span>
   );

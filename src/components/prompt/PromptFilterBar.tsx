@@ -19,7 +19,7 @@ export interface PromptFilterBarProps {
 }
 
 /**
- * 4안 목록 위 필터 줄: 분류 칩(모든 화면) + 도구 체크박스·초기화(넓은 화면).
+ * 4안 목록 위 필터 줄: 분류 칩(모든 화면) + 도구 체크박스(넓은 화면). 초기화는 체크박스 줄 아래 오른쪽에 둬서 체크박스가 밀리지 않게 한다.
  * 좁은 화면의 도구 필터는 "필터" 시트에 있다.
  */
 export function PromptFilterBar({
@@ -34,7 +34,7 @@ export function PromptFilterBar({
 }: PromptFilterBarProps) {
   const showChips = categories.length > 1 || activeCategory !== null;
   return (
-    <aside aria-label="필터" className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+    <aside aria-label="필터" className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
       {showChips ? (
         <div
           role="group"
@@ -59,7 +59,7 @@ export function PromptFilterBar({
       ) : (
         <span />
       )}
-      <div className="hidden shrink-0 items-center gap-5 lg:flex">
+      <div className="hidden shrink-0 flex-col items-end lg:flex">
         <fieldset className="flex items-center gap-4">
           <legend className="float-left mr-1 text-caption font-bold text-text-primary">도구</legend>
           {FILTER_TOOLS.map((tool) => (
@@ -74,7 +74,7 @@ export function PromptFilterBar({
           ))}
         </fieldset>
         {filtersActive ? (
-          <button type="button" onClick={onReset} className="link inline-flex min-h-11 items-center text-caption">
+          <button type="button" onClick={onReset} className="link -mb-3 inline-flex min-h-11 items-center text-caption">
             필터 초기화
           </button>
         ) : null}

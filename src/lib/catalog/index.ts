@@ -40,14 +40,14 @@ export const MCP_CONNECTION_LABEL: Record<McpItem["connection"], string> = {
 };
 
 const MCP_TOOL_TAG: Record<McpItem["tools"][number], CatalogTag> = {
-  claude: { label: "Claude", dot: "bg-tool-claude" },
-  chatgpt: { label: "ChatGPT", dot: "bg-tool-chatgpt" },
-  gemini: { label: "Gemini", dot: "bg-tool-gemini" },
+  claude: { label: "Claude", dot: "bg-tool-claude", logo: "claude" },
+  chatgpt: { label: "ChatGPT", dot: "bg-tool-chatgpt", logo: "chatgpt" },
+  gemini: { label: "Gemini", dot: "bg-tool-gemini", logo: "gemini" },
 };
 
 const SKILL_PLATFORM_TAG: Record<SkillItem["platforms"][number], CatalogTag> = {
-  "claude-app": { label: "Claude 앱", dot: "bg-tool-claude" },
-  "claude-code": { label: "Claude Code", dot: "bg-tool-claude" },
+  "claude-app": { label: "Claude 앱", dot: "bg-tool-claude", logo: "claude" },
+  "claude-code": { label: "Claude Code", dot: "bg-tool-claude", logo: "claude" },
   other: { label: "다른 AI", dot: "bg-tool-etc" },
 };
 
@@ -92,11 +92,12 @@ export function getMcpCatalog(): Catalog {
         href,
         external,
         installPrompt: external ? `이 MCP 서버를 설치하고 연결해 줘: ${href}` : null,
-        details: null,
+        level: item.level,
+        details: item.details,
         similar: [],
         support: null,
         icon: null,
-        facets: { ai: item.tools, connection: [item.connection], origin: [item.origin] },
+        facets: { ai: item.tools, category: [item.category] },
         stars,
         order,
       };
@@ -135,11 +136,12 @@ export function getSkillCatalog(): Catalog {
         href,
         external: true,
         installPrompt: `이 스킬을 설치해 줘: ${href}`,
+        level: item.level,
         details: item.details,
         similar: [],
         support: null,
         icon: null,
-        facets: { platform: item.platforms, origin: [item.origin] },
+        facets: { platform: item.platforms, category: [item.category] },
         stars,
         order,
       };
@@ -179,6 +181,7 @@ export function getConnectorCatalog(): Catalog {
         href: CONNECTOR_GUIDE,
         external: false,
         installPrompt: null,
+        level: null,
         details: null,
         similar: [],
         support,
@@ -186,7 +189,7 @@ export function getConnectorCatalog(): Catalog {
         facets: {
           // 한국에서 못 쓰는 "미국만"은 거르기에서 뺀다
           ai: support.filter((s) => s.status !== "no" && s.status !== "region").map((s) => s.tool),
-          free: support.some((s) => s.status === "free") ? ["free"] : [],
+          category: [item.category],
         },
         stars: null,
         order,

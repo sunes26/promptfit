@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { ToolMark } from "@/components/ui/ToolLogo";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { buttonClasses } from "@/components/ui/Button";
 import { Drawer } from "@/components/ui/Drawer";
-import { cn } from "@/components/ui/cn";
 import { formatUpdated, type CatalogCardData } from "@/lib/catalog/view";
 import { CATALOG_TAG } from "./CatalogCard";
-import { BeforeBox, CanList, FirstTry, SimilarList } from "./CatalogDetailSections";
+import { BeforeBox, CanList, FirstTry, SimilarList, StepList, SummaryBox } from "./CatalogDetailSections";
 import { CatalogInstall } from "./CatalogInstall";
 import { ConnectorSteps } from "./ConnectorSupport";
 import { OriginBadge } from "./OriginBadge";
@@ -83,14 +83,13 @@ export function CatalogDrawer({
           <span className="break-all">{meta}</span>
         </p>
       )}
+      {details ? <TagRow item={item} tagsLabel={tagsLabel} /> : null}
       <p className="mt-5 text-body text-text-primary">{item.description}</p>
-      <div className="mt-5 rounded-card bg-bg-surface px-5 py-4">
-        <p className="text-label text-text-secondary">이럴 때 써요</p>
-        <p className="mt-0.5 text-body font-semibold text-text-primary">&ldquo;{item.example}&rdquo;</p>
-      </div>
+      <SummaryBox forWho={details?.forWho ?? null} example={item.example} />
       {details ? (
         <>
           <CanList items={details.can} />
+          <StepList steps={details.steps} result={details.result} />
           <BeforeBox items={details.before} />
         </>
       ) : null}
@@ -120,15 +119,19 @@ export function CatalogDrawer({
 
       {details ? <FirstTry details={details} /> : null}
 
-      {item.tags.length > 0 ? <p className="mt-8 text-label text-text-secondary">{tagsLabel}</p> : null}
-      <ul className="mt-2 flex flex-wrap gap-1.5">
-        {item.tags.map((tag) => (
-          <li key={tag.label} className={CATALOG_TAG}>
-            <span aria-hidden="true" className={cn("size-2 rounded-full", tag.dot)} />
-            {tag.label}
-          </li>
-        ))}
-      </ul>
+      {!details && item.tags.length > 0 ? (
+        <>
+          <p className="mt-8 text-label text-text-secondary">{tagsLabel}</p>
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {item.tags.map((tag) => (
+              <li key={tag.label} className={CATALOG_TAG}>
+                <ToolMark tool={tag.logo} dotClass={tag.dot} />
+                {tag.label}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
 
       {onSelect ? (
         <SimilarList
@@ -152,5 +155,19 @@ export function CatalogDrawer({
         </Link>
       )}
     </Drawer>
+  );
+}
+
+/** 머리 아래 한 줄: 쓸 수 있는 곳 */
+function TagRow({ item, tagsLabel }: { item: CatalogCardData; tagsLabel: string }) {
+  return (
+    <ul className="mt-4 flex flex-wrap items-center gap-1.5" aria-label={tagsLabel}>
+      {item.tags.map((tag) => (
+        <li key={tag.label} className={CATALOG_TAG}>
+          <ToolMark tool={tag.logo} dotClass={tag.dot} />
+          {tag.label}
+        </li>
+      ))}
+    </ul>
   );
 }

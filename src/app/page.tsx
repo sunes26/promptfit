@@ -8,7 +8,7 @@ import { PromptLibrary } from "@/components/home/PromptLibrary";
 import { SpecialFeatures } from "@/components/home/SpecialFeatures";
 import { StartCta } from "@/components/home/StartCta";
 import { TemplateRail, type RailItem } from "@/components/home/TemplateRail";
-import { ToolStrip } from "@/components/home/ToolStrip";
+import { ToolStrip, type ToolGuideCounts } from "@/components/home/ToolStrip";
 import { FEATURED_PROMPTS, featureFirst } from "@/components/home/prompt-images";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { getCourse, getGuides, getLessons, getPrompts, type CourseMeta, type GuideEntry, type PromptEntry } from "@/lib/content";
@@ -34,6 +34,11 @@ function organizationJsonLd(): object {
     url: SITE.url,
     logo: absoluteUrl("/icon.svg"),
   };
+}
+
+function toolGuideCounts(guides: readonly GuideEntry[]): ToolGuideCounts {
+  const count = (group: GuideEntry["group"]): number => guides.filter((g) => g.group === group).length;
+  return { chatgpt: count("chatgpt"), claude: count("claude"), gemini: count("gemini") };
 }
 
 function courseFacts(course: CourseMeta | undefined): CourseFacts | undefined {
@@ -119,7 +124,7 @@ export default function HomePage() {
       <Container className="pb-12 md:pb-16">
         <CourseRequestBlock />
       </Container>
-      <ToolStrip />
+      <ToolStrip guideCounts={toolGuideCounts(guides)} />
     </>
   );
 }

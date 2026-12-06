@@ -13,19 +13,16 @@ export const metadata: Metadata = {
 };
 
 export default function SkillsPage() {
+  const catalog = getSkillCatalog();
   return (
     <CatalogPage
       title="스킬"
       path="/skills"
       intro="스킬은 AI에게 일 잘하는 방법을 적어 둔 설명서예요. GitHub에 사람들이 올려 둔 쓸 만한 스킬을 골라, 무엇을 하는지와 설치하는 법을 모았어요."
-      catalog={getSkillCatalog()}
-      help={[
-        "엑셀·워드·PPT·PDF 같은 Anthropic 공식 스킬은 Claude 앱(유료 요금제)에 이미 들어 있어서 목록에서 뺐어요. Claude Code에서 쓰려면 아래 anthropics/skills 저장소로 설치해요. 목록의 스킬은 카드의 설치 문장을 Claude Code에 붙여 넣으면 설치돼요.",
-        "스킬은 코드를 실행할 수 있어요. 별이 많고 최근까지 관리되는 저장소의 스킬만, 내용을 확인하고 설치하세요.",
-      ]}
+      catalog={catalog}
       stripTitle="많이 쓰는 스킬 모음"
       browser={{
-        search: { id: "skill-q", label: "스킬 찾기", placeholder: "예: 엑셀, 포스터" },
+        search: { id: "skill-q", label: "스킬 찾기", placeholder: "예: 이력서, 디자인, SEO" },
         copy: { exampleLabel: "이럴 때 써요", actionLabel: "설치 방법", tagsLabel: "쓸 수 있는 곳" },
         detailLabel: "스킬",
         groups: [
@@ -37,6 +34,11 @@ export default function SkillsPage() {
               { value: "claude-code", label: "Claude Code" },
               { value: "other", label: "다른 AI" },
             ],
+          },
+          {
+            id: "category",
+            label: "분야",
+            options: catalog.categories.map((c) => ({ value: c, label: c })),
           },
         ],
         sorts: [
