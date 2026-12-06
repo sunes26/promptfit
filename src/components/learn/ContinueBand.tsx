@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, type ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { IMAGES } from "@/lib/images";
 import { useHydrated, useProgress } from "@/lib/progress/hooks";
@@ -25,10 +26,6 @@ export interface ContinueBandProps {
   /** 손님 배너의 짧은 설명. 예: "초급 코스 · 강의 10개 · 강의당 10분 안팎" */
   meta?: string;
 }
-
-/** 흰 바탕·파랑 글자 버튼(파란 배너 위 전용). */
-const WHITE_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-button bg-bg-card px-6 text-body-sm font-bold leading-none text-accent-strong transition-colors hover:bg-accent-weak";
 
 /** 추천 배너(시안 31:43). 이미지는 md 이상에서만 깔고, 모바일은 파랑 면만 쓴다. 두 상태가 같은 최소 높이다. */
 function Banner({ pill, children }: { pill: string; children: ReactNode }) {
@@ -64,9 +61,9 @@ function GuestBand({ startHref, meta }: { startHref: string; meta?: string }) {
         여기서 시작해요
       </h2>
       {meta ? <p className="text-body-sm">{meta}</p> : null}
-      <Link href={startHref} className={WHITE_BUTTON}>
+      <Button href={startHref} variant="white">
         코스 시작
-      </Link>
+      </Button>
     </Banner>
   );
 }
@@ -102,6 +99,7 @@ export function ContinueBand({ input, levelLabel, courseTotal, startHref, meta }
           value={view.done}
           max={view.total}
           label={`${levelLabel} 코스 진행률`}
+          tone="inverse"
           className="max-w-xs flex-1"
         />
         <p className="text-caption">
@@ -119,9 +117,9 @@ export function ContinueBand({ input, levelLabel, courseTotal, startHref, meta }
         </div>
       </dl>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Link href={href} className={WHITE_BUTTON}>
+        <Button href={href} variant="white">
           {finished ? "수료 확인하기" : "이어서 듣기"}
-        </Link>
+        </Button>
         <Link
           href="/me"
           className="inline-flex min-h-11 items-center text-body-sm font-bold underline underline-offset-4"

@@ -31,19 +31,22 @@ function buildJsonLd(items: readonly BreadcrumbItem[], baseUrl: string): string 
 export function Breadcrumb({ items, baseUrl }: BreadcrumbProps) {
   const lastIndex = items.length - 1;
   return (
-    <nav aria-label="경로" className="text-body-sm text-text-secondary">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+    <nav aria-label="경로" className="text-caption text-text-tertiary">
+      <ol className="flex flex-wrap items-center gap-x-1.5">
         {items.map((item, index) => {
           const isLast = index === lastIndex;
           return (
             <Fragment key={`${item.label}-${index}`}>
               <li className="flex items-center">
                 {isLast || !item.href ? (
-                  <span aria-current={isLast ? "page" : undefined} className="font-medium text-text-primary">
+                  <span
+                    aria-current={isLast ? "page" : undefined}
+                    className={isLast ? "font-bold text-text-primary" : undefined}
+                  >
                     {item.label}
                   </span>
                 ) : (
-                  <Link href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-accent">
+                  <Link href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-accent-strong">
                     {item.label}
                   </Link>
                 )}

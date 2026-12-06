@@ -14,6 +14,9 @@
   --color-bg-card: #ffffff;
   --color-bg-mint: #eaf6f5;
   --color-bg-lavender: #eeeafd;
+  /* 보라(홈 학습 카드). strong=작은 글자(라벤더 바탕 5.5:1), button=흰 글자 채움(5.05:1) */
+  --color-lavender-strong: #5b4bc4;
+  --color-lavender-button: #6d5dd3;
   --color-bg-search: #f2f5fa;
 
   /* 선 */
@@ -42,6 +45,8 @@
 
   /* 상태 */
   --color-warning: #ff6b3d;
+  --color-warning-weak: #fff3ee; /* 주의 상자 바탕(시안 33:230) */
+  --color-warning-strong: #b8461f; /* 주의 라벨 글자. 시안 #ff6b3d는 옅은 바탕에서 2.6:1이라 진하게(4.9:1) */
   --color-error: #e5484d;
   --color-error-strong: #c9343a;
   --color-error-weak: #fdecec;

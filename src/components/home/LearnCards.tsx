@@ -26,8 +26,8 @@ interface CardTone {
   pill: string;
 }
 
-/** 시안의 보라(#6d5dd3)는 토큰이 없어 여기서만 쓴다. 흰 글자 대비 AA(≈5:1). */
-const LAVENDER: CardTone = { bg: "md:bg-bg-lavender", label: "text-[#5b4bc4]", pill: "bg-[#6d5dd3]" };
+/** 보라 카드. pill은 흰 글자 대비 AA(≈5:1)인 lavender-button 토큰. */
+const LAVENDER: CardTone = { bg: "md:bg-bg-lavender", label: "text-lavender-strong", pill: "bg-lavender-button" };
 const MINT: CardTone = { bg: "md:bg-bg-mint", label: "text-teal-strong", pill: "bg-teal-strong" };
 
 function CardArt({ image, position, wide }: { image: SiteImage; position: string; wide?: boolean }) {

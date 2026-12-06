@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import type { ReactNode } from "react";
 import type { ProgressState, TabId } from "@/lib/progress";
 import { IMAGES } from "@/lib/images";
@@ -15,9 +15,6 @@ const TAB_LABEL: Record<TabId, string> = {
 
 /** 배너·자리 표시가 같은 높이를 써서 하이드레이션 때 아래가 밀리지 않게 한다. */
 export const BANNER_MIN_H = "min-h-[13.5rem]";
-
-const WHITE_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-button bg-bg-card px-6 text-body-sm font-bold text-accent-strong transition-colors hover:bg-accent-weak";
 
 interface BannerFrameProps {
   pill: string;
@@ -67,9 +64,9 @@ export function ResumeBanner({ courses, state }: ResumeBannerProps) {
         title="아직 듣던 강의가 없어요"
         text="강의를 시작하면 어디까지 봤는지 여기에 남아요."
         action={
-          <Link href="/courses" className={WHITE_BUTTON}>
+          <Button href="/courses" variant="white">
             코스 보러 가기
-          </Link>
+          </Button>
         }
       />
     );
@@ -83,9 +80,9 @@ export function ResumeBanner({ courses, state }: ResumeBannerProps) {
       text={pos.lessonTitle}
       meta={`${p.done}/${p.total} 완료 · 마지막으로 본 곳은 ${TAB_LABEL[pos.tab]}`}
       action={
-        <Link href={resumeHref(course, pos)} className={WHITE_BUTTON}>
+        <Button href={resumeHref(course, pos)} variant="white">
           {pos.order}강 이어서 듣기
-        </Link>
+        </Button>
       }
     />
   );
