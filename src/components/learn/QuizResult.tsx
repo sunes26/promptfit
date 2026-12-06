@@ -43,10 +43,10 @@ export function QuizResult({
             <section
               key={q.id}
               aria-labelledby={`${lessonId}-${q.id}-q`}
-              className="flex flex-col gap-4 rounded-card border border-border-default bg-bg-card p-5"
+              className="flex flex-col gap-4 rounded-panel border border-border-default bg-bg-card p-5 shadow-card"
             >
               <div>
-                <p className="text-label text-accent">문제 {index + 1}</p>
+                <p className="text-label font-bold text-accent-strong">문제 {index + 1}</p>
                 <h3
                   id={`${lessonId}-${q.id}-q`}
                   className="mt-1 text-body-sm font-semibold text-text-primary"
@@ -70,7 +70,7 @@ export function QuizResult({
                   className={
                     r.correct
                       ? "text-label font-semibold text-text-primary"
-                      : "text-label font-semibold text-pen-red"
+                      : "text-label font-semibold text-error-strong"
                   }
                 >
                   {r.correct ? "해설" : "왜 틀렸나요"}

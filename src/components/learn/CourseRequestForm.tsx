@@ -1,84 +1,33 @@
 "use client";
 
 import { AlertCircle, Check } from "lucide-react";
-import { useId, useState, type FormEvent } from "react";
+import { useId } from "react";
 import clsx from "clsx";
-import { COURSE_REQUEST_MESSAGES } from "@/lib/course-request-shared";
+import {
+  REQUEST_MAX_LENGTH as MAX_LENGTH,
+  REQUEST_TOOLS as TOOLS,
+  useCourseRequestForm,
+  type CourseRequestSubmit,
+} from "./useCourseRequestForm";
 
-export interface CourseRequestValue {
-  text: string;
-  tools: readonly string[];
-}
+export type { CourseRequestValue } from "./useCourseRequestForm";
 
 export interface CourseRequestFormProps {
-  onSubmit?: (value: CourseRequestValue) => void | Promise<void>;
+  onSubmit?: CourseRequestSubmit;
   popularTopics?: readonly string[];
 }
 
-const TOOLS = ["ChatGPT", "Claude", "Gemini", "이미지·영상 AI", "코딩 AI", "잘 모르겠어요"] as const;
-const UNSURE = "잘 모르겠어요";
 const DEFAULT_TOPICS = ["엑셀 자동화", "PPT 만들기", "영상 자막", "블로그 글쓰기", "논문 요약"] as const;
-const MIN_LENGTH = 5;
-const MAX_LENGTH = 300;
 
 const chipClass = "inline-flex min-h-11 items-center rounded-control border px-3.5 text-caption font-medium";
 
+/** 홈 화면의 큰 코스 요청 폼. 코스 목록은 같은 규칙의 CourseRequestBand를 쓴다. */
 export function CourseRequestForm({ onSubmit, popularTopics = DEFAULT_TOPICS }: CourseRequestFormProps) {
   const uid = useId();
   const textId = `${uid}-text`;
   const errorId = `${uid}-error`;
-  const [text, setText] = useState("");
-  const [tools, setTools] = useState<readonly string[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
-  const [pending, setPending] = useState(false);
-
-  function toggleTool(tool: string) {
-    setTools((prev) => {
-      if (prev.includes(tool)) return prev.filter((t) => t !== tool);
-      return tool === UNSURE ? [tool] : [...prev.filter((t) => t !== UNSURE), tool];
-    });
-  }
-
-  function addTopic(topic: string) {
-    setText((prev) => {
-      const next = prev.trim() ? `${prev.trim()} ${topic}` : topic;
-      return next.slice(0, MAX_LENGTH);
-    });
-    setError(null);
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    if (String(form.get("website") ?? "") !== "") {
-      // 봇이 채운 숨은 칸: 성공한 것처럼 보이되 아무것도 보내지 않는다.
-      setSent(true);
-      return;
-    }
-    const trimmed = text.trim();
-    if (trimmed.length < MIN_LENGTH) {
-      setError(COURSE_REQUEST_MESSAGES.tooShort);
-      return;
-    }
-    setError(null);
-    setPending(true);
-    try {
-      await onSubmit?.({ text: trimmed, tools });
-      setSent(true);
-    } catch (err: unknown) {
-      // 전송 함수가 던진 Error.message는 사용자에게 보여 줄 문장이다(400·429 안내 포함).
-      setError(err instanceof Error && err.message ? err.message : COURSE_REQUEST_MESSAGES.server);
-    } finally {
-      setPending(false);
-    }
-  }
-
-  function reset() {
-    setText("");
-    setTools([]);
-    setSent(false);
-  }
+  const { text, tools, error, sent, pending, setText, toggleTool, addTopic, handleSubmit, reset } =
+    useCourseRequestForm(onSubmit);
 
   return (
     <section className="rounded-card bg-bg-surface px-4 py-10 md:px-10 md:py-14">

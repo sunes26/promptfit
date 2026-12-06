@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import type { CourseRequestValue } from "./CourseRequestForm";
+import type { CourseRequestValue } from "./useCourseRequestForm";
 import {
   COURSE_REQUEST_MESSAGES,
   type CourseRequestSource,
