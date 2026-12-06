@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { Button } from "@/components/ui/Button";
 import type { ReactNode } from "react";
 import type { Catalog } from "@/lib/catalog";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -53,7 +53,7 @@ export function CatalogPage({
           categories={catalog.categories}
           heading={
             <>
-              <h1 className="text-h1 font-bold text-text-primary">{title}</h1>
+              <h1 className="text-h2 font-bold text-text-primary md:text-h1">{title}</h1>
               <p className="mt-3 text-body text-text-secondary">{intro}</p>
             </>
           }
@@ -65,14 +65,16 @@ export function CatalogPage({
             </>
           }
         />
-        <p className="mt-10 text-body-sm text-text-secondary">
-          {requestText}{" "}
-          <Link href="/courses#course-request" className="link">
+        {/* 4안 템플릿 목록의 "원하는 템플릿이 없나요?" 패널(33:371)과 같은 모양 */}
+        <div className="mt-12 flex flex-col items-start gap-4 rounded-panel bg-bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-h4 font-bold text-text-primary">{requestText}</p>
+          <Button href="/courses#course-request" variant="secondary" className="shrink-0">
             알려 주기
-          </Link>
-        </p>
-        <p className="mt-2 text-caption text-text-tertiary">
-          별 개수와 지원 범위는 {catalog.lastVerified} 기준이에요. 자주 바뀌니 연결 전에 공식 안내를 한 번 더 확인하세요.
+          </Button>
+        </div>
+        <p className="mt-3 text-caption text-text-tertiary">
+          별 개수와 지원 범위는 {catalog.lastVerified} 기준이에요. 자주 바뀌니 연결 전에 공식 안내를 한 번 더
+          확인하세요.
         </p>
       </Container>
       <NextStepBand {...nextStep} />

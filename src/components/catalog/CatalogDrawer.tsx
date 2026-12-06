@@ -3,9 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { buttonClasses } from "@/components/ui/Button";
 import { Drawer } from "@/components/ui/Drawer";
 import { cn } from "@/components/ui/cn";
 import { formatUpdated, type CatalogCardData } from "@/lib/catalog/view";
+import { CATALOG_TAG } from "./CatalogCard";
 import { BeforeBox, CanList, FirstTry, SimilarList } from "./CatalogDetailSections";
 import { CatalogInstall } from "./CatalogInstall";
 import { ConnectorSteps } from "./ConnectorSupport";
@@ -26,8 +28,8 @@ export interface CatalogDrawerProps {
   detailNote?: string;
 }
 
-const BUTTON =
-  "mt-8 flex min-h-[52px] w-full items-center justify-center gap-1.5 rounded-control bg-accent text-body font-semibold text-text-inverse hover:bg-accent-strong";
+/** 맨 아래 큰 버튼: 4안 키트 Primary(모서리 12, 큰 크기) */
+const BUTTON = buttonClasses("primary", "lg", false, "mt-8 w-full");
 
 /** 카드를 누르면 오른쪽에서 열리는 상세 서랍(뒤 화면은 어둡게 하지 않음): 설명, 예시, 연결·설치 방법, 비슷한 항목, 링크. */
 export function CatalogDrawer({
@@ -59,13 +61,22 @@ export function CatalogDrawer({
       headerLabel={`${kindLabel} · ${item.category}`}
       titleIcon={
         item.icon ? (
-          <Image src={item.icon} alt="" width={32} height={32} unoptimized className="size-8 shrink-0 object-contain" />
+          <Image
+            src={item.icon}
+            alt=""
+            width={32}
+            height={32}
+            unoptimized
+            className="size-8 shrink-0 object-contain"
+          />
         ) : undefined
       }
     >
       <p className="text-body-sm text-text-secondary">{item.subtitle}</p>
       {item.support ? (
-        detailNote ? <p className="mt-3 text-caption text-text-secondary">{detailNote}</p> : null
+        detailNote ? (
+          <p className="mt-3 text-caption text-text-secondary">{detailNote}</p>
+        ) : null
       ) : (
         <p className="mt-3 flex flex-wrap items-center gap-2 text-caption text-text-secondary">
           <OriginBadge origin={item.origin} />
@@ -73,7 +84,7 @@ export function CatalogDrawer({
         </p>
       )}
       <p className="mt-5 text-body text-text-primary">{item.description}</p>
-      <div className="mt-5 rounded-card bg-bg-surface px-4 py-3">
+      <div className="mt-5 rounded-card bg-bg-surface px-5 py-4">
         <p className="text-label text-text-secondary">이럴 때 써요</p>
         <p className="mt-0.5 text-body font-semibold text-text-primary">&ldquo;{item.example}&rdquo;</p>
       </div>
@@ -86,19 +97,23 @@ export function CatalogDrawer({
 
       {item.support ? (
         <>
-          <h3 className="mt-8 text-h4 font-semibold text-text-primary">AI별로 연결하기</h3>
+          <h3 className="mt-8 text-h4 font-bold text-text-primary">AI별로 연결하기</h3>
           <ConnectorSteps name={item.name} support={item.support} />
-          <section className="mt-5 rounded-card bg-highlight-weak px-4 py-3.5">
-            <h3 className="text-body font-semibold text-text-primary">쓰기 전에 알아 둘 것</h3>
+          <section className="mt-5 rounded-card bg-accent-weak px-5 py-4">
+            <h3 className="text-body font-bold text-text-primary">쓰기 전에 알아 둘 것</h3>
             <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-body-sm text-text-primary">
-              <li>연결하면 AI가 그 서비스의 내 자료를 찾아 읽을 수 있어요. 필요 없는 권한은 승인하지 마세요.</li>
+              <li>
+                연결하면 AI가 그 서비스의 내 자료를 찾아 읽을 수 있어요. 필요 없는 권한은 승인하지 마세요.
+              </li>
               <li>안 쓰면 각 AI의 커넥터(ChatGPT는 플러그인) 화면에서 연결을 끊어요.</li>
             </ul>
           </section>
         </>
       ) : (
         <>
-          <h3 className="mt-8 text-h4 font-semibold text-text-primary">{item.external ? "설치하기" : "연결하기"}</h3>
+          <h3 className="mt-8 text-h4 font-bold text-text-primary">
+            {item.external ? "설치하기" : "연결하기"}
+          </h3>
           <CatalogInstall item={item} />
         </>
       )}
@@ -108,17 +123,21 @@ export function CatalogDrawer({
       {item.tags.length > 0 ? <p className="mt-8 text-label text-text-secondary">{tagsLabel}</p> : null}
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {item.tags.map((tag) => (
-          <li
-            key={tag.label}
-            className="inline-flex items-center gap-1.5 rounded-control border border-border-default bg-bg-card px-2.5 py-1 text-label font-medium text-text-secondary"
-          >
+          <li key={tag.label} className={CATALOG_TAG}>
             <span aria-hidden="true" className={cn("size-2 rounded-full", tag.dot)} />
             {tag.label}
           </li>
         ))}
       </ul>
 
-      {onSelect ? <SimilarList kindLabel={kindLabel} category={item.category} items={item.similar} onSelect={onSelect} /> : null}
+      {onSelect ? (
+        <SimilarList
+          kindLabel={kindLabel}
+          category={item.category}
+          items={item.similar}
+          onSelect={onSelect}
+        />
+      ) : null}
 
       {item.external ? (
         <a href={item.href} target="_blank" rel="noopener noreferrer" className={BUTTON}>
