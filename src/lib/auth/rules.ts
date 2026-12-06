@@ -1,0 +1,69 @@
+/** 회원가입·로그인 입력 규칙과 안내 문구. 화면과 테스트가 같은 규칙을 쓴다. */
+
+export const NICKNAME_MIN = 2;
+export const NICKNAME_MAX = 12;
+export const PASSWORD_MIN = 8;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isValidEmail(value: string): boolean {
+  return EMAIL.test(value.trim());
+}
+
+/** 영문과 숫자를 모두 넣고 8자 이상 */
+export function isValidPassword(value: string): boolean {
+  return value.length >= PASSWORD_MIN && /[A-Za-z]/.test(value) && /\d/.test(value);
+}
+
+export function isValidNickname(value: string): boolean {
+  const v = value.trim();
+  return v.length >= NICKNAME_MIN && v.length <= NICKNAME_MAX;
+}
+
+export interface SignupInput {
+  email: string;
+  password: string;
+  passwordConfirm: string;
+  nickname: string;
+  over14: boolean;
+  terms: boolean;
+  privacy: boolean;
+}
+
+export type SignupErrors = Partial<Record<keyof SignupInput, string>>;
+
+export function validateSignup(input: SignupInput): SignupErrors {
+  const errors: SignupErrors = {};
+  if (!isValidEmail(input.email)) errors.email = "이메일 주소를 다시 확인해 주세요. 예: name@example.com";
+  if (!isValidPassword(input.password)) errors.password = "영문과 숫자를 섞어 8자 이상으로 만들어 주세요.";
+  if (input.password !== input.passwordConfirm) {
+    errors.passwordConfirm = "비밀번호가 위 칸과 달라요. 보기를 눌러 두 칸을 비교한 뒤, 위 칸과 똑같이 다시 입력해 주세요.";
+  }
+  if (!isValidNickname(input.nickname)) errors.nickname = `닉네임은 ${NICKNAME_MIN}~${NICKNAME_MAX}자로 정해 주세요.`;
+  if (!input.over14) errors.over14 = "만 14세 이상만 가입할 수 있어요.";
+  if (!input.terms) errors.terms = "이용약관에 동의해 주세요.";
+  if (!input.privacy) errors.privacy = "개인정보 수집·이용에 동의해 주세요.";
+  return errors;
+}
+
+/** Supabase 오류를 초보자가 읽을 수 있는 말로 바꾼다. 원문은 화면에 보이지 않는다. */
+export function authErrorMessage(raw: string | undefined | null): string {
+  const m = (raw ?? "").toLowerCase();
+  if (m.includes("invalid login credentials")) return "이메일이나 비밀번호가 맞지 않아요. 다시 확인해 주세요.";
+  if (m.includes("email not confirmed")) return "가입 확인 메일의 링크를 먼저 눌러 주세요. 메일이 안 보이면 스팸함도 확인해 주세요.";
+  if (m.includes("already registered") || m.includes("already been registered")) {
+    return "이미 가입한 이메일이에요. 로그인해 주세요.";
+  }
+  if (m.includes("provider is not enabled") || m.includes("unsupported provider")) {
+    return "이 로그인 방법은 아직 준비 중이에요. 다른 방법을 써 주세요.";
+  }
+  if (m.includes("rate limit") || m.includes("too many")) return "요청이 너무 많아요. 잠시 뒤에 다시 시도해 주세요.";
+  if (m.includes("password")) return "비밀번호는 영문과 숫자를 섞어 8자 이상이어야 해요.";
+  return "지금은 처리하지 못했어요. 잠시 뒤에 다시 시도해 주세요.";
+}
+
+/** 로그인 뒤 돌아갈 주소. 바깥 주소로 튕기지 않게 사이트 안 경로만 허용한다. */
+export function safeNextPath(value: string | null | undefined): string {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return "/";
+  return value;
+}

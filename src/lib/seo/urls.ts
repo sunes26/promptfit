@@ -74,5 +74,6 @@ export function getCanonicalUrls(): CanonicalUrl[] {
     { path: "/skills", lastModified: getSkillCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
     { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
+    { path: "/contact", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
   ];
 }

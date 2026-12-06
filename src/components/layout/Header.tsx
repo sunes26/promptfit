@@ -1,21 +1,15 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Bookmark, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { getNav } from "@/lib/site";
-import { Button } from "@/components/ui/Button";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks, NavLinksView } from "./NavLinks";
 import { SearchShortcut } from "./SearchShortcut";
-import { UserMenu } from "./UserMenu";
+import { AuthStatus } from "./AuthStatus";
 
-interface HeaderProps {
-  variant?: "guest" | "member";
-  nickname?: string;
-}
-
-export function Header({ variant = "guest", nickname = "프롬프터님" }: HeaderProps) {
+export function Header() {
   const nav = getNav();
   return (
     <header className="sticky top-0 z-30 border-b border-border-default bg-bg-page">
@@ -42,27 +36,7 @@ export function Header({ variant = "guest", nickname = "프롬프터님" }: Head
               Ctrl K
             </kbd>
           </Link>
-          {variant === "member" ? (
-            <>
-              <Link
-                href="/me/bookmarks"
-                aria-label="북마크"
-                className="inline-flex size-11 items-center justify-center rounded-control text-text-primary hover:bg-bg-surface"
-              >
-                <Bookmark size={20} strokeWidth={1.75} aria-hidden="true" />
-              </Link>
-              <UserMenu nickname={nickname} />
-            </>
-          ) : (
-            <>
-              <Button href="/login" variant="secondary">
-                로그인
-              </Button>
-              <Button href="/signup" variant="primary">
-                회원가입
-              </Button>
-            </>
-          )}
+          <AuthStatus />
         </div>
 
         <div className="flex items-center xl:hidden">

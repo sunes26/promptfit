@@ -9,6 +9,8 @@ export const SITE = {
     "ChatGPT·Claude·Gemini 사용법을 처음부터 차근차근. 초급 코스, 도구별 가이드, 바로 쓰는 프롬프트 템플릿을 모두 무료로 배워요.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "ko_KR",
+  /** 문의 메일. 비어 있으면 문의 화면에 메일 주소 대신 준비 중 안내가 나온다. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 } as const;
 
 export const NAV = [
