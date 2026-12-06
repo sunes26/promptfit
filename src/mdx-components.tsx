@@ -50,19 +50,25 @@ function MdxImage({ src, alt, width, height }: ComponentPropsWithoutRef<"img">) 
 
 const components: MDXComponents = {
   h2: (props) => (
-    <h2 {...props} className="mb-4 mt-12 scroll-mt-24 text-h3 font-semibold text-text-primary first:mt-0" />
+    <h2
+      {...props}
+      className="mb-4 mt-12 scroll-mt-24 text-h3 font-bold text-text-primary first:mt-0 md:mb-[22px] md:text-[24px] md:leading-[1.3]"
+    />
   ),
-  h3: (props) => <h3 {...props} className="mb-3 mt-9 scroll-mt-24 text-h4 font-semibold text-text-primary" />,
+  h3: (props) => <h3 {...props} className="mb-3 mt-9 scroll-mt-24 text-h4 font-bold text-text-primary" />,
   p: asPromptParagraph((props: ComponentPropsWithoutRef<"p">) => (
-    <p {...props} className="my-4 text-body text-text-primary" />
+    <p {...props} className="my-4 text-body text-text-primary md:text-body-lg" />
   )),
   ul: (props) => (
-    <ul {...props} className="my-4 list-disc space-y-2 pl-6 text-body marker:text-text-tertiary" />
+    <ul {...props} className="my-4 list-disc space-y-2 pl-6 text-body marker:text-accent md:text-body-lg" />
   ),
   ol: (props) => (
-    <ol {...props} className="my-4 list-decimal space-y-2 pl-6 text-body marker:text-text-tertiary" />
+    <ol
+      {...props}
+      className="my-4 list-decimal space-y-2 pl-6 text-body marker:font-bold marker:text-accent-strong md:text-body-lg"
+    />
   ),
-  li: (props) => <li {...props} className="pl-1 text-body" />,
+  li: (props) => <li {...props} className="pl-1" />,
   a: MdxLink,
   strong: (props) => <strong {...props} className="font-semibold" />,
   mark: (props) => <mark {...props} className="hl" />,
@@ -86,7 +92,7 @@ const components: MDXComponents = {
     />
   ),
   table: (props) => (
-    <div className="my-6 overflow-x-auto rounded-card border border-border-default">
+    <div className="my-6 overflow-x-auto rounded-card border border-border-default bg-bg-card">
       <table {...props} className="w-full border-collapse text-body-sm" />
     </div>
   ),
@@ -94,7 +100,7 @@ const components: MDXComponents = {
   th: (props) => (
     <th
       {...props}
-      className="border-b border-r border-border-default px-4 py-3 text-left font-semibold last:border-r-0"
+      className="border-b border-r border-border-default px-4 py-3 text-left font-bold last:border-r-0"
     />
   ),
   td: (props) => (

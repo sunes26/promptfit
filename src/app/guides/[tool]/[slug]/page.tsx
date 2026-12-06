@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { AudienceBox } from "@/components/guide/AudienceBox";
-import { GuideMeta, formatDate } from "@/components/guide/GuideMeta";
+import { GuideMeta } from "@/components/guide/GuideMeta";
 import { GUIDE_GROUP_LABEL, guideGroupPath, guidePath } from "@/lib/content/guide-groups";
-import { ErrorReportButton } from "@/components/guide/ErrorReportButton";
+import { GuideReportBox } from "@/components/guide/GuideReportBox";
 import { GuideToc } from "@/components/guide/GuideToc";
 import { MobileTocBar } from "@/components/guide/MobileTocBar";
+import { GuideNextStep, GuideSiblingNav } from "@/components/guide/GuideRail";
+import { GUIDE_GROUP_IMAGE, isPhoto } from "@/components/guide/guide-visuals";
+import { Badge } from "@/components/ui/Badge";
 import { RelatedLinks, type RelatedLink } from "@/components/guide/RelatedLinks";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -65,6 +68,29 @@ function buildRelated(guide: GuideEntry): RelatedLink[] {
   return links;
 }
 
+/** 시안 33:227: 묶음 사진(장식). 모바일 200px, 데스크톱 300px. */
+function GuideHero({ group }: { group: GuideEntry["group"] }) {
+  const image = GUIDE_GROUP_IMAGE[group];
+  const photo = isPhoto(group);
+  return (
+    <div
+      className={cn(
+        "relative mt-5 h-[200px] overflow-hidden rounded-[16px] md:mt-[22px] md:h-[300px] md:rounded-[20px]",
+        !photo && "bg-bg-surface",
+      )}
+    >
+      <Image
+        src={image.src}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 992px, 100vw"
+        fetchPriority="high"
+        className={photo ? "object-cover" : "object-contain p-4"}
+      />
+    </div>
+  );
+}
+
 export default async function GuidePage({ params }: GuidePageProps) {
   const { tool, slug } = await params;
   const guide = getGuide(tool, slug);
@@ -86,7 +112,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
   ];
 
   return (
-    <Container className="py-8 md:py-12">
+    <Container className="pb-14 pt-4 md:pb-16 md:pt-5">
       <JsonLd
         data={[
           articleJsonLd({
@@ -105,86 +131,48 @@ export default async function GuidePage({ params }: GuidePageProps) {
           ]),
         ]}
       />
-      <MobileTocBar headings={guide.headings} articleId={ARTICLE_ID} />
-      <div
-        id="top"
-        className={cn(
-          "grid gap-10 lg:grid-cols-[200px_minmax(0,720px)_220px] lg:justify-between lg:gap-8",
-          // 모바일 목차 막대(고정 48px) 자리를 미리 잡아 둔다.
-          guide.headings.length > 0 && "pt-12 lg:pt-0",
-        )}
-      >
-        <nav aria-label={`${groupLabel} 가이드 목록`} className="hidden text-body-sm lg:block">
-          <div className="sticky top-[84px]">
-            <p className="mb-2 font-semibold text-text-primary">{groupLabel} 가이드</p>
-            <ol>
-              {siblings.map((g) => {
-                const current = g.slug === guide.slug;
-                return (
-                  <li key={g.slug}>
-                    <Link
-                      href={guidePath(g)}
-                      aria-current={current ? "page" : undefined}
-                      className={cn(
-                        "flex min-h-11 items-center border-l py-2 pl-3 pr-2 leading-snug",
-                        current
-                          ? "border-l-2 border-accent bg-bg-surface font-semibold text-accent"
-                          : "border-border-default text-text-secondary hover:text-text-primary",
-                      )}
-                    >
-                      {g.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </nav>
-
+      <div id="top" className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-16">
         <article id={ARTICLE_ID} className="min-w-0">
           <Breadcrumb items={crumbs} />
-          <h1 className="mt-4 text-h2 font-bold text-text-primary md:text-h1">{guide.title}</h1>
-          <div className="mt-4">
+          <Badge variant="new" className="mt-3 md:mt-4">
+            {groupLabel}
+          </Badge>
+          <h1 className="mt-4 text-[28px] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:mt-[22px] md:text-h1 md:leading-[1.28]">
+            {guide.title}
+          </h1>
+          <div className="mt-4 md:mt-[22px]">
             <GuideMeta
               tools={guide.tools}
               level={guide.level}
               lastVerified={guide.lastVerified}
+              time={guide.audience.time}
               bookmark={{ id: guide.id, href: path, title: guide.title }}
             />
           </div>
-          <p className="mt-5 text-body text-text-primary">{guide.description}</p>
+          <p className="mt-5 max-w-[720px] text-body text-text-primary md:text-body-lg">{guide.description}</p>
+          {/* 붙어 따라오도록 글(article)의 바로 아래 자식으로 둔다. */}
+          <MobileTocBar headings={guide.headings} articleId={ARTICLE_ID} className="mt-5" />
+          <GuideHero group={guide.group} />
           <div className="mt-6">
             <AudienceBox who={guide.audience.who} prepare={guide.audience.prepare} time={guide.audience.time} />
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 max-w-[760px]">
             <Body />
           </div>
 
-          <aside
-            aria-label="정보 확인"
-            className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-card border border-border-default bg-bg-surface px-5 py-4"
-          >
-            <div>
-              <p className="text-body-sm font-semibold text-text-primary">
-                마지막 확인{" "}
-                <time dateTime={guide.lastVerified} className="tabular-nums">
-                  {formatDate(guide.lastVerified)}
-                </time>
-              </p>
-              <p className="mt-1 text-caption text-text-secondary">
-                AI 서비스는 자주 바뀌어요. 화면이 다르면 알려 주세요.
-              </p>
-            </div>
-            <ErrorReportButton guideId={guide.id} guideTitle={guide.title} path={path} lastVerified={guide.lastVerified} />
-          </aside>
+          <GuideReportBox guide={{ id: guide.id, title: guide.title, path, lastVerified: guide.lastVerified }} />
 
           <RelatedLinks previous={previous} next={next} related={buildRelated(guide)} />
         </article>
 
-        <aside aria-label="목차와 광고" className="hidden lg:block">
+        <aside aria-label="목차와 다음 단계" className="hidden lg:block">
           <GuideToc headings={guide.headings} articleId={ARTICLE_ID} />
-          <AdSlot size="sidebar" className="mt-8" />
+          <div className="mt-6 space-y-8">
+            <GuideNextStep />
+            <GuideSiblingNav groupLabel={groupLabel} siblings={siblings} currentSlug={guide.slug} />
+            <AdSlot size="sidebar" />
+          </div>
         </aside>
       </div>
     </Container>
