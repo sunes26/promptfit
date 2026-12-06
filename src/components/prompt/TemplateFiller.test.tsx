@@ -63,4 +63,39 @@ describe("TemplateFiller", () => {
     expect(screen.getByRole("link", { name: /ChatGPT에서 열기/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Gemini에서 열기.*복사한 뒤 새 창/ })).toBeInTheDocument();
   });
+
+  it("아래 복사 막대는 copyBarStart를 줄 때만 있다", () => {
+    setup();
+    expect(screen.queryByTestId("mobile-copy-bar")).toBeNull();
+    expect(screen.queryByRole("button", { name: "프롬프트 복사하기" })).toBeNull();
+  });
+
+  it("아래 복사 막대는 채운 글을 복사하고, 미리보기 복사 버튼은 좁은 화면에서 숨긴다", async () => {
+    const user = userEvent.setup();
+    render(
+      <TemplateFiller
+        promptId="p-1"
+        template={template}
+        variables={variables}
+        tools={["chatgpt"]}
+        layout="split"
+        intro={<h1>제목</h1>}
+        copyBarStart={<button type="button">저장</button>}
+      >
+        <p>본문</p>
+      </TemplateFiller>,
+    );
+    const bar = screen.getByTestId("mobile-copy-bar");
+    expect(bar).toHaveClass("sticky", "bottom-0", "md:hidden");
+    expect(bar).toContainElement(screen.getByRole("button", { name: "저장" }));
+    expect(screen.getByRole("button", { name: "복사" })).toHaveClass("hidden", "md:inline-flex");
+    // 막대는 본문 뒤에 와서 마지막 글을 가리지 않는다.
+    expect(screen.getByText("본문").compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    await user.type(screen.getByLabelText(/받는 사람/), "박 팀장님");
+    await user.click(screen.getByRole("button", { name: "프롬프트 복사하기" }));
+    expect(await navigator.clipboard.readText()).toBe("박 팀장님께 보낼 메일. 날짜: [날짜]");
+    expect(await screen.findByText(/빈칸 1개가 남아 있어요/)).toBeInTheDocument();
+    expect(track).toHaveBeenCalledWith("prompt_copy", { tool: "chatgpt", prompt_id: "p-1" });
+  });
 });

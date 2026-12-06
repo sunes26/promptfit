@@ -140,7 +140,8 @@
 }
 
 @layer components {
-  /* /prompts 카드·목록 보기: 둘 다 그려 두고 data-prompt-view로 하나만 보인다(하이드레이션 전에도 같은 모양). */
+  /* /prompts 카드·목록 보기: 둘 다 그려 두고 data-prompt-view로 하나만 보인다(하이드레이션 전에도 같은 모양).
+     카드는 4안 33:329처럼 넓은 화면 3열·간격 24, 목록은 테두리 상자 안의 줄(검색 결과 줄과 같은 모양). */
   .prompt-view {
     display: grid;
     gap: 1rem;
@@ -148,6 +149,12 @@
   @media (min-width: 768px) {
     .prompt-view {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .prompt-view {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   .prompt-view .pv-row {
@@ -157,8 +164,9 @@
     display: flex;
     flex-direction: column;
     gap: 0;
+    overflow: hidden;
     border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-card);
+    border-radius: 16px;
     background: var(--color-bg-card);
   }
   [data-prompt-view="list"] .prompt-view > li + li {
@@ -169,6 +177,16 @@
   }
   [data-prompt-view="list"] .prompt-view .pv-row {
     display: block;
+  }
+  /* 목록 보기에서 요청 상자는 마지막 줄처럼 왼쪽 정렬로 눕힌다. */
+  [data-prompt-view="list"] .prompt-view .pv-request {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 0.75rem;
+    border-radius: 0;
+    padding: 1rem 1.25rem;
+    text-align: left;
   }
 
   /* 강조·[빈칸]: 옅은 파랑 바탕 + 진한 파랑 글자(4안). 형광펜 노랑은 쓰지 않는다. */
