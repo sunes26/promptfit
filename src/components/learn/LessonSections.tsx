@@ -12,10 +12,10 @@ const HEADING: Record<LessonSectionId, string> = {
 function section(id: LessonSectionId) {
   return function Section({ children }: { children?: ReactNode }) {
     return (
-      <section aria-labelledby={`lesson-section-${id}`} className="mt-12 first:mt-0">
+      <section aria-labelledby={`lesson-section-${id}`} className="mt-12 scroll-mt-24 first:mt-0">
         <h2
           id={`lesson-section-${id}`}
-          className="mb-6 border-b border-border-default pb-3 text-h3 font-semibold text-text-primary"
+          className="mb-6 border-b border-border-default pb-3 text-h3 font-bold text-text-primary"
         >
           {HEADING[id]}
         </h2>

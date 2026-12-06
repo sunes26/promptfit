@@ -64,14 +64,14 @@ function CourseRequestLine() {
               placeholder="예) 엑셀 표 정리하는 법"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? `${uid}-err` : undefined}
-              className="h-11 min-w-0 flex-1 rounded-control border border-border-strong bg-bg-card px-3.5 text-body-sm text-text-primary placeholder:text-text-tertiary"
+              className="h-11 min-w-0 flex-1 rounded-control border border-border-strong bg-bg-card px-3.5 text-body-sm text-text-primary placeholder:text-text-placeholder"
             />
             <Button type="submit" variant="secondary" disabled={state === "pending"}>
               {state === "pending" ? "보내는 중" : "요청 보내기"}
             </Button>
           </div>
           {error ? (
-            <p id={`${uid}-err`} role="alert" className="mt-2 text-caption text-pen-red">
+            <p id={`${uid}-err`} role="alert" className="mt-2 text-caption text-error-strong">
               {error}
             </p>
           ) : null}
@@ -106,11 +106,11 @@ export function LessonCompleteModal({
           <span
             role="img"
             aria-label={`${score.total}문항 중 ${score.correct}문항 정답`}
-            className="inline-flex h-[84px] min-w-[144px] items-center justify-center rounded-[50%] border-2 border-pen-red px-5 text-h1 font-bold text-text-primary"
+            className="inline-flex h-[84px] min-w-[144px] items-center justify-center rounded-full bg-teal-weak px-5 text-h1 font-bold text-teal-strong"
           >
             {score.correct}/{score.total}
           </span>
-          <p className="pen -mt-6">다 맞았어요!</p>
+          <p className="text-body-sm font-bold text-teal-strong">다 맞았어요!</p>
         </div>
 
         <div>
