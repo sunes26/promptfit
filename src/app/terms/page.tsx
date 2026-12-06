@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  return <LegalDocument document={TERMS} />;
+  return <LegalDocument document={TERMS} numbering="article" />;
 }
