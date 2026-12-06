@@ -71,6 +71,89 @@ function FillerFields({ variables, values, onChange, boxed }: FieldsProps) {
   );
 }
 
+interface FillerOutputProps {
+  segments: ReturnType<typeof fillSegments>;
+  filled: string;
+  promptId: string;
+  tool: PromptTool;
+  blanks: number;
+  tried: boolean;
+  openTools: readonly PromptTool[];
+  actions?: ReactNode;
+  hideCopyOnMobile: boolean;
+  onCopied: () => void;
+}
+
+/** 미리보기 + 남은 빈칸 안내 + 동작 줄(저장·AI에서 열기) */
+function FillerOutput({
+  segments,
+  filled,
+  promptId,
+  tool,
+  blanks,
+  tried,
+  openTools,
+  actions,
+  hideCopyOnMobile,
+  onCopied,
+}: FillerOutputProps) {
+  return (
+    <>
+      <PromptPreviewPanel
+        segments={segments}
+        filled={filled}
+        promptId={promptId}
+        tool={tool}
+        onCopied={onCopied}
+        hideCopyOnMobile={hideCopyOnMobile}
+      />
+      <p role="status" aria-live="polite" className="min-h-5 text-caption text-text-secondary">
+        {tried && blanks > 0 ? `빈칸 ${blanks}개가 남아 있어요. 그대로 복사하면 [라벨]이 같이 붙어요.` : ""}
+      </p>
+      {actions || openTools.length > 0 ? (
+        <div className="flex flex-wrap items-center gap-2.5">
+          {actions}
+          {openTools.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="AI에서 열기">
+              {openTools.map((t) => (
+                <ToolOpenLink key={t} tool={t} text={filled} size="button" />
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+interface FillerLayoutProps {
+  split: boolean;
+  intro?: ReactNode;
+  fields: ReactNode;
+  output: ReactNode;
+}
+
+/** split: 넓은 화면에서 왼쪽 입력·오른쪽 미리보기(따라옴), stack: 위아래로 쌓기 */
+function FillerLayout({ split, intro, fields, output }: FillerLayoutProps) {
+  if (!split) {
+    return (
+      <div className="flex flex-col gap-5">
+        {fields}
+        {output}
+      </div>
+    );
+  }
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:items-start lg:gap-10">
+      <div className="flex flex-col gap-5">
+        {intro}
+        {fields}
+      </div>
+      <div className="mt-6 flex flex-col gap-[18px] lg:sticky lg:top-24 lg:mt-0">{output}</div>
+    </div>
+  );
+}
+
 /** 빈칸 입력 + 실시간 미리보기 + 복사/열기. 입력값은 이 컴포넌트 안에만 머문다(주소·분석 전송 없음). */
 export function TemplateFiller({
   promptId,
@@ -87,71 +170,40 @@ export function TemplateFiller({
   const [tried, setTried] = useState(false);
 
   const filled = fillTemplate(template, values, variables);
-  const blanks = countBlanks(template, values);
-  const segments = fillSegments(template, values, variables);
   const primaryTool = tools[0] ?? "etc";
-  const openTools = OPENABLE.filter((t) => tools.includes(t));
   const split = layout === "split";
   const hasBar = copyBarStart !== undefined;
   const onCopied = (): void => setTried(true);
   const onChange = (key: string, value: string): void => setValues((prev) => ({ ...prev, [key]: value }));
 
-  const fields = <FillerFields variables={variables} values={values} onChange={onChange} boxed={split} />;
   const output = (
-    <>
-      <PromptPreviewPanel
-        segments={segments}
-        filled={filled}
-        promptId={promptId}
-        tool={primaryTool}
-        onCopied={onCopied}
-        hideCopyOnMobile={hasBar}
-      />
-      <p role="status" aria-live="polite" className="min-h-5 text-caption text-text-secondary">
-        {tried && blanks > 0 ? `빈칸 ${blanks}개가 남아 있어요. 그대로 복사하면 [라벨]이 같이 붙어요.` : ""}
-      </p>
-      {actions || openTools.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-2.5">
-          {actions}
-          {openTools.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="AI에서 열기">
-              {openTools.map((tool) => (
-                <ToolOpenLink key={tool} tool={tool} text={filled} size="button" />
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-    </>
+    <FillerOutput
+      segments={fillSegments(template, values, variables)}
+      filled={filled}
+      promptId={promptId}
+      tool={primaryTool}
+      blanks={countBlanks(template, values)}
+      tried={tried}
+      openTools={OPENABLE.filter((t) => tools.includes(t))}
+      actions={actions}
+      hideCopyOnMobile={hasBar}
+      onCopied={onCopied}
+    />
   );
 
   return (
     <div>
       <NoAdsZone>
-        {split ? (
-          <div className="lg:grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:items-start lg:gap-10">
-            <div className="flex flex-col gap-5">
-              {intro}
-              {fields}
-            </div>
-            <div className="mt-6 flex flex-col gap-[18px] lg:sticky lg:top-24 lg:mt-0">{output}</div>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-5">
-            {fields}
-            {output}
-          </div>
-        )}
+        <FillerLayout
+          split={split}
+          intro={intro}
+          fields={<FillerFields variables={variables} values={values} onChange={onChange} boxed={split} />}
+          output={output}
+        />
       </NoAdsZone>
       {children}
       {hasBar ? (
-        <MobileCopyBar
-          text={filled}
-          promptId={promptId}
-          tool={primaryTool}
-          onCopied={onCopied}
-          start={copyBarStart}
-        />
+        <MobileCopyBar text={filled} promptId={promptId} tool={primaryTool} onCopied={onCopied} start={copyBarStart} />
       ) : null}
     </div>
   );

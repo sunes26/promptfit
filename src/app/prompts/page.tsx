@@ -48,7 +48,7 @@ export default function PromptsPage() {
               name="q"
               type="search"
               placeholder="무엇을 쓰고 싶으세요? 예) 사과 메일"
-              className="min-h-[54px] w-full appearance-none rounded-card border border-border-strong bg-bg-card pl-[54px] pr-5 text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+              className="min-h-[54px] w-full appearance-none rounded-card border border-border-input bg-bg-card pl-[54px] pr-5 text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
             />
           </div>
         </form>

@@ -6,6 +6,7 @@ import { CourseOutcomes } from "@/components/learn/CourseOutcomes";
 import type { LessonRef } from "@/components/learn/course-progress";
 import { CourseRelated, type CourseRelatedLink } from "@/components/learn/CourseRelated";
 import { CourseRoadmap } from "@/components/learn/CourseRoadmap";
+import { NextCourseWaitlist } from "@/components/learn/NextCourseWaitlist";
 import { lessonCount } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { getCourse, getCourses, getLessons, type CourseMeta } from "@/lib/content";
@@ -85,6 +86,7 @@ export default async function CoursePage({ params }: PageProps) {
 
         <div className="flex flex-col gap-5 lg:self-start">
           <CourseOutcomes outcomes={course.outcomes} />
+          {next && next.status !== "open" ? <NextCourseWaitlist next={next} /> : null}
           <CourseRelated links={relatedLinks(next)} />
         </div>
       </Container>

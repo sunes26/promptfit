@@ -88,7 +88,7 @@ describe("TemplateFiller", () => {
     const bar = screen.getByTestId("mobile-copy-bar");
     expect(bar).toHaveClass("sticky", "bottom-0", "md:hidden");
     expect(bar).toContainElement(screen.getByRole("button", { name: "저장" }));
-    expect(screen.getByRole("button", { name: "복사" })).toHaveClass("hidden", "md:inline-flex");
+    expect(screen.getByRole("button", { name: "복사" })).toHaveClass("max-md:hidden");
     // 막대는 본문 뒤에 와서 마지막 글을 가리지 않는다.
     expect(screen.getByText("본문").compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 

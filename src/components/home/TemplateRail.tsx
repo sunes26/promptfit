@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/components/ui/cn";
 import { promptImage } from "./prompt-images";
@@ -80,13 +80,22 @@ function RailCard({ item }: { item: RailItem }) {
   );
 }
 
-function ArrowButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
+interface ArrowButtonProps {
+  dir: "prev" | "next";
+  /** 넘기는 대상 이름(예: "템플릿") */
+  noun: string;
+  controls: string;
+  onClick: () => void;
+}
+
+function ArrowButton({ dir, noun, controls, onClick }: ArrowButtonProps) {
   const Icon = dir === "prev" ? ChevronLeft : ChevronRight;
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={dir === "prev" ? "이전" : "다음"}
+      aria-label={`${dir === "prev" ? "이전" : "다음"} ${noun}`}
+      aria-controls={controls}
       className="hidden size-11 shrink-0 place-items-center rounded-full bg-bg-card text-text-primary shadow-[0_4px_12px_rgb(0_0_0/0.1)] hover:bg-bg-surface md:grid"
     >
       <Icon aria-hidden="true" strokeWidth={2} className="size-5" />
@@ -98,7 +107,9 @@ function ArrowButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => vo
 export function TemplateRail({ templates, lessons }: Props) {
   const [tab, setTab] = useState<Tab>("templates");
   const listRef = useRef<HTMLUListElement>(null);
+  const listId = useId();
   const items = tab === "templates" ? templates : lessons;
+  const noun = tab === "templates" ? "템플릿" : "강의";
 
   const scroll = (sign: 1 | -1) => {
     const list = listRef.current;
@@ -124,7 +135,7 @@ export function TemplateRail({ templates, lessons }: Props) {
                 aria-pressed={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-1.5 px-2 text-caption",
+                  "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2 text-caption",
                   tab === t.id ? "font-bold text-teal-strong" : "text-text-secondary hover:text-text-primary",
                 )}
               >
@@ -136,11 +147,13 @@ export function TemplateRail({ templates, lessons }: Props) {
         </div>
 
         <div className="mt-8 flex items-center gap-5">
-          <ArrowButton dir="prev" onClick={() => scroll(-1)} />
+          <ArrowButton dir="prev" noun={noun} controls={listId} onClick={() => scroll(-1)} />
           <ul
+            key={tab}
+            id={listId}
             ref={listRef}
             aria-label={tab === "templates" ? "템플릿 목록" : "코스 강의 목록"}
-            className="-mx-5 flex flex-1 snap-x snap-mandatory gap-4 overflow-x-auto px-5 py-1 md:mx-0 md:gap-5 md:px-0"
+            className="-mx-5 -my-1 flex flex-1 snap-x snap-mandatory gap-4 overflow-x-auto px-5 py-1 md:-mx-1 md:gap-5 md:px-1"
           >
             {items.map((item) => (
               <li key={item.key} className="w-[82%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
@@ -148,7 +161,7 @@ export function TemplateRail({ templates, lessons }: Props) {
               </li>
             ))}
           </ul>
-          <ArrowButton dir="next" onClick={() => scroll(1)} />
+          <ArrowButton dir="next" noun={noun} controls={listId} onClick={() => scroll(1)} />
         </div>
       </Container>
     </section>

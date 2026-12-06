@@ -32,13 +32,14 @@ function Banner({ pill, children }: { pill: string; children: ReactNode }) {
   return (
     <section
       aria-labelledby="start-title"
+      data-surface="dark"
       className="relative mt-2 flex min-h-[19rem] items-center overflow-hidden rounded-[28px] bg-accent px-6 py-9 md:px-14 md:py-11"
     >
+      {/* 모바일에서는 숨기는 그림이라 eager로 당겨 받지 않는다(기본 lazy). */}
       <Image
         src={IMAGES.bannerStairs.src}
         alt=""
         fill
-        loading="eager"
         sizes="(min-width: 1440px) 1296px, 100vw"
         className="hidden object-cover object-right md:block"
       />
@@ -68,17 +69,72 @@ function GuestBand({ startHref, meta }: { startHref: string; meta?: string }) {
   );
 }
 
+interface ResumeStatsProps {
+  levelLabel: string;
+  done: number;
+  total: number;
+  passedQuizzes: number;
+  badges: number;
+  courseTotal: number;
+}
+
+/** 진행 막대 + 통과한 퀴즈·수료 배지 수 */
+function ResumeStats({ levelLabel, done, total, passedQuizzes, badges, courseTotal }: ResumeStatsProps) {
+  return (
+    <>
+      <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
+        <ProgressBar
+          value={done}
+          max={total}
+          label={`${levelLabel} 코스 진행률`}
+          tone="inverse"
+          className="max-w-xs flex-1"
+        />
+        <p className="text-caption">
+          {levelLabel} 코스 {done} / {total}강 완료
+        </p>
+      </div>
+      <dl className="flex flex-wrap gap-x-4 text-caption">
+        <div className="flex gap-1.5">
+          <dt>통과한 퀴즈</dt>
+          <dd className="font-bold">{`${passedQuizzes}강`}</dd>
+        </div>
+        <div className="flex gap-1.5">
+          <dt>수료 배지</dt>
+          <dd className="font-bold">{`${badges} / ${courseTotal}`}</dd>
+        </div>
+      </dl>
+    </>
+  );
+}
+
+function ResumeActions({ href, finished }: { href: string; finished: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <Button href={href} variant="white">
+        {finished ? "수료 확인하기" : "이어서 듣기"}
+      </Button>
+      <Link
+        href="/me"
+        className="inline-flex min-h-11 items-center text-body-sm font-bold underline underline-offset-4"
+      >
+        학습 기록 자세히 보기
+      </Link>
+    </div>
+  );
+}
+
 export function ContinueBand({ input, levelLabel, courseTotal, startHref, meta }: ContinueBandProps) {
   const hydrated = useHydrated();
   const state = useProgress();
   const view = useMemo(() => deriveCourseView(state, input), [state, input]);
   const resume = view.resume;
-  const finished = view.complete || !resume;
 
   if (!hydrated || !view.hasProgress) {
     return <GuestBand startHref={startHref} meta={meta} />;
   }
 
+  const finished = view.complete || !resume;
   const where =
     resume?.tab !== undefined ? `「${TAB_LABEL[resume.tab]}」 탭에서 멈췄어요.` : "이어서 들어 보세요.";
   const href =
@@ -94,39 +150,15 @@ export function ContinueBand({ input, levelLabel, courseTotal, startHref, meta }
           : `${levelLabel} ${resume.lesson.order}강 · ${resume.lesson.title}`}
       </h2>
       <p className="text-body-sm">{finished ? "수료 배지를 확인해 보세요." : where}</p>
-      <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2">
-        <ProgressBar
-          value={view.done}
-          max={view.total}
-          label={`${levelLabel} 코스 진행률`}
-          tone="inverse"
-          className="max-w-xs flex-1"
-        />
-        <p className="text-caption">
-          {levelLabel} 코스 {view.done} / {view.total}강 완료
-        </p>
-      </div>
-      <dl className="flex flex-wrap gap-x-4 text-caption">
-        <div className="flex gap-1.5">
-          <dt>통과한 퀴즈</dt>
-          <dd className="font-bold">{`${passedQuizCount(state)}강`}</dd>
-        </div>
-        <div className="flex gap-1.5">
-          <dt>수료 배지</dt>
-          <dd className="font-bold">{`${Object.keys(state.badges).length} / ${courseTotal}`}</dd>
-        </div>
-      </dl>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Button href={href} variant="white">
-          {finished ? "수료 확인하기" : "이어서 듣기"}
-        </Button>
-        <Link
-          href="/me"
-          className="inline-flex min-h-11 items-center text-body-sm font-bold underline underline-offset-4"
-        >
-          학습 기록 자세히 보기
-        </Link>
-      </div>
+      <ResumeStats
+        levelLabel={levelLabel}
+        done={view.done}
+        total={view.total}
+        passedQuizzes={passedQuizCount(state)}
+        badges={Object.keys(state.badges).length}
+        courseTotal={courseTotal}
+      />
+      <ResumeActions href={href} finished={finished} />
     </Banner>
   );
 }

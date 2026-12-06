@@ -44,7 +44,7 @@ export function SearchField({
         value={value}
         placeholder={placeholder}
         onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
-        className="min-h-12 w-full appearance-none rounded-full border border-transparent bg-bg-search pl-11 pr-24 text-body-sm text-text-primary transition-shadow placeholder:text-text-placeholder hover:border-border-default focus:border-accent focus:bg-bg-card focus:shadow-focus focus:outline-none focus:ring-1 focus:ring-accent [&::-webkit-search-cancel-button]:hidden"
+        className="min-h-12 w-full appearance-none rounded-full border border-border-input bg-bg-search pl-11 pr-24 text-body-sm text-text-primary transition-shadow placeholder:text-text-placeholder focus:border-accent focus:bg-bg-card focus:shadow-focus focus:outline-none focus:ring-1 focus:ring-accent [&::-webkit-search-cancel-button]:hidden"
       />
       <div className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-1">
         {value ? (

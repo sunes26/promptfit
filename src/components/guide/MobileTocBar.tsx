@@ -97,11 +97,11 @@ export function MobileTocBar({ headings, articleId, className }: MobileTocBarPro
                     go(() => scrollToHeading(item.id, currentScrollOffset()));
                   }}
                   className={clsx(
-                    "flex min-h-11 items-center border-l py-2 pr-2 text-body-sm leading-snug",
+                    "flex min-h-11 items-center py-2 pr-2 text-body-sm leading-snug",
                     item.level === 3 ? "pl-7" : "pl-4",
                     active
-                      ? "border-l-2 border-accent bg-accent-weak font-semibold text-accent"
-                      : "border-border-default text-text-secondary",
+                      ? "border-l-2 border-accent bg-accent-weak font-semibold text-accent-strong"
+                      : "border-l border-border-default text-text-secondary",
                   )}
                 >
                   {item.text}

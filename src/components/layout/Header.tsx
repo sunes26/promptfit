@@ -40,7 +40,7 @@ export function Header({ variant = "guest", nickname = "프롬프터님" }: Head
           <Link
             href="/search"
             aria-keyshortcuts="Control+K Meta+K"
-            className="flex min-h-11 items-center gap-2 rounded-full bg-bg-search px-4 text-caption text-text-placeholder transition-colors hover:text-text-secondary"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-bg-search px-4 text-caption text-text-secondary transition-colors hover:text-text-primary"
           >
             <span>가이드·템플릿 검색</span>
             <Search size={15} strokeWidth={2.25} aria-hidden="true" className="text-text-secondary" />

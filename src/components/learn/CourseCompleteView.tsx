@@ -8,17 +8,14 @@ import { useHydrated, useProgress } from "@/lib/progress/hooks";
 import { progressStore } from "@/lib/progress/store";
 import type { LessonProgress, ProgressState } from "@/lib/progress/types";
 import { IMAGES } from "@/lib/images";
+import { CompleteLessonTable, type CompleteOutlineItem } from "./CompleteLessonTable";
 import { CompleteRecommend, type NextCourseInfo } from "./CompleteRecommend";
 import { objectParticle } from "./course-visual";
 import { deriveCourseView, formatDotDate, lessonHref, spanText, type CourseProgressInput } from "./course-progress";
+import { WaitlistButton } from "./WaitlistButton";
 
 export type { NextCourseInfo } from "./CompleteRecommend";
-
-export interface CompleteOutlineItem {
-  order: number;
-  title: string;
-  quizCount: number;
-}
+export type { CompleteOutlineItem } from "./CompleteLessonTable";
 
 export interface CourseCompleteViewProps {
   input: CourseProgressInput;
@@ -91,6 +88,46 @@ function percent(right: number, total: number): string {
   return total > 0 ? `${Math.round((right / total) * 100)}%` : "-";
 }
 
+interface Stat {
+  label: string;
+  value: string;
+  /** 값 아래 작은 설명(예: "통과한 퀴즈 8/10문항") */
+  note?: string;
+}
+
+function CompleteStats({ stats }: { stats: readonly Stat[] }) {
+  return (
+    <dl className="mt-8 grid w-full grid-cols-3 gap-3 md:gap-4">
+      {stats.map((row) => (
+        <div key={row.label} className="rounded-panel border border-border-default bg-bg-card px-3 py-5 shadow-card md:py-6">
+          <dt className="text-caption text-text-secondary">{row.label}</dt>
+          <dd className="mt-1 text-h4 font-bold text-text-primary md:text-h3">{row.value}</dd>
+          {row.note ? <dd className="mt-1 text-label text-text-secondary md:text-caption">{row.note}</dd> : null}
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** 다음 코스가 열려 있으면 바로 가기, 준비 중이면 공개 알림 신청(이전 화면과 같은 동작). */
+function CompleteActions({ next }: { next?: NextCourseInfo }) {
+  return (
+    <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:items-start">
+      {next && next.open ? (
+        <Button href={`/courses/${next.slug}`} size="lg">
+          다음 코스 보기
+        </Button>
+      ) : null}
+      {next && !next.open ? (
+        <WaitlistButton courseId={next.slug} variant="primary" size="lg" className="w-full sm:w-auto" />
+      ) : null}
+      <Button href="/me" size="lg" variant={next ? "secondary" : "primary"}>
+        내 학습 보기
+      </Button>
+    </div>
+  );
+}
+
 export function CourseCompleteView({ input, outline, next }: CourseCompleteViewProps) {
   const hydrated = useHydrated();
   const state = useProgress();
@@ -106,9 +143,13 @@ export function CourseCompleteView({ input, outline, next }: CourseCompleteViewP
 
   const sum = summarize(state, input, outline);
   const quizRight = Math.min(sum.quizRight, sum.quizTotal);
-  const stats = [
+  const stats: Stat[] = [
     { label: "완료한 강의", value: `${view.done}개` },
-    { label: "퀴즈 정답률", value: percent(quizRight, sum.quizTotal) },
+    {
+      label: "퀴즈 정답률",
+      value: percent(quizRight, sum.quizTotal),
+      note: `통과한 퀴즈 ${quizRight}/${sum.quizTotal}문항`,
+    },
     { label: "걸린 기간", value: sum.span },
   ];
 
@@ -126,25 +167,10 @@ export function CourseCompleteView({ input, outline, next }: CourseCompleteViewP
           {view.total}강을 모두 마치고 퀴즈를 통과했어요. 수료 배지는 이 브라우저에 저장돼요
           {sum.earnedOn ? ` (${sum.earnedOn})` : ""}.
         </p>
-        <dl className="mt-8 grid w-full grid-cols-3 gap-3 md:gap-4">
-          {stats.map((row) => (
-            <div key={row.label} className="rounded-panel border border-border-default bg-bg-card px-3 py-5 shadow-card md:py-6">
-              <dt className="text-caption text-text-secondary">{row.label}</dt>
-              <dd className="mt-1 text-h4 font-bold text-text-primary md:text-h3">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row">
-          {next ? (
-            <Button href={`/courses/${next.slug}`} size="lg">
-              다음 코스 보기
-            </Button>
-          ) : null}
-          <Button href="/me" size="lg" variant={next ? "secondary" : "primary"}>
-            내 학습 보기
-          </Button>
-        </div>
+        <CompleteStats stats={stats} />
+        <CompleteActions next={next} />
       </section>
+      <CompleteLessonTable input={input} outline={outline} state={state} />
       <CompleteRecommend next={next} />
     </>
   );

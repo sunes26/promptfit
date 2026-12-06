@@ -22,7 +22,6 @@ export const IMAGES = {
   photoOfficeLaptop: img("photo-office-laptop", 1536, 1024), // 22:7
   photoTeamMeeting: img("photo-team-meeting", 1536, 1024), // 22:8
   iconStripB: img("icon-strip-b", 960, 320), // 22:9
-  bannerTeam: img("banner-team", 1600, 686), // 22:10
   mascotRobot: img("mascot-robot", 960, 960), // 22:11
   mascotPencil: img("mascot-pencil", 960, 720), // 22:12
   mascotTelescope: img("mascot-telescope", 960, 720), // 22:13

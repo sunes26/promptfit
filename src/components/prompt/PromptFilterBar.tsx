@@ -3,6 +3,7 @@
 import { TOOL_LABEL, type PromptTool } from "@/components/content/prompt-links";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Chip } from "@/components/ui/Chip";
+import { cn } from "@/components/ui/cn";
 import { FILTER_TOOLS, type CategoryCount } from "./PromptFilters";
 
 export interface PromptFilterBarProps {
@@ -38,10 +39,10 @@ export function PromptFilterBar({
         <div
           role="group"
           aria-label="분류로 거르기"
-          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
+          className="-mx-5 -my-1 flex gap-2 overflow-x-auto px-5 py-1 md:m-0 md:flex-wrap md:overflow-visible md:p-0"
         >
           <Chip selected={activeCategory === null} onClick={() => onCategory(null)} className="shrink-0">
-            전체<span className="ml-1.5 tabular-nums opacity-80">{total}</span>
+            전체<span className={cn("ml-1.5 tabular-nums", activeCategory === null && "opacity-80")}>{total}</span>
           </Chip>
           {categories.map((c) => (
             <Chip
@@ -51,7 +52,7 @@ export function PromptFilterBar({
               className="shrink-0"
             >
               {c.name}
-              <span className="ml-1.5 tabular-nums opacity-80">{c.count}</span>
+              <span className={cn("ml-1.5 tabular-nums", activeCategory === c.name && "opacity-80")}>{c.count}</span>
             </Chip>
           ))}
         </div>
@@ -68,7 +69,7 @@ export function PromptFilterBar({
               label={TOOL_LABEL[tool]}
               checked={selectedTools.includes(tool)}
               onChange={() => onToggleTool(tool)}
-              className="gap-2"
+              density="compact"
             />
           ))}
         </fieldset>

@@ -41,7 +41,7 @@ function GuideRow({ group, item }: { group: GuideGroupId; item: GuideListItem })
           <span className="basis-full text-body-sm font-bold leading-[1.3] text-text-primary group-hover:text-accent-strong md:min-w-0 md:flex-1 md:basis-auto md:text-body-lg md:leading-[1.2]">
             {item.title}
           </span>
-          <LevelTag level={item.level} className="hidden md:inline-flex" />
+          <LevelTag level={item.level} className="max-md:hidden" />
           {item.time ? (
             <span className="shrink-0 text-label text-text-secondary md:w-16 md:text-right md:text-caption">
               {item.time}

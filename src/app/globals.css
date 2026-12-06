@@ -21,7 +21,9 @@
 
   /* 선 */
   --color-border-default: #e8ecf4; /* Line */
-  --color-border-strong: #d5dbe8; /* 입력·아웃라인 버튼 */
+  --color-border-strong: #d5dbe8; /* 카드·구분선·아웃라인 버튼 */
+  /* 입력칸 테두리: 경계가 보여야 하는 폼 요소는 3:1 이상(흰 바탕 4.0:1, 민트·Surface 바탕 3.6:1) */
+  --color-border-input: #767f93;
 
   /* 글자 (시안의 #8A93A6·#9AA3B5는 흰 바탕 대비가 AA 미달이라 tertiary는 한 단계 진하게) */
   --color-text-primary: #16203a; /* Ink */
@@ -65,7 +67,6 @@
 
   /* 글꼴: Pretendard Variable(가변, 45~920) */
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-pen: var(--font-nanum-pen), "Pretendard Variable", cursive;
 
   /* 글자 크기 — 4안 키트: Display 60 / H1 40 / H2 32 / H3 21 / Body 16 / Caption 12 */
   --text-display: 60px;
@@ -93,8 +94,6 @@
   --text-caption--line-height: 1.6;
   --text-label: 12px;
   --text-label--line-height: 1.4;
-  --text-pen: 26px;
-  --text-pen--line-height: 28px;
 
   /* 모서리: 입력 10 / 버튼 12 / 카드 14 / 큰 패널 18 / 이미지 카드 26 */
   --radius-control: 10px;
@@ -138,6 +137,32 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+  /* 파랑·잉크 면 안의 초점 테두리는 흰색으로(파랑 테두리는 파랑 면에서 안 보인다).
+     dark-md는 md 이상에서만 색 면이 깔리는 곳(모바일은 흰 바탕)에 쓴다. */
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-text-inverse);
+  }
+  @media (min-width: 48rem) {
+    [data-surface="dark-md"] :focus-visible {
+      outline-color: var(--color-text-inverse);
+    }
+  }
+  /* 모바일 아래 막대(md 미만에서만 보임).
+     fixed: 레슨 이전/다음 막대(테두리 1 + 높이 64). 푸터 끝을 가리지 않게 body 아래에 같은 높이만큼 자리를 둔다
+     (MobileTabBar의 자리 표시와 같은 역할 — 막대가 푸터보다 앞에 그려져서 자리 표시 div 대신 body 여백을 쓴다).
+     sticky: 템플릿 복사 막대(테두리 1 + 위아래 12 + 버튼 48).
+     둘 다 초점이 간 입력칸이 막대 밑으로 숨지 않게 scroll-padding-bottom을 준다. */
+  @media (width < 48rem) {
+    html:has([data-mobile-bar="fixed"]) {
+      scroll-padding-bottom: calc(65px + 16px + env(safe-area-inset-bottom));
+    }
+    body:has([data-mobile-bar="fixed"]) {
+      padding-bottom: calc(65px + env(safe-area-inset-bottom));
+    }
+    html:has([data-mobile-bar="sticky"]) {
+      scroll-padding-bottom: calc(73px + 16px + env(safe-area-inset-bottom));
+    }
   }
   ::selection {
     background: var(--color-highlight-weak);

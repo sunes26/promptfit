@@ -32,8 +32,8 @@ describe("TemplateRail", () => {
     Object.defineProperty(list, "scrollBy", { value: scrollBy });
     Object.defineProperty(list, "clientWidth", { value: 600 });
 
-    fireEvent.click(screen.getByRole("button", { name: "다음" }));
-    fireEvent.click(screen.getByRole("button", { name: "이전" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음 템플릿" }));
+    fireEvent.click(screen.getByRole("button", { name: "이전 템플릿" }));
     expect(scrollBy).toHaveBeenNthCalledWith(1, expect.objectContaining({ left: 600 }));
     expect(scrollBy).toHaveBeenNthCalledWith(2, expect.objectContaining({ left: -600 }));
   });

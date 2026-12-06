@@ -21,6 +21,7 @@ export function MobileCopyBar({ text, promptId, tool, onCopied, start }: MobileC
   return (
     <div
       data-testid="mobile-copy-bar"
+      data-mobile-bar="sticky"
       className="sticky bottom-0 z-30 -mx-5 mt-10 border-t border-border-default bg-bg-page px-5 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 md:hidden"
     >
       <div className="flex items-center gap-2.5">
@@ -32,7 +33,8 @@ export function MobileCopyBar({ text, promptId, tool, onCopied, start }: MobileC
           variant="primary"
           label="프롬프트 복사하기"
           onCopied={onCopied}
-          className="min-h-12 flex-1 justify-center rounded-button text-body font-bold"
+          size="lg"
+          className="flex-1 justify-center"
         />
       </div>
     </div>

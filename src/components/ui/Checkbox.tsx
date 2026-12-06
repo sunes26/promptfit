@@ -6,15 +6,18 @@ import clsx from "clsx";
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<"input">, "type" | "children"> {
   label: ReactNode;
+  /** compact면 상자와 라벨 사이를 8px로 좁힌다(가로로 여러 개 늘어놓을 때) */
+  density?: "default" | "compact";
   className?: string;
 }
 
 /** 24px 체크박스. 라벨 전체가 클릭 영역(최소 높이 44). 제어/비제어 모두 지원(네이티브 input 그대로). */
-export function Checkbox({ label, className, ...rest }: CheckboxProps) {
+export function Checkbox({ label, density = "default", className, ...rest }: CheckboxProps) {
   return (
     <label
       className={clsx(
-        "inline-flex min-h-11 cursor-pointer items-center gap-3 text-body-sm text-text-primary has-[:disabled]:cursor-not-allowed has-[:disabled]:text-text-disabled",
+        "inline-flex min-h-11 cursor-pointer items-center text-body-sm text-text-primary has-[:disabled]:cursor-not-allowed has-[:disabled]:text-text-disabled",
+        density === "compact" ? "gap-2" : "gap-3",
         className,
       )}
     >

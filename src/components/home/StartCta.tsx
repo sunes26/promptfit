@@ -9,7 +9,10 @@ export function StartCta({ href }: { href: string }) {
   return (
     <section aria-labelledby="cta-title" className="pb-12 pt-4 md:pb-[72px] md:pt-0">
       <Container>
-        <div className="relative overflow-hidden md:flex md:min-h-[420px] md:items-center md:rounded-[28px] md:bg-accent md:px-16 md:py-14">
+        <div
+          data-surface="dark-md"
+          className="relative overflow-hidden md:flex md:min-h-[420px] md:items-center md:rounded-[28px] md:bg-accent md:px-16 md:py-14"
+        >
           <Image
             src={art.src}
             alt=""
@@ -26,7 +29,7 @@ export function StartCta({ href }: { href: string }) {
               <br />
               지금 같이 해 봐요
             </h2>
-            <p className="mt-3 text-body-sm leading-[1.5] text-text-secondary md:mt-5 md:text-text-inverse/90">
+            <p className="mt-3 text-body-sm leading-[1.5] text-text-secondary md:mt-5 md:text-text-inverse">
               가입 없이 첫 레슨부터 볼 수 있어요. 광고로 운영해요.
             </p>
             <Link

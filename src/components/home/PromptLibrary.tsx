@@ -89,7 +89,7 @@ export function PromptLibrary({ prompts }: Props) {
           </Link>
         </div>
 
-        <div role="group" aria-label="분류" className="-mx-5 mt-7 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0">
+        <div role="group" aria-label="분류" className="-mx-5 -mb-1 mt-6 flex gap-2 overflow-x-auto px-5 py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           {categories.map((c) => (
             <Chip key={c} selected={c === category} onClick={() => setCategory(c)} className="shrink-0">
               {c}

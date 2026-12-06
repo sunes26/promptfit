@@ -23,7 +23,7 @@ export const CATALOG_TAG =
   "inline-flex items-center gap-1.5 rounded-full border border-border-default bg-bg-card px-2.5 py-1 text-label font-medium leading-none text-text-secondary";
 
 /** ui/Card raised와 같은 겉모양(모서리 14·옅은 그림자·Line 테두리). article이어야 해서 Card를 직접 쓰지 않는다 */
-const CARD = "relative flex h-full flex-col rounded-card border bg-bg-card p-[22px] shadow-card sm:p-6";
+const CARD = "relative flex h-full min-w-0 flex-col rounded-card border bg-bg-card p-[22px] shadow-card sm:p-6";
 
 /** MCP·스킬·커넥터 카드: 이름·분류, 설명, 예시 문장, 출처·설치 문장·태그(커넥터는 AI별 지원 칸). */
 export interface CatalogCardProps {
@@ -54,11 +54,11 @@ export function CatalogCard({ item, copy, onOpen, selected = false }: CatalogCar
       <Badge variant="success" className="self-start">
         {item.category}
       </Badge>
-      <header className={cn("mt-3 flex gap-2", item.icon ? "items-center" : "items-baseline")}>
+      <header className={cn("mt-3 flex min-w-0 gap-2", item.icon ? "items-center" : "items-baseline")}>
         {item.icon ? (
           <Image src={item.icon} alt="" width={24} height={24} unoptimized className="size-6 shrink-0 object-contain" />
         ) : null}
-        <h3 className="text-h4 font-bold text-text-primary">
+        <h3 className="min-w-0 text-h4 font-bold text-text-primary">
           {onOpen ? (
             <button
               type="button"
@@ -74,8 +74,8 @@ export function CatalogCard({ item, copy, onOpen, selected = false }: CatalogCar
         </h3>
         <span className="truncate text-label text-text-secondary">{item.subtitle}</span>
       </header>
-      <p className="mt-2 text-body-sm text-text-secondary">{item.description}</p>
-      <div className="mt-4 rounded-control bg-bg-surface px-3.5 py-3">
+      <p className="mt-2 min-w-0 text-body-sm text-text-secondary">{item.description}</p>
+      <div className="mt-4 min-w-0 rounded-control bg-bg-surface px-3.5 py-3">
         <p className="text-label text-text-secondary">{copy.exampleLabel}</p>
         <p className="mt-0.5 text-body-sm font-medium text-text-primary">&ldquo;{item.example}&rdquo;</p>
       </div>
@@ -131,7 +131,8 @@ function InstallBox({ item }: { item: CatalogCardData }) {
           text={item.installPrompt}
           tool="claude"
           ariaLabel={`${item.name} 설치 문장 복사`}
-          className="shrink-0 px-3 text-label"
+          size="sm"
+          className="shrink-0"
         />
       </div>
     </div>

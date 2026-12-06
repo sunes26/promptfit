@@ -46,23 +46,10 @@ function countCategories(prompts: readonly PromptItem[]): CategoryCount[] {
   return [...counts].map(([name, count]) => ({ name, count }));
 }
 
-/** 필터(분류 칩·도구)·보기 전환·서랍을 묶은 /prompts 본문. 거르기는 모두 클라이언트에서 한다. */
-export function PromptFilter({ prompts }: PromptFilterProps) {
+/** 도구·분류 거르기 상태. 도구로 먼저 거른 뒤 분류 개수를 센다. */
+function usePromptFilters(prompts: readonly PromptItem[]) {
   const [tools, setTools] = useState<readonly string[]>([]);
   const [category, setCategory] = useState<string | null>(null);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [sheetMounted, setSheetMounted] = useState(false);
-  const [lastShown, setLastShown] = useState<PromptItem | null>(null);
-
-  const view = useSyncExternalStore<ViewMode>(subscribe, getViewSnapshot, getViewServerSnapshot);
-  const openSlug = useSyncExternalStore<string | null>(subscribe, getParamSnapshot, getParamServerSnapshot);
-
-  // 서버가 그린 바깥 표시(data-prompt-root)도 지금 보기 방식과 맞춘다(다른 탭에서 바꾼 경우 포함).
-  useEffect(() => syncViewRoot(view), [view]);
-
-  const selected = useMemo(() => prompts.find((p) => p.slug === openSlug) ?? null, [prompts, openSlug]);
-  // 서랍이 닫히는 동안에도 내용이 남도록 마지막 템플릿을 기억한다(렌더 중 상태 맞추기).
-  if (selected && selected !== lastShown) setLastShown(selected);
 
   const toolFiltered = useMemo(() => prompts.filter((p) => matchesTools(p, tools)), [prompts, tools]);
   const categories = useMemo(() => countCategories(toolFiltered), [toolFiltered]);
@@ -79,83 +66,133 @@ export function PromptFilter({ prompts }: PromptFilterProps) {
     setCategory(null);
   }, []);
 
-  const filterProps = {
-    selectedTools: tools,
-    onToggleTool: toggleTool,
+  return {
+    tools,
+    category,
+    setCategory,
     categories,
     total: toolFiltered.length,
-    activeCategory: category,
-    onCategory: setCategory,
+    visible,
+    toggleTool,
+    reset,
+    filtersActive: tools.length > 0 || category !== null,
   };
-  const filtersActive = tools.length > 0 || category !== null;
+}
+
+interface ResultsHeaderProps {
+  count: number;
+  filtersActive: boolean;
+  view: ViewMode;
+  onOpenSheet: () => void;
+}
+
+/** "템플릿 N개" + 모바일 필터 버튼 + 보기 전환 */
+function ResultsHeader({ count, filtersActive, view, onOpenSheet }: ResultsHeaderProps) {
+  return (
+    <div className="mt-6 flex items-center justify-between gap-3">
+      <p role="status" aria-live="polite" className="text-body-sm text-text-secondary">
+        템플릿 <span className="font-semibold tabular-nums text-text-primary">{count}</span>개
+      </p>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="secondary"
+          className="lg:hidden"
+          leadingIcon={<SlidersHorizontal size={16} strokeWidth={1.75} aria-hidden="true" />}
+          onClick={onOpenSheet}
+          aria-haspopup="dialog"
+        >
+          필터{filtersActive ? " 적용 중" : ""}
+        </Button>
+        <ViewToggle value={view} onChange={setViewMode} />
+      </div>
+    </div>
+  );
+}
+
+interface PromptResultsProps {
+  visible: readonly PromptItem[];
+  openSlug: string | null;
+  onReset: () => void;
+}
+
+/** 카드·줄 두 모양을 함께 그려 두고 data-prompt-view로 하나만 보인다. */
+function PromptResults({ visible, openSlug, onReset }: PromptResultsProps) {
+  if (visible.length === 0) {
+    return (
+      <div className="mt-6">
+        <EmptyState
+          icon={SearchX}
+          title="조건에 맞는 템플릿이 없어요"
+          text="도구나 분류를 바꿔 보세요."
+          action={<Button variant="secondary" onClick={onReset}>필터 지우기</Button>}
+        />
+      </div>
+    );
+  }
+  return (
+    <ul className="prompt-view mt-5">
+      {visible.map((p) => (
+        <li key={p.id}>
+          <div className="pv-card h-full">
+            <PromptCard prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
+          </div>
+          <div className="pv-row">
+            <PromptRow prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
+          </div>
+        </li>
+      ))}
+      <li>
+        <PromptRequestCard />
+      </li>
+    </ul>
+  );
+}
+
+/** 필터(분류 칩·도구)·보기 전환·서랍을 묶은 /prompts 본문. 거르기는 모두 클라이언트에서 한다. */
+export function PromptFilter({ prompts }: PromptFilterProps) {
+  const filters = usePromptFilters(prompts);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetMounted, setSheetMounted] = useState(false);
+  const [lastShown, setLastShown] = useState<PromptItem | null>(null);
+
+  const view = useSyncExternalStore<ViewMode>(subscribe, getViewSnapshot, getViewServerSnapshot);
+  const openSlug = useSyncExternalStore<string | null>(subscribe, getParamSnapshot, getParamServerSnapshot);
+
+  // 서버가 그린 바깥 표시(data-prompt-root)도 지금 보기 방식과 맞춘다(다른 탭에서 바꾼 경우 포함).
+  useEffect(() => syncViewRoot(view), [view]);
+
+  const selected = useMemo(() => prompts.find((p) => p.slug === openSlug) ?? null, [prompts, openSlug]);
+  // 서랍이 닫히는 동안에도 내용이 남도록 마지막 템플릿을 기억한다(렌더 중 상태 맞추기).
+  if (selected && selected !== lastShown) setLastShown(selected);
+
+  const filterProps = {
+    selectedTools: filters.tools,
+    onToggleTool: filters.toggleTool,
+    categories: filters.categories,
+    total: filters.total,
+    activeCategory: filters.category,
+    onCategory: filters.setCategory,
+  };
 
   return (
     <div data-prompt-view={view}>
-      <PromptFilterBar
-        categories={categories}
-        total={toolFiltered.length}
-        activeCategory={category}
-        onCategory={setCategory}
-        selectedTools={tools}
-        onToggleTool={toggleTool}
-        filtersActive={filtersActive}
-        onReset={reset}
+      <PromptFilterBar {...filterProps} filtersActive={filters.filtersActive} onReset={filters.reset} />
+      <ResultsHeader
+        count={filters.visible.length}
+        filtersActive={filters.filtersActive}
+        view={view}
+        onOpenSheet={() => {
+          setSheetMounted(true);
+          setSheetOpen(true);
+        }}
       />
-
-      <div className="mt-6 flex items-center justify-between gap-3">
-        <p role="status" aria-live="polite" className="text-body-sm text-text-secondary">
-          템플릿 <span className="font-semibold tabular-nums text-text-primary">{visible.length}</span>개
-        </p>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="secondary"
-            className="lg:hidden"
-            leadingIcon={<SlidersHorizontal size={16} strokeWidth={1.75} aria-hidden="true" />}
-            onClick={() => {
-              setSheetMounted(true);
-              setSheetOpen(true);
-            }}
-            aria-haspopup="dialog"
-          >
-            필터{filtersActive ? " 적용 중" : ""}
-          </Button>
-          <ViewToggle value={view} onChange={setViewMode} />
-        </div>
-      </div>
-
       <h2 className="sr-only">템플릿 목록</h2>
-      {visible.length === 0 ? (
-        <div className="mt-6">
-          <EmptyState
-            icon={SearchX}
-            title="조건에 맞는 템플릿이 없어요"
-            text="도구나 분류를 바꿔 보세요."
-            action={<Button variant="secondary" onClick={reset}>필터 지우기</Button>}
-          />
-        </div>
-      ) : (
-        <ul className="prompt-view mt-5">
-          {visible.map((p) => (
-            <li key={p.id}>
-              <div className="pv-card h-full">
-                <PromptCard prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
-              </div>
-              <div className="pv-row">
-                <PromptRow prompt={p} onOpen={openPrompt} selected={p.slug === openSlug} />
-              </div>
-            </li>
-          ))}
-          <li className="pv-extra">
-            <PromptRequestCard />
-          </li>
-        </ul>
-      )}
-
+      <PromptResults visible={filters.visible} openSlug={openSlug} onReset={filters.reset} />
       {sheetMounted ? (
         <MobileFilterSheet
           open={sheetOpen}
           onClose={() => setSheetOpen(false)}
-          resultCount={visible.length}
+          resultCount={filters.visible.length}
           {...filterProps}
         />
       ) : null}

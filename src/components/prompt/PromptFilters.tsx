@@ -67,7 +67,7 @@ export function PromptFilters({
                   onClick={() => onCategory(row.name)}
                   className={cn(
                     "flex min-h-11 w-full items-center justify-between rounded-control px-3 text-left text-body-sm",
-                    on ? "bg-accent-weak font-semibold text-accent" : "text-text-primary hover:bg-bg-surface",
+                    on ? "bg-accent-weak font-semibold text-accent-strong" : "text-text-primary hover:bg-bg-surface",
                   )}
                 >
                   <span>{row.name ?? "전체"}</span>

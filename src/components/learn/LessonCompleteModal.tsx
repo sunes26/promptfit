@@ -64,7 +64,7 @@ function CourseRequestLine() {
               placeholder="예) 엑셀 표 정리하는 법"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? `${uid}-err` : undefined}
-              className="h-11 min-w-0 flex-1 rounded-control border border-border-strong bg-bg-card px-3.5 text-body-sm text-text-primary placeholder:text-text-placeholder"
+              className="h-11 min-w-0 flex-1 rounded-control border border-border-input bg-bg-card px-3.5 text-body-sm text-text-primary placeholder:text-text-placeholder"
             />
             <Button type="submit" variant="secondary" disabled={state === "pending"}>
               {state === "pending" ? "보내는 중" : "요청 보내기"}

@@ -24,7 +24,10 @@ export function LessonProgressStrip({ course, lessons, currentSlug }: LessonProg
     <div className="border-b border-border-default bg-bg-surface">
       <Container>
         <div className="hidden min-h-12 items-center gap-4 lg:flex">
-          <Link href={`/courses/${course.slug}`} className="text-caption font-bold text-text-primary hover:underline">
+          <Link
+            href={`/courses/${course.slug}`}
+            className="inline-flex min-h-11 items-center text-caption font-bold text-text-primary hover:underline"
+          >
             {course.title}
           </Link>
           <StripProgress lessonIds={lessonIds} total={total} label={label} />

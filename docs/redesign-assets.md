@@ -14,7 +14,6 @@
 | checklist | 22:5 | 클립보드 체크리스트 |
 | photo-office-headset / laptop / team-meeting | 22:6~22:8 | 사무실 사진 3종(실존 인물처럼 보이는 생성 사진) |
 | icon-strip-b / icon-strip-a | 22:9 / 22:15 | 아이콘 모음 |
-| banner-team | 22:10 | 주황 배너(인물 2) |
 | mascot-robot / pencil / telescope / reader | 22:11~22:14 | 마스코트 |
 | trophy | 29:2 | 트로피 |
 | question-bubble | 29:3 | 물음표 말풍선 |

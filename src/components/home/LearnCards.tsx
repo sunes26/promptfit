@@ -51,11 +51,16 @@ function CourseCard({ course, href }: { course: CourseFacts; href: string }) {
   return (
     <Link href={href} className={cn(CARD, "md:bg-accent md:px-11 md:py-10")}>
       <CardArt image={IMAGES.bannerStairs} position="object-[85%_50%]" wide />
-      <div className="relative min-w-0">
+      {/* 좁은 데스크톱(lg 1024 언저리)에서 글자가 계단 그림에 닿아도 흰 글자 대비를 지키도록 왼쪽을 파랑으로 덮는다 */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-linear-to-r from-accent via-accent/85 to-transparent md:block"
+      />
+      <div className="relative min-w-0 md:max-w-[62%]">
         <span className="hidden md:block">
           <Badge variant="new">NEW</Badge>
         </span>
-        <h3 className="text-h4 font-bold md:mt-3.5 md:text-[34px] md:leading-[1.28] md:tracking-[-0.03em] md:text-text-inverse">
+        <h3 className="text-h4 font-bold md:mt-3.5 md:text-[34px] md:leading-[1.28] md:tracking-[-0.03em] md:text-text-inverse lg:text-[28px] xl:text-[34px]">
           <span className="hidden md:inline">처음 쓰는 AI</span>
           <br className="hidden md:block" />
           초급 코스 {course.lessons}강이 열렸어요
@@ -65,13 +70,13 @@ function CourseCard({ course, href }: { course: CourseFacts; href: string }) {
         </p>
         <dl className="mt-3.5 hidden gap-y-1.5 text-caption leading-[1.3] md:grid md:grid-cols-[34px_1fr] md:gap-x-4">
           <dt className="font-bold text-text-inverse">대상</dt>
-          <dd className="text-text-inverse/85">AI를 처음 쓰는 누구나</dd>
+          <dd className="text-text-inverse">AI를 처음 쓰는 누구나</dd>
           <dt className="font-bold text-text-inverse">방식</dt>
-          <dd className="text-text-inverse/85">
+          <dd className="text-text-inverse">
             짧은 레슨 {course.lessons}개와 퀴즈 {course.quizzes}문항
           </dd>
           <dt className="font-bold text-text-inverse">비용</dt>
-          <dd className="text-text-inverse/85">무료</dd>
+          <dd className="text-text-inverse">무료</dd>
         </dl>
       </div>
     </Link>

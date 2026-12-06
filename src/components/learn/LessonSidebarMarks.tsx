@@ -52,7 +52,9 @@ export function StripProgress({ lessonIds, total, label, decorative = false, cla
           <span className="block h-full rounded-full bg-accent" style={{ width: `${percent}%` }} />
         </span>
       ) : (
-        <ProgressBar value={done} max={total} label={label} className="w-60" />
+        <span className="w-60 shrink-0">
+          <ProgressBar value={done} max={total} label={label} />
+        </span>
       )}
       <span className="shrink-0 text-label text-text-secondary">
         {done} / {total}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy, TriangleAlert } from "lucide-react";
-import { useCopy } from "@/components/content/useCopy";
+import { useCopy, type CopyStatus } from "@/components/content/useCopy";
 import { cn } from "@/components/ui/cn";
 import { track } from "@/lib/analytics";
 
@@ -11,14 +11,47 @@ export interface PromptCopyButtonProps {
   tool: string;
   label?: string;
   className?: string;
-  /** primary면 파란 채움 버튼(주요 동작) */
-  variant?: "surface" | "primary";
+  /** primary면 파란 채움·굵은 글자 버튼(주요 동작) */
+  variant?: PromptCopyVariant;
+  /** lg는 높이 48·모서리 12·글자 16(모바일 아래 막대), md는 높이 44·모서리 10·글자 15 */
+  size?: "md" | "lg";
+  /** true면 좁은 화면(md 미만)에서 숨긴다(아래 복사 막대가 따로 있을 때) */
+  hideOnMobile?: boolean;
   /** 복사가 끝난 뒤(성공 여부) 알림 */
   onCopied?: (ok: boolean) => void;
 }
 
+export type PromptCopyVariant = "surface" | "primary";
+
+const SIZE = {
+  md: "min-h-11 rounded-control text-body-sm",
+  lg: "min-h-12 rounded-button text-body",
+} as const;
+
+/** 상태마다 색 묶음을 통째로 고른다(cn은 클래스 충돌을 풀지 않아서 덮어쓰기에 기대지 않는다). */
+export function promptCopyTone(variant: PromptCopyVariant, status: CopyStatus): string {
+  if (variant === "primary") {
+    return status === "failed"
+      ? "bg-pen-red font-bold text-text-inverse"
+      : "bg-accent font-bold text-text-inverse hover:bg-accent-strong";
+  }
+  return status === "failed"
+    ? "bg-bg-surface font-medium text-pen-red hover:bg-bg-surface-2"
+    : "bg-bg-surface font-medium text-text-primary hover:bg-bg-surface-2";
+}
+
 /** 템플릿 복사 버튼. 분석에는 도구와 템플릿 id만 보낸다(입력한 값은 보내지 않는다). */
-export function PromptCopyButton({ text, promptId, tool, label = "복사", className, variant = "surface", onCopied }: PromptCopyButtonProps) {
+export function PromptCopyButton({
+  text,
+  promptId,
+  tool,
+  label = "복사",
+  className,
+  variant = "surface",
+  size = "md",
+  hideOnMobile = false,
+  onCopied,
+}: PromptCopyButtonProps) {
   const { status, copy } = useCopy();
 
   const onClick = async (): Promise<void> => {
@@ -36,11 +69,10 @@ export function PromptCopyButton({ text, promptId, tool, label = "복사", class
         type="button"
         onClick={onClick}
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-control px-4 text-body-sm font-medium",
-          variant === "primary"
-            ? "bg-accent text-text-inverse hover:bg-accent-strong"
-            : "bg-bg-surface text-text-primary hover:bg-bg-surface-2",
-          status === "failed" && (variant === "primary" ? "bg-pen-red hover:bg-pen-red" : "text-pen-red"),
+          "inline-flex items-center gap-2 px-4",
+          SIZE[size],
+          promptCopyTone(variant, status),
+          hideOnMobile && "max-md:hidden",
           className,
         )}
       >

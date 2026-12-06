@@ -111,7 +111,7 @@ function SearchBox({ id }: { id: string }) {
           type="search"
           name="q"
           placeholder="가이드 제목이나 기능 이름"
-          className="min-h-11 w-full appearance-none rounded-control border border-border-strong bg-bg-card pl-10 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary"
+          className="min-h-11 w-full appearance-none rounded-control border border-border-input bg-bg-card pl-10 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary"
         />
       </div>
     </div>

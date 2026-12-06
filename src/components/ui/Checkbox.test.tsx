@@ -47,3 +47,12 @@ describe("Checkbox", () => {
     expect(screen.getByRole("checkbox")).toBeChecked();
   });
 });
+
+describe("Checkbox density", () => {
+  it("compact는 간격 클래스를 하나만(gap-2) 붙인다", () => {
+    render(<Checkbox label="ChatGPT" density="compact" />);
+    const label = screen.getByText("ChatGPT").closest("label")!;
+    expect(label.className).toContain("gap-2");
+    expect(label.className).not.toContain("gap-3");
+  });
+});

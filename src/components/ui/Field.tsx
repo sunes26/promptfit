@@ -62,7 +62,8 @@ export function Field({ label, id, required, hint, error, className, children }:
 }
 
 /**
- * Input·Textarea·Select가 공유하는 테두리/초점 클래스 (키트 29:5: 높이 48·모서리 12·테두리 #D5DBE8).
+ * Input·Textarea·Select가 공유하는 테두리/초점 클래스 (키트 29:5: 높이 48·모서리 12).
+ * 테두리는 시안 #D5DBE8(1.4:1) 대신 3:1을 넘는 border-input을 쓴다(입력칸 경계 대비).
  * 초점·오류는 테두리 1px + 같은 색 ring 1px로 2px처럼 보이게 해서 글자가 밀리지 않는다.
  */
 export const CONTROL_BASE =
@@ -71,5 +72,5 @@ export const CONTROL_BASE =
   "disabled:cursor-not-allowed disabled:bg-bg-surface disabled:text-text-disabled";
 
 export function controlBorder(hasError: boolean): string {
-  return hasError ? "border-error ring-1 ring-error focus:border-error focus:ring-error" : "border-border-strong";
+  return hasError ? "border-error ring-1 ring-error focus:border-error focus:ring-error" : "border-border-input";
 }

@@ -121,7 +121,7 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
             value={query}
             onChange={(e) => change(setQuery)(e.target.value)}
             placeholder={search.placeholder}
-            className="min-h-13 w-full appearance-none rounded-card border border-border-strong bg-bg-card pl-[52px] pr-[22px] text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+            className="min-h-13 w-full appearance-none rounded-card border border-border-input bg-bg-card pl-[52px] pr-[22px] text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
       </div>
@@ -139,7 +139,7 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
 
       <div className="mt-8 border-t border-border-default pt-8">{middle}</div>
 
-      <div className="mt-10 grid gap-8 md:grid-cols-[200px_1fr]">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
         <aside className="hidden md:block" aria-label="필터">
           {filters("desk")}
         </aside>
@@ -176,7 +176,7 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
               />
             </div>
           ) : (
-            <ul className="mt-4 grid gap-5 lg:grid-cols-2 lg:gap-6">
+            <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
               {pageItems.map((item, i) => (
                 <CardSlot key={item.slug} withAd={showAd && i === AD_AFTER - 1}>
                   <CatalogCard item={item} copy={copy} onOpen={detailLabel ? openDetail : undefined} selected={openSlug === item.slug} />

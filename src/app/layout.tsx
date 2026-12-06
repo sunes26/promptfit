@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { nanumPen } from "./fonts";
 // 본문 글꼴 Pretendard: 글자 조각(unicode-range)으로 나뉘어 있어 화면에 쓰인 글자만 받는다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { SITE } from "@/lib/site";
@@ -42,7 +41,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${nanumPen.variable} h-full antialiased`}>
+    <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <ToastProvider>
           <SkipLink />

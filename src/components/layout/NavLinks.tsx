@@ -44,7 +44,7 @@ export function NavLinksView({
               className={cn(
                 "relative flex min-h-11 items-center whitespace-nowrap text-body-sm leading-none transition-colors",
                 vertical ? "px-5 py-3" : "h-full px-3",
-                active ? "font-bold text-accent" : "font-medium text-text-primary hover:text-accent",
+                active ? "font-bold text-accent-strong" : "font-medium text-text-primary hover:text-accent",
                 active &&
                   (vertical
                     ? "bg-accent-weak"

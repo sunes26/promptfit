@@ -43,11 +43,12 @@ export function MobileMenu({ items }: MobileMenuProps) {
         hidden={!open}
         className="absolute inset-x-0 top-full rounded-b-panel border-b border-border-default bg-bg-page shadow-popover"
       >
-        <Suspense
-          fallback={<NavLinksView items={items} orientation="vertical" pathname={null} />}
-        >
-          <NavLinks items={items} orientation="vertical" onNavigate={() => setOpen(false)} />
-        </Suspense>
+        {/* 넓은 화면의 "주 메뉴" nav는 이때 display:none이라 같은 이름의 랜드마크가 겹치지 않는다. */}
+        <nav aria-label="주 메뉴">
+          <Suspense fallback={<NavLinksView items={items} orientation="vertical" pathname={null} />}>
+            <NavLinks items={items} orientation="vertical" onNavigate={() => setOpen(false)} />
+          </Suspense>
+        </nav>
       </div>
     </>
   );

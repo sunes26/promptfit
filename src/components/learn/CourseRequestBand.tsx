@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, Check } from "lucide-react";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import clsx from "clsx";
 import {
   REQUEST_MAX_LENGTH,
@@ -20,13 +20,22 @@ const SUBMIT =
   "inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-button bg-teal-strong px-[22px] text-body-sm font-bold text-text-inverse transition-colors hover:bg-bg-inverse disabled:bg-bg-surface-2 disabled:text-text-disabled";
 
 function SentNote({ onReset }: { onReset: () => void }) {
+  const messageRef = useRef<HTMLParagraphElement>(null);
+  // 보낸 뒤 폼이 사라지므로 초점을 접수 안내로 옮긴다(키보드·화면 읽기 사용자가 제자리를 잃지 않게).
+  useEffect(() => messageRef.current?.focus(), []);
   return (
     <div role="status" className="flex flex-wrap items-center gap-3">
       <span className="grid size-8 place-items-center rounded-full bg-teal-strong text-text-inverse">
         <Check aria-hidden="true" strokeWidth={2.25} className="size-4" />
       </span>
-      <p className="text-body-sm font-bold text-text-primary">요청을 받았어요. 고마워요.</p>
-      <button type="button" onClick={onReset} className={clsx(CHIP, "border-border-strong bg-bg-card text-text-primary")}>
+      <p ref={messageRef} tabIndex={-1} className="text-body-sm font-bold text-text-primary">
+        요청을 받았어요. 고마워요.
+      </p>
+      <button
+        type="button"
+        onClick={onReset}
+        className={clsx(CHIP, "border-border-strong bg-bg-card text-text-primary")}
+      >
         하나 더 보내기
       </button>
     </div>
@@ -39,6 +48,21 @@ export function CourseRequestBand({ onSubmit }: CourseRequestBandProps) {
   const textId = `${uid}-text`;
   const errorId = `${uid}-error`;
   const form = useCourseRequestForm(onSubmit);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const refocusInput = useRef(false);
+
+  // "하나 더 보내기"로 폼이 다시 그려지면 입력칸으로 초점을 돌려준다.
+  useEffect(() => {
+    if (!form.sent && refocusInput.current) {
+      refocusInput.current = false;
+      inputRef.current?.focus();
+    }
+  }, [form.sent]);
+
+  const sendAnother = () => {
+    refocusInput.current = true;
+    form.reset();
+  };
 
   return (
     <section
@@ -49,18 +73,21 @@ export function CourseRequestBand({ onSubmit }: CourseRequestBandProps) {
         <h2 id={`${uid}-title`} className="text-h3 font-bold text-text-primary">
           배우고 싶은 코스가 없나요?
         </h2>
-        <p className="text-body-sm text-text-secondary">필요한 코스를 알려 주시면 다음에 만들 때 참고할게요.</p>
+        <p className="text-body-sm text-text-secondary">
+          필요한 코스를 알려 주시면 다음에 만들 때 참고할게요.
+        </p>
       </div>
 
       {form.sent ? (
-        <SentNote onReset={form.reset} />
+        <SentNote onReset={sendAnother} />
       ) : (
         <form onSubmit={form.handleSubmit} noValidate className="flex w-full flex-col gap-3 lg:max-w-[520px]">
-          <label htmlFor={textId} className="sr-only">
+          <label htmlFor={textId} className="text-caption font-bold text-text-primary">
             어떤 걸 배우고 싶나요?
           </label>
           <div className="flex flex-col gap-2.5 sm:flex-row">
             <input
+              ref={inputRef}
               id={textId}
               name="text"
               value={form.text}
@@ -71,7 +98,7 @@ export function CourseRequestBand({ onSubmit }: CourseRequestBandProps) {
               aria-describedby={form.error ? errorId : undefined}
               className={clsx(
                 "h-[46px] min-w-0 flex-1 rounded-button border bg-bg-card px-4 text-body-sm text-text-primary placeholder:text-text-placeholder",
-                form.error ? "border-error" : "border-border-strong",
+                form.error ? "border-error" : "border-border-input",
               )}
             />
             <button type="submit" disabled={form.pending} className={SUBMIT}>

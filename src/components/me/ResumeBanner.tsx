@@ -27,7 +27,7 @@ interface BannerFrameProps {
 function BannerFrame({ pill, title, text, meta, action }: BannerFrameProps) {
   const image = IMAGES.bannerStairs;
   return (
-    <div className={`relative isolate flex ${BANNER_MIN_H} items-center overflow-hidden rounded-[20px] bg-accent px-[22px] py-6 md:rounded-[24px] md:px-10 md:py-8`}>
+    <div data-surface="dark" className={`relative isolate flex ${BANNER_MIN_H} items-center overflow-hidden rounded-[20px] bg-accent px-[22px] py-6 md:rounded-[24px] md:px-10 md:py-8`}>
       <Image
         src={image.src}
         alt=""
@@ -42,8 +42,8 @@ function BannerFrame({ pill, title, text, meta, action }: BannerFrameProps) {
           {pill}
         </span>
         <p className="text-h3 font-bold text-text-inverse md:text-h2">{title}</p>
-        <p className="text-body-sm text-text-inverse/90 md:text-body">{text}</p>
-        {meta ? <p className="text-caption text-text-inverse/90">{meta}</p> : null}
+        <p className="text-body-sm text-text-inverse md:text-body">{text}</p>
+        {meta ? <p className="text-caption text-text-inverse">{meta}</p> : null}
         <div className="mt-1">{action}</div>
       </div>
     </div>
