@@ -212,20 +212,33 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
     onPage(p);
     document.getElementById("main")?.scrollIntoView({ block: "start" });
   };
+  const arrow = (dir: "prev" | "next") => {
+    const prev = dir === "prev";
+    const Icon = prev ? ChevronLeft : ChevronRight;
+    return (
+      <button
+        type="button"
+        aria-label={prev ? "이전 페이지" : "다음 페이지"}
+        disabled={prev ? page <= 1 : page >= totalPages}
+        onClick={() => go(prev ? page - 1 : page + 1)}
+        className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
+      >
+        <Icon aria-hidden="true" strokeWidth={1.75} className="size-5" />
+      </button>
+    );
+  };
   return (
     <nav aria-label="페이지 이동" className="mt-8">
-      <ul className="flex items-center gap-1">
-        <li>
-          <button
-            type="button"
-            aria-label="이전 페이지"
-            disabled={page <= 1}
-            onClick={() => go(page - 1)}
-            className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
-          >
-            <ChevronLeft aria-hidden="true" strokeWidth={1.75} className="size-5" />
-          </button>
-        </li>
+      {/* 휴대폰: 쪽 번호가 많으면 화면을 넘치므로 "3 / 9"로 줄여 보여 준다 */}
+      <div className="flex items-center gap-3 sm:hidden">
+        {arrow("prev")}
+        <p className="text-body-sm font-medium text-text-secondary">
+          <span className="font-bold text-text-primary">{page}</span> / {totalPages}
+        </p>
+        {arrow("next")}
+      </div>
+      <ul className="hidden items-center gap-1 sm:flex">
+        <li>{arrow("prev")}</li>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <li key={p}>
             <button
@@ -242,17 +255,7 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
             </button>
           </li>
         ))}
-        <li>
-          <button
-            type="button"
-            aria-label="다음 페이지"
-            disabled={page >= totalPages}
-            onClick={() => go(page + 1)}
-            className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
-          >
-            <ChevronRight aria-hidden="true" strokeWidth={1.75} className="size-5" />
-          </button>
-        </li>
+        <li>{arrow("next")}</li>
       </ul>
     </nav>
   );
