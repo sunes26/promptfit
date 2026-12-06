@@ -1,9 +1,13 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { progressStore } from "@/lib/progress/store";
 import type { CourseMeta } from "@/lib/content/schema";
 import { CourseCard } from "./CourseCard";
 import { courseMetaText } from "./course-stats";
 
+beforeEach(() => {
+  act(() => progressStore.reset());
+});
 afterEach(cleanup);
 
 const base: CourseMeta = {
@@ -28,22 +32,32 @@ const base: CourseMeta = {
 };
 
 describe("CourseCard", () => {
-  it("공개 코스는 자세히 보기 링크와 '외 N가지'를 보여 준다", () => {
+  it("공개 코스는 제목이 코스 링크이고 강의 수·무료·시작 전을 보여 준다", () => {
     render(<CourseCard course={base} />);
-    expect(screen.getByRole("link", { name: "코스 자세히 보기" })).toHaveAttribute(
-      "href",
-      "/courses/beginner",
-    );
-    expect(screen.getByText("외 2가지")).toBeInTheDocument();
-    expect(screen.getByText("2강 · 강의당 10분 안팎 · 퀴즈 5문항")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "초급 코스" })).toHaveAttribute("href", "/courses/beginner");
+    expect(screen.getByText("강의 2개")).toBeInTheDocument();
+    expect(screen.getByText("강의당 10분 안팎")).toBeInTheDocument();
+    expect(screen.getByText("무료")).toBeInTheDocument();
+    expect(screen.getByText("시작 전")).toBeInTheDocument();
     expect(screen.queryByText("준비 중")).toBeNull();
+  });
+
+  it("진도가 있으면 퍼센트로 보여 준다", () => {
+    act(() => progressStore.completeLesson("beginner", "l1"));
+    render(<CourseCard course={base} lessons={[{ id: "l1", slug: "s1", title: "하나", order: 1 }]} />);
+    expect(screen.getByText("50% 진행했어요")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "초급 코스 진행률" })).toHaveAttribute(
+      "aria-valuenow",
+      "1",
+    );
   });
 
   it("준비 중 코스는 알림 버튼과 준비 중 표시를 보여 준다", () => {
     render(<CourseCard course={{ ...base, status: "coming-soon" }} />);
     expect(screen.getByRole("button", { name: "공개되면 알림 받기" })).toBeInTheDocument();
     expect(screen.getByText("준비 중")).toBeInTheDocument();
-    expect(screen.getByText("2강 · 준비 중")).toBeInTheDocument();
+    expect(screen.getByText("강의 2개")).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).toBeNull();
   });
 
   it("메타 문구를 강의 수와 퀴즈 합계로 계산한다", () => {

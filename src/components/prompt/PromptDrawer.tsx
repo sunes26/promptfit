@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { Drawer } from "@/components/ui/Drawer";
 import { ToolTag } from "@/components/ui/Tag";
-import type { PromptItem } from "./PromptCard";
+import { PromptBadges, type PromptItem } from "./PromptCard";
 import { TemplateFiller } from "./TemplateFiller";
 
 export interface PromptDrawerProps {
@@ -22,7 +22,7 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
   return (
     <Drawer open={open} onClose={onClose} title={prompt.title} dim={false} keepOpenSelector="[data-prompt-card]">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="text-label font-medium text-text-secondary">{prompt.category}</span>
+        <PromptBadges prompt={prompt} />
         <ul className="flex flex-wrap gap-1.5" aria-label="사용할 수 있는 도구">
           {prompt.tools.map((tool) => (
             <li key={tool}>

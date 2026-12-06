@@ -6,12 +6,12 @@ import type { CatalogCardData } from "@/lib/catalog/view";
 
 function Section({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
   return (
-    <section className="rounded-card border border-border-default p-4">
+    <section className="rounded-card border border-border-default bg-bg-card p-5">
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <h4 className="text-body font-semibold text-text-primary">{title}</h4>
+        <h4 className="text-body font-bold text-text-primary">{title}</h4>
         {sub ? <p className="text-caption text-text-secondary">{sub}</p> : null}
       </div>
-      <div className="mt-2">{children}</div>
+      <div className="mt-3">{children}</div>
     </section>
   );
 }
@@ -32,7 +32,7 @@ export function CatalogInstall({ item }: { item: CatalogCardData }) {
             text={item.installPrompt}
             tool="claude"
             label="설치 문장 복사"
-            className="mt-3 border border-border-strong bg-bg-card"
+            className="mt-3"
           />
         </Section>
       ) : null}

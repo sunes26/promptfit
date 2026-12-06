@@ -186,16 +186,20 @@ export function QuizPanel({ lessonId, questions, grading }: QuizPanelProps) {
           event.preventDefault();
           void submit();
         }}
-        className="flex flex-col gap-8"
+        className="flex flex-col gap-5"
       >
         {questions.map((q, index) => (
-          <section key={q.id} aria-labelledby={`${lessonId}-${q.id}-q`}>
+          <section
+            key={q.id}
+            aria-labelledby={`${lessonId}-${q.id}-q`}
+            className="rounded-panel border border-border-default bg-bg-card px-5 py-6 shadow-card md:px-7 md:py-[26px]"
+          >
             <h3
               id={`${lessonId}-${q.id}-q`}
               tabIndex={-1}
-              className="mb-3 text-body font-semibold text-text-primary outline-none"
+              className="mb-3 text-body-lg font-bold leading-snug text-text-primary outline-none"
             >
-              <span className="text-accent">Q{index + 1}.</span> {q.question}
+              <span className="text-accent-strong">Q{index + 1}.</span> {q.question}
             </h3>
             <QuizOptionGroup label={q.question}>
               {q.options.map((o) => (
@@ -212,12 +216,17 @@ export function QuizPanel({ lessonId, questions, grading }: QuizPanelProps) {
         {grading ? (
           <div className="flex flex-col gap-3">
             <div>
-              <Button type="submit" size="lg" disabled={!answered || phase === "grading"}>
+              <Button
+                type="submit"
+                size="lg"
+                disabled={!answered || phase === "grading"}
+                className="w-full md:w-auto"
+              >
                 {phase === "grading" ? "채점하는 중" : "채점하기"}
               </Button>
             </div>
             {error ? (
-              <p role="alert" className="text-body-sm text-pen-red">
+              <p role="alert" className="text-body-sm text-error-strong">
                 {error} 채점하기를 다시 눌러 주세요.
               </p>
             ) : null}

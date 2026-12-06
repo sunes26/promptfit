@@ -17,13 +17,13 @@
     "outline": [
       { "order": 1, "title": "AI는 무엇이고 무엇을 할 수 있나", "goal": "잘하는 일과 못 하는 일을 구분해요", "minutes": 6, "quizCount": 2 },
       { "order": 2, "title": "ChatGPT·Claude·Gemini 가입하고 첫 대화", "goal": "세 도구에 가입하고 무료 요금제 차이를 알아요", "minutes": 8, "quizCount": 2 },
-      { "order": 3, "title": "좋은 질문의 기본: 구체적으로 묻기", "goal": "막연한 질문과 구체적인 질문의 차이를 비교해요", "minutes": 9, "quizCount": 3 },
-      { "order": 4, "title": "역할과 목적 알려 주기", "goal": "답의 수준과 말투를 조절해요", "minutes": 8, "quizCount": 3 },
+      { "order": 3, "title": "좋은 질문의 기본: 구체적으로 묻기", "goal": "막연한 질문과 구체적인 질문의 차이를 비교해요", "minutes": 10, "quizCount": 3 },
+      { "order": 4, "title": "역할과 목적 알려 주기", "goal": "목적과 상황을 알려 내게 맞는 답을 받아요", "minutes": 8, "quizCount": 3 },
       { "order": 5, "title": "원하는 형식으로 받기", "goal": "표·목록·글자 수를 정해서 받아요", "minutes": 8, "quizCount": 3 },
       { "order": 6, "title": "예시 보여 주고 따라 하게 하기", "goal": "예시 1~2개로 결과를 일정하게 만들어요", "minutes": 9, "quizCount": 3 },
-      { "order": 7, "title": "대화로 다듬기", "goal": "다시 묻지 않고 수정 요청으로 답을 고쳐요", "minutes": 8, "quizCount": 2 },
+      { "order": 7, "title": "대화로 다듬기", "goal": "수정 요청으로 답을 고치고, AI가 먼저 묻게 하고, 긴 대화는 새 창으로 넘겨요", "minutes": 12, "quizCount": 2 },
       { "order": 8, "title": "파일·사진 올려서 물어보기", "goal": "PDF 요약, 표 읽기, 사진 설명을 맡겨요", "minutes": 10, "quizCount": 2 },
-      { "order": 9, "title": "AI가 틀릴 때: 환각과 팩트체크", "goal": "그럴듯한 틀린 답을 가려내고 출처를 확인해요", "minutes": 10, "quizCount": 3 },
+      { "order": 9, "title": "AI가 틀릴 때: 환각과 팩트체크", "goal": "그럴듯한 틀린 답과 맞장구를 가려내고 출처를 확인해요", "minutes": 13, "quizCount": 3 },
       { "order": 10, "title": "안전하게 쓰기와 다음 단계", "goal": "개인정보를 지키고 나만의 프롬프트를 완성해요", "minutes": 10, "quizCount": 3 }
     ],
     "next": "intermediate"
@@ -34,22 +34,25 @@
     "level": "중급",
     "title": "중급 코스",
     "status": "coming-soon",
-    "summary": "업무에 바로 쓰는 코스예요. 메일·보고서·회의록을 맡기고 나만의 GPTs·Gem을 만들어요.",
-    "description": "업무에 바로 쓰는 코스예요. 메일·보고서·회의록 초안을 맡기고, 나만의 GPTs·Gem을 만들어요.",
+    "summary": "일에 쓰는 프롬프트 기법을 배우는 코스예요. 메일·보고서·회의록으로 연습하며 들쭉날쭉한 결과를 다잡아요.",
+    "description": "일에 쓰는 프롬프트 기법을 배우는 코스예요. 자료 나누기, 단계로 나누기(체이닝), 자기 검토, 평가 기준표(루브릭), 맥락 관리를 메일·보고서·회의록으로 연습하고, 자주 하는 일은 GPTs·스킬·프로젝트로 재사용해요.",
     "outcomes": [
-      { "title": "업무 문서 초안 빨리 쓰기", "detail": "메일·보고서·회의록 초안을 10분 안에 만들어요." },
-      { "title": "나만의 GPTs·Gem 만들기", "detail": "자주 하는 일을 맞춤 챗봇으로 만들어 둬요." },
-      { "title": "자료 조사 맡기고 검증하기", "detail": "리서치 기능으로 조사하고 출처를 확인해요." }
+      { "title": "결과가 매번 비슷하게 나오게 쓰기", "detail": "자료와 지시를 나누고, 뼈대에 맞춰 프롬프트를 조립해요." },
+      { "title": "큰 일을 단계로 나눠 맡기기", "detail": "추출 → 개요 → 작성 순서로 나누고 중간마다 확인해요." },
+      { "title": "AI 답을 스스로 검토·평가하게 하기", "detail": "평가 기준표(루브릭)와 검증 질문으로 듣기 좋은 말만 하는 답을 걸러요." },
+      { "title": "자주 하는 일 재사용하기", "detail": "GPTs·스킬·프로젝트에 지시문과 맥락을 담아 두고 다시 써요." }
     ],
     "outline": [
-      { "order": 1, "title": "메일·보고서 초안", "goal": "업무 문서의 뼈대를 맡겨요", "minutes": 10, "quizCount": 2 },
-      { "order": 2, "title": "회의록·요약", "goal": "회의 내용을 결정·할 일로 정리해요", "minutes": 10, "quizCount": 2 },
-      { "order": 3, "title": "엑셀과 표", "goal": "수식과 표 정리를 맡겨요", "minutes": 12, "quizCount": 2 },
-      { "order": 4, "title": "긴 문서 읽히기", "goal": "긴 자료를 요약·비교해요", "minutes": 10, "quizCount": 2 },
-      { "order": 5, "title": "프로젝트 기능", "goal": "자료를 모아 두고 이어서 일해요", "minutes": 10, "quizCount": 2 },
-      { "order": 6, "title": "GPTs·Gem 만들기", "goal": "맞춤 챗봇을 만들어요", "minutes": 12, "quizCount": 2 },
-      { "order": 7, "title": "리서치 맡기기", "goal": "조사를 맡기고 검증해요", "minutes": 12, "quizCount": 2 },
-      { "order": 8, "title": "도구 골라 쓰기", "goal": "일에 맞는 도구를 골라요", "minutes": 8, "quizCount": 2 }
+      { "order": 1, "title": "재료와 지시 나누기", "goal": "긴 자료는 표시로 감싸 위에, 질문은 아래에 둬요(실습: 회의록 정리)", "minutes": 10, "quizCount": 2 },
+      { "order": 2, "title": "프롬프트 뼈대 조립하기", "goal": "목표·맥락·지시·제약·형식·예시를 골라 조립해요(실습: 메일·보고서 초안)", "minutes": 10, "quizCount": 2 },
+      { "order": 3, "title": "큰 일은 단계로 나누기(체이닝)", "goal": "추출 → 개요 → 작성으로 나누고 단계마다 확인해요(실습: 긴 문서로 보고서 쓰기)", "minutes": 12, "quizCount": 2 },
+      { "order": 4, "title": "스스로 검토하게 하기", "goal": "고칠 점 개수를 정하고, 다 맞으면 그대로 두라는 출구를 줘요", "minutes": 10, "quizCount": 2 },
+      { "order": 5, "title": "아첨 막기와 루브릭 평가", "goal": "중립으로 묻고 평가 기준표로 비평받아요(실습: 기획안 평가)", "minutes": 10, "quizCount": 2 },
+      { "order": 6, "title": "검증 요청 습관", "goal": "출처·반대 근거·실패 조건을 물어요(실습: 리서치 결과 확인)", "minutes": 10, "quizCount": 2 },
+      { "order": 7, "title": "긴 대화와 맥락 관리", "goal": "확정된 것만 요약해 새 대화로 넘겨요", "minutes": 10, "quizCount": 2 },
+      { "order": 8, "title": "나만의 GPTs·스킬·프로젝트", "goal": "자주 하는 일을 재사용 템플릿과 맥락 파일로 만들어 둬요. 비밀번호·개인정보는 넣지 않아요", "minutes": 12, "quizCount": 2 },
+      { "order": 9, "title": "도구마다 다르게 쓰기", "goal": "추론 모델(답하기 전에 깊이 생각하는 AI)·일반 모델·이미지 AI에 맞게 바꿔 물어요", "minutes": 10, "quizCount": 2 },
+      { "order": 10, "title": "AI 티 지우기", "goal": "AI 특유의 문체를 찾아 내 글 말투에 맞춰요", "minutes": 10, "quizCount": 2 }
     ],
     "next": "advanced"
   },

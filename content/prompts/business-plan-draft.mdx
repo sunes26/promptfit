@@ -6,7 +6,7 @@ description: "주제와 목표만 적으면 배경·목표·실행 방법·일�
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 업무
-lastVerified: 2026-10-26
+lastVerified: 2026-12-06
 status: approved
 template: |
   {{reader}}께 올릴 기획서 초안을 1~2쪽 분량으로 써 줘.
@@ -16,6 +16,8 @@ template: |
   일정은 표(기간 | 할 일 | 담당) 하나로 정리해 줘.
   예산 금액·담당자·날짜처럼 내가 알려 주지 않은 내용은 지어내지 말고 "확인 필요"라고 적어 줘.
   마지막에 "확인 필요"로 남은 항목을 목록으로 모아 줘.
+  주제와 목표만으로는 기획서가 크게 달라질 만한 정보(대상, 기간, 규모 등)가 빠졌다면, 쓰기 전에 그것만 3개까지 먼저 물어봐 줘. 물어볼 게 없거나 내가 "그냥 써 줘"라고 하면 바로 쓰고, 모르는 부분은 "확인 필요"로 남겨 줘.
+  다 쓴 뒤 보여 주기 전에 여섯 항목이 순서대로 다 있는지, 내가 알려 주지 않은 숫자·이름·날짜가 "확인 필요" 없이 들어가지 않았는지 스스로 점검해 줘.
 variables:
   - { key: topic, label: 기획 주제, placeholder: 사내 독서 모임 운영, required: true }
   - { key: goal, label: 목표, placeholder: 3개월 안에 참여자 20명, required: true }
@@ -30,10 +32,13 @@ variables:
 
 1. 빈칸 세 개(기획 주제, 목표, 읽는 사람)를 채워요.
 2. "복사" 버튼을 눌러요. AI 채팅창에 붙여 넣고 보내요.
-3. 맨 끝 "확인 필요" 목록부터 보고, 날짜·금액·담당자를 실제 내용으로 하나씩 채워요.
+3. AI가 쓰기 전에 질문을 3개까지 먼저 할 수 있어요. 아는 만큼 답하면 돼요. 모르는 건 "모름"이라고 답해도 돼요. 그 부분은 "확인 필요"로 남아요.
+4. 맨 끝 "확인 필요" 목록부터 보고, 날짜·금액·담당자를 실제 내용으로 하나씩 채워요.
 
 ## 결과 예시
 
 보통 여섯 개 소제목 아래 2~4문장짜리 문단이 이어지고, 일정은 "1개월 차 | 참여자 모집 | 확인 필요"처럼 표로 정리돼요. 맨 끝에는 "확인 필요"로 남은 항목(예산 금액, 담당자 등)이 모여 나와요. 그 자리는 직접 채워 넣으세요. 그렇게 시켜도 AI가 그럴듯한 숫자를 지어낼 때가 있어요. 내가 말하지 않은 숫자가 보이면 꼭 다시 확인하세요([사실 확인하는 법](/courses/beginner/hallucination-fact-check)).
 
 {/* 출처: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations (모르면 모른다고 하게 하면 지어내기가 줄지만 완전히 없어지지는 않음) */}
+
+{/* 2026-12-06 손질 근거(docs/research/2026-12-06-prompt-research.md 3-3, 아이디어만 참고하고 문장은 새로 씀): 먼저 묻기(3개까지)와 확인 필요 함께 두기, 스스로 점검 — https://www.youtube.com/watch?v=KCc5xTbLBKY , https://github.com/nidhinjs/prompt-master , https://github.com/microsoft/generative-ai-for-beginners , https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview */}

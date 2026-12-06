@@ -6,7 +6,7 @@ description: "인원과 조건만 적으면 월~일 메뉴 표, 한 번에 볼 �
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 일상
-lastVerified: 2026-10-26
+lastVerified: 2026-12-06
 status: approved
 template: |
   {{people}}이 먹을 일주일(월~일) 식단을 짜 줘.
@@ -19,6 +19,7 @@ template: |
   같은 재료를 여러 날 나눠 써서 버리는 재료가 적게 해 줘.
   빼고 싶은 재료 칸이 [ ]로 그대로 남아 있으면 따로 뺄 재료는 없어.
   조건에 알레르기나 먹으면 안 되는 음식이 있으면 그 재료가 들어간 양념·소스까지 빼고, 맨 끝에 "산 재료의 성분 표시를 한 번 더 확인하세요"라고 적어 줘.
+  보여 주기 전에 빼고 싶은 재료와 조건에 적은 알레르기·먹으면 안 되는 재료가 메뉴, 장보기 목록, 양념 어디에도 남아 있지 않은지, 조리 시간이 조건에 맞는지 스스로 다시 점검해 줘.
 variables:
   - { key: people, label: 인원, placeholder: 2명, required: true }
   - { key: condition, label: 조건, placeholder: 저녁만·30분 안에, required: true }
@@ -45,3 +46,5 @@ variables:
 </Callout>
 
 {/* 출처: https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on , https://support.google.com/gemini/answer/16279220 , https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth */}
+
+{/* 2026-12-06 손질 근거(docs/research/2026-12-06-prompt-research.md 3-3, 아이디어만 참고하고 문장은 새로 씀): 공통 항목(스스로 점검)만 더함. 알레르기 안전 문구는 그대로 둠 — https://github.com/microsoft/generative-ai-for-beginners , https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview */}

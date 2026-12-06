@@ -65,15 +65,19 @@ describe("catalog content", () => {
   });
 
   it("builds skill card labels", () => {
-    const writer = getSkillCatalog().items.find((i) => i.slug === "content-research-writer");
-    expect(writer?.subtitle).toBe("content-research-writer");
-    expect(writer?.href).toBe("https://github.com/ComposioHQ/awesome-claude-skills/tree/master/content-research-writer");
-    expect(writer?.tags.map((t) => t.label)).toEqual(["Claude 앱", "Claude Code", "다른 AI"]);
+    const items = getSkillCatalog().items;
+    const organizer = items.find((i) => i.slug === "file-organizer");
+    expect(organizer?.subtitle).toBe("file-organizer");
+    expect(organizer?.href).toBe("https://github.com/ComposioHQ/awesome-claude-skills/tree/master/file-organizer");
+    expect(organizer?.tags.map((t) => t.label)).toEqual(["Claude Code", "다른 AI"]);
+    const coauthoring = items.find((i) => i.slug === "doc-coauthoring");
+    expect(coauthoring?.href).toBe("https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring");
   });
 
   it("leaves out Anthropic skills that Claude.ai already includes", () => {
     const skills = getSkillCatalog();
-    expect(skills.items.some((i) => i.sourceLabel.startsWith("anthropics/skills"))).toBe(false);
+    const builtIn = ["docx", "pdf", "pptx", "xlsx"];
+    expect(skills.items.some((i) => builtIn.includes(i.slug) || builtIn.includes(i.subtitle ?? ""))).toBe(false);
     expect(skills.repos.map((r) => r.name)).toContain("anthropics/skills");
   });
 

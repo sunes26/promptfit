@@ -136,7 +136,7 @@ test("(b) 템플릿: 목록 보기 → Claude로 거르기 → 서랍 → 빈칸
   expect(copied).toContain("거래처 박 과장님께 보낼 사과 메일을 써 줘.");
   expect(copied).toContain("상황: 납품이 이틀 늦어짐");
   expect(copied).toContain("[다시 보내는 날짜]");
-  await expect(drawer.getByText("빈칸 2개가 남아 있어요.", { exact: false })).toBeVisible();
+  await expect(drawer.getByText("빈칸 3개가 남아 있어요.", { exact: false })).toBeVisible();
   // 입력한 값은 주소에 남지 않는다.
   expect(page.url()).not.toContain("%EB%B0%95");
 

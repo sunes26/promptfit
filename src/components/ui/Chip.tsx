@@ -5,6 +5,7 @@ interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "aria-
   selected: boolean;
 }
 
+/** 알약 모양 필터 칩. 선택=잉크 바탕+흰 글자, 기본=흰 바탕+테두리+회색 글자(키트 29:5). */
 export function Chip({ selected, className, type = "button", ...rest }: ChipProps) {
   return (
     <button
@@ -12,10 +13,10 @@ export function Chip({ selected, className, type = "button", ...rest }: ChipProp
       type={type}
       aria-pressed={selected}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center rounded-control border px-4 text-body-sm font-medium transition-colors",
+        "inline-flex min-h-11 items-center justify-center rounded-full border px-[18px] text-caption font-medium leading-none transition-colors",
         selected
           ? "border-bg-inverse bg-bg-inverse text-text-inverse"
-          : "border-border-strong bg-bg-card text-text-primary hover:bg-bg-surface",
+          : "border-border-strong bg-bg-card text-text-secondary hover:border-text-tertiary hover:text-text-primary",
         className,
       )}
     />

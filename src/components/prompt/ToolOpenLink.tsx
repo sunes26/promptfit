@@ -12,8 +12,8 @@ export interface ToolOpenLinkProps {
   tool: PromptTool;
   /** AI 입력칸에 채울 글 */
   text: string;
-  /** chip: 미리보기 아래 둥근 버튼, tag: 카드의 작은 도구 태그 */
-  size?: "chip" | "tag";
+  /** chip: 미리보기 아래 둥근 버튼, tag: 카드의 작은 도구 태그, button: 상세의 테두리 버튼(높이 44) */
+  size?: "chip" | "tag" | "button";
   /** 미리 정한 열기 주소(있으면 이 주소로 바로 연다) */
   openUrl?: string;
   className?: string;
@@ -21,7 +21,9 @@ export interface ToolOpenLinkProps {
 
 const SIZE: Record<NonNullable<ToolOpenLinkProps["size"]>, string> = {
   chip: "min-h-9 rounded-full pl-2.5 pr-2 text-body-sm text-text-primary",
-  tag: "min-h-7 rounded-control py-1 pl-2.5 pr-1.5 text-label text-text-secondary hover:text-text-primary",
+  button: "min-h-11 rounded-control px-4 text-body-sm text-text-primary",
+  // 보이는 크기는 28px 그대로 두고, 위아래 8px씩 투명한 ::before로 누르는 영역을 44px까지 넓힌다.
+  tag: "relative min-h-7 rounded-control py-1 pl-2.5 pr-1.5 text-label text-text-secondary before:absolute before:inset-x-0 before:-inset-y-2 hover:text-text-primary",
 };
 
 /** 도구 이름 + ↗ 링크. 누르면 그 AI가 새 창으로 열리고 입력칸에 글이 채워진다(못 채우면 복사 후 열기). */
@@ -54,7 +56,7 @@ export function ToolOpenLink({ tool, text, size = "chip", openUrl, className }: 
     >
       <span aria-hidden="true" className={cn("size-2 rounded-full", TOOL_DOT[tool])} />
       {name}
-      <ArrowUpRight aria-hidden="true" size={size === "chip" ? 14 : 13} strokeWidth={2} className="text-text-tertiary" />
+      <ArrowUpRight aria-hidden="true" size={size === "tag" ? 13 : 14} strokeWidth={2} className="text-text-tertiary" />
     </a>
   );
 }

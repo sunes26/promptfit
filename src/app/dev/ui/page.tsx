@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
 import { Search } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Logo";
 import { NavLinksView } from "@/components/layout/NavLinks";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { Badge } from "@/components/ui/Badge";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -18,7 +16,6 @@ import { Select } from "@/components/ui/Select";
 import { LevelTag, ToolTag } from "@/components/ui/Tag";
 import { Textarea } from "@/components/ui/Textarea";
 import { Callout } from "@/components/content/Callout";
-import { CopyButton } from "@/components/content/CopyButton";
 import { Figure } from "@/components/content/Figure";
 import { PromptBlock } from "@/components/content/PromptBlock";
 import { CourseRequestForm } from "@/components/learn/CourseRequestForm";
@@ -34,77 +31,20 @@ import {
   SearchFieldDemo,
   ViewToggleDemo,
 } from "./InteractiveDemos";
+import { Demo, Section } from "./DevSection";
+import {
+  AssetSection,
+  CardsSection,
+  ColorSection,
+  ControlsSection,
+  QuizStatesDemo,
+  TypeSection,
+} from "./KitSections";
 
 export const metadata: Metadata = {
   title: "컴포넌트 미리보기",
   robots: { index: false, follow: false },
 };
-
-interface Swatch {
-  name: string;
-  cls: string;
-}
-
-// Tailwind가 클래스를 찾을 수 있도록 bg-<토큰> 이름을 통째로 적는다.
-const COLOR_GROUPS: readonly { title: string; swatches: readonly Swatch[] }[] = [
-  {
-    title: "배경",
-    swatches: [
-      { name: "bg-page", cls: "bg-bg-page" },
-      { name: "bg-surface", cls: "bg-bg-surface" },
-      { name: "bg-surface-2", cls: "bg-bg-surface-2" },
-      { name: "bg-inverse", cls: "bg-bg-inverse" },
-      { name: "bg-card", cls: "bg-bg-card" },
-    ],
-  },
-  {
-    title: "선·글자",
-    swatches: [
-      { name: "border-default", cls: "bg-border-default" },
-      { name: "border-strong", cls: "bg-border-strong" },
-      { name: "text-primary", cls: "bg-text-primary" },
-      { name: "text-secondary", cls: "bg-text-secondary" },
-      { name: "text-tertiary", cls: "bg-text-tertiary" },
-      { name: "text-inverse", cls: "bg-text-inverse" },
-    ],
-  },
-  {
-    title: "펜 3색",
-    swatches: [
-      { name: "accent", cls: "bg-accent" },
-      { name: "accent-strong", cls: "bg-accent-strong" },
-      { name: "accent-weak", cls: "bg-accent-weak" },
-      { name: "accent-border", cls: "bg-accent-border" },
-      { name: "pen-red", cls: "bg-pen-red" },
-      { name: "pen-red-weak", cls: "bg-pen-red-weak" },
-      { name: "highlight", cls: "bg-highlight" },
-      { name: "highlight-weak", cls: "bg-highlight-weak" },
-      { name: "success", cls: "bg-success" },
-    ],
-  },
-  {
-    title: "도구",
-    swatches: [
-      { name: "tool-chatgpt", cls: "bg-tool-chatgpt" },
-      { name: "tool-claude", cls: "bg-tool-claude" },
-      { name: "tool-gemini", cls: "bg-tool-gemini" },
-      { name: "tool-etc", cls: "bg-tool-etc" },
-    ],
-  },
-];
-
-const TYPE_SCALE: readonly { name: string; cls: string; size: string }[] = [
-  { name: "display", cls: "text-display font-bold", size: "56 / 68" },
-  { name: "h1", cls: "text-h1 font-bold", size: "44 / 56" },
-  { name: "h2", cls: "text-h2 font-bold", size: "32 / 42" },
-  { name: "h3", cls: "text-h3 font-semibold", size: "24 / 34" },
-  { name: "h4", cls: "text-h4 font-semibold", size: "20 / 30" },
-  { name: "body-lg", cls: "text-body-lg", size: "19 / 32" },
-  { name: "body", cls: "text-body", size: "17 / 28" },
-  { name: "body-sm", cls: "text-body-sm", size: "16 / 26" },
-  { name: "caption", cls: "text-caption", size: "14 / 22" },
-  { name: "label", cls: "text-label", size: "13 / 18" },
-];
 
 const NAV_ITEMS = [
   { href: "/courses", label: "학습 코스" },
@@ -124,76 +64,6 @@ const PROMPT_TEXT =
 
 const FIGURE_SRC =
   "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='200'%3E%3Crect width='640' height='200' fill='%23f4f5f7'/%3E%3C/svg%3E";
-
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="border-t border-border-default py-12">
-      <h2 id={id} className="mb-8 text-h2 font-bold text-text-primary">
-        {title}
-      </h2>
-      <div className="flex flex-col gap-10">{children}</div>
-    </section>
-  );
-}
-
-function Demo({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3">
-      <h3 className="text-body font-semibold text-text-primary">{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-function TypeRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <li className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
-      <span className="w-36 shrink-0 text-caption text-text-tertiary">{label}</span>
-      {children}
-    </li>
-  );
-}
-
-function ColorSection() {
-  return (
-    <Section id="tokens-color" title="색">
-      {COLOR_GROUPS.map((group) => (
-        <Demo key={group.title} title={group.title}>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-            {group.swatches.map((swatch) => (
-              <li key={swatch.name} className="flex flex-col gap-2">
-                <span className={`block h-14 rounded-card border border-border-default ${swatch.cls}`} />
-                <span className="text-caption text-text-secondary">{swatch.name}</span>
-              </li>
-            ))}
-          </ul>
-        </Demo>
-      ))}
-    </Section>
-  );
-}
-
-function TypeSection() {
-  return (
-    <Section id="tokens-type" title="글자 크기">
-      <ul className="flex flex-col gap-4">
-        {TYPE_SCALE.map((row) => (
-          <TypeRow key={row.name} label={`${row.name} · ${row.size}`}>
-            <span className={row.cls}>프롬프트는 질문을 잘 쓰는 기술이에요</span>
-          </TypeRow>
-        ))}
-        <TypeRow label=".pen · 26 / 28">
-          <span className="pen">여기가 핵심!</span>
-        </TypeRow>
-        <TypeRow label=".hl">
-          <span className="text-body">
-            빈칸에는 <mark className="hl">[내 직무]</mark>를 넣어 주세요.
-          </span>
-        </TypeRow>
-      </ul>
-    </Section>
-  );
-}
 
 function InputSection() {
   return (
@@ -254,6 +124,9 @@ function LearnSection() {
       <Demo title="강의 탭">
         <LessonTabsDemo />
       </Demo>
+      <Demo title="퀴즈 선택지 상태 (default · selected · correct · wrong)">
+        <QuizStatesDemo />
+      </Demo>
       <Demo title="퀴즈 보기 (고르는 중 · 채점 뒤)">
         <QuizDemo />
       </Demo>
@@ -272,7 +145,7 @@ export default function DevUiPage() {
   return (
     <Container as="main" className="pb-24 pt-12">
       <header className="mb-10">
-        <h1 className="text-h1 font-bold text-text-primary">컴포넌트 미리보기</h1>
+        <h1 className="text-h1 font-bold text-text-primary">프롬핏 디자인 시스템</h1>
         <p className="mt-2 max-w-prose text-body text-text-secondary">
           프롬핏 화면을 이루는 부품을 종류별로 모아 둔 페이지예요. 개발할 때만 열립니다.
         </p>
@@ -280,32 +153,7 @@ export default function DevUiPage() {
 
       <ColorSection />
       <TypeSection />
-
-      <Section id="buttons" title="버튼">
-        <Demo title="종류 · 크기">
-          <div className="flex flex-wrap items-center gap-3">
-            <Button>강의 보기</Button>
-            <Button variant="secondary">가이드 찾기</Button>
-            <Button variant="ghost">나중에 하기</Button>
-            <Button size="lg">무료로 시작하기</Button>
-            <Button size="lg" variant="secondary">
-              코스 둘러보기
-            </Button>
-          </div>
-        </Demo>
-        <Demo title="아이콘 · 비활성 · 링크 · 복사">
-          <div className="flex flex-wrap items-center gap-3">
-            <Button leadingIcon={<Search size={18} strokeWidth={1.75} aria-hidden="true" />}>검색</Button>
-            <Button variant="secondary" disabled>
-              저장 중
-            </Button>
-            <Button href="/courses" variant="secondary">
-              학습 코스로 이동
-            </Button>
-            <CopyButton text="복사할 문장입니다." />
-          </div>
-        </Demo>
-      </Section>
+      <ControlsSection />
 
       <Section id="tags" title="태그·칩">
         <Demo title="도구 태그 · 레벨 태그">
@@ -317,14 +165,6 @@ export default function DevUiPage() {
             <LevelTag level="beginner" />
             <LevelTag level="intermediate" />
             <LevelTag level="advanced" />
-          </div>
-        </Demo>
-        <Demo title="배지">
-          <div className="flex flex-wrap gap-2">
-            <Badge>새 글</Badge>
-            <Badge variant="accent">추천</Badge>
-            <Badge variant="success">완료</Badge>
-            <Badge variant="danger">오답</Badge>
           </div>
         </Demo>
         <Demo title="필터 칩 (선택 전환)">
@@ -341,6 +181,7 @@ export default function DevUiPage() {
       </Section>
 
       <Section id="surfaces" title="카드·상태">
+        <CardsSection />
         <div className="grid gap-4 md:grid-cols-2">
           <Card>
             <h3 className="text-h4 font-semibold">처음 시작하는 프롬프트</h3>
@@ -421,6 +262,7 @@ export default function DevUiPage() {
       </Section>
 
       <LearnSection />
+      <AssetSection />
 
       <Section id="guide" title="가이드">
         <Demo title="목차">

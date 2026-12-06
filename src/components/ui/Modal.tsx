@@ -27,7 +27,7 @@ export function Modal({ open, onClose, title, titleId, eyebrow, children, classN
       labelledBy={labelledBy}
       placement="center"
       panelClassName={clsx(
-        "max-h-[calc(100dvh-32px)] w-full max-w-[480px] overflow-y-auto rounded-card p-8 shadow-popover max-sm:p-6",
+        "max-h-[calc(100dvh-32px)] w-full max-w-[480px] overflow-y-auto rounded-panel p-8 shadow-popover max-sm:p-6",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function Modal({ open, onClose, title, titleId, eyebrow, children, classN
         <div className="min-w-0">
           {eyebrow ? <p className="text-caption text-text-secondary">{eyebrow}</p> : null}
           {titleId === undefined ? (
-            <h2 id={ownId} className="text-h4 font-semibold text-text-primary">
+            <h2 id={ownId} className="text-h4 font-bold text-text-primary">
               {title}
             </h2>
           ) : null}

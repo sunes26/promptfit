@@ -18,7 +18,7 @@ export function Step({ title, children }: StepProps) {
     <li className="flex gap-4 py-5 [counter-increment:step] first:pt-0 last:pb-0">
       <span
         aria-hidden="true"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-weak text-body-sm font-semibold text-accent before:content-[counter(step)]"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-weak text-body-sm font-semibold text-accent-strong before:content-[counter(step)]"
       />
       <div className="min-w-0 flex-1">
         <p className="m-0 text-body font-semibold text-text-primary">{title}</p>

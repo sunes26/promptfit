@@ -65,7 +65,7 @@ export function Textarea({
           className={clsx(
             CONTROL_BASE,
             controlBorder(Boolean(error)),
-            "min-h-11 resize-none overflow-hidden px-3.5 py-2.5",
+            "min-h-12 resize-none overflow-hidden px-4 py-3",
             className,
           )}
         />

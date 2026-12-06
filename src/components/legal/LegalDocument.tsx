@@ -1,17 +1,15 @@
 import type { LegalBlock, LegalDocumentData } from "@/content-legal/types";
 import { LEGAL_VERSION } from "@/content-legal/types";
-
-interface LegalDocumentProps {
-  readonly document: LegalDocumentData;
-}
+import { Container } from "@/components/layout/Container";
+import { LegalToc } from "./LegalToc";
 
 function Block({ block }: { readonly block: LegalBlock }) {
   if (block.type === "p") {
-    return <p className="mt-3 text-text-secondary">{block.text}</p>;
+    return <p className="mt-4 text-body leading-[1.85] text-text-primary">{block.text}</p>;
   }
   if (block.type === "ul") {
     return (
-      <ul className="mt-3 list-disc space-y-1 pl-6 text-text-secondary">
+      <ul className="mt-4 list-disc space-y-1 pl-6 text-body leading-[1.85] text-text-primary">
         {block.items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -55,43 +53,65 @@ function Block({ block }: { readonly block: LegalBlock }) {
   );
 }
 
-/** 개인정보처리방침·이용약관이 함께 쓰는 문서 레이아웃. 서버 컴포넌트. */
-export function LegalDocument({ document }: LegalDocumentProps) {
+export type LegalNumbering = "article" | "none";
+
+interface LegalDocumentProps {
+  readonly document: LegalDocumentData;
+  /** article=제N조(이용약관), none=번호 없이(개인정보처리방침 시안 34:206) */
+  readonly numbering?: LegalNumbering;
+}
+
+function headingOf(title: string, index: number, numbering: LegalNumbering): string {
+  return numbering === "article" ? `제${index + 1}조 ${title}` : title;
+}
+
+/** 개인정보처리방침·이용약관이 함께 쓰는 문서 레이아웃(시안 34:137). 서버 컴포넌트. */
+export function LegalDocument({ document, numbering = "none" }: LegalDocumentProps) {
+  const toc = document.sections.map((section, index) => ({
+    id: section.id,
+    label: headingOf(section.title, index, numbering),
+  }));
   return (
-    <div className="mx-auto w-full max-w-prose px-4 py-10 sm:px-6 sm:py-16">
-      <article>
-        <header className="border-b border-border-default pb-8">
-          <h1 className="text-h2 font-bold text-text-primary sm:text-h1">{document.title}</h1>
-          <p className="mt-3 text-caption text-text-tertiary">{LEGAL_VERSION}</p>
-          <p className="mt-5 text-body text-text-secondary">{document.intro}</p>
-        </header>
+    <Container className="pb-16 pt-7 md:pb-[72px]">
+      <div className="flex items-start gap-16">
+        <article className="min-w-0 max-w-prose flex-1">
+          <header>
+            <h1 className="text-h2 font-bold md:text-h1">{document.title}</h1>
+            <p className="mt-4 text-caption text-text-tertiary">{LEGAL_VERSION}</p>
+            <p className="mt-5 text-body leading-[1.85] text-text-secondary">{document.intro}</p>
+          </header>
 
-        <nav aria-label="목차" className="mt-8 rounded-card border border-border-default bg-bg-surface px-5 py-4">
-          <h2 className="text-body font-semibold">목차</h2>
-          <ol className="mt-2 list-decimal pl-6">
-            {document.sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`} className="link inline-flex min-h-11 items-center">
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="mt-10 space-y-10">
-          {document.sections.map((section, index) => (
-            <section key={section.id} aria-labelledby={section.id}>
-              <h2 id={section.id} className="text-h4 font-semibold text-text-primary">
-                {index + 1}. {section.title}
-              </h2>
-              {section.blocks.map((block, blockIndex) => (
-                <Block key={`${section.id}-${blockIndex}`} block={block} />
+          <details className="mt-6 rounded-card border border-border-default bg-bg-surface px-5 py-3 lg:hidden">
+            <summary className="flex min-h-11 cursor-pointer items-center text-body-sm font-bold">목차</summary>
+            <ol className="pb-2">
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`} className="link inline-flex min-h-11 items-center text-body-sm">
+                    {item.label}
+                  </a>
+                </li>
               ))}
-            </section>
-          ))}
-        </div>
-      </article>
-    </div>
+            </ol>
+          </details>
+
+          <div className="mt-8 space-y-8">
+            {document.sections.map((section, index) => (
+              <section key={section.id} aria-labelledby={section.id}>
+                <h2 id={section.id} className="text-h3 font-bold leading-[1.3] md:text-[22px]">
+                  {toc[index]?.label ?? section.title}
+                </h2>
+                {section.blocks.map((block, blockIndex) => (
+                  <Block key={`${section.id}-${blockIndex}`} block={block} />
+                ))}
+              </section>
+            ))}
+          </div>
+        </article>
+
+        <aside className="sticky top-[100px] hidden w-60 shrink-0 lg:block xl:ml-auto">
+          <LegalToc sections={toc} />
+        </aside>
+      </div>
+    </Container>
   );
 }

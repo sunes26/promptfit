@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { Check, X } from "lucide-react";
 import clsx from "clsx";
 
 export type QuizOptionState = "default" | "selected" | "correct" | "wrong";
@@ -17,30 +18,18 @@ export interface QuizOptionProps {
   checked?: boolean;
 }
 
+const MARK_FILLED: Partial<Record<QuizOptionState, string>> = {
+  correct: "bg-teal",
+  wrong: "bg-error",
+};
+
 function RadioMark({ state }: { state: QuizOptionState }) {
-  if (state === "correct") {
+  const filled = MARK_FILLED[state];
+  if (filled) {
+    const Icon = state === "correct" ? Check : X;
     return (
-      <span
-        aria-hidden="true"
-        className="inline-block size-7 shrink-0 rounded-full border-2 border-pen-red"
-      />
-    );
-  }
-  if (state === "wrong") {
-    return (
-      <span aria-hidden="true" className="relative inline-block size-5 shrink-0">
-        <span className="absolute inset-0 rounded-full border-[1.5px] border-border-strong" />
-        <svg viewBox="0 0 28 28" className="absolute -inset-1 size-7">
-          <line
-            x1="5"
-            y1="23"
-            x2="23"
-            y2="5"
-            stroke="var(--color-pen-red)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
+      <span aria-hidden="true" className={clsx("grid size-5 shrink-0 place-items-center rounded-full text-text-inverse", filled)}>
+        <Icon size={13} strokeWidth={3} />
       </span>
     );
   }
@@ -48,7 +37,7 @@ function RadioMark({ state }: { state: QuizOptionState }) {
     <span
       aria-hidden="true"
       className={clsx(
-        "relative inline-block size-5 shrink-0 rounded-full border-[1.5px]",
+        "relative inline-block size-5 shrink-0 rounded-full border-[1.5px] bg-bg-card",
         state === "selected" ? "border-accent" : "border-border-strong",
       )}
     >
@@ -56,6 +45,14 @@ function RadioMark({ state }: { state: QuizOptionState }) {
     </span>
   );
 }
+
+/** 키트 29:5 퀴즈 선택지: 높이 44·모서리 12. 상태 테두리는 border 1px + ring 1px = 2px(글자 밀림 없음). */
+const OPTION_STATE: Record<QuizOptionState, string> = {
+  default: "border-border-strong bg-bg-card",
+  selected: "border-accent bg-accent-weak ring-1 ring-accent",
+  correct: "border-teal bg-teal-weak ring-1 ring-teal",
+  wrong: "border-error bg-error-weak ring-1 ring-error",
+};
 
 export function QuizOption({
   label,
@@ -73,16 +70,15 @@ export function QuizOption({
       disabled={disabled}
       onClick={onSelect}
       className={clsx(
-        "flex min-h-[58px] w-full items-center gap-3 rounded-card border px-4 py-3 text-left text-body-sm",
-        state === "selected" ? "border-accent bg-accent-weak" : "border-border-default bg-bg-card",
-        state === "wrong" ? "text-text-tertiary" : "text-text-primary",
-        !disabled && state === "default" && "hover:border-border-strong",
+        "flex min-h-11 w-full items-center gap-3 rounded-button border px-4 py-2.5 text-left text-body-sm font-medium text-text-primary transition-colors",
+        OPTION_STATE[state],
+        !disabled && state === "default" && "hover:border-accent-border hover:bg-bg-surface",
       )}
     >
       <RadioMark state={state} />
       <span className="flex-1">{label}</span>
-      {state === "correct" ? <span className="text-label font-semibold text-pen-red">정답</span> : null}
-      {state === "wrong" ? <span className="text-label font-semibold text-pen-red">오답</span> : null}
+      {state === "correct" ? <span className="text-label font-bold text-teal-strong">정답</span> : null}
+      {state === "wrong" ? <span className="text-label font-bold text-error-strong">오답</span> : null}
     </button>
   );
 }
@@ -126,7 +122,7 @@ export function QuizOptionGroup({ label, children }: QuizOptionGroupProps) {
       role="radiogroup"
       aria-label={label}
       onKeyDown={handleKeyDown}
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-2.5"
     >
       {children}
     </div>

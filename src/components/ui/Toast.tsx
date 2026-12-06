@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast ? (
           <p
             key={toast.id}
-            className="rounded-control bg-bg-inverse px-4 py-2.5 text-caption font-medium text-text-inverse shadow-popover"
+            className="rounded-button bg-bg-inverse px-5 py-3 text-caption font-medium text-text-inverse shadow-popover"
           >
             {toast.message}
           </p>

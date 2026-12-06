@@ -33,7 +33,7 @@ tests/unit  tests/e2e  tests/fixtures
 
 ## 디자인 규칙 (Figma v6과 동일)
 - 흰 종이 + 검정 글씨 + 3색 펜: 파랑 `accent`(버튼·링크·현재 위치), 빨강 `pen-red`(표시·오답·주의), 노랑 `highlight`(핵심 구절, `.hl`)
-- 글꼴: Pretendard Variable 하나로 위계(Windows 100% 배율에서도 또렷함). 빨간펜 손글씨(`.pen`, Nanum Pen Script)는 10자 안팎 짧은 메모에만
+- 글꼴: Pretendard Variable 하나로 위계(Windows 100% 배율에서도 또렷함). 짧은 메모(`.pen`)도 손글씨 없이 Pretendard 굵은 작은 글씨로 쓴다
 - 글자 크기 최소: 본문 17 / 작은 글 16 / 캡션 14 / 라벨 13. 12px 이하 금지 → Tailwind `text-body`, `text-body-sm`, `text-caption`, `text-label`, `text-h1`… 사용
 - 모서리: 버튼·입력·태그·칩 `rounded-control`(6) / 카드·표·패널 `rounded-card`(8) / 채팅 입력창·말풍선 `rounded-chat`(14). 알약(999) 금지
 - 그림자는 모달·드롭다운만(`shadow-popover`). 구분은 1px 선(`border-border-default`)과 여백
