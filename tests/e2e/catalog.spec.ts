@@ -71,8 +71,8 @@ test("스킬: 모음 영역과 GitHub 설치 링크", async ({ page }) => {
     await expect(page.getByRole("complementary", { name: "필터" })).toBeVisible();
 
     // 왼쪽 줄 카드를 누르면 서랍 내용이 그 카드로 바뀐다
-    await page.getByRole("button", { name: "자료 찾아 글쓰기", exact: true }).click();
-    await expect(page.getByRole("dialog", { name: "자료 찾아 글쓰기" })).toBeVisible();
+    await page.getByRole("button", { name: "문서 함께 쓰기", exact: true }).click();
+    await expect(page.getByRole("dialog", { name: "문서 함께 쓰기" })).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(1);
 
     await page.getByRole("heading", { level: 1 }).click();

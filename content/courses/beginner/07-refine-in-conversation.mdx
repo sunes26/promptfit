@@ -2,18 +2,19 @@
 id: beginner-07
 slug: refine-in-conversation
 title: "대화로 다듬기"
-description: "첫 답이 마음에 안 들 때 처음부터 다시 묻지 않아도 돼요. 같은 대화창에서 고칠 곳을 콕 집고, 남길 것을 말해서 답을 다듬는 법을 배워요."
+description: "첫 답이 마음에 안 들 때 처음부터 다시 묻지 않아도 돼요. 고칠 곳과 남길 것을 말해 답을 다듬고, AI가 먼저 묻게 하고, 긴 대화는 요약해 새 창으로 넘기는 법을 배워요."
 course: beginner
 order: 7
-minutes: 8
+minutes: 12
 tools: [chatgpt, claude, gemini]
 level: 초급
-lastVerified: 2026-10-26
+lastVerified: 2026-12-06
 status: approved
 outcomes:
   - "첫 답을 버리지 않고 같은 대화창에서 이어서 고치는 이유"
-  - "고칠 곳 콕 집기: 어디를, 어떻게 바꿀지 말하기"
-  - "남길 것 말하기: 바꾸지 말아야 할 부분 지키기"
+  - "고칠 곳은 콕 집고, 남길 것은 말해서 필요한 곳만 고치기"
+  - "AI가 먼저 묻게 해서 빠진 정보를 채운 뒤 답 받기"
+  - "대화가 길어지면 인계 요약을 받아 새 창으로 넘어가기"
 quiz:
   - id: q1
     question: 메일 초안이 너무 딱딱할 때 이어서 보낼 말로 가장 좋은 것은?
@@ -54,6 +55,37 @@ quiz:
 
 한 번에 한두 가지씩 고치면 무엇이 바뀌었는지 보기 쉬워요.
 
+## AI가 먼저 묻게 하기
+
+고칠 곳을 말하려 해도, 처음부터 무엇을 알려 줘야 할지 막막할 때가 있어요. 그럴 때는 순서를 바꿔요. 답을 쓰기 전에 AI가 나에게 먼저 묻게 하는 거예요.
+
+부탁 끝에 이 한 줄을 붙이면 돼요.
+
+<PromptBlock tool="chatgpt">
+답하기 전에 꼭 필요한 질문을 <mark>3개까지</mark> 먼저 해 줘.
+질문마다 네 추측도 붙여 줘.
+</PromptBlock>
+
+질문 수를 정해 두면 질문이 끝없이 이어지지 않아요. AI의 추측이 맞으면 "응"만 하면 되고, 틀린 것만 고쳐 주면 돼요. AI는 빠진 정보를 혼자 짐작해 채우기 쉬운데, 먼저 물으면 그 짐작을 내가 미리 바로잡을 수 있어요.
+
+## 새 창으로 넘어갈 때
+
+같은 대화창이 좋다고 했지만, 대화가 아주 길어지면 이야기가 달라요. 앞에서 정한 내용을 놓치거나, 이미 버린 안을 다시 꺼내는 일이 생겨요. 이럴 때는 정리해서 새 대화창으로 넘어가요.
+
+이런 신호가 보이면 넘어갈 때예요.
+
+- 앞에서 정한 내용을 자꾸 잊거나 틀리게 말해요.
+- 버린 안이나 고치기 전 내용이 답에 다시 섞여요.
+- 같은 대화창에서 전혀 다른 일을 시작하려고 해요.
+
+넘어갈 때는 이 순서로 해요.
+
+1. 지금 대화창에 인계 요약(다음 대화로 넘겨줄 정리)을 부탁해요. 확정된 것, 버린 안, 남은 할 일을 나눠 달라고 해요.
+2. 요약을 읽고 틀린 곳이나 지난 정보를 지워요.
+3. 새 대화창을 열고 요약을 붙여 넣은 뒤, 이어서 할 일을 말해요.
+
+요약 부탁 문장은 ["새 채팅 이어가기 요약" 템플릿](/prompts/chat-handoff)을 쓰면 편해요.
+
 </Concept>
 
 <Example>
@@ -61,6 +93,20 @@ quiz:
 회의 안내 메일 초안을 받았어요. "목요일 오후 2시, 3층 회의실"은 맞았지만 너무 길고 딱딱했어요. 두 가지 방법으로 고쳐 달라고 하면 이런 차이가 날 수 있어요. 아래 답은 이해를 돕는 예시예요.
 
 <ChatDemo tone="before" label="전 · 막연하게 다시 해 달라고 했을 때">
+  <Chat role="me">팀원들에게 보낼 회의 안내 메일 써 줘. 이번 주 목요일 오후 2시, 3층 회의실, 안건은 하반기 계획이야.</Chat>
+  <Chat role="ai" tool="chatgpt">
+팀원 여러분께
+
+하반기 계획 수립과 관련하여 회의를 개최하고자 하오니 참석하여 주시기 바랍니다.
+
+본 회의에서는 상반기 실적을 검토하고, 하반기 각 팀의 목표와 일정, 역할 분담 및 협업 방안에 대하여 논의할 예정이며, 원활한 진행을 위하여 사전에 관련 자료를 검토하여 주시기 바랍니다.
+
+- 일시: 이번 주 목요일 오후 2시
+- 장소: 3층 회의실
+
+감사합니다.
+
+</Chat>
   <Chat role="me">별로야. 다시 써 줘.</Chat>
   <Chat role="ai" tool="chatgpt">
 안녕하세요, 팀원 여러분!
@@ -72,7 +118,7 @@ quiz:
 </Chat>
 </ChatDemo>
 
-새로 써 주긴 했지만 여전히 길어요. "목요일 오후 2시"가 "금요일 오후 4시"로 바뀌었고, 없던 다과 이야기도 생겼어요.
+처음 초안은 날짜·시간·장소가 맞았지만, 둘째 문단이 길고 말투가 딱딱했어요. 그런데 "다시 써 줘"라고만 하니 여전히 길어요. "목요일 오후 2시"가 "금요일 오후 4시"로 바뀌었고, 없던 다과 이야기도 생겼어요.
 
 <ChatDemo tone="after" label="후 · 고칠 곳과 남길 것을 말했을 때">
   <Chat role="me">방금 쓴 메일에서 <mark>둘째 문단을 3줄 이내로 줄이고</mark>, <mark>말투를 조금 부드럽게</mark> 바꿔 줘. <mark>날짜·시간·장소는 그대로 둬.</mark></Chat>
@@ -89,6 +135,33 @@ quiz:
 </ChatDemo>
 
 말한 곳만 바뀌었어요. 둘째 문단은 3줄로 줄었고, 날짜·시간·장소는 처음 초안 그대로예요.
+
+이번에는 AI가 먼저 묻게 하면 어떻게 다른지 볼게요. 신입 사원 환영 인사말을 부탁했어요.
+
+<ChatDemo tone="before" label="전 · 정보 없이 바로 쓰게 했을 때">
+  <Chat role="me">신입 사원 환영 인사말 써 줘.</Chat>
+  <Chat role="ai" tool="claude">
+여러분, 반갑습니다! 오늘 새로운 가족을 맞이하게 되어 정말 기쁩니다. 우리 회사는 늘 도전과 성장을 중요하게 여겨 왔습니다. 앞으로 함께 멋진 성과를 만들어 가길 바랍니다. 모르는 것이 있으면 언제든 편하게 물어봐 주세요.
+
+</Chat>
+</ChatDemo>
+
+누가, 어디서, 몇 명에게 하는 말인지 몰라서 어디에나 쓸 수 있는 인사말이 나왔어요.
+
+<ChatDemo tone="after" label="후 · AI가 먼저 묻게 했을 때">
+  <Chat role="me">신입 사원 환영 인사말 써 줘. <mark>답하기 전에 꼭 필요한 질문을 3개까지 먼저 해 줘. 질문마다 네 추측도 붙여 줘.</mark></Chat>
+  <Chat role="ai" tool="claude">
+쓰기 전에 세 가지만 여쭤볼게요.
+
+1. 누가 말하나요? (추측: 팀장님이 팀 회의에서)
+2. 신입은 몇 명이고 어떤 일을 하나요? (추측: 1명, 같은 팀 업무)
+3. 길이는 어느 정도가 좋을까요? (추측: 1분 안에 말할 분량)
+
+</Chat>
+  <Chat role="me">1번은 맞아. 2번은 2명이고 디자인 업무야. 3번은 30초 정도로.</Chat>
+</ChatDemo>
+
+추측이 붙어 있어서 맞는 건 "맞아"로 넘기고, 다른 것만 고쳐 답했어요. 이제 AI는 팀 회의, 디자이너 2명, 30초라는 정보를 알고 인사말을 써요.
 
 </Example>
 
@@ -119,10 +192,24 @@ quiz:
 고치다가 더 나빠졌다면 "바로 앞의 답으로 되돌려 줘"라고 해 보세요. 앞의 답은 같은 대화창 위쪽에 남아 있어서, 화면을 올려 직접 복사해 와도 돼요.
 </Callout>
 
+이번에는 AI가 먼저 묻게 해 볼게요. 새 대화창에서 해요.
+
+<Steps>
+  <Step title="질문 받기">아래 세 번째 프롬프트를 보내요. [ ] 안은 내가 맡기고 싶은 일로 바꿔요.</Step>
+  <Step title="추측 고치기">AI의 질문과 추측을 읽고, 맞으면 "맞아", 다르면 바른 내용을 짧게 답해요.</Step>
+  <Step title="결과 비교하기">받은 답이 처음 바로 물었을 때보다 내 상황에 더 맞는지 살펴봐요.</Step>
+</Steps>
+
+<PromptBlock tool="chatgpt">
+<mark>[주말 가족 나들이 계획]</mark>을 짜 줘.
+답하기 전에 꼭 필요한 질문을 <mark>3개까지</mark> 먼저 해 줘.
+질문마다 네 추측도 붙여 줘.
+</PromptBlock>
+
 <Callout type="warning">
-대화가 아주 길어지면 AI가 앞부분을 놓칠 수 있어요. 남길 것을 매번 짧게 다시 말해 주면 안전해요.
+대화가 아주 길어지면 AI가 앞부분을 놓칠 수 있어요. 남길 것을 매번 짧게 다시 말해 주거나, 인계 요약을 받아 새 대화창으로 넘어가세요. 요약 부탁 문장은 ["새 채팅 이어가기 요약" 템플릿](/prompts/chat-handoff)에 있어요.
 </Callout>
 
 </Practice>
 
-{/* 출처: https://platform.claude.com/docs/en/build-with-claude/context-windows, https://help.openai.com/en/articles/8590148-memory-faq, https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context, https://support.google.com/gemini/answer/16598469, https://workspace.google.com/blog/productivity-collaboration/because-you-asked-take-prompting-to-the-next-level */}
+{/* 출처: https://platform.claude.com/docs/en/build-with-claude/context-windows, https://help.openai.com/en/articles/8590148-memory-faq, https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context, https://support.google.com/gemini/answer/16598469, https://workspace.google.com/blog/productivity-collaboration/because-you-asked-take-prompting-to-the-next-level, https://www.youtube.com/watch?v=NDVAXNHUlio, https://github.com/addyosmani/agent-skills, https://github.com/nidhinjs/prompt-master, https://www.youtube.com/watch?v=BwXremQ-i6I */}
