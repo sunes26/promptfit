@@ -1,0 +1,113 @@
+{
+  "total_count": 3,
+  "incomplete_results": false,
+  "items": [
+    {
+      "id": 1481116531,
+      "name": "forma",
+      "full_name": "wrong-nebula/forma",
+      "html_url": "https://github.com/wrong-nebula/forma",
+      "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+      "fork": false,
+      "created_at": "2026-12-02T18:09:07Z",
+      "updated_at": "2026-12-07T12:09:47Z",
+      "pushed_at": "2026-12-07T06:24:26Z",
+      "stargazers_count": 12098,
+      "watchers_count": 12098,
+      "forks_count": 982,
+      "language": "Rust",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "owner": {
+        "login": "wrong-nebula",
+        "id": 263823322,
+        "type": "User"
+      }
+    },
+    {
+      "id": 1483664307,
+      "name": "blender-ai-mcp-addon",
+      "full_name": "okimesem1983/blender-ai-mcp-addon",
+      "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+      "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+      "fork": false,
+      "created_at": "2026-12-04T15:18:15Z",
+      "updated_at": "2026-12-07T09:19:32Z",
+      "pushed_at": "2026-12-04T15:19:32Z",
+      "stargazers_count": 1581,
+      "watchers_count": 1581,
+      "forks_count": 5,
+      "language": null,
+      "topics": [
+        "ai-agents",
+        "ai-assistant",
+        "blender",
+        "blender-addon",
+        "blender-ai",
+        "blender-automation",
+        "blender-mcp",
+        "blender-plugin",
+        "blender-scripting",
+        "bpy",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "llm",
+        "mcp",
+        "mcp-for-blender",
+        "mcp-server",
+        "model-context-protocol",
+        "ollama",
+        "opencode"
+      ],
+      "owner": {
+        "login": "okimesem1983",
+        "id": 356377441,
+        "type": "User"
+      }
+    },
+    {
+      "id": 1482049523,
+      "name": "dictator-win",
+      "full_name": "sarvarbekabdupattoyev/dictator-win",
+      "html_url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+      "description": "Open-source Hermes AI agent for Windows. Control apps, files and Chrome, run in isolated Docker, send tasks through Telegram, and explore Deep Memory in an interactive graph.",
+      "fork": false,
+      "created_at": "2026-12-03T11:33:09Z",
+      "updated_at": "2026-12-07T11:25:12Z",
+      "pushed_at": "2026-12-07T10:33:50Z",
+      "stargazers_count": 812,
+      "watchers_count": 812,
+      "forks_count": 5,
+      "language": "Python",
+      "topics": [
+        "agent-memory",
+        "ai-agent",
+        "computer-use",
+        "desktop-automation",
+        "dictation",
+        "docker",
+        "hermes-agent",
+        "mcp",
+        "telegram",
+        "telegram-bot",
+        "whisper",
+        "windows",
+        "windows-automation"
+      ],
+      "owner": {
+        "login": "sarvarbekabdupattoyev",
+        "id": 64975577,
+        "type": "User"
+      }
+    }
+  ]
+}

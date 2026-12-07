@@ -1,0 +1,51 @@
+{
+  "kind": "youtube#playlistItemListResponse",
+  "etag": "fixture",
+  "pageInfo": { "totalResults": 3, "resultsPerPage": 25 },
+  "items": [
+    {
+      "kind": "youtube#playlistItem",
+      "id": "fixture-1",
+      "snippet": {
+        "publishedAt": "2026-12-02T08:00:00Z",
+        "channelId": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+        "title": "How AI agents plan tasks",
+        "description": "A walkthrough of agent planning.\n\nChapters below.",
+        "channelTitle": "Fixture Channel",
+        "playlistId": "UUP7jMXSY2xbc3KCAE0MHQ-A",
+        "position": 0,
+        "resourceId": { "kind": "youtube#video", "videoId": "vid00000001" }
+      },
+      "contentDetails": { "videoId": "vid00000001", "videoPublishedAt": "2026-12-02T08:00:00Z" }
+    },
+    {
+      "kind": "youtube#playlistItem",
+      "id": "fixture-2",
+      "snippet": {
+        "publishedAt": "2026-11-10T08:00:00Z",
+        "channelId": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+        "title": "Older video outside the period",
+        "description": "Old.",
+        "channelTitle": "Fixture Channel",
+        "playlistId": "UUP7jMXSY2xbc3KCAE0MHQ-A",
+        "position": 1,
+        "resourceId": { "kind": "youtube#video", "videoId": "vid00000002" }
+      },
+      "contentDetails": { "videoId": "vid00000002", "videoPublishedAt": "2026-11-10T08:00:00Z" }
+    },
+    {
+      "kind": "youtube#playlistItem",
+      "id": "fixture-3",
+      "snippet": {
+        "publishedAt": "2026-12-03T08:00:00Z",
+        "channelId": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+        "title": "Private video",
+        "description": "This video is private.",
+        "channelTitle": "Fixture Channel",
+        "playlistId": "UUP7jMXSY2xbc3KCAE0MHQ-A",
+        "position": 2,
+        "resourceId": { "kind": "youtube#video", "videoId": "vid00000003" }
+      }
+    }
+  ]
+}
