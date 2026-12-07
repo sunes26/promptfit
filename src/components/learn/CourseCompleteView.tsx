@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useHydrated, useProgress } from "@/lib/progress/hooks";
+import { effectiveRecord } from "@/lib/progress/selectors";
 import { progressStore } from "@/lib/progress/store";
 import type { LessonProgress, ProgressState } from "@/lib/progress/types";
 import { IMAGES } from "@/lib/images";
@@ -12,6 +13,7 @@ import { CompleteLessonTable, type CompleteOutlineItem } from "./CompleteLessonT
 import { CompleteRecommend, type NextCourseInfo } from "./CompleteRecommend";
 import { objectParticle } from "./course-visual";
 import { deriveCourseView, formatDotDate, lessonHref, spanText, type CourseProgressInput } from "./course-progress";
+import { lessonLabel } from "./lesson-label";
 import { WaitlistButton } from "./WaitlistButton";
 
 export type { NextCourseInfo } from "./CompleteRecommend";
@@ -39,7 +41,9 @@ function summarize(
   input: CourseProgressInput,
   outline: readonly CompleteOutlineItem[],
 ): Summary {
-  const records: (LessonProgress | undefined)[] = input.lessons.map((l) => state.lessons[l.id]);
+  const records: (LessonProgress | undefined)[] = input.lessons
+    .filter((l) => l.track !== "optional")
+    .map((l) => effectiveRecord(state, l));
   const done = sortedDates(records.map((r) => r?.completedAt));
   const finishedAt = done[done.length - 1];
   const all = sortedDates(records.flatMap((r) => [r?.lastQuiz?.at, r?.quizPassedAt, r?.completedAt]));
@@ -53,7 +57,9 @@ function summarize(
 }
 
 function NotYet({ input, view }: { input: CourseProgressInput; view: ReturnType<typeof deriveCourseView> }) {
-  const resume = view.resume ?? (input.lessons[0] ? { lesson: input.lessons[0] } : undefined);
+  const firstLesson = input.lessons.find((l) => l.track !== "optional") ?? input.lessons[0];
+  const resume = view.resume ?? (firstLesson ? { lesson: firstLesson } : undefined);
+  const startLabel = firstLesson ? lessonLabel(firstLesson) : "첫 강";
   return (
     <section aria-labelledby="complete-title" className="mx-auto flex max-w-[560px] flex-col items-center text-center">
       <h1 id="complete-title" className="text-h2 font-bold text-text-primary md:text-h1">
@@ -77,7 +83,7 @@ function NotYet({ input, view }: { input: CourseProgressInput; view: ReturnType<
           size="lg"
           className="mt-6"
         >
-          {view.hasProgress ? "이어서 듣기" : "1강 시작하기"}
+          {view.hasProgress ? "이어서 듣기" : `${startLabel} 시작하기`}
         </Button>
       ) : null}
     </section>

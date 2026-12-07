@@ -1,43 +1,44 @@
 import "server-only";
 import MiniSearch from "minisearch";
-import { getGuides, getPrompts } from "@/lib/content";
+import { lessonLabel } from "@/components/learn/lesson-label";
+import { getGuides, getPrompts, getVisibleCourses } from "@/lib/content";
 import { z } from "zod";
+import { getFact } from "@/lib/content/facts";
 import { isPublished, listMdx, readContent } from "@/lib/content/files";
 import { lessonSchema } from "@/lib/content/schema";
 import { SEARCH_OPTIONS, type SearchDoc } from "./options";
 import { guidePath } from "@/lib/content/guide-groups";
 import { catalogSearchDocs } from "./catalog-docs";
+import { excerptOf } from "./mdx-text";
 
 const EXCERPT_LENGTH = 600;
+/** 강의가 50개를 넘어 색인이 커지므로 강의 본문은 앞부분만 싣는다(제목·설명이 검색의 주된 근거). */
+const LESSON_EXCERPT_LENGTH = 150;
 const looseSchema = z.object({}).loose();
 
-/** MDX 본문에서 태그·마크다운 기호를 걷어내고 앞부분만 남긴다. */
+const factValue = (id: string): string | undefined => getFact(id)?.value;
+
+/** MDX 본문에서 태그·마크다운 기호를 걷어내고 앞부분만 남긴다. `<Fact>`는 값 글자로 바꾼다. */
 export function excerptFromMdx(body: string, max: number = EXCERPT_LENGTH): string {
-  const plain = body
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "")
-    .replace(/[*_`~|]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return Array.from(plain).slice(0, max).join("");
+  return excerptOf(body, max, factValue);
 }
 
 function lessonDocs(): SearchDoc[] {
+  // 숨김 코스의 강의와 다른 강의에 합쳐진 강의(mergedInto)는 색인하지 않는다.
+  const visible = new Set(getVisibleCourses().map((c) => c.slug));
   return listMdx("courses").flatMap((rel) => {
     const { meta, body } = readContent(rel, lessonSchema);
-    if (!isPublished(meta.status)) return [];
+    if (!visible.has(meta.course) || meta.mergedInto || !isPublished(meta.status)) return [];
     return [
       {
         id: meta.id,
         type: "lesson" as const,
-        title: meta.title,
+        // 선택 모듈은 결과에서 "선택 M1 제목"으로 보여 핵심 강의와 헷갈리지 않게 한다.
+        title: meta.track === "optional" ? `${lessonLabel(meta)} ${meta.title}` : meta.title,
         description: meta.description,
         tools: [...meta.tools],
         url: `/courses/${meta.course}/${meta.slug}`,
-        text: excerptFromMdx(body),
+        text: excerptFromMdx(body, LESSON_EXCERPT_LENGTH),
         verified: meta.lastVerified,
       },
     ];

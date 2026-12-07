@@ -1,3 +1,5 @@
+import type { CourseProgressInput } from "@/components/learn/course-progress";
+import { lessonLabel } from "@/components/learn/lesson-label";
 import { courseProgress, type LastPosition, type ProgressState } from "@/lib/progress";
 import type { MeCourse } from "./types";
 
@@ -57,7 +59,25 @@ export interface CourseProgressValue {
 
 /** 코스 화면과 같은 기준: 전체 강의 수(공개 전 포함)를 모두 끝내야 수료. */
 export function progressOf(state: ProgressState, course: MeCourse): CourseProgressValue {
-  const p = courseProgress(state, course.id, course.lessons.map((l) => l.id));
+  const core = course.lessons.filter((l) => l.track !== "optional");
+  const p = courseProgress(state, course.id, core);
   const total = Math.max(course.total, p.total);
   return { done: p.done, total, complete: total > 0 && p.done >= total };
+}
+
+/** 멈춘 곳의 번호 표시. 강의 목록에서 찾으면 코드("0번 카드", "선택 M1")를 쓰고, 없으면 "N강". */
+export function positionLabel(course: MeCourse, pos: LastPosition): string {
+  const lesson = course.lessons.find((l) => l.id === pos.lessonId);
+  return lessonLabel({ order: pos.order, code: lesson?.code, track: lesson?.track });
+}
+
+/** 개편 안내 띠가 읽는 진도 입력(코스 slug가 곧 진도 저장소의 courseId). */
+export function meCourseInput(course: MeCourse): Pick<CourseProgressInput, "courseId" | "courseSlug" | "courseTitle" | "total" | "lessons"> {
+  return {
+    courseId: course.id,
+    courseSlug: course.slug,
+    courseTitle: course.title,
+    total: course.total,
+    lessons: course.lessons,
+  };
 }

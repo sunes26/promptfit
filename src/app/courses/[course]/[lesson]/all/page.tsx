@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
+import { toLessonRef } from "@/components/learn/course-input";
+import { LessonProvider } from "@/components/learn/LessonContext";
 import { LessonHeader } from "@/components/learn/LessonHeader";
 import { LessonProgressStrip } from "@/components/learn/LessonProgressStrip";
+import { v2PageComponents } from "@/components/learn/LessonSectionsV2";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { LessonToc } from "@/components/learn/LessonToc";
 import { QuizPanel } from "@/components/learn/QuizPanel";
 import { loadMdx } from "@/lib/content/mdx";
-import { articleJsonLd, breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
+import { articleJsonLd, breadcrumbJsonLd, JsonLd, lessonLearningInput } from "@/lib/seo/jsonld";
 import { allLessonParams, lessonCrumbs, lessonKeywords, lessonMetadata, resolveLesson, type LessonParams } from "../_data";
 
 interface PageProps {
@@ -18,6 +21,14 @@ const TOC = [
   { id: "lesson-section-concept", label: "개념" },
   { id: "lesson-section-example", label: "예시" },
   { id: "lesson-section-practice", label: "따라 하기" },
+  { id: "lesson-section-quiz", label: "확인 퀴즈" },
+] as const;
+
+/** 규격 v2 구획(LessonSectionsV2)이 만드는 id와 같은 순서. 더 보기는 해 보기 안에서 열려 있다. */
+const TOC_V2 = [
+  { id: "lesson-section-today", label: "오늘 할 일" },
+  { id: "lesson-section-practice", label: "해 보기" },
+  { id: "lesson-section-check", label: "확인 3분" },
   { id: "lesson-section-quiz", label: "확인 퀴즈" },
 ] as const;
 
@@ -49,6 +60,7 @@ export default async function LessonAllPage({ params }: PageProps) {
   const r = resolveLesson(courseSlug, lessonSlug);
   const { course, lesson } = r;
   const Body = await loadMdx(lesson.rel.replace(/\.mdx$/, ""));
+  const v2 = lesson.layout === "v2";
   const crumbs = lessonCrumbs(r, { name: "한 페이지로 보기", path: `${r.path}/all` });
 
   return (
@@ -62,6 +74,7 @@ export default async function LessonAllPage({ params }: PageProps) {
             dateModified: lesson.lastVerified,
             section: course.title,
             keywords: lessonKeywords(r),
+            learning: lessonLearningInput(lesson),
           }),
           breadcrumbJsonLd(crumbs),
         ]}
@@ -80,11 +93,33 @@ export default async function LessonAllPage({ params }: PageProps) {
               quizCount={lesson.quiz.length}
               lastVerified={lesson.lastVerified}
               level={course.level}
+              code={lesson.code}
+              track={lesson.track}
+              v2={
+                v2
+                  ? {
+                      readMinutes: lesson.readMinutes ?? 0,
+                      practiceMinutes: lesson.practiceMinutes ?? 0,
+                      isCard: lesson.isCard,
+                      safetyCard: lesson.safetyCard,
+                      needsPaid: lesson.needsPaid,
+                      freeAlternative: lesson.freeAlternative,
+                    }
+                  : undefined
+              }
               alternate={{ href: r.path, label: "탭으로 나눠 보기" }}
               bookmark={{ id: lesson.id, href: r.path }}
             />
             <div className="mt-10">
-              <Body />
+              <LessonProvider
+                value={{
+                  courseId: course.id,
+                  lesson: toLessonRef(lesson),
+                  savePoints: lesson.savePoints,
+                }}
+              >
+                <Body components={v2 ? v2PageComponents() : undefined} />
+              </LessonProvider>
               <section aria-labelledby="lesson-section-quiz" className="mt-12 scroll-mt-24">
                 <h2
                   id="lesson-section-quiz"
@@ -97,7 +132,7 @@ export default async function LessonAllPage({ params }: PageProps) {
             </div>
           </div>
         </article>
-        <LessonToc items={TOC} />
+        <LessonToc items={v2 ? TOC_V2 : TOC} />
       </Container>
     </>
   );

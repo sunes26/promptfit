@@ -38,6 +38,11 @@ jobs:
       - name: Test
         run: pnpm test
 
+      # 낡은 사실 리포트: 150일 넘은 Fact와 갱신이 필요한 강의를 로그에 남긴다. 빌드를 막지 않는다.
+      - name: Facts report
+        run: pnpm facts:report
+        continue-on-error: true
+
       - name: Build
         run: pnpm build
         env:

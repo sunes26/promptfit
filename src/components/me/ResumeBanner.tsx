@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import type { ReactNode } from "react";
 import type { ProgressState, TabId } from "@/lib/progress";
 import { IMAGES } from "@/lib/images";
-import { latestResume, progressOf, resumeHref } from "./stats";
+import { latestResume, positionLabel, progressOf, resumeHref } from "./stats";
 import type { MeCourse } from "./types";
 
 const TAB_LABEL: Record<TabId, string> = {
@@ -11,6 +11,8 @@ const TAB_LABEL: Record<TabId, string> = {
   example: "예시",
   practice: "따라 하기",
   quiz: "확인 퀴즈",
+  today: "오늘 할 일",
+  check: "확인 3분",
 };
 
 /** 배너·자리 표시가 같은 높이를 써서 하이드레이션 때 아래가 밀리지 않게 한다. */
@@ -75,15 +77,16 @@ export function ResumeBanner({ courses, state }: ResumeBannerProps) {
   }
   const { course, pos } = item;
   const p = progressOf(state, course);
+  const label = positionLabel(course, pos);
   return (
     <BannerFrame
       pill="이어서 하기"
-      title={`${course.title} · ${pos.order}강`}
+      title={`${course.title} · ${label}`}
       text={pos.lessonTitle}
       meta={`${p.done}/${p.total} 완료 · 마지막으로 본 곳은 ${TAB_LABEL[pos.tab]}`}
       action={
         <Button href={resumeHref(course, pos)} variant="white">
-          {pos.order}강 이어서 듣기
+          {label} 이어서 듣기
         </Button>
       }
     />

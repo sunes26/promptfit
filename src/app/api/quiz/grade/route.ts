@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { gradeQuiz, type GradeResult } from "@/lib/content/quiz.server";
+import { resolveFactTokens } from "@/lib/content/facts";
+import { gradeQuiz, isQuizPassed, type GradeResult } from "@/lib/content/quiz.server";
 import { reportError } from "@/lib/monitoring";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -54,13 +55,13 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const results = gradeQuiz(parsed.data.lessonId, parsed.data.answers);
+    const results = gradeQuiz(parsed.data.lessonId, parsed.data.answers, resolveFactTokens);
     if (!results) return json({ success: false, error: "강의를 찾을 수 없어요." }, 404);
     // 답하지 않은 문항이 있으면 정답을 내려보내지 않는다(빈 제출로 정답만 받아 가는 것을 막는다).
     if (results.some((r) => parsed.data.answers[r.questionId] === undefined)) {
       return json({ success: false, error: "모든 문항에 답해 주세요." }, 400);
     }
-    return json({ success: true, data: { results, allCorrect: results.every((r) => r.correct) } }, 200);
+    return json({ success: true, data: { results, allCorrect: isQuizPassed(results) } }, 200);
   } catch (error) {
     reportError(error, { route: "quiz-grade" });
     return json({ success: false, error: "채점하지 못했어요. 잠시 뒤에 다시 해 주세요." }, 500);

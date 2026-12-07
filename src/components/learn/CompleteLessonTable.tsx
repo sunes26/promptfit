@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { effectiveRecord } from "@/lib/progress/selectors";
 import type { ProgressState } from "@/lib/progress/types";
 import { formatShortDate, lessonHref, type CourseProgressInput } from "./course-progress";
 
 export interface CompleteOutlineItem {
   order: number;
+  /** 표시 번호("0"). 없으면 order */
+  code?: string;
   title: string;
   quizCount: number;
 }
@@ -46,12 +49,12 @@ export function CompleteLessonTable({ input, outline, state }: CompleteLessonTab
           <tbody>
             {outline.map((o) => {
               const lesson = input.lessons.find((l) => l.order === o.order);
-              const rec = lesson ? state.lessons[lesson.id] : undefined;
+              const rec = lesson ? effectiveRecord(state, lesson) : undefined;
               const right = Math.min(rec?.lastQuiz?.correctIds.length ?? 0, o.quizCount);
               return (
                 <tr key={o.order} className="border-t border-border-default">
                   <th scope="row" className={`${CELL} font-bold text-text-primary`}>
-                    {o.order}
+                    {o.code ?? o.order}
                   </th>
                   <td className="px-3 py-1 text-body-sm text-text-primary md:px-5">
                     {lesson ? (

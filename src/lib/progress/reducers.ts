@@ -1,5 +1,6 @@
 import type {
   BookmarkItem,
+  CheckPatch,
   LessonProgress,
   LessonRef,
   ProgressState,
@@ -60,6 +61,51 @@ export function reduceQuiz(
     ...(quizPassedAt ? { quizPassedAt } : {}),
     lastQuiz: { answers: { ...r.answers }, correctIds: [...r.correctIds], at },
   });
+}
+
+/** 서술·수정형 문항에서 자가 점검으로 체크한 요소 수를 기록한다(점수·통과와 무관, 기록만). */
+export function reduceSelfCheck(
+  s: ProgressState,
+  courseId: string,
+  lessonId: string,
+  questionId: string,
+  checked: number,
+): ProgressState {
+  const count = Number.isFinite(checked) ? Math.max(0, Math.floor(checked)) : 0;
+  const current = baseLesson(s, courseId, lessonId);
+  if (current.selfChecks?.[questionId] === count) return s;
+  return withLesson(s, { ...current, selfChecks: { ...current.selfChecks, [questionId]: count } });
+}
+
+/** 저장 지점에 도달했음을 기록한다(reached=false면 취소). 같은 값이면 상태를 그대로 돌려준다. */
+export function reduceSavePoint(
+  s: ProgressState,
+  courseId: string,
+  lessonId: string,
+  savePointId: string,
+  reached = true,
+): ProgressState {
+  const current = baseLesson(s, courseId, lessonId);
+  const list = current.savePoints ?? [];
+  if (list.includes(savePointId) === reached) return s;
+  const savePoints = reached ? [...list, savePointId] : list.filter((id) => id !== savePointId);
+  return withLesson(s, { ...current, savePoints });
+}
+
+const CHECK_KEYS = ["verified", "safeToUpload", "saved"] as const;
+
+/** 확인 3분 체크를 합쳐 기록한다. 바뀐 항목이 없으면 상태를 그대로 돌려준다. */
+export function reduceCheck(
+  s: ProgressState,
+  courseId: string,
+  lessonId: string,
+  patch: CheckPatch,
+): ProgressState {
+  const current = baseLesson(s, courseId, lessonId);
+  const prev = current.check;
+  const changed = CHECK_KEYS.some((k) => k in patch && patch[k] !== prev?.[k]);
+  if (!changed) return s;
+  return withLesson(s, { ...current, check: { ...prev, ...patch, at: now() } });
 }
 
 export function reduceComplete(s: ProgressState, courseId: string, lessonId: string): ProgressState {

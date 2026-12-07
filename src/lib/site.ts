@@ -44,6 +44,9 @@ export const SITE = {
   locale: "ko_KR",
 } as const;
 
+/** 새로 생긴 메뉴에 붙이는 배지 문구 */
+export const NEW_BADGE_LABEL = "NEW";
+
 export const NAV = [
   { href: "/courses", label: "학습 코스" },
   { href: "/guides", label: "AI 도구 가이드" },
@@ -51,12 +54,15 @@ export const NAV = [
   { href: "/connectors", label: "커넥터" },
   { href: "/mcp", label: "MCP" },
   { href: "/skills", label: "스킬" },
+  { href: "/news", label: "최신 소식", badge: NEW_BADGE_LABEL },
   { href: "/community", label: "커뮤니티" },
 ] as const;
 
 export interface SiteNavItem {
   readonly href: string;
   readonly label: string;
+  /** 라벨 옆에 붙는 작은 배지(예: NEW) */
+  readonly badge?: string;
 }
 
 /** 기능 스위치를 반영한 주 메뉴. 커뮤니티는 COMMUNITY 스위치가 켜졌을 때만 보인다. */

@@ -30,6 +30,7 @@ const COLUMNS: readonly FooterColumn[] = [
       { href: "/connectors", label: "커넥터" },
       { href: "/mcp", label: "MCP" },
       { href: "/skills", label: "스킬" },
+      { href: "/news", label: "최신 소식" },
     ],
   },
   {

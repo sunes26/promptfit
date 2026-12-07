@@ -1,9 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { CourseRevisionNotice } from "@/components/learn/CourseRevisionNotice";
 import { useHydrated, useProgress } from "@/lib/progress";
 import { BookmarkList } from "./BookmarkList";
 import { CourseProgressList } from "./CourseProgressList";
+import { meCourseInput } from "./stats";
 import { BadgeList, CompletedList } from "./RecordLists";
 import { ResetProgress } from "./ResetProgress";
 import { BANNER_MIN_H, ResumeBanner } from "./ResumeBanner";
@@ -58,6 +60,9 @@ export function LearningRecord({ courses }: LearningRecordProps) {
         )}
       </Section>
       <Section id="courses" title="코스 진행">
+        {courses.map((course) => (
+          <CourseRevisionNotice key={course.id} input={meCourseInput(course)} className="mb-4" />
+        ))}
         <CourseProgressList courses={courses} state={state} />
       </Section>
       <Section id="bookmarks" title="북마크" count={hydrated ? bookmarks.length : undefined}>

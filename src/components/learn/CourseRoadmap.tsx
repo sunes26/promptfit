@@ -1,4 +1,5 @@
 import type { CourseMeta } from "@/lib/content/schema";
+import { buildCourseProgressInput } from "./course-input";
 import type { LessonRef } from "./course-progress";
 import { RoadmapStatus } from "./RoadmapStatus";
 
@@ -13,14 +14,7 @@ export function CourseRoadmap({ course, lessons }: CourseRoadmapProps) {
   return (
     <RoadmapStatus
       course={{ title: course.title, outline: course.outline }}
-      input={{
-        courseId: course.slug,
-        courseSlug: course.slug,
-        courseTitle: course.title,
-        total: course.outline.length,
-        orders: course.outline.map((o) => o.order),
-        lessons,
-      }}
+      input={buildCourseProgressInput(course, lessons)}
     />
   );
 }

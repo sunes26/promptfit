@@ -55,6 +55,36 @@ export function breadcrumbJsonLd(items: BreadcrumbEntry[]): object {
   };
 }
 
+/** ISO 8601 시간 길이. 45 → PT45M, 60 → PT1H, 250 → PT4H10M. 분은 정수로 반올림한다. */
+export function isoDuration(minutes: number): string {
+  const total = Math.max(Math.round(minutes), 0);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return `PT${h > 0 ? `${h}H` : ""}${m > 0 || h === 0 ? `${m}M` : ""}`;
+}
+
+/** 강의 한 편의 학습 자료 정보. 표시 시간(minutes)과 카드·선택 여부가 그대로 들어간다. */
+export interface LessonLearning {
+  minutes: number;
+  isCard: boolean;
+  track: "core" | "optional";
+}
+
+/** 규격 v2 강의만 학습 자료 정보를 만든다. 예전(classic) 강의는 undefined라 Article 그대로 나간다. */
+export function lessonLearningInput(l: {
+  layout: string;
+  minutes: number;
+  isCard: boolean;
+  track: "core" | "optional";
+}): LessonLearning | undefined {
+  return l.layout === "v2" ? { minutes: l.minutes, isCard: l.isCard, track: l.track } : undefined;
+}
+
+function resourceType(l: Pick<LessonLearning, "isCard" | "track">): string {
+  if (l.isCard) return "카드";
+  return l.track === "optional" ? "선택 모듈" : "강의";
+}
+
 export interface ArticleInput {
   title: string;
   description: string;
@@ -64,12 +94,14 @@ export interface ArticleInput {
   datePublished?: string;
   section?: string;
   keywords?: string[];
+  /** 있으면 Article이면서 LearningResource로 표시하고 걸리는 시간을 담는다(v2 강의). */
+  learning?: LessonLearning;
 }
 
 export function articleJsonLd(a: ArticleInput): object {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": a.learning ? ["Article", "LearningResource"] : "Article",
     headline: a.title,
     description: a.description,
     url: absoluteUrl(a.path),
@@ -83,7 +115,19 @@ export function articleJsonLd(a: ArticleInput): object {
     author: publisher,
     publisher: articlePublisher,
     isAccessibleForFree: true,
+    ...(a.learning
+      ? {
+          timeRequired: isoDuration(a.learning.minutes),
+          learningResourceType: resourceType(a.learning),
+        }
+      : {}),
   };
+}
+
+/** 코스에 속한 강의 한 편(코스 JSON-LD의 hasPart 항목) */
+export interface CoursePartInput extends LessonLearning {
+  name: string;
+  path: string;
 }
 
 export interface CourseInput {
@@ -91,7 +135,10 @@ export interface CourseInput {
   description: string;
   path: string;
   level: string;
-  lessonCount: number;
+  /** 수료 기준(코어) 강의의 표시 시간 합계(분). 선택 모듈은 넣지 않는다. */
+  coreMinutes: number;
+  /** 강의 목록. 선택 모듈은 track: "optional"로 구분해 함께 넘긴다. */
+  parts?: readonly CoursePartInput[];
   outcomes: string[];
   /** 가장 늦게 확인한 강의 날짜(YYYY-MM-DD). 없으면 dateModified를 넣지 않는다. */
   dateModified?: string;
@@ -114,8 +161,21 @@ export function courseJsonLd(c: CourseInput): object {
     hasCourseInstance: {
       "@type": "CourseInstance",
       courseMode: "online",
-      courseWorkload: `PT${c.lessonCount * 10}M`,
+      ...(c.coreMinutes > 0 ? { courseWorkload: isoDuration(c.coreMinutes) } : {}),
     },
+    ...(c.parts && c.parts.length > 0
+      ? {
+          hasPart: c.parts.map((p) => ({
+            "@type": "LearningResource",
+            name: p.name,
+            url: absoluteUrl(p.path),
+            inLanguage: "ko-KR",
+            timeRequired: isoDuration(p.minutes),
+            learningResourceType: resourceType(p),
+            isAccessibleForFree: true,
+          })),
+        }
+      : {}),
   };
 }
 

@@ -10,8 +10,16 @@
 export type AnalyticsEvent =
   | "prompt_copy"
   | "open_in_tool"
+  | "lesson_start"
   | "lesson_complete"
   | "quiz_submit"
+  | "selfcheck_done"
+  | "tool_select"
+  | "savepoint_reach"
+  | "check3_saved"
+  | "log3_submit"
+  | "diag_start"
+  | "diag_result"
   | "sign_up"
   | "error_report"
   | "search";
@@ -22,11 +30,7 @@ export const MAX_PARAM_TEXT_LENGTH = 100;
 
 const PII_KEY_PATTERN = /email|nick|name|phone|address|password|token|user/i;
 
-type GtagFn = (
-  command: "event",
-  name: string,
-  params?: Record<string, string | number | boolean>,
-) => void;
+type GtagFn = (command: "event", name: string, params?: Record<string, string | number | boolean>) => void;
 
 declare global {
   interface Window {
@@ -35,9 +39,7 @@ declare global {
 }
 
 /** PII로 보이는 키를 빼고 긴 문자열을 자른 새 객체를 돌려준다(원본은 건드리지 않음). */
-export function sanitizeParams(
-  params: AnalyticsParams,
-): Record<string, string | number | boolean> {
+export function sanitizeParams(params: AnalyticsParams): Record<string, string | number | boolean> {
   const entries = Object.entries(params)
     .filter(([key]) => !PII_KEY_PATTERN.test(key))
     .map(([key, value]): [string, string | number | boolean] => [

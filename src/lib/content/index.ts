@@ -1,7 +1,6 @@
 import "server-only";
 import GithubSlugger from "github-slugger";
-import { z } from "zod";
-import { listMdx, readContent, readJson, isPublished } from "./files";
+import { isPublished, listCourseFiles, listMdx, readContent, readJson } from "./files";
 import {
   courseSchema,
   guideSchema,
@@ -11,18 +10,16 @@ import {
   type GuideMeta,
   type LessonMeta,
   type PromptMeta,
+  isCourseVisible,
+  sortCourses,
 } from "./schema";
+import type { PublicQuizQuestion } from "./quiz-types";
 import { GUIDE_GROUPS, isGuideGroup, type GuideGroupId } from "./guide-groups";
 
 export type { CourseMeta, GuideMeta, LessonMeta, PromptMeta, Tool } from "./schema";
 export type { GuideGroupId } from "./guide-groups";
 
-/** 클라이언트로 보내도 되는 퀴즈 문항(정답·해설 제외). */
-export interface PublicQuizQuestion {
-  id: string;
-  question: string;
-  options: { id: string; text: string }[];
-}
+export type { PublicQuizQuestion } from "./quiz-types";
 
 export type PublicLesson = Omit<LessonMeta, "quiz"> & { quiz: PublicQuizQuestion[]; rel: string };
 export interface Heading {
@@ -31,25 +28,52 @@ export interface Heading {
   level: 2 | 3;
 }
 
+/** 정답·해설·체크 요소·모범답안은 빼고 화면에 필요한 것만 남긴다. */
 function stripQuiz(meta: LessonMeta): Omit<LessonMeta, "quiz"> & { quiz: PublicQuizQuestion[] } {
   return {
     ...meta,
-    quiz: meta.quiz.map((q) => ({
-      id: q.id,
-      question: q.question,
-      options: q.options.map((o) => ({ ...o })),
-    })),
+    quiz: meta.quiz.map((q): PublicQuizQuestion =>
+      q.type === "open"
+        ? { id: q.id, type: "open", question: q.question, choices: q.choices.map((o) => ({ ...o })) }
+        : {
+            id: q.id,
+            type: "choice",
+            question: q.question,
+            options: q.options.map((o) => ({ ...o })),
+            ...(q.reviewOf ? { reviewOf: q.reviewOf } : {}),
+          },
+    ),
   };
 }
 
 /* ---------- 코스 ---------- */
 
-export function getCourses(): CourseMeta[] {
-  return readJson("courses/courses.json", z.array(courseSchema));
+/**
+ * content/courses/<코스>/course.json 을 모두 읽는다(숨김 코스 포함, COURSE_ORDER 순).
+ * 사이트에 보이는 곳에서는 getVisibleCourses()/getCourse()를 쓴다. 이 함수는 검증·도구용이다.
+ */
+export function getAllCourses(): CourseMeta[] {
+  const courses = listCourseFiles().map((rel) => {
+    const course = readJson(rel, courseSchema);
+    const folder = rel.split("/")[1];
+    if (course.slug !== folder) {
+      throw new Error(`코스 폴더 이름과 slug가 달라요: content/${rel} (폴더 ${folder}, slug ${course.slug})`);
+    }
+    return course;
+  });
+  const ids = courses.map((c) => c.id);
+  if (new Set(ids).size !== ids.length) throw new Error(`코스 id가 겹쳐요: ${ids.join(", ")}`);
+  return sortCourses(courses);
 }
 
+/** 목록·사이트맵·llms·검색·다음 코스 링크에 나와도 되는 코스(숨김 제외). */
+export function getVisibleCourses(): CourseMeta[] {
+  return getAllCourses().filter(isCourseVisible);
+}
+
+/** 숨김 코스는 없는 코스로 취급한다(직접 주소도 404). */
 export function getCourse(slug: string): CourseMeta | undefined {
-  return getCourses().find((c) => c.slug === slug);
+  return getVisibleCourses().find((c) => c.slug === slug);
 }
 
 /* ---------- 강의 ---------- */
@@ -58,9 +82,14 @@ function allLessonFiles() {
   return listMdx("courses").map((rel) => readContent(rel, lessonSchema));
 }
 
+/**
+ * 숨김 코스의 강의와 다른 강의에 합쳐진 강의(mergedInto)는 어디에도 나오지 않는다(검색·사이트맵·llms가 이 함수를 거친다).
+ * 합쳐진 강의의 옛 주소는 next.config.ts의 308 이동이 새 강의로 보낸다(merged-redirects.ts).
+ */
 export function getLessons(course?: string): PublicLesson[] {
+  const visible = new Set(getVisibleCourses().map((c) => c.slug));
   return allLessonFiles()
-    .filter((f) => isPublished(f.meta.status) && (!course || f.meta.course === course))
+    .filter((f) => visible.has(f.meta.course) && !f.meta.mergedInto && isPublished(f.meta.status) && (!course || f.meta.course === course))
     .sort((a, b) => a.meta.order - b.meta.order)
     .map((f) => ({ ...stripQuiz(f.meta), rel: f.rel }));
 }

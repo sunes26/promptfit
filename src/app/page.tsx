@@ -10,8 +10,17 @@ import { StartCta } from "@/components/home/StartCta";
 import { TemplateRail, type RailItem } from "@/components/home/TemplateRail";
 import { ToolStrip, type ToolGuideCounts } from "@/components/home/ToolStrip";
 import { FEATURED_PROMPTS, featureFirst } from "@/components/home/prompt-images";
+import { lessonLabel } from "@/components/learn/lesson-label";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { getCourse, getGuides, getLessons, getPrompts, type CourseMeta, type GuideEntry, type PromptEntry } from "@/lib/content";
+import {
+  getCourse,
+  getGuides,
+  getLessons,
+  getPrompts,
+  type CourseMeta,
+  type GuideEntry,
+  type PromptEntry,
+} from "@/lib/content";
 import { guidePath } from "@/lib/content/guide-groups";
 import { JsonLd, absoluteUrl, websiteJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
@@ -43,7 +52,8 @@ function toolGuideCounts(guides: readonly GuideEntry[]): ToolGuideCounts {
 }
 
 function courseFacts(course: CourseMeta | undefined): CourseFacts | undefined {
-  const outline = course?.outline ?? [];
+  // 홈의 수치는 수료 기준인 코어 강의만 센다(선택 트랙 제외).
+  const outline = (course?.outline ?? []).filter((o) => o.track !== "optional");
   if (outline.length === 0) return undefined;
   return {
     lessons: outline.length,
@@ -54,7 +64,9 @@ function courseFacts(course: CourseMeta | undefined): CourseFacts | undefined {
 
 function latestNotice(guides: readonly GuideEntry[]): Notice | undefined {
   const g = guides[0]; // getGuides()는 lastVerified 최신순
-  return g ? { href: guidePath(g), text: `「${g.title}」 가이드 내용을 다시 확인했어요`, date: g.lastVerified } : undefined;
+  return g
+    ? { href: guidePath(g), text: `「${g.title}」 가이드 내용을 다시 확인했어요`, date: g.lastVerified }
+    : undefined;
 }
 
 function templateItems(prompts: readonly PromptEntry[]): RailItem[] {
@@ -82,15 +94,17 @@ export default function HomePage() {
     return l ? `/courses/${COURSE}/${l.slug}` : `/courses/${COURSE}`;
   };
 
-  const lessonItems: RailItem[] = (course?.outline ?? []).map((o) => ({
-    key: `lesson-${o.order}`,
-    href: hrefFor(o.order),
-    title: o.title,
-    meta: `${course?.title ?? "초급 코스"} · ${o.order}강`,
-    text: o.goal,
-    foot: `약 ${o.minutes}분 · 퀴즈 ${o.quizCount}문항`,
-    order: o.order,
-  }));
+  const lessonItems: RailItem[] = (course?.outline ?? [])
+    .filter((o) => o.track !== "optional")
+    .map((o) => ({
+      key: `lesson-${o.order}`,
+      href: hrefFor(o.order),
+      title: o.title,
+      meta: `${course?.title ?? "초급 코스"} · ${lessonLabel(o)}`,
+      text: o.goal,
+      foot: `약 ${o.minutes}분 · 퀴즈 ${o.quizCount}문항`,
+      order: o.order,
+    }));
 
   const badge = facts
     ? `초급 코스 ${facts.lessons}강 · 템플릿 ${prompts.length}개 무료 공개`
