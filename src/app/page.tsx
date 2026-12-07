@@ -14,13 +14,14 @@ import { AdSlot } from "@/components/ui/AdSlot";
 import { getCourse, getGuides, getLessons, getPrompts, type CourseMeta, type GuideEntry, type PromptEntry } from "@/lib/content";
 import { guidePath } from "@/lib/content/guide-groups";
 import { JsonLd, absoluteUrl, websiteJsonLd } from "@/lib/seo/jsonld";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: SITE.title },
   description: SITE.description,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", title: SITE.title, description: SITE.description },
+  ...pageOpenGraph({ path: "/", title: SITE.title, description: SITE.description }),
 };
 
 const COURSE = "beginner";

@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import clsx from "clsx";
 import { Overlay, OverlayCloseButton } from "./Overlay";
+import type { RestoreTarget } from "./useRestoreFocus";
 
 export interface DrawerProps {
   open: boolean;
@@ -20,11 +21,34 @@ export interface DrawerProps {
   dim?: boolean;
   /** 비모달일 때 눌러도 닫지 않을 요소(CSS 선택자) */
   keepOpenSelector?: string;
+  /** 닫을 때 초점을 돌려줄 요소를 찾는 함수(예: 지금 보는 카드). 없으면 열기 전 초점 요소 */
+  restoreTarget?: RestoreTarget;
+  /** 이 값이 바뀌면 본문 스크롤을 맨 위로 되돌린다(예: 같은 서랍에서 다른 항목으로 바꿀 때) */
+  resetKey?: string;
 }
 
 /** 서랍, 폭 560. 기본은 오른쪽에서 열린다. */
-export function Drawer({ open, onClose, title, children, className, side = "right", headerLabel, titleIcon, dim = true, keepOpenSelector }: DrawerProps) {
+export function Drawer({
+  open,
+  onClose,
+  title,
+  children,
+  className,
+  side = "right",
+  headerLabel,
+  titleIcon,
+  dim = true,
+  keepOpenSelector,
+  restoreTarget,
+  resetKey,
+}: DrawerProps) {
   const titleId = useId();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [resetKey]);
+
   return (
     <Overlay
       open={open}
@@ -33,6 +57,7 @@ export function Drawer({ open, onClose, title, children, className, side = "righ
       placement={side}
       dim={dim}
       keepOpenSelector={keepOpenSelector}
+      restoreTarget={restoreTarget}
       panelClassName={clsx(
         "flex h-full w-full max-w-[560px] flex-col border-border-default shadow-popover",
         side === "left" ? "border-r" : "border-l",
@@ -45,7 +70,7 @@ export function Drawer({ open, onClose, title, children, className, side = "righ
             <p className="text-caption text-text-secondary">{headerLabel}</p>
             <OverlayCloseButton onClick={onClose} className="-mr-2" />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 pt-2 md:px-8">
+          <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-6 pb-8 pt-2 md:px-8">
             <h2 id={titleId} className="flex items-center gap-2.5 text-h3 font-bold text-text-primary">
               {titleIcon}
               {title}
@@ -61,7 +86,9 @@ export function Drawer({ open, onClose, title, children, className, side = "righ
             </h2>
             <OverlayCloseButton onClick={onClose} className="-mr-2" />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6">{children}</div>
+          <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-6 py-6">
+            {children}
+          </div>
         </>
       )}
     </Overlay>

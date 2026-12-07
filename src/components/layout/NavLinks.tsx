@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/components/ui/cn";
+import { IntentPrefetchLink } from "./IntentPrefetchLink";
+import { shouldDeferPrefetch } from "./prefetch";
 
 export interface NavItem {
   readonly href: string;
@@ -37,8 +38,9 @@ export function NavLinksView({
         const active = isActivePath(pathname, item.href);
         return (
           <li key={item.href} className={vertical ? undefined : "h-[76px]"}>
-            <Link
+            <IntentPrefetchLink
               href={item.href}
+              deferPrefetch={shouldDeferPrefetch(item.href)}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -52,7 +54,7 @@ export function NavLinksView({
               )}
             >
               {item.label}
-            </Link>
+            </IntentPrefetchLink>
           </li>
         );
       })}

@@ -52,7 +52,6 @@ export function Pagination({ page, totalPages, hrefFor, ariaLabel = "페이지 �
             ) : (
               <Link
                 href={hrefFor(slot)}
-                aria-label={`${slot}페이지`}
                 aria-current={slot === page ? "page" : undefined}
                 className={clsx(
                   cell,

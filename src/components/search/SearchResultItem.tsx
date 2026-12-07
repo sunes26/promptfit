@@ -13,6 +13,8 @@ const TYPE_IMAGE: Readonly<Record<SearchDocType, SiteImage>> = {
   lesson: IMAGES.mascotReader,
   guide: IMAGES.mascotTelescope,
   prompt: IMAGES.chatBubbles,
+  skill: IMAGES.mascotPencil,
+  mcp: IMAGES.mascotRobot,
 };
 
 function isTool(value: string): value is Tool {

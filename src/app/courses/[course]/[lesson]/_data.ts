@@ -9,7 +9,9 @@ import {
   type CourseMeta,
   type PublicLesson,
 } from "@/lib/content";
-import { absoluteUrl, type BreadcrumbEntry } from "@/lib/seo/jsonld";
+import type { BreadcrumbEntry } from "@/lib/seo/jsonld";
+import { lessonKeywords as buildLessonKeywords } from "@/lib/seo/lesson-keywords";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 export interface LessonParams {
   course: string;
@@ -47,8 +49,14 @@ export function resolveLesson(courseSlug: string, lessonSlug: string): ResolvedL
   };
 }
 
+/** 강의 Article JSON-LD의 keywords(코스 이름 + 쓰는 도구) */
+export function lessonKeywords(r: ResolvedLesson): string[] {
+  return buildLessonKeywords({ courseTitle: r.course.title, tools: r.lesson.tools });
+}
+
 export function lessonCrumbs(r: ResolvedLesson, extra?: BreadcrumbEntry): BreadcrumbEntry[] {
   return [
+    { name: "홈", path: "/" },
     { name: "학습 코스", path: "/courses" },
     { name: r.course.title, path: `/courses/${r.course.slug}` },
     { name: `${r.lesson.order}강`, path: r.path },
@@ -62,12 +70,12 @@ export function lessonMetadata(r: ResolvedLesson, titleSuffix = ""): Metadata {
     title: `${lesson.title}${titleSuffix}`,
     description: lesson.description,
     alternates: { canonical: r.path },
-    openGraph: {
-      type: "article",
+    ...pageOpenGraph({
+      path: r.path,
       title: lesson.title,
       description: lesson.description,
-      url: absoluteUrl(r.path),
+      type: "article",
       modifiedTime: lesson.lastVerified,
-    },
+    }),
   };
 }

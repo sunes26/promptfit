@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import Image from "next/image";
 import { ToolMark } from "@/components/ui/ToolLogo";
 import Link from "next/link";
@@ -34,9 +35,19 @@ export interface CatalogCardProps {
   onOpen?: (slug: string) => void;
   /** 상세 서랍이 이 카드를 보여 주는 중이면 테두리를 강조한다 */
   selected?: boolean;
+  /** 항목별 페이지 주소. 있으면 이름이 진짜 링크가 되고(검색 로봇·새 탭용), 그냥 누르면 서랍이 열린다 */
+  pageHref?: string;
 }
 
-export function CatalogCard({ item, copy, onOpen, selected = false }: CatalogCardProps) {
+const TITLE_CLASS =
+  "text-left after:absolute after:inset-0 after:rounded-card hover:text-accent-strong hover:underline";
+
+/** 수정 키 없이 왼쪽 버튼으로 누른 것만 서랍을 연다. 새 탭·새 창 같은 동작은 브라우저에 맡긴다 */
+function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
+export function CatalogCard({ item, copy, onOpen, selected = false, pageHref }: CatalogCardProps) {
   const action = (
     <>
       {copy.actionLabel}
@@ -60,12 +71,27 @@ export function CatalogCard({ item, copy, onOpen, selected = false }: CatalogCar
           <Image src={item.icon} alt="" width={24} height={24} unoptimized className="size-6 shrink-0 object-contain" />
         ) : null}
         <h3 className="min-w-0 text-h4 font-bold text-text-primary">
-          {onOpen ? (
+          {onOpen && pageHref ? (
+            <Link
+              href={pageHref}
+              aria-haspopup="dialog"
+              data-catalog-slug={item.slug}
+              onClick={(e) => {
+                if (!isPlainLeftClick(e)) return;
+                e.preventDefault();
+                onOpen(item.slug);
+              }}
+              className={TITLE_CLASS}
+            >
+              {item.name}
+            </Link>
+          ) : onOpen ? (
             <button
               type="button"
               onClick={() => onOpen(item.slug)}
               aria-haspopup="dialog"
-              className="text-left after:absolute after:inset-0 after:rounded-card hover:text-accent-strong hover:underline"
+              data-catalog-slug={item.slug}
+              className={TITLE_CLASS}
             >
               {item.name}
             </button>

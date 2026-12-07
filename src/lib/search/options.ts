@@ -1,7 +1,7 @@
 import type { Options } from "minisearch";
 import { tokenize } from "./tokenize";
 
-export type SearchDocType = "lesson" | "guide" | "prompt";
+export type SearchDocType = "lesson" | "guide" | "prompt" | "skill" | "mcp";
 
 export interface SearchDoc {
   id: string;
@@ -45,6 +45,8 @@ export const TYPE_LABEL: Record<SearchDocType, string> = {
   lesson: "강의",
   guide: "가이드",
   prompt: "템플릿",
+  skill: "스킬",
+  mcp: "MCP",
 };
 
-export const TYPE_ORDER: readonly SearchDocType[] = ["lesson", "guide", "prompt"];
+export const TYPE_ORDER: readonly SearchDocType[] = ["lesson", "guide", "prompt", "skill", "mcp"];

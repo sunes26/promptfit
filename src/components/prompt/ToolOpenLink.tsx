@@ -48,7 +48,7 @@ export function ToolOpenLink({ tool, text, size = "chip", openUrl, className }: 
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      aria-label={`${name}에서 열기 ${target.copyFirst ? "(복사한 뒤 새 창)" : "(새 창)"}`}
+      aria-label={`${name} 열기 ${target.copyFirst ? "(복사한 뒤 새 창)" : "(새 창)"}`}
       title={target.copyFirst ? "복사한 뒤 열어요. 입력칸에 붙여 넣으세요." : `${name}에서 열기`}
       className={cn(
         "inline-flex items-center border border-border-default bg-bg-card font-medium hover:border-border-strong",

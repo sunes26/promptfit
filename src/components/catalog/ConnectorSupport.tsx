@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
 import type { CatalogSupport, SupportTool } from "@/lib/catalog/view";
+import { Heading, subLevel, type HeadingLevel } from "./CatalogDetailSections";
 
 export const TOOL_NAME: Record<SupportTool, string> = {
   claude: "Claude",
@@ -53,7 +54,7 @@ function howTo(tool: SupportTool, app: string): string {
 }
 
 /** 상세 탭: 되는 AI마다 연결 순서와 조건 */
-export function ConnectorSteps({ name, support }: { name: string; support: readonly CatalogSupport[] }) {
+export function ConnectorSteps({ name, support, headingLevel = 3 }: { name: string; support: readonly CatalogSupport[]; headingLevel?: HeadingLevel }) {
   const usable = support.filter((s) => s.status !== "no");
   const missing = support.filter((s) => s.status === "no");
   return (
@@ -62,7 +63,7 @@ export function ConnectorSteps({ name, support }: { name: string; support: reado
         <section key={s.tool} className="rounded-card border border-border-default bg-bg-card p-5">
           <div className="flex items-center gap-2">
             <ToolMark tool={s.tool} className="size-4" />
-            <h4 className="text-body font-bold text-text-primary">{TOOL_NAME[s.tool]}</h4>
+            <Heading level={subLevel(headingLevel)} className="text-body font-bold text-text-primary">{TOOL_NAME[s.tool]}</Heading>
             <Badge variant="neutral">{s.label}</Badge>
           </div>
           <p className="mt-2 text-body-sm text-text-primary">{howTo(s.tool, s.app ?? name)}</p>

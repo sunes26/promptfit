@@ -32,6 +32,8 @@ function BannerFrame({ pill, title, text, meta, action }: BannerFrameProps) {
         src={image.src}
         alt=""
         fill
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 1440px) 1296px, 100vw"
         className="-z-20 object-cover object-right"
       />

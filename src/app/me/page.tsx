@@ -4,12 +4,16 @@ import { LearningRecord } from "@/components/me/LearningRecord";
 import { MeStats } from "@/components/me/MeStats";
 import type { MeCourse } from "@/components/me/types";
 import { getCourses, getLessons } from "@/lib/content";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
+
+const TITLE = "내 학습";
+const DESCRIPTION = "이 브라우저에 저장된 진도, 배지, 북마크를 모아 봐요.";
 
 export const metadata: Metadata = {
-  title: "내 학습",
-  description: "이 브라우저에 저장된 진도, 배지, 북마크를 모아 봐요.",
-  alternates: { canonical: "/me" },
+  title: TITLE,
+  description: DESCRIPTION,
   robots: { index: false, follow: false },
+  ...pageOpenGraph({ path: "/me", title: TITLE, description: DESCRIPTION }),
 };
 
 /** 요청 정보를 읽지 않는 정적 껍데기. 기록은 브라우저에서만 채운다. */

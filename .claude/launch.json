@@ -3,9 +3,25 @@
   "configurations": [
     {
       "name": "promptfit-dev",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev", "-p", "3300"],
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-p",
+        "3300"
+      ],
       "port": 3300
+    },
+    {
+      "name": "promptfit-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3400"
+      ],
+      "port": 3400
     }
   ]
 }

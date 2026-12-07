@@ -11,11 +11,25 @@ import { lessonCount } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { getCourse, getCourses, getLessons, type CourseMeta } from "@/lib/content";
 import { isCourseIndexable } from "@/lib/seo/indexable";
-import { courseJsonLd, JsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, courseJsonLd, JsonLd } from "@/lib/seo/jsonld";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 interface PageProps {
   params: Promise<{ course: string }>;
 }
+
+/**
+ * 목록에 없는 주소도 완성된 결과(notFound 포함)를 기다렸다가 보낸다. 껍데기를 먼저 200으로 보내지 않아서 첫 요청부터 404가 된다.
+ * 설명: node_modules/next/dist/docs/app/api-reference/file-conventions/route-segment-config/ensureStatic.md
+ */
+export const ensureStatic = "navigation";
+
+/**
+ * loading.tsx로 Suspense 껍데기를 두면 첫 HTML의 본문이 숨겨진 조각으로 밀려 스크립트 없이는 내용이 안 보인다.
+ * 그래서 주소 데이터 검증(instant-shell-url-data)은 "막혀도 되는 경로"로 끈다. ensureStatic과 별개 설정이라 함께 쓸 수 있다.
+ * 설명: node_modules/next/dist/docs/messages/instant-shell-url-data.md
+ */
+export const instant = false;
 
 export function generateStaticParams(): { course: string }[] {
   return getCourses().map((c) => ({ course: c.slug }));
@@ -24,20 +38,33 @@ export function generateStaticParams(): { course: string }[] {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { course: slug } = await params;
   const course = getCourse(slug);
-  if (!course) return {};
+  if (!course) notFound();
   const path = `/courses/${course.slug}`;
   return {
     title: course.title,
     description: course.description,
     alternates: { canonical: path },
     robots: isCourseIndexable(course) ? undefined : { index: false, follow: true },
-    openGraph: { type: "website", title: course.title, description: course.description, url: path },
+    ...pageOpenGraph({ path, title: course.title, description: course.description }),
   };
+}
+
+/** 강의 중 가장 늦게 확인한 날(YYYY-MM-DD). 강의가 없으면 undefined. */
+function newestVerified(lessons: readonly { lastVerified: string }[]): string | undefined {
+  return lessons.reduce<string | undefined>(
+    (latest, l) => (latest === undefined || l.lastVerified > latest ? l.lastVerified : latest),
+    undefined,
+  );
 }
 
 function relatedLinks(next: CourseMeta | undefined): CourseRelatedLink[] {
   const nextLink = next
-    ? [{ href: `/courses/${next.slug}`, label: `다음 코스: ${next.title}${next.status === "coming-soon" ? " (준비 중)" : ""}` }]
+    ? [
+        {
+          href: `/courses/${next.slug}`,
+          label: `다음 코스: ${next.title}${next.status === "coming-soon" ? " (준비 중)" : ""}`,
+        },
+      ]
     : [];
   return [
     ...nextLink,
@@ -59,14 +86,22 @@ export default async function CoursePage({ params }: PageProps) {
   return (
     <>
       <JsonLd
-        data={courseJsonLd({
-          title: course.title,
-          description: course.description,
-          path: `/courses/${course.slug}`,
-          level: course.level,
-          lessonCount: lessonCount(course),
-          outcomes: course.outcomes.map((o) => o.title),
-        })}
+        data={[
+          breadcrumbJsonLd([
+            { name: "홈", path: "/" },
+            { name: "학습 코스", path: "/courses" },
+            { name: course.title, path: `/courses/${course.slug}` },
+          ]),
+          courseJsonLd({
+            title: course.title,
+            description: course.description,
+            path: `/courses/${course.slug}`,
+            level: course.level,
+            lessonCount: lessonCount(course),
+            outcomes: course.outcomes.map((o) => o.title),
+            dateModified: newestVerified(lessons),
+          }),
+        ]}
       />
       <CourseHero course={course} lessons={refs} />
 

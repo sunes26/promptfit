@@ -33,6 +33,14 @@ describe("catalog content", () => {
     }
   });
 
+  it.each(catalogs)("%s has no detail newer than its lastVerified date", (_, catalog) => {
+    for (const item of catalog.items) {
+      const updated = item.details?.updated ?? "";
+      expect(updated, item.slug).not.toBe("");
+      expect(updated <= catalog.lastVerified, `${item.slug}: ${updated} > ${catalog.lastVerified}`).toBe(true);
+    }
+  });
+
   it("gives Claude Code install prompts to GitHub items only", () => {
     const mcp = getMcpCatalog().items;
     expect(mcp.find((i) => i.slug === "playwright")?.installPrompt).toBe(
@@ -83,6 +91,16 @@ describe("catalog content", () => {
     }
     const slugs = items.map((i) => i.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it.each(catalogs)("%s items all have searchText", (_, catalog) => {
+    for (const item of catalog.items) expect(item.searchText.trim()).not.toBe("");
+  });
+
+  it("flags file-organizer as long without updates", () => {
+    const organizer = getSkillCatalog().items.find((i) => i.slug === "file-organizer");
+    expect(organizer?.staleMonths).not.toBeNull();
+    expect(organizer?.staleMonths ?? 0).toBeGreaterThanOrEqual(6);
   });
 
   it("builds skill card labels", () => {

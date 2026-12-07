@@ -6,6 +6,7 @@ import { isPublished, listMdx, readContent } from "@/lib/content/files";
 import { lessonSchema } from "@/lib/content/schema";
 import { SEARCH_OPTIONS, type SearchDoc } from "./options";
 import { guidePath } from "@/lib/content/guide-groups";
+import { catalogSearchDocs } from "./catalog-docs";
 
 const EXCERPT_LENGTH = 600;
 const looseSchema = z.object({}).loose();
@@ -79,7 +80,7 @@ function promptDocs(): SearchDoc[] {
 }
 
 export function buildSearchDocs(): SearchDoc[] {
-  return [...lessonDocs(), ...guideDocs(), ...promptDocs()];
+  return [...lessonDocs(), ...guideDocs(), ...promptDocs(), ...catalogSearchDocs()];
 }
 
 export function buildSearchIndex(docs: SearchDoc[] = buildSearchDocs()): MiniSearch<SearchDoc> {

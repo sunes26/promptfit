@@ -18,6 +18,12 @@ const publisher = {
   url: SITE.url,
 } as const;
 
+/** 글(Article)의 발행자. 구글 글 결과가 요구하는 로고를 함께 담는다. */
+const articlePublisher = {
+  ...publisher,
+  logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
+} as const;
+
 export function websiteJsonLd(): object {
   return {
     "@context": "https://schema.org",
@@ -28,11 +34,6 @@ export function websiteJsonLd(): object {
     inLanguage: "ko-KR",
     description: SITE.description,
     publisher,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl("/search")}?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -59,6 +60,8 @@ export interface ArticleInput {
   description: string;
   path: string;
   dateModified: string; // YYYY-MM-DD
+  /** 실제로 처음 올린 날(YYYY-MM-DD). 모르면 넣지 않는다: 확인한 날로 대신하지 않는다. */
+  datePublished?: string;
   section?: string;
   keywords?: string[];
 }
@@ -73,11 +76,12 @@ export function articleJsonLd(a: ArticleInput): object {
     mainEntityOfPage: absoluteUrl(a.path),
     inLanguage: "ko-KR",
     dateModified: a.dateModified,
-    datePublished: a.dateModified,
+    ...(a.datePublished ? { datePublished: a.datePublished } : {}),
     articleSection: a.section,
     keywords: a.keywords?.join(", "),
+    image: absoluteUrl("/opengraph-image"),
     author: publisher,
-    publisher,
+    publisher: articlePublisher,
     isAccessibleForFree: true,
   };
 }
@@ -89,6 +93,8 @@ export interface CourseInput {
   level: string;
   lessonCount: number;
   outcomes: string[];
+  /** 가장 늦게 확인한 강의 날짜(YYYY-MM-DD). 없으면 dateModified를 넣지 않는다. */
+  dateModified?: string;
 }
 
 export function courseJsonLd(c: CourseInput): object {
@@ -101,7 +107,7 @@ export function courseJsonLd(c: CourseInput): object {
     inLanguage: "ko-KR",
     educationalLevel: c.level,
     teaches: c.outcomes,
-    numberOfCredits: c.lessonCount,
+    ...(c.dateModified ? { dateModified: c.dateModified } : {}),
     isAccessibleForFree: true,
     provider: publisher,
     offers: { "@type": "Offer", price: 0, priceCurrency: "KRW", category: "Free" },
@@ -110,6 +116,26 @@ export function courseJsonLd(c: CourseInput): object {
       courseMode: "online",
       courseWorkload: `PT${c.lessonCount * 10}M`,
     },
+  };
+}
+
+export interface ItemListEntry {
+  name: string;
+  path: string;
+}
+
+/** 목록 화면의 ItemList. 항목은 화면에 보이는 순서 그대로, 주소는 절대 주소로 넣는다. */
+export function itemListJsonLd(items: readonly ItemListEntry[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(it.path),
+      name: it.name,
+    })),
   };
 }
 

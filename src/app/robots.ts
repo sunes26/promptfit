@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo/jsonld";
 
-const DISALLOW = ["/api/", "/dev/", "/search"];
+// /search는 noindex 메타로 색인을 막는다. robots.txt로 막으면 크롤러가 noindex를 읽지 못한다.
+const DISALLOW = ["/api/", "/dev/"];
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",

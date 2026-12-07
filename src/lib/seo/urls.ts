@@ -1,5 +1,6 @@
 import "server-only";
 import { getConnectorCatalog, getMcpCatalog, getSkillCatalog } from "@/lib/catalog";
+import type { CatalogCardData } from "@/lib/catalog/view";
 import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
 import { guideGroupPath, guidePath } from "@/lib/content/guide-groups";
 
@@ -17,12 +18,23 @@ function latest(dates: readonly string[], fallback: string): string {
   return dates.reduce((a, b) => (a > b ? a : b), fallback);
 }
 
+function itemUrls(base: string, items: readonly CatalogCardData[], fallback: string): CanonicalUrl[] {
+  return items.map((i): CanonicalUrl => ({
+    path: `${base}/${i.slug}`,
+    lastModified: i.details?.updated ?? fallback,
+    priority: 0.6,
+    changeFrequency: "monthly",
+  }));
+}
+
 /** 사이트맵과 llms.txt가 같이 쓰는 색인 대상 URL 목록. /all, ?tab, /search는 넣지 않는다. */
 export function getCanonicalUrls(): CanonicalUrl[] {
   const courses = getCourses().filter((c) => c.status === "open");
   const lessons = getLessons();
   const guides = getGuides();
   const prompts = getPrompts();
+  const mcp = getMcpCatalog();
+  const skills = getSkillCatalog();
 
   const lessonDates = lessons.map((l) => l.lastVerified);
   const guideDates = guides.map((g) => g.lastVerified);
@@ -70,8 +82,10 @@ export function getCanonicalUrls(): CanonicalUrl[] {
       changeFrequency: "monthly",
     })),
     { path: "/connectors", lastModified: getConnectorCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
-    { path: "/mcp", lastModified: getMcpCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
-    { path: "/skills", lastModified: getSkillCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    { path: "/mcp", lastModified: mcp.lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    ...itemUrls("/mcp", mcp.items, mcp.lastVerified),
+    { path: "/skills", lastModified: skills.lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    ...itemUrls("/skills", skills.items, skills.lastVerified),
     { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
   ];

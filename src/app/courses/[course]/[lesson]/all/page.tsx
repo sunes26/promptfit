@@ -7,7 +7,7 @@ import { LessonToc } from "@/components/learn/LessonToc";
 import { QuizPanel } from "@/components/learn/QuizPanel";
 import { loadMdx } from "@/lib/content/mdx";
 import { articleJsonLd, breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
-import { allLessonParams, lessonCrumbs, lessonMetadata, resolveLesson, type LessonParams } from "../_data";
+import { allLessonParams, lessonCrumbs, lessonKeywords, lessonMetadata, resolveLesson, type LessonParams } from "../_data";
 
 interface PageProps {
   params: Promise<LessonParams>;
@@ -20,6 +20,19 @@ const TOC = [
   { id: "lesson-section-practice", label: "따라 하기" },
   { id: "lesson-section-quiz", label: "확인 퀴즈" },
 ] as const;
+
+/**
+ * 목록에 없는 주소도 완성된 결과(notFound 포함)를 기다렸다가 보낸다. 껍데기를 먼저 200으로 보내지 않아서 첫 요청부터 404가 된다.
+ * 설명: node_modules/next/dist/docs/app/api-reference/file-conventions/route-segment-config/ensureStatic.md
+ */
+export const ensureStatic = "navigation";
+
+/**
+ * loading.tsx로 Suspense 껍데기를 두면 첫 HTML의 본문이 숨겨진 조각으로 밀려 스크립트 없이는 내용이 안 보인다.
+ * 그래서 주소 데이터 검증(instant-shell-url-data)은 "막혀도 되는 경로"로 끈다. ensureStatic과 별개 설정이라 함께 쓸 수 있다.
+ * 설명: node_modules/next/dist/docs/messages/instant-shell-url-data.md
+ */
+export const instant = false;
 
 export function generateStaticParams(): LessonParams[] {
   return allLessonParams();
@@ -48,7 +61,7 @@ export default async function LessonAllPage({ params }: PageProps) {
             path: r.path,
             dateModified: lesson.lastVerified,
             section: course.title,
-            keywords: lesson.outcomes,
+            keywords: lessonKeywords(r),
           }),
           breadcrumbJsonLd(crumbs),
         ]}

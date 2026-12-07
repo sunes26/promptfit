@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { CatalogPage } from "@/components/catalog/CatalogPage";
 import { getConnectorCatalog } from "@/lib/catalog";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const DESCRIPTION =
   "지메일·노션·슬랙 같은 서비스를 ChatGPT·Claude·Gemini에 잇는 공식 커넥터 모음. AI마다 되는 곳과 무료 여부, 연결하는 순서를 정리했어요.";
 
+const TITLE = "커넥터 모음";
+
 export const metadata: Metadata = {
-  title: "커넥터",
+  title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/connectors" },
-  openGraph: { type: "website", title: "커넥터 모음", description: DESCRIPTION, url: "/connectors" },
+  ...pageOpenGraph({ path: "/connectors", title: TITLE, description: DESCRIPTION }),
 };
 
 /** "2026-10-26" → "2026년 10월 26일" */
