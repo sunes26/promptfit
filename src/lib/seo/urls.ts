@@ -110,5 +110,6 @@ export function getCanonicalUrls(): CanonicalUrl[] {
     { path: "/glossary", lastModified: getGlossaryVerifiedAt(), priority: 0.6, changeFrequency: "monthly" },
     { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
+    { path: "/contact", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
   ];
 }

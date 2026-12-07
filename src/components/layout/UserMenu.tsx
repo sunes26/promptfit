@@ -6,15 +6,12 @@ import { ChevronDown } from "lucide-react";
 
 interface UserMenuProps {
   nickname: string;
+  onLogout?: () => void;
 }
 
-const MENU_ITEMS = [
-  { href: "/me", label: "내 학습" },
-  { href: "/me/bookmarks", label: "북마크" },
-  { href: "/me/settings", label: "설정" },
-] as const;
+const MENU_ITEMS = [{ href: "/me", label: "내 학습 기록" }] as const;
 
-export function UserMenu({ nickname }: UserMenuProps) {
+export function UserMenu({ nickname, onLogout }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -64,6 +61,20 @@ export function UserMenu({ nickname }: UserMenuProps) {
             </Link>
           </li>
         ))}
+        {onLogout ? (
+          <li>
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onLogout();
+              }}
+              className="flex min-h-11 w-full items-center px-4 text-left text-body-sm text-text-primary hover:bg-bg-surface"
+            >
+              로그아웃
+            </button>
+          </li>
+        ) : null}
       </ul>
     </div>
   );

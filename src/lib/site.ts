@@ -42,6 +42,8 @@ export const SITE = {
     VERCEL_URL: process.env.VERCEL_URL,
   }),
   locale: "ko_KR",
+  /** 문의 메일. 비어 있으면 문의 화면에 메일 주소 대신 준비 중 안내가 나온다. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 } as const;
 
 /** 새로 생긴 메뉴에 붙이는 배지 문구 */

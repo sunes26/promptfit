@@ -62,7 +62,7 @@
       "description": "채널 대화를 찾아 읽고 핵심만 정리해요.",
       "example": "마케팅 채널에서 어제 정한 것만 정리해 줘",
       "support": {
-        "claude": { "status": "free" },
+        "claude": { "status": "paid", "note": "Pro 이상 요금제에서 돼요. Slack도 유료 워크스페이스여야 하고, 관리자가 Claude 앱을 설치해 줘야 해요." },
         "chatgpt": { "status": "yes" },
         "gemini": { "status": "no" }
       }

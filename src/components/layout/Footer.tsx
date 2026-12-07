@@ -52,6 +52,7 @@ const COLUMNS: readonly FooterColumn[] = [
   {
     title: "정책",
     links: [
+      { href: "/contact", label: "문의하기" },
       { href: "/terms", label: "이용약관" },
       { href: "/privacy", label: "개인정보처리방침", emphasis: true },
     ],
