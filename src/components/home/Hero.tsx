@@ -47,7 +47,8 @@ export function Hero({ firstLessonHref, badge }: Props) {
               src={art.src}
               alt=""
               fill
-              preload
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 350px"
               className="object-cover object-top"
             />

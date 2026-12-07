@@ -12,8 +12,8 @@ function getFocusable(container: HTMLElement): HTMLElement[] {
 }
 
 /**
- * 컨테이너 안에 Tab 초점을 가두고, 열릴 때 첫 요소로 초점을 옮기며,
- * 닫히면(active=false 또는 언마운트) 열었던 요소로 초점을 되돌린다.
+ * 컨테이너 안에 Tab 초점을 가두고, 열릴 때 첫 요소로 초점을 옮긴다.
+ * 열었던 요소로 초점을 되돌리는 일은 useRestoreFocus가 맡는다.
  */
 export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean): void {
   useEffect(() => {
@@ -21,7 +21,6 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
     const container = containerRef.current;
     if (!container) return;
 
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const first = getFocusable(container)[0];
     (first ?? container).focus({ preventScroll: true });
 
@@ -46,9 +45,6 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
     }
 
     document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
-    };
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [active, containerRef]);
 }

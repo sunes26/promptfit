@@ -4,6 +4,7 @@ import { Bookmark, Search } from "lucide-react";
 import { getNav } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { Container } from "./Container";
+import { IntentPrefetchLink } from "./IntentPrefetchLink";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks, NavLinksView } from "./NavLinks";
@@ -37,14 +38,14 @@ export function Header({ variant = "guest", nickname = "프롬프터님" }: Head
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <SearchShortcut />
-          <Link
+          <IntentPrefetchLink
             href="/search"
             aria-keyshortcuts="Control+K Meta+K"
             className="flex min-h-11 items-center gap-2 rounded-full bg-bg-search px-4 text-caption text-text-secondary transition-colors hover:text-text-primary"
           >
-            <span>가이드·템플릿 검색</span>
+            <span>강의·가이드·템플릿·스킬·MCP 검색</span>
             <Search size={15} strokeWidth={2.25} aria-hidden="true" className="text-text-secondary" />
-          </Link>
+          </IntentPrefetchLink>
           {variant === "member" ? (
             <>
               <Link href="/me/bookmarks" aria-label="북마크" className={ICON_BUTTON}>
@@ -60,11 +61,15 @@ export function Header({ variant = "guest", nickname = "프롬프터님" }: Head
         </div>
 
         <div className="ml-auto flex items-center gap-1 xl:hidden">
-          <Link href="/search" aria-label="검색" className="inline-flex size-11 items-center justify-center rounded-full">
+          <IntentPrefetchLink
+            href="/search"
+            aria-label="검색"
+            className="inline-flex size-11 items-center justify-center rounded-full"
+          >
             <span className="grid size-9 place-items-center rounded-full bg-bg-search text-text-primary">
               <Search size={17} strokeWidth={2} aria-hidden="true" />
             </span>
-          </Link>
+          </IntentPrefetchLink>
           <MobileMenu items={nav} />
         </div>
       </Container>

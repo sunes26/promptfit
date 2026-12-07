@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { readJson } from "@/lib/content/files";
 import {
   connectorFileSchema,
@@ -12,6 +13,7 @@ import {
 import {
   SUPPORT_LABEL,
   formatStars,
+  monthsBetween,
   similarOf,
   type CatalogCardData,
   type CatalogSupport,
@@ -32,6 +34,11 @@ export interface Catalog {
 }
 
 const CONNECTOR_GUIDE = "/guides/basics/connectors";
+
+/** 상세 JSON 주소(src/app/api/catalog/<kind>/[slug]/route.ts) */
+function detailsUrlOf(kind: "skills" | "mcp", slug: string): string {
+  return `/api/catalog/${kind}/${slug}`;
+}
 
 export const MCP_CONNECTION_LABEL: Record<McpItem["connection"], string> = {
   connector: "공식 커넥터",
@@ -64,11 +71,26 @@ function sourceLabel(repo: string | undefined, stars: number | null): string {
   return stars === null ? repo : `${repo} · ★ ${formatStars(stars)}`;
 }
 
+const STALE_MONTHS = 6;
+
+function staleMonthsOf(updated: string, verified: string): number | null {
+  const months = monthsBetween(updated, verified);
+  return months >= STALE_MONTHS ? months : null;
+}
+
+function joinText(parts: readonly string[]): string {
+  return parts.filter(Boolean).join(" ");
+}
+
+function detailText(example: string, d: { forWho: string; can: string[]; result: string }, english = ""): string {
+  return joinText([english, example, d.forWho, ...d.can, d.result]);
+}
+
 function withHref(repos: readonly RepoMeta[], stars: Record<string, number>): CatalogRepo[] {
   return repos.map((r) => ({ ...r, href: repoHref(r.name), stars: starsOf(stars, r.name) }));
 }
 
-export function getMcpCatalog(): Catalog {
+export const getMcpCatalog = cache((): Catalog => {
   const file = readJson("catalog/mcp.json", mcpFileSchema);
   const catalog: Catalog = {
     lastVerified: file.lastVerified,
@@ -94,7 +116,10 @@ export function getMcpCatalog(): Catalog {
         installPrompt: external ? `이 MCP 서버를 설치하고 연결해 줘: ${href}` : null,
         level: item.level,
         details: item.details,
+        detailsUrl: detailsUrlOf("mcp", item.slug),
         similar: [],
+        searchText: detailText(item.example, item.details),
+        staleMonths: staleMonthsOf(item.details.updated, file.lastVerified),
         support: null,
         icon: null,
         facets: { ai: item.tools, category: [item.category] },
@@ -104,7 +129,7 @@ export function getMcpCatalog(): Catalog {
     }),
   };
   return withSimilar(catalog);
-}
+});
 
 function withSimilar(catalog: Catalog): Catalog {
   return { ...catalog, items: catalog.items.map((i) => ({ ...i, similar: similarOf(catalog.items, i.slug) })) };
@@ -113,7 +138,7 @@ function withSimilar(catalog: Catalog): Catalog {
 /** 저장소 브랜치가 main이 아닌 곳 */
 const REPO_BRANCH: Record<string, string> = { "ComposioHQ/awesome-claude-skills": "master" };
 
-export function getSkillCatalog(): Catalog {
+export const getSkillCatalog = cache((): Catalog => {
   const file = readJson("catalog/skills.json", skillFileSchema);
   const catalog: Catalog = {
     lastVerified: file.lastVerified,
@@ -138,7 +163,10 @@ export function getSkillCatalog(): Catalog {
         installPrompt: `이 스킬을 설치해 줘: ${href}`,
         level: item.level,
         details: item.details,
+        detailsUrl: detailsUrlOf("skills", item.slug),
         similar: [],
+        searchText: detailText(item.example, item.details, item.english),
+        staleMonths: staleMonthsOf(item.details.updated, file.lastVerified),
         support: null,
         icon: null,
         facets: { platform: item.platforms, category: [item.category] },
@@ -148,7 +176,7 @@ export function getSkillCatalog(): Catalog {
     }),
   };
   return withSimilar(catalog);
-}
+});
 
 const SUPPORT_TOOLS: readonly SupportTool[] = ["claude", "chatgpt", "gemini"];
 
@@ -159,7 +187,7 @@ function supportOf(item: ConnectorItem): CatalogSupport[] {
   });
 }
 
-export function getConnectorCatalog(): Catalog {
+export const getConnectorCatalog = cache((): Catalog => {
   const file = readJson("catalog/connectors.json", connectorFileSchema);
   const catalog: Catalog = {
     lastVerified: file.lastVerified,
@@ -183,7 +211,10 @@ export function getConnectorCatalog(): Catalog {
         installPrompt: null,
         level: null,
         details: null,
+        detailsUrl: null,
         similar: [],
+        searchText: joinText([item.maker, item.example]),
+        staleMonths: null,
         support,
         icon: `/img/connectors/${item.slug}.svg`,
         facets: {
@@ -197,4 +228,30 @@ export function getConnectorCatalog(): Catalog {
     }),
   };
   return withSimilar(catalog);
+});
+
+export const getSkillItems = cache((): CatalogCardData[] => getSkillCatalog().items);
+
+export const getMcpItems = cache((): CatalogCardData[] => getMcpCatalog().items);
+
+/** 슬러그 하나의 전체 데이터(details 포함). 없으면 null */
+export function getSkillItem(slug: string): CatalogCardData | null {
+  return getSkillItems().find((i) => i.slug === slug) ?? null;
+}
+
+export function getMcpItem(slug: string): CatalogCardData | null {
+  return getMcpItems().find((i) => i.slug === slug) ?? null;
+}
+
+/**
+ * 목록 화면용: 무거운 details·similar·searchText를 빼고 새 객체로 돌려준다(정렬·필터에 쓰는 필드는 그대로).
+ * details·similar는 상세 JSON, searchText는 /api/catalog/search/<kind>에서 필요할 때 받아 간다.
+ */
+export function toListItem(item: CatalogCardData): CatalogCardData {
+  return { ...item, details: null, similar: [], searchText: "" };
+}
+
+/** 목록 화면에 넘길 카탈로그: 모든 항목에서 details를 뺀다 */
+export function toListCatalog(catalog: Catalog): Catalog {
+  return { ...catalog, items: catalog.items.map(toListItem) };
 }

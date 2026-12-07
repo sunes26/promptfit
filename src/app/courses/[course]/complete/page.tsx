@@ -4,11 +4,24 @@ import { Container } from "@/components/layout/Container";
 import { CourseCompleteView } from "@/components/learn/CourseCompleteView";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { getCourse, getCourses, getLessons } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 interface PageProps {
   params: Promise<{ course: string }>;
 }
+
+/**
+ * 목록에 없는 주소도 완성된 결과(notFound 포함)를 기다렸다가 보낸다. 껍데기를 먼저 200으로 보내지 않아서 첫 요청부터 404가 된다.
+ * 설명: node_modules/next/dist/docs/app/api-reference/file-conventions/route-segment-config/ensureStatic.md
+ */
+export const ensureStatic = "navigation";
+
+/**
+ * loading.tsx로 Suspense 껍데기를 두면 첫 HTML의 본문이 숨겨진 조각으로 밀려 스크립트 없이는 내용이 안 보인다.
+ * 그래서 주소 데이터 검증(instant-shell-url-data)은 "막혀도 되는 경로"로 끈다. ensureStatic과 별개 설정이라 함께 쓸 수 있다.
+ * 설명: node_modules/next/dist/docs/messages/instant-shell-url-data.md
+ */
+export const instant = false;
 
 export function generateStaticParams(): { course: string }[] {
   const open = getCourses().filter((c) => c.status === "open");
@@ -18,12 +31,15 @@ export function generateStaticParams(): { course: string }[] {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { course: slug } = await params;
   const course = getCourse(slug);
-  if (!course) return {};
+  if (!course) notFound();
+  const title = `${course.title} 수료`;
+  const description = `${course.title}를 마친 뒤 수료 배지와 학습 요약을 확인해요.`;
+  // noindex 쪽이라 canonical은 두지 않는다.
   return {
-    title: `${course.title} 수료`,
-    description: `${course.title}를 마친 뒤 수료 배지와 학습 요약을 확인해요.`,
-    alternates: { canonical: `/courses/${course.slug}/complete` },
+    title,
+    description,
     robots: { index: false, follow: true },
+    ...pageOpenGraph({ path: `/courses/${course.slug}/complete`, title, description }),
   };
 }
 
@@ -54,7 +70,6 @@ export default async function CourseCompletePage({ params }: PageProps) {
   return (
     <Container className="py-8 md:py-12">
       <Breadcrumb
-        baseUrl={SITE.url}
         items={[
           { label: "학습 코스", href: "/courses" },
           { label: course.title, href: `/courses/${course.slug}` },

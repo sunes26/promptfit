@@ -62,9 +62,12 @@ export function runSearch(index: MiniSearch<SearchDoc>, query: string, limit = 3
   return { expanded, hits: results.slice(0, limit).map((r) => toHit(r, expanded)) };
 }
 
-/** 인덱스에 든 모든 문서의 제목·도구(오타 도움말 사전용). */
+/** 스킬·MCP는 영문 약어 이름이 많아("Git", "GPU") 오타 사전에 넣으면 gpt 같은 검색어에 엉뚱한 추천이 붙는다. */
+const VOCABULARY_EXCLUDED: ReadonlySet<string> = new Set(["skill", "mcp"]);
+
+/** 인덱스에 든 강의·가이드·템플릿 문서의 제목·도구(오타 도움말 사전용). */
 export function vocabularySources(index: MiniSearch<SearchDoc>): { titles: string[]; tools: string[] } {
-  const all = index.search(MiniSearch.wildcard);
+  const all = index.search(MiniSearch.wildcard).filter((r) => !VOCABULARY_EXCLUDED.has(String(r.type)));
   const tools = new Set<string>();
   for (const r of all) {
     if (Array.isArray(r.tools)) (r.tools as string[]).forEach((t) => tools.add(TOOL_DISPLAY[t] ?? t));

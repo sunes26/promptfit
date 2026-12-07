@@ -11,4 +11,11 @@ describe("Logo", () => {
     rerender(<Logo compact showMark={false} />);
     expect(screen.getByRole("link").className).not.toContain("min-h-");
   });
+
+  it("마크는 숨겨진 svg로 그리고, showMark=false(푸터)면 마크가 없다", () => {
+    const { container, rerender } = render(<Logo />);
+    expect(container.querySelector('span[aria-hidden="true"] svg')).not.toBeNull();
+    rerender(<Logo showMark={false} />);
+    expect(container.querySelector("svg")).toBeNull();
+  });
 });

@@ -8,14 +8,16 @@ import { courseMetaParts } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { getCourses, getLessons, type PublicLesson } from "@/lib/content";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
-const DESCRIPTION = "초급에서 고급까지 한 길로 이어서 배워요. 모든 강의는 무료예요.";
+const DESCRIPTION =
+  "AI를 처음 쓰는 분을 위한 초급 코스가 열려 있어요. 좋은 질문 쓰는 법부터 안전하게 쓰는 법까지 무료로 배워요. 중급·고급은 준비 중이에요.";
 
 export const metadata: Metadata = {
   title: "학습 코스",
   description: DESCRIPTION,
   alternates: { canonical: "/courses" },
-  openGraph: { type: "website", title: "학습 코스", description: DESCRIPTION, url: "/courses" },
+  ...pageOpenGraph({ path: "/courses", title: "학습 코스", description: DESCRIPTION }),
 };
 
 function toRef(l: PublicLesson): LessonRef {
@@ -69,9 +71,12 @@ export default function CoursesPage() {
             전체 코스
           </h2>
           <div className="grid gap-5 md:grid-cols-3 md:gap-6">
-            {courses.map((course) => (
+            {/* 첫 카드는 모바일의 LCP, 세 카드 모두 데스크톱 첫 화면에 들어온다. */}
+            {courses.map((course, index) => (
               <CourseCard
                 key={course.slug}
+                eager
+                lcp={index === 0}
                 course={course}
                 lessons={course.slug === first?.slug ? firstLessons.map(toRef) : undefined}
               />

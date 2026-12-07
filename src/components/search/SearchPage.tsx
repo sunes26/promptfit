@@ -6,8 +6,7 @@ import { SearchField } from "@/components/ui/SearchField";
 import { track } from "@/lib/analytics";
 import { runSearch, vocabularySources } from "@/lib/search/query";
 import { buildVocabulary, COMMON_TERMS, suggestTerms } from "@/lib/search/typo";
-import { SEARCH_AREA_MIN_HEIGHT } from "./layout-constants";
-import { SearchIdle } from "./SearchIdle";
+import { SEARCH_AREA_MIN_HEIGHT, SEARCH_PLACEHOLDER } from "./layout-constants";
 import { SearchNoResults } from "./SearchNoResults";
 import { SearchResults, type TypeFilter } from "./SearchResults";
 import { useResultKeys } from "./useResultKeys";
@@ -21,6 +20,10 @@ function writeQueryToUrl(pathname: string, value: string): void {
   window.history.replaceState(window.history.state, "", next);
 }
 
+/**
+ * 검색창과 결과. 검색어가 없을 때 화면(SearchIdle)은 이 안에 없다 — 서버가 Suspense 바깥에 그려 두고,
+ * 이 루트의 data-search-active="true"를 보고 CSS(:has)가 숨긴다. 그래서 첫 화면(LCP) 글 노드가 하이드레이션 뒤에도 그대로다.
+ */
 export function SearchPage() {
   const pathname = usePathname();
   const params = useSearchParams();
@@ -44,10 +47,10 @@ export function SearchPage() {
   }, [urlQuery, load]);
 
   useEffect(() => {
-    if (urlQuery.trim()) {
-      load();
-      return;
-    }
+    // 서버가 미리 받아 두는 대신, 이 화면이 실제로 그려졌을 때(직접 열었거나 링크를 눌러 들어온 뒤) 인덱스를 받는다.
+    // 링크가 미리 받기(prefetch)만 한 경우에는 이 효과가 돌지 않아 /search-index.json을 받지 않는다.
+    load();
+    if (urlQuery.trim()) return;
     root.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
     // 첫 화면에서만 실행한다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,40 +92,45 @@ export function SearchPage() {
   }, [run, trimmed]);
 
   return (
-    <div ref={root} className="mt-4" onFocusCapture={load} onKeyDown={onKeyDown}>
+    <div
+      ref={root}
+      data-search-active={trimmed ? "true" : "false"}
+      onFocusCapture={load}
+      onKeyDown={onKeyDown}
+    >
       <div>
         <SearchField
           value={query}
           onChange={onChange}
           onSubmit={load}
-          placeholder="강의, 가이드, 템플릿 검색"
+          placeholder={SEARCH_PLACEHOLDER}
           shortcutHint=""
         />
       </div>
-      <div className={SEARCH_AREA_MIN_HEIGHT}>
-        {!trimmed ? (
-          <SearchIdle />
-        ) : state.status === "error" ? (
-          <p role="alert" className="mt-6 text-body text-pen-red">
-            검색 데이터를 불러오지 못했어요. 검색창을 다시 눌러 주세요.
-          </p>
-        ) : !run ? (
-          <p role="status" className="mt-6 text-body text-text-secondary">
-            검색 중이에요.
-          </p>
-        ) : run.hits.length === 0 ? (
-          <SearchNoResults query={trimmed} suggestions={suggestions} suggestionCount={suggestionCount} />
-        ) : (
-          <SearchResults
-            query={trimmed}
-            highlight={run.expanded}
-            hits={run.hits}
-            suggestions={suggestions}
-            filter={filter}
-            onFilterChange={setFilter}
-          />
-        )}
-      </div>
+      {trimmed ? (
+        <div className={SEARCH_AREA_MIN_HEIGHT}>
+          {state.status === "error" ? (
+            <p role="alert" className="mt-6 text-body text-pen-red">
+              검색 데이터를 불러오지 못했어요. 검색창을 다시 눌러 주세요.
+            </p>
+          ) : !run ? (
+            <p role="status" className="mt-6 text-body text-text-secondary">
+              검색 중이에요.
+            </p>
+          ) : run.hits.length === 0 ? (
+            <SearchNoResults query={trimmed} suggestions={suggestions} suggestionCount={suggestionCount} />
+          ) : (
+            <SearchResults
+              query={trimmed}
+              highlight={run.expanded}
+              hits={run.hits}
+              suggestions={suggestions}
+              filter={filter}
+              onFilterChange={setFilter}
+            />
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }

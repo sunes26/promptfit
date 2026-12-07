@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Suspense } from "react";
-// 본문 글꼴 Pretendard: 글자 조각(unicode-range)으로 나뉘어 있어 화면에 쓰인 글자만 받는다.
+// 글꼴 둘째 줄: 아래 사이트 전용 글꼴에 없는 글자(검색창에 직접 친 글자 등)만 글자 조각(unicode-range)으로 받는다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { SITE } from "@/lib/site";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -10,6 +11,16 @@ import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
+
+// 첫째 줄 글꼴: 사이트가 직접 그리는 글자만 담은 Pretendard 가변 글꼴(pnpm font:subset으로 만든다). 미리 받아 둔다.
+const pretendardSubset = localFont({
+  src: "./fonts/PretendardSubset.woff2",
+  weight: "400 900",
+  display: "swap",
+  preload: true,
+  variable: "--font-pretendard-subset",
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -41,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className="h-full antialiased">
+    <html lang="ko" className={`${pretendardSubset.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ToastProvider>
           <SkipLink />

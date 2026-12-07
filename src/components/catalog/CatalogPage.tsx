@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import type { ReactNode } from "react";
 import type { Catalog } from "@/lib/catalog";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { CatalogIndexList } from "./CatalogIndexList";
 import { CatalogBrowser, type CatalogBrowserProps } from "./CatalogBrowser";
 import { NextStepBand, type NextStepBandProps } from "./NextStepBand";
 import { RepoStrip } from "./RepoStrip";
@@ -11,15 +12,14 @@ import { RepoStrip } from "./RepoStrip";
 export interface CatalogPageProps {
   title: string;
   path: string;
-  /** 줄바꿈(
-)은 그대로 보인다 */
+  /** 줄바꿈 문자는 그대로 보인다 */
   intro: string;
   catalog: Catalog;
   /** 칩 아래 한 줄 도움말(두 번째 줄은 안전 안내) */
   stripTitle: string;
   /** 저장소 모음 대신 넣을 영역. 없으면 저장소 모음, null이면 아무것도 넣지 않는다(커넥터) */
   strip?: ReactNode;
-  browser: Pick<CatalogBrowserProps, "groups" | "sorts" | "search" | "copy" | "detailLabel" | "detailNote">;
+  browser: Pick<CatalogBrowserProps, "groups" | "sorts" | "search" | "copy" | "detailLabel" | "detailNote" | "itemBasePath">;
   nextStep: NextStepBandProps;
   /** 목록 아래 "찾는 게 없으면" 문장 */
   requestText: string;
@@ -58,6 +58,14 @@ export function CatalogPage({
           }
           middle={strip === undefined ? <RepoStrip title={stripTitle} repos={catalog.repos} /> : strip}
         />
+        {browser.itemBasePath && browser.detailLabel ? (
+          <CatalogIndexList
+            items={catalog.items}
+            categories={catalog.categories}
+            basePath={browser.itemBasePath}
+            kindLabel={browser.detailLabel}
+          />
+        ) : null}
         {/* 4안 템플릿 목록의 "원하는 템플릿이 없나요?" 패널(33:371)과 같은 모양 */}
         <div className="mt-12 flex flex-col items-start gap-4 rounded-panel bg-bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-h4 font-bold text-text-primary">{requestText}</p>

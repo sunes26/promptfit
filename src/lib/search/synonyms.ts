@@ -20,6 +20,17 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
   { aliases: ["딥리서치", "리서치", "research", "조사"], add: ["리서치", "보고서"] },
   { aliases: ["프로젝트", "project", "자료모아"], add: ["프로젝트"] },
   { aliases: ["처음", "입문", "초보", "시작", "기초", "가입", "회원가입"], add: ["초급", "가입", "첫"] },
+  // 한글 음역 → 카탈로그(content/catalog)에 있는 영문 이름
+  { aliases: ["깃허브"], add: ["github"] },
+  { aliases: ["슬랙"], add: ["slack"] },
+  { aliases: ["노션"], add: ["notion"] },
+  { aliases: ["피그마"], add: ["figma"] },
+  { aliases: ["구글"], add: ["google"] },
+  { aliases: ["유튜브"], add: ["youtube"] },
+  { aliases: ["스트라이프"], add: ["stripe"] },
+  { aliases: ["수파베이스"], add: ["supabase"] },
+  { aliases: ["클라우드플레어"], add: ["cloudflare"] },
+  { aliases: ["블렌더"], add: ["blender"] },
   { aliases: ["질문법", "잘묻", "물어보는", "프롬프트작성", "프롬프트잘"], add: ["질문", "구체적"] },
 ];
 

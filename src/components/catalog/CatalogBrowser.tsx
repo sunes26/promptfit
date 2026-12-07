@@ -15,6 +15,8 @@ import {
 import { CatalogCard, type CatalogCardCopy } from "./CatalogCard";
 import { CatalogDrawer } from "./CatalogDrawer";
 import { CatalogFilters, type FilterGroup, type SortOption } from "./CatalogFilters";
+import { useCatalogDetails } from "./useCatalogDetails";
+import { useCatalogSearchText } from "./useCatalogSearchText";
 
 export const PAGE_SIZE = 10;
 /** 광고는 이 순서의 카드 다음 줄에 넣는다 */
@@ -34,9 +36,17 @@ export interface CatalogBrowserProps {
   detailLabel?: string;
   /** 상세 탭 출처 줄 대신 보여 줄 한 줄 */
   detailNote?: string;
+  /** 항목별 페이지가 있으면 그 목록 주소(예: /skills). 서랍에 "이 스킬 페이지로 보기" 링크가 생긴다 */
+  itemBasePath?: string;
 }
 
 type Selected = Record<string, readonly string[]>;
+
+/** 항목별 페이지 경로 → 상세 검색 글 JSON 주소. 목록 화면에는 검색 글이 없어 검색할 때 받아 온다(커넥터는 없음) */
+const SEARCH_TEXT_URL: Readonly<Record<string, string>> = {
+  "/skills": "/api/catalog/search/skills",
+  "/mcp": "/api/catalog/search/mcp",
+};
 
 /** 검색·분류 칩·체크박스·정렬·쪽 나누기를 브라우저에서 처리하는 MCP·스킬 목록. */
 export function CatalogBrowser({
@@ -49,6 +59,7 @@ export function CatalogBrowser({
   copy,
   detailLabel,
   detailNote,
+  itemBasePath,
 }: CatalogBrowserProps) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Selected>({});
@@ -60,11 +71,15 @@ export function CatalogBrowser({
     setOpenSlug(slug);
     setLastSlug(slug);
   };
-  const detailItem = items.find((i) => i.slug === lastSlug) ?? null;
+  const listItem = items.find((i) => i.slug === lastSlug) ?? null;
+  const { item: detailItem, error: detailsError } = useCatalogDetails(listItem, openSlug !== null);
+  const searchTextUrl = itemBasePath ? SEARCH_TEXT_URL[itemBasePath] : undefined;
+  const { texts: extraText, warmUp: warmUpSearchText, loadOnInput: loadSearchTextOnInput } = useCatalogSearchText(searchTextUrl);
+  const pageHref = itemBasePath ? (slug: string) => `${itemBasePath}/${slug}` : undefined;
 
   const visible = useMemo(
-    () => sortCatalog(filterCatalog(items, { category: null, query, facets: selected }), sort),
-    [items, query, selected, sort],
+    () => sortCatalog(filterCatalog(items, { category: null, query, facets: selected }, extraText), sort),
+    [items, query, selected, sort, extraText],
   );
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const current = Math.min(page, totalPages);
@@ -123,7 +138,11 @@ export function CatalogBrowser({
             id={search.id}
             type="search"
             value={query}
-            onChange={(e) => change(setQuery)(e.target.value)}
+            onFocus={warmUpSearchText}
+            onChange={(e) => {
+              loadSearchTextOnInput();
+              change(setQuery)(e.target.value);
+            }}
             placeholder={search.placeholder}
             className="min-h-13 w-full appearance-none rounded-card border border-border-input bg-bg-card pl-[52px] pr-[22px] text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           />
@@ -173,7 +192,13 @@ export function CatalogBrowser({
             <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
               {pageItems.map((item, i) => (
                 <CardSlot key={item.slug} withAd={showAd && i === AD_AFTER - 1}>
-                  <CatalogCard item={item} copy={copy} onOpen={detailLabel ? openDetail : undefined} selected={openSlug === item.slug} />
+                  <CatalogCard
+                    item={item}
+                    copy={copy}
+                    onOpen={detailLabel ? openDetail : undefined}
+                    selected={openSlug === item.slug}
+                    pageHref={pageHref?.(item.slug)}
+                  />
                 </CardSlot>
               ))}
             </ul>
@@ -185,7 +210,17 @@ export function CatalogBrowser({
         </div>
       </div>
       {detailLabel ? (
-        <CatalogDrawer item={detailItem} open={openSlug !== null} onClose={() => setOpenSlug(null)} kindLabel={detailLabel} tagsLabel={copy.tagsLabel} onSelect={openDetail} detailNote={detailNote} />
+        <CatalogDrawer
+          item={detailItem}
+          open={openSlug !== null}
+          onClose={() => setOpenSlug(null)}
+          kindLabel={detailLabel}
+          tagsLabel={copy.tagsLabel}
+          onSelect={openDetail}
+          detailNote={detailNote}
+          pageHref={pageHref}
+          detailsError={detailsError}
+        />
       ) : null}
     </>
   );
@@ -230,20 +265,20 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
   return (
     <nav aria-label="페이지 이동" className="mt-8">
       {/* 휴대폰: 쪽 번호가 많으면 화면을 넘치므로 "3 / 9"로 줄여 보여 준다 */}
-      <div className="flex items-center gap-3 sm:hidden">
+      <div className="flex items-center gap-3 lg:hidden">
         {arrow("prev")}
         <p className="text-body-sm font-medium text-text-secondary">
           <span className="font-bold text-text-primary">{page}</span> / {totalPages}
         </p>
         {arrow("next")}
       </div>
-      <ul className="hidden items-center gap-1 sm:flex">
+      <ul className="hidden items-center gap-1 lg:flex">
         <li>{arrow("prev")}</li>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <li key={p}>
+            {/* 보이는 숫자가 곧 이름이다(aria-label을 따로 달면 화면 글자와 이름이 달라진다) */}
             <button
               type="button"
-              aria-label={`${p}페이지`}
               aria-current={p === page ? "page" : undefined}
               onClick={() => go(p)}
               className={cn(

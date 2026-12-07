@@ -10,7 +10,7 @@ import { AdSlot } from "@/components/ui/AdSlot";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { getGuides } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
-import { SITE } from "@/lib/site";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const DESCRIPTION =
   "가입부터 실무 기능까지, 화면을 따라 하며 배우는 AI 도구 설명서예요. 서비스 화면이 바뀌면 다시 확인하고 확인한 날짜를 적어요.";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: "AI 도구 가이드",
   description: DESCRIPTION,
   alternates: { canonical: "/guides" },
-  openGraph: { type: "website", title: "AI 도구 가이드", description: DESCRIPTION, url: "/guides", siteName: SITE.name },
+  ...pageOpenGraph({ path: "/guides", title: "AI 도구 가이드", description: DESCRIPTION }),
 };
 
 function buildGroups(): GuideGroup[] {

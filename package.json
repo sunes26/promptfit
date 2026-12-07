@@ -14,7 +14,9 @@
     "format": "prettier --write .",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "content:validate": "vitest run tests/unit/content.test.ts",
-    "img:webp": "node scripts/to-webp.mjs"
+    "img:webp": "node scripts/to-webp.mjs",
+    "font:subset": "node scripts/build-font-subset.mjs",
+    "icons:build": "node scripts/build-brand-icons.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

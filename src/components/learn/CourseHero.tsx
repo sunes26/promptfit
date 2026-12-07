@@ -3,7 +3,6 @@ import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { CourseMeta } from "@/lib/content/schema";
-import { SITE } from "@/lib/site";
 import { CourseProgressBox } from "./CourseProgressBox";
 import type { LessonRef } from "./course-progress";
 import { courseMetaParts } from "./course-stats";
@@ -26,7 +25,7 @@ export function CourseHero({ course, lessons }: CourseHeroProps) {
 
   return (
     <Container className="pt-2">
-      <Breadcrumb baseUrl={SITE.url} items={[{ label: "학습 코스", href: "/courses" }, { label: course.title }]} />
+      <Breadcrumb items={[{ label: "학습 코스", href: "/courses" }, { label: course.title }]} />
       <div className="grid gap-5 pb-10 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-x-12 lg:gap-y-5 lg:pb-11 lg:pt-5">
         <div className="flex flex-col items-start gap-4 lg:self-end">
           <Badge variant="new">{course.level}</Badge>

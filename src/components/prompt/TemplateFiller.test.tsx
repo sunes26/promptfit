@@ -60,8 +60,8 @@ describe("TemplateFiller", () => {
 
   it("ChatGPT는 열기 링크, Gemini는 복사 후 열기", () => {
     setup();
-    expect(screen.getByRole("link", { name: /ChatGPT에서 열기/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Gemini에서 열기.*복사한 뒤 새 창/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /ChatGPT 열기/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Gemini 열기.*복사한 뒤 새 창/ })).toBeInTheDocument();
   });
 
   it("아래 복사 막대는 copyBarStart를 줄 때만 있다", () => {
