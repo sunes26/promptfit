@@ -1,0 +1,76 @@
+{
+  "hits": [
+    {
+      "author": "froh",
+      "created_at": "2026-12-04T01:36:36Z",
+      "created_at_i": 1796348196,
+      "num_comments": 88,
+      "objectID": "50755200",
+      "points": 245,
+      "story_id": 50755200,
+      "title": "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming",
+      "url": "https://www.youtube.com/watch?v=-1AajkwngqM"
+    },
+    {
+      "author": "alwillis",
+      "created_at": "2026-12-04T00:23:05Z",
+      "created_at_i": 1796343785,
+      "num_comments": 213,
+      "objectID": "50754549",
+      "points": 215,
+      "story_id": 50754549,
+      "title": "Personal Finance in Claude",
+      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
+    },
+    {
+      "author": "danvdb",
+      "created_at": "2026-12-01T16:27:59Z",
+      "created_at_i": 1796142479,
+      "num_comments": 209,
+      "objectID": "50717029",
+      "points": 464,
+      "story_id": 50717029,
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+    },
+    {
+      "author": "staticvar",
+      "created_at": "2026-12-01T02:30:07Z",
+      "created_at_i": 1796092207,
+      "num_comments": 37,
+      "objectID": "50710011",
+      "points": 62,
+      "story_id": 50710011,
+      "title": "From one Claude Code session to a team of agents",
+      "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
+    },
+    {
+      "author": "asker",
+      "created_at": "2026-12-01T03:10:00Z",
+      "created_at_i": 1796094600,
+      "num_comments": 120,
+      "objectID": "50700001",
+      "points": 210,
+      "story_id": 50700001,
+      "title": "Ask HN: How are you using AI agents at work?",
+      "url": null,
+      "story_text": "<p>Curious how teams use <i>agents</i> &amp; LLMs.</p>"
+    },
+    {
+      "author": "x",
+      "created_at": "2026-12-02T03:10:00Z",
+      "created_at_i": 1796181000,
+      "num_comments": 10,
+      "objectID": "50700002",
+      "points": 80,
+      "story_id": 50700002,
+      "title": "He said the shipping rules changed",
+      "url": "https://example.com/said"
+    }
+  ],
+  "nbHits": 6,
+  "page": 0,
+  "nbPages": 1,
+  "hitsPerPage": 50,
+  "query": "Claude"
+}

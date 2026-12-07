@@ -5,10 +5,16 @@ import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { getPrompts } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
+const TITLE = "없는 주소예요";
+
+// Next가 404 응답에 `noindex` 태그를 직접 넣는다(node_modules/next/dist/docs/app/api-reference/file-conventions/not-found.md).
+// 루트 레이아웃의 robots(index, follow)가 그대로 남으면 태그끼리 어긋나므로, 같은 `noindex`만 맞춰 둔다(follow는 쓰지 않는다).
 export const metadata: Metadata = {
-  title: "없는 주소예요",
-  robots: { index: false, follow: true },
+  title: TITLE,
+  robots: { index: false },
+  ...pageOpenGraph({ path: "/", title: TITLE, description: "찾는 주소가 없거나 옮겨졌어요. 프롬프트 템플릿이나 학습 코스로 이어서 가 보세요." }),
 };
 
 /** 시안 29:402의 추천 순서(사과 메일·엑셀 수식·회의록·한 장 보고서). 없는 슬러그는 건너뛴다. */

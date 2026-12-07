@@ -32,4 +32,13 @@ describe("NavLinks", () => {
     render(<NavLinks items={ITEMS} />);
     expect(screen.getByRole("link", { name: "학습 코스" })).not.toHaveAttribute("aria-current");
   });
+
+  it("renders the badge visually while keeping the link name and adding a description", () => {
+    pathnameMock.mockReturnValue("/news/2026-12-1w/1");
+    render(<NavLinks items={[{ href: "/news", label: "최신 소식", badge: "NEW" }]} />);
+    const link = screen.getByRole("link", { name: "최신 소식" });
+    expect(link).toHaveAttribute("aria-current", "page");
+    expect(link).toHaveAccessibleDescription("새 메뉴");
+    expect(screen.getByText("NEW")).toHaveAttribute("aria-hidden", "true");
+  });
 });

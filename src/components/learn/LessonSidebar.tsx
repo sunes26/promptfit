@@ -13,44 +13,62 @@ export interface LessonSidebarProps {
 
 type ListProps = Omit<LessonSidebarProps, "variant">;
 
-function OutlineList({ course, lessons, currentSlug }: ListProps) {
+function OutlineItem({ course, lessons, currentSlug, item }: ListProps & { item: CourseMeta["outline"][number] }) {
+  const lesson = lessons.find((l) => l.order === item.order);
+  const current = lesson?.slug === currentSlug;
+  const body = (
+    <>
+      <LessonMark lesson={lesson} text={item.code ?? item.order} current={current} />
+      <span className="min-w-0 flex-1">
+        <DoneText lesson={lesson} />
+        {item.title}
+        {lesson ? null : <span className="block text-label text-text-tertiary">곧 공개</span>}
+      </span>
+    </>
+  );
+  const cls = clsx(
+    "flex min-h-11 gap-2.5 rounded-control px-3.5 py-3 text-body-sm leading-normal",
+    current && "bg-accent-weak font-bold text-accent-strong",
+    !current && (lesson ? "font-medium text-text-primary hover:bg-bg-surface" : "text-text-tertiary"),
+  );
   return (
-    <ol className="flex flex-col gap-1">
-      {course.outline.map((item) => {
-        const lesson = lessons.find((l) => l.order === item.order);
-        const current = lesson?.slug === currentSlug;
-        const body = (
-          <>
-            <LessonMark lessonId={lesson?.id} order={item.order} current={current} />
-            <span className="min-w-0 flex-1">
-              <DoneText lessonId={lesson?.id} />
-              {item.title}
-              {lesson ? null : <span className="block text-label text-text-tertiary">곧 공개</span>}
-            </span>
-          </>
-        );
-        const cls = clsx(
-          "flex min-h-11 gap-2.5 rounded-control px-3.5 py-3 text-body-sm leading-normal",
-          current && "bg-accent-weak font-bold text-accent-strong",
-          !current && (lesson ? "font-medium text-text-primary hover:bg-bg-surface" : "text-text-tertiary"),
-        );
-        return (
-          <li key={item.order}>
-            {lesson ? (
-              <Link
-                href={`/courses/${course.slug}/${lesson.slug}`}
-                aria-current={current ? "page" : undefined}
-                className={cls}
-              >
-                {body}
-              </Link>
-            ) : (
-              <div className={cls}>{body}</div>
-            )}
-          </li>
-        );
-      })}
-    </ol>
+    <li>
+      {lesson ? (
+        <Link
+          href={`/courses/${course.slug}/${lesson.slug}`}
+          aria-current={current ? "page" : undefined}
+          className={cls}
+        >
+          {body}
+        </Link>
+      ) : (
+        <div className={cls}>{body}</div>
+      )}
+    </li>
+  );
+}
+
+function OutlineList(props: ListProps) {
+  const core = props.course.outline.filter((o) => o.track !== "optional");
+  const optional = props.course.outline.filter((o) => o.track === "optional");
+  return (
+    <>
+      <ol className="flex flex-col gap-1">
+        {core.map((item) => (
+          <OutlineItem key={item.order} {...props} item={item} />
+        ))}
+      </ol>
+      {optional.length > 0 ? (
+        <>
+          <p className="px-3.5 pb-1.5 pt-4 text-caption font-bold text-text-tertiary">선택 모듈</p>
+          <ol className="flex flex-col gap-1">
+            {optional.map((item) => (
+              <OutlineItem key={item.order} {...props} item={item} />
+            ))}
+          </ol>
+        </>
+      ) : null}
+    </>
   );
 }
 

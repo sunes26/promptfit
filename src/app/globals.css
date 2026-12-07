@@ -28,7 +28,7 @@
   /* 글자 (시안의 #8A93A6·#9AA3B5는 흰 바탕 대비가 AA 미달이라 tertiary는 한 단계 진하게) */
   --color-text-primary: #16203a; /* Ink */
   --color-text-secondary: #5b6478; /* Gray */
-  --color-text-tertiary: #6b7488;
+  --color-text-tertiary: #656e82;
   --color-text-placeholder: #8a93a6;
   --color-text-disabled: #9aa3b5;
   --color-text-inverse: #ffffff;
@@ -42,7 +42,7 @@
 
   /* Accent 틸 = 정답·완료·무료 */
   --color-teal: #0e9f8e;
-  --color-teal-strong: #0a7c6f; /* 작은 글자용(대비 AA) */
+  --color-teal-strong: #097668; /* 작은 글자용(대비 AA) */
   --color-teal-weak: #e1f5f2;
 
   /* 상태 */
@@ -65,8 +65,8 @@
   --color-tool-gemini: #4a7bea;
   --color-tool-etc: #8a63d2;
 
-  /* 글꼴: Pretendard Variable(가변, 45~920) */
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  /* 글꼴: 사이트 전용 Pretendard 부분 집합이 먼저, 거기 없는 글자만 Pretendard Variable(가변, 45~920) 조각으로 채운다 */
+  --font-sans: var(--font-pretendard-subset), "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
 
   /* 글자 크기 — 4안 키트: Display 60 / H1 40 / H2 32 / H3 21 / Body 16 / Caption 12 */
   --text-display: 60px;

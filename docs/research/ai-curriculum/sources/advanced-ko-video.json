@@ -1,0 +1,501 @@
+{
+  "segment": "advanced-ko-video",
+  "collected_at": "2026-12-07",
+  "note": "depth=deep: 영상은 Chrome으로 직접 열어 챕터/설명란 전체 + 자막 패널 앞부분(전체 길이의 일부, 영상별 3~20%)을 읽고 3~4개 지점의 화면을 스크린샷으로 확인함. 자막 전문 전체 읽기는 토큰 한계로 fkqXQOjj8cA만 100% 읽음. depth=skim: YouTube 검색결과 목록(제목/채널/조회수/길이/챕터)과 WebSearch 스니펫만 확인. 영상 다운로드 없음. 자막은 자동 음성인식이라 n8n이 'NLN/NA렌'으로 표기되는 등 오인식이 많음.",
+  "sources": [
+    {
+      "title": "MCP써야 진짜 Claude다! 500% 활용 튜토리얼 (개념부터 활용까지)",
+      "url": "https://www.youtube.com/watch?v=fkqXQOjj8cA",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "시민개발자 구씨", "published": "2025-04", "duration": "26:04",
+      "depth": "deep",
+      "topics": ["MCP 개념", "Claude Desktop", "Firecrawl MCP", "Slack MCP", "Puppeteer MCP", "Notion MCP", "API 키/토큰"],
+      "structure": "인트로 → MCP 개념(호스트/클라이언트/서버/리소스, API 비유) → 장점(서버만 설치하면 호스트 무관하게 재사용) → 환경설정(Claude Desktop, VS Code, Node.js) → 사례1 뉴스 크롤링 후 Slack 전송(Firecrawl+Slack 서버, 앱 생성/스코프/토큰) → 사례2 유튜브 채널 크롤링 후 Notion 리포트(Puppeteer+Notion 연동) → 유의점(버그/중단 가능).",
+      "teaching_techniques": ["live demo", "설정 JSON 복붙 실습", "단계별 화면 녹화", "프롬프트 시연", "한계 솔직하게 언급"],
+      "strengths": "개념 설명이 2분 내외로 짧고 곧바로 두 개의 end-to-end 사례(뉴스→Slack, 크롤링→Notion)로 연결. 권한 허용 팝업, 오류 발생 시 나눠서 재시도 같은 실제 동작을 그대로 보여줌. 설명란에 링크·타임라인 정리.",
+      "problems": "2025-04 기준이라 claude_desktop_config.json을 직접 편집하고 Node.js를 설치하는 방식이 중심 - 2026년에는 Connectors(디렉터리/원격 MCP) 방식이 비개발자에게 표준이어서 구식. '웹 Claude에서는 사용 불가'라는 발언은 현재 사실과 다름. 사용한 Slack/Puppeteer 레퍼런스 서버는 공식 저장소에서 보관(archived)되었을 가능성이 높아 재검증 필요. API 키/토큰을 JSON에 직접 붙여넣는 방식의 보안 위험은 언급이 약함. 회원가입에 카드 등록이 필요하다고 안내.",
+      "keyframes": "1:00 개발자(코드)→API→서비스 로고들 / AI→MCP→같은 서비스들 대비 다이어그램(자막: 다른 서비스들을 이용하기 쉽게 도와주는). 9:20 Claude Desktop 설정>개발자 탭에서 '설정 편집' 버튼 안내(자막: 개발자 탭에서 설정 편집). 17:00 Claude가 MCP 도구 사용 권한을 묻는 허용 팝업 화면과 우측 하단 강사 화면.",
+      "views_or_popularity": "조회수 18.7만, 좋아요 4.2천 (구독자 5.9만 채널)"
+    },
+    {
+      "title": "코딩없이 가능한 AI 에이전트! 초보자용 n8n 실전 튜토리얼",
+      "url": "https://www.youtube.com/watch?v=VlsgHC5xkPA",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "시민개발자 구씨", "published": "2025-05", "duration": "25:21",
+      "depth": "deep",
+      "topics": ["n8n", "AI Agent 노드", "Chat Model/Memory/Tool", "구글 캘린더/시트/Gmail 연동", "시스템 프롬프트", "셀프호스팅 OAuth"],
+      "structure": "인트로 → 워크플로우(AI 체인) vs AI 에이전트 장단점 비교 → 에이전트 제작(챗 트리거+AI Agent) → Chat Model(OpenAI) → Memory(Simple Memory) → Tool 6개 설계 후 추가(캘린더 조회/삭제/추가, 연락처 시트, 메일) → 구글 서비스 연동(OAuth) → 시스템 프롬프트 → 테스트 → 챗봇화.",
+      "teaching_techniques": ["live demo", "개념 먼저(두뇌/기억/손발 비유)", "스티커 노트로 기능 목록 설계 후 구현", "가이드 문서 제공"],
+      "strengths": "에이전트를 '두뇌(모델)·기억(메모리)·손발(툴)'로 쉽게 분해. 정해진 순서면 워크플로우, 상황 판단이 필요하면 에이전트라는 선택 기준을 제시. 에이전트의 한계(프롬프트 불명확/툴 과다/복잡 업무 시 실패)도 솔직히 설명.",
+      "problems": "셀프호스팅 기준이라 구글 OAuth 리다이렉트 URL(로컬호스트 불가, 터널링 필요) 설정이 초보에게 가장 큰 벽인데 해당 부분은 다른 영상 참조로 넘김. OpenAI API 결제(최소 5달러) 필요. 'OpenAI 데이터 공유 시 일일 무료 토큰' 이벤트와 GPT-4.1-mini 선택은 시점 한정 정보로 현재 유효성 확인 필요. 첫 에이전트 예제가 캘린더+메일+시트 연동이라 입문자엔 난이도 높음.",
+      "keyframes": "6:00 n8n 캔버스 빈 화면에서 AI Agent 노드와 챗 트리거를 추가하는 장면, 좌하단 강사 화면(자막 'n8n에서'). 20:30 챗 메시지 트리거 → AI Agent 노드 아래 Chat Model/Memory/툴 노드 6개가 부채꼴로 연결된 완성 캔버스(자막 '이렇게 비주얼하게 다 보여주죠').",
+      "views_or_popularity": "조회수 10.3만, 좋아요 1.8천"
+    },
+    {
+      "title": "[n8n 초급] 풀버전 한편으로 끝내는 노코드 AI 에이전트(Agent) 마스터 클래스! 초디테일 이론 및 실전 튜토리얼!",
+      "url": "https://www.youtube.com/watch?v=LhHeLQxZMDo",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "진용성(AI BRIDGE)", "published": "2025-07", "duration": "1:46:59",
+      "depth": "deep",
+      "topics": ["n8n", "AI 에이전트 개념", "자동화 기초 지식", "노드 종류", "Telegram/Gmail/Google Sheets 연동", "에이전트 구현"],
+      "structure": "완성 데모(비서 '노바') → 인트로 → n8n 소개/자동화 기초 1~5 → 작동 방식·노드 종류 → 가입/프로젝트/캔버스 → Mission1(AI 자동화 워크플로우) → Mission2(AI 에이전트 구현, 약 47분) → 최종 테스트. 입문 영상 시청자를 위한 스킵 북마크(⏩) 제공.",
+      "teaching_techniques": ["완성품 먼저 시연", "이론→미션 2단계 프로젝트", "스킵 가능한 북마크", "구글시트 양식 제공"],
+      "strengths": "'n8n의 본질은 데이터 수집·가공·활용·전송 자동화이고 에이전트/MCP는 수식어'라는 기본기 강조. 3단 구성(이론→워크플로우→에이전트)과 영상 안 구간 스킵 안내. 에이전트가 LLM/기존 자동화와 다른 점을 명확히 구분.",
+      "problems": "1시간47분이라 한 번에 완주하기 어렵고 입문 영상과 내용 중복. '이 영상 하나면 다른 소스 불필요'라는 과장 표현. 'n8n 연동 약 500개' 같은 수치는 시점 의존적이라 현재 값 확인 필요. 자막 오인식(NLN). 프롬프트/에러 처리/보안은 상대적으로 얕음.",
+      "keyframes": "약 59:00 Telegram 트리거 크리덴셜 설정 화면(Webhook URL, Access Token 입력란)과 우측 하단 강사 화면(Mission 2 진입 직후). 0:00~1:50 데모에서 비서 '노바'가 개인정보·오늘 받은 메일 요약에 음성/텍스트로 응답(자막 확인).",
+      "views_or_popularity": "조회수 2.75만, 좋아요 729"
+    },
+    {
+      "title": "MAKE로 SNS 글쓰기 완전 자동화했습니다. (트위터,링크드인,인스타 등)",
+      "url": "https://www.youtube.com/watch?v=US8B5LxHl7Y",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "챗대리의 AI연구소", "published": "2025-01", "duration": "33:51",
+      "depth": "deep",
+      "topics": ["Make.com", "RSS/Google Alerts", "Google Sheets", "ChatGPT 모듈", "SNS 자동 발행", "블루프린트(JSON) 임포트"],
+      "structure": "인트로 → 자동화 시스템 3단계 설명(뉴스 수집→체크박스로 선택→GPT가 글 작성→발행) → 구글 알리미 RSS 설정 → 뉴스 자동 수집 시나리오(블루프린트 임포트) → SNS 자동 발행 시나리오 → 템플릿/프롬프트 무료 제공.",
+      "teaching_techniques": ["완성 결과 먼저 보기", "블루프린트 JSON 임포트로 따라하기", "Human-in-the-loop 체크박스", "프롬프트/정규식 노션 배포"],
+      "strengths": "처음엔 완전 자동 대신 사람이 체크박스로 검수하게 하여 글 품질을 다듬은 뒤 자동화하라는 실무 원칙. RSS 개념을 비개발자 눈높이로 설명. 템플릿을 그대로 가져와 따라 해볼 수 있어 진입 장벽이 낮음.",
+      "problems": "2025-01 영상이라 Make 요금제/크레딧 체계와 X(트위터)·LinkedIn 연동 정책이 이후 바뀌었을 가능성이 커서 확인 필요(구독 플랜 관련 최신 사실은 별도 검증 필요). 영어 도움말 링크, 해외 마케터 사례 등 일부 과장된 마케팅성 표현. 자동 발행 시 오류·평판 리스크와 SNS 약관 이슈는 거의 다루지 않음.",
+      "keyframes": "약 17:00 Make 시나리오 편집기의 Google Sheets 모듈 설정창, 필드에 이전 모듈 출력(뉴스 제목 등) 매핑 드롭다운이 열려 있음(자막 '뉴스 스크랩을 정렬해 주시고').",
+      "views_or_popularity": "조회수 12.2만, 좋아요 3.8천"
+    },
+    {
+      "title": "클로드 스킬, 서브에이전트, 커맨드 개념 몰랐던 사람 한번에 이해시켜드림",
+      "url": "https://www.youtube.com/watch?v=2eqPBLgVH0U",
+      "type": "video", "lang": "ko", "level": "전문가", "creator": "코딩알려주는누나", "published": "2026-02", "duration": "25:35",
+      "depth": "deep",
+      "topics": ["Claude Code", "서브에이전트", "Skills", "Slash command", "바이브코딩 워크플로우", "역할 분리"],
+      "structure": "AI로 코딩하는 법(채팅만 쓰면 10%만 활용) → 서브에이전트 만드는 법(에이전트 없이 만든 To-do vs 서브에이전트 사용 비교) → skills → command → skills 웹사이트 → 서브에이전트 추천.",
+      "teaching_techniques": ["before/after 비교 시연", "회사/CEO 비유(기획자·개발자·테스터를 서브에이전트화)", "IDE 화면 라이브 시연"],
+      "strengths": "'에이전트 없이 만들면 AI가 왜 그렇게 만들었는지 블랙박스' 라는 문제를 시연으로 보여주고, 역할을 쪼갰을 때의 통제성을 대비. 서브에이전트/skills/command 세 개념을 한 번에 구분.",
+      "problems": "대상이 코딩(바이브코딩)이라 비개발자 업무 자동화보다는 개발 워크플로우 중심. 특정 도구(bkit) 홍보가 설명란에 있음. Claude Code의 skills/commands 기능은 빠르게 바뀌므로 2026년 말 기준 명칭/폴더 구조 재확인 필요. 자동 더빙 표시.",
+      "keyframes": "약 11:30 VS Code 분할 화면에 에이전트/스킬 정의 마크다운 파일 트리와 코드 편집창, 하단에 강사 화면(자막: 이렇게 자세하게 문서를 이미 다 만들어주는 거네요).",
+      "views_or_popularity": "조회수 29.4만, 좋아요 5.9천 (구독자 14.2만)"
+    },
+    {
+      "title": "[AI자동화학교01강] 복붙만으로 구글 캘린더까지 자동화 | 구글 앱스스크립트 자동화 10분 (23강 시리즈)",
+      "url": "https://www.youtube.com/watch?v=sfEy0HLwVeM",
+      "type": "playlist", "lang": "ko", "level": "고급", "creator": "조현정의AI실험실", "published": "2025-07", "duration": "10:44 (1강) / 23강 시리즈",
+      "depth": "deep",
+      "topics": ["Google Apps Script", "독립형 vs 컨테이너형", "권한 승인", "트리거", "보안(스크립트 속성)", "시트-문서-PDF-메일-캘린더 연동", "Gemini API 연동"],
+      "structure": "시리즈 23강: 01 앱스스크립트 첫 만남, 02 권한 승인·공유, 03 에러 수정(바이브코딩), 04 시트 UI, 05 트리거, 06 성능 최적화, 07 보안(API 키 저장), 08 드라이브 파일 관리, 09 서식, 10 시트 통합/분할, 11 PDF 견적서, 12 문서 보고서, 13 슬라이드 이수증, 14 캘린더, 15~17 이메일(첨부/생일), 18~19 구글폼, 20 예약문자, 21 Gemini API, 22 자동 보고서, 23 외부 API 대시보드. 1강: script.new → 문서/시트/폼/캘린더 자동 생성 → 컨테이너형으로 900줄 재고관리 대시보드.",
+      "teaching_techniques": ["복붙 코드 실습", "교재 문서 제공", "라이브 실행으로 결과 즉시 확인", "한 편 10분 내외 마이크로 레슨", "보안 주의 안내"],
+      "strengths": "비개발자용 커리큘럼 설계가 가장 체계적: 기본 → 권한/에러/트리거/최적화/보안 → 실무 연동(견적서/이수증/메일/문자) → AI·외부 API 순. '모르는 사람의 코드는 함부로 실행하지 마세요', API 키를 코드에 넣지 말고 스크립트 속성에 저장 같은 안전 교육 포함. 권한 승인 경고 화면 통과 절차를 명시.",
+      "problems": "1강은 '안전하지 않음 → 계속' 클릭 안내가 있어 보안 개념 없이 따라하면 위험을 오해할 수 있음(본인이 만든 스크립트일 때만). 교재 코드 의존도가 높아 응용력은 별도 훈련 필요. 1강 영상 시점이 2025-07이라 Gemini API/구글 UI 변경 확인 필요.",
+      "keyframes": "5:23 화면 좌측 Apps Script 코드 에디터와 우측 구글 드라이브에 시트가 다수 자동 생성되는 분할 화면(자막 '여러분 뿅 자동 생성된 시트'), 우하단 강사 얼굴.",
+      "views_or_popularity": "1강 조회수 3.1만, 좋아요 453; 4강 9.4천 / 5강 4.2천"
+    },
+    {
+      "title": "코딩 1도 모르는 직장인을 위한 Claude Code 시작 가이드",
+      "url": "https://www.youtube.com/watch?v=C6xlOsQFyOQ",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "일잘러 장피엠", "published": "2026-02", "duration": "43:33",
+      "depth": "deep",
+      "topics": ["Claude Code", "VS Code 확장", "에이전트 설계서", "Plan Mode", "논문 번역 에이전트", "블로그 작성 에이전트"],
+      "structure": "오프닝 → Claude Code란(챗봇=조언해주는 친구, Claude Code=직접 일하는 팀원) → 설치(VS Code+확장) → 나만의 에이전트 5단계(프로젝트 생성→설계서→설계 검토 Plan Mode→셋팅→실행·개선) → 논문 번역 에이전트(5:34~) → 블로그 작성 에이전트(24:03~) → 마무리.",
+      "teaching_techniques": ["5단계 프레임워크", "두 개의 풀 프로젝트 시연", "프롬프트 가이드 문서 제공", "게임기/게임팩 비유"],
+      "strengths": "핵심은 코딩이 아니라 '내 업무를 언어로 정확히 설명하는 능력'이라는 메시지와 재사용 가능한 5단계 틀. 비개발자 관점의 시행착오 공유. 설계 후 Plan Mode로 검토하는 습관을 가르침.",
+      "problems": "유료 Claude 계정 필요(가격 장벽). VS Code/Python/Node 설치 안내로 초반 진입 장벽이 있음. 파일 접근 권한·삭제 위험 같은 안전 관리 설명은 상대적으로 적음. 자동 더빙. 2026-02 기준이라 UI/설치 방식(네이티브 설치 등) 최신 확인 필요.",
+      "keyframes": "약 17:30 슬라이드: 'Claude Code 에이전트가 잘 동작하려면' 체크리스트 3항목(역할/CLAUDE.md 규칙/서브에이전트 사용 여부 등)이 카드 형태로 제시.",
+      "views_or_popularity": "조회수 22.1만, 좋아요 6.2천 (구독자 13.9만)"
+    },
+    {
+      "title": "AI 에이전트, 어렵게 생각했는데 직접 만들어보니",
+      "url": "https://www.youtube.com/watch?v=fW7axMVPnQQ",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "생존AI", "published": "2026-10", "duration": "23:32",
+      "depth": "deep",
+      "topics": ["에이전트 개념", "싱글/멀티/서브 에이전트", "오케스트레이션", "파일 기반 인수인계", "Codex 실습", "출근 준비 AI 비서"],
+      "structure": "인트로 13분: 채팅창=직원 책상 비유 → 역할별 채팅창 → 사람이 복사·붙여넣기 배달하는 문제 → 파일로 결과 전달해 자동화 → 오케스트레이션 → 실습(13:32~, Codex로 출근 준비 비서 A to Z).",
+      "teaching_techniques": ["비유(채팅창 여러 개)", "문제 제시 후 해결로 개념 도출", "슬라이드 도식", "엔드투엔드 실습"],
+      "strengths": "'60대 고모도 이해' 목표로 에이전트=역할 나눈 채팅창+파일로 인수인계라는 가장 쉬운 정의. '기술적으로 에이전트가 만들어진 것은 아니고 구조 이해용 비유'라고 한계를 먼저 밝히는 정직한 설명. 컨텍스트 분리 이유(대화 누적)까지 설명.",
+      "problems": "후반 실습이 Codex+구글 연동 도구에 의존해 환경에 따라 재현이 어려울 수 있음. 설명란에 도서/외부 영상 홍보와 'GPT-6 Astra, Gemini 4' 같은 해시태그 나열. 비유가 '에이전트=채팅창'으로 단순화되어 도구 호출·루프 개념은 약함.",
+      "keyframes": "8:16 슬라이드 '오케스트레이트 = AI 작업의 지휘' 흰 배경 도식(오케스트레이터 박스 = AI 직원들의 지휘), 자막 '그리고 그 일을 하는 AI가'.",
+      "views_or_popularity": "조회수 40.4만, 좋아요 4.1천 (구독자 3.4만) - 조회수 대비 구독자 비율이 높아 알고리즘 노출 큼"
+    },
+    {
+      "title": "비개발자를 위한 MCP 사용가이드(with Claude Desktop)",
+      "url": "https://wikidocs.net/book/17750",
+      "type": "book", "lang": "ko", "level": "고급", "creator": "AI튜터랩", "published": "2025-04", "duration": "4개 장 / 약 9개 절",
+      "depth": "deep",
+      "topics": ["MCP 정의", "USB-C 비유", "식당 시스템 비유", "Claude Desktop 실습", "Tavily MCP"],
+      "structure": "0 책소개 → 1 MCP란(사전적 정의, USB-C 비유, 필요 이유) → 2 작동 원리(아키텍처, 식당 시스템 비유) → 3 할 수 있는 일(실생활·업무 예시) → 4 실습(Claude Desktop에서 시작, Tavily 연동).",
+      "teaching_techniques": ["일상 비유(USB-C, 식당 주문)", "3단계 난이도(기본→원리→적용)", "실습 튜토리얼"],
+      "strengths": "전문용어를 줄이고 비유 두 개로 MCP 개념을 잡아줌. 사용자 관점(서버를 개발하는 게 아니라 사용하는 사람)에 초점. 무료 공개.",
+      "problems": "2025-04 최종 편집이라 Claude Desktop 설정 방식이 구식이 되었을 가능성(커넥터/원격 MCP 등장). 분량이 적어 보안/권한 위험 설명은 얕을 것으로 보임(목차상 별도 장 없음).",
+      "keyframes": "",
+      "views_or_popularity": "위키독스 추천 6명 (소규모)"
+    },
+    {
+      "title": "[n8n 입문] 1시간 만에 끝내는 AI 자동화 필수 기초 완전 분해해서 씹어 먹기",
+      "url": "https://www.youtube.com/watch?v=A6FPF6YLKGM",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "진용성(AI BRIDGE)", "published": "2025", "duration": "약 1:00:00",
+      "depth": "skim",
+      "topics": ["n8n 기초", "트리거 노드", "워크플로우 빌딩"],
+      "structure": "자동화 데모 → n8n 소개/기초지식 → 작동 방식·구성 요소 → 가입/기본 세팅 → 인터페이스 → 트리거 노드와 워크플로우 → 최종 테스트 (챕터 8개).",
+      "teaching_techniques": ["데모 먼저", "단계별 따라하기"],
+      "strengths": "입문→초급(LhHeLQxZMDo) 시리즈로 이어지는 학습 경로가 명확.", "problems": "검색결과 목록만 확인(미시청).",
+      "keyframes": "", "views_or_popularity": "조회수 2.2만"
+    },
+    {
+      "title": "[2027 풀버전] 비개발자 필수 시청 AI 강의 \"클로드의 모든 것: 기초부터 바이브코딩...\"",
+      "url": "https://www.youtube.com/watch?v=eKasugoHjj4",
+      "type": "video", "lang": "ko", "level": "mixed", "creator": "진용성(AI BRIDGE)", "published": "2026-11",
+      "duration": "", "depth": "skim",
+      "topics": ["Claude 기초", "바이브코딩", "비개발자"],
+      "structure": "검색결과 제목/조회수만 확인. 기초에서 바이브코딩까지 풀버전 강의형.",
+      "teaching_techniques": ["풀버전 롱폼 강의"],
+      "strengths": "최신(약 1개월 전)이며 11만 조회로 관심 높음.", "problems": "제목에 '2027'을 붙이는 등 연도 마케팅 표현이 있어 정확성은 별도 검증 필요(미시청).",
+      "keyframes": "", "views_or_popularity": "조회수 11만"
+    },
+    {
+      "title": "N8N 자동화 6시간 마스터 | 사용법부터 AI Agent까지 한 번에 끝내기",
+      "url": "https://www.youtube.com/watch?v=ivx-5gxBmic",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "백야 | AI 1인 기업", "published": "2025", "duration": "약 6:00:00",
+      "depth": "skim",
+      "topics": ["Webhook", "Loop/Filter/IF/Switch", "Merge/Aggregate", "AI Agent", "Output Parser", "Human in the loop", "MCP", "RAG", "에러 처리/디버깅"],
+      "structure": "챕터 22개: 용어 → Webhook → 데이터 흐름 노드(Split Out, Loop, Wait, Filter, IF, Switch, Merge, Aggregate…) → 파일/HTML 변환 → 백업 → AI Agent·Output Parser·AI 노드 → JS/Code → Human in the loop → 서브워크플로우 → MCP → RAG → 에러 처리 → 예제 워크플로우 2개.",
+      "teaching_techniques": ["레퍼런스형 롱폼", "챕터별 노드 학습"],
+      "strengths": "n8n 노드 체계를 통째로 훑는 거의 유일한 한국어 롱폼. Human in the loop, 에러 처리까지 포함.", "problems": "6시간 분량은 입문자에게 과다. 미시청(챕터 목록만 확인).",
+      "keyframes": "", "views_or_popularity": "조회수 1.4만"
+    },
+    {
+      "title": "Make.com 2시간 마스터 | 메이크 AI 자동화 초보 → 실전 완전 정복",
+      "url": "https://www.youtube.com/watch?v=n-bvxMptZms",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "백야 | AI 1인 기업", "published": "2025", "duration": "2:11:19",
+      "depth": "skim", "topics": ["Make", "시나리오", "AI 모듈"],
+      "structure": "검색결과 제목/길이만 확인.", "teaching_techniques": ["롱폼 실습"],
+      "strengths": "백야 채널은 n8n/Make를 같은 형식의 마스터 시리즈로 제공.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 3.9천"
+    },
+    {
+      "title": "\"당신이 원하던 Make.com 2025 ver. 마스터클래스!\" Make 완전 입문 기초 강의 3시간 완성",
+      "url": "https://www.youtube.com/watch?v=FhzZ-tO9T24",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "샘 호트만: AI 엔지니어의 시선", "published": "2025", "duration": "3:06:49",
+      "depth": "skim", "topics": ["Make 기초", "시나리오 구성"],
+      "structure": "검색결과 제목/길이만 확인.", "teaching_techniques": ["롱폼 강의"],
+      "strengths": "한국어 Make 롱폼 중 조회수 높은 편(4.6만).", "problems": "미시청. '2025 ver.'이라 Make UI/요금제 변경 확인 필요.",
+      "keyframes": "", "views_or_popularity": "조회수 4.6만"
+    },
+    {
+      "title": "20분만에 끝내는 make 초보자 완벽가이드 | 반복업무 해결하는 AI 자동화 도구",
+      "url": "https://www.youtube.com/watch?v=1HPSTeOVkLo",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "그린코끼리 AI", "published": "2025", "duration": "20:01",
+      "depth": "skim", "topics": ["Make 입문"],
+      "structure": "검색결과 제목/길이만 확인.", "teaching_techniques": ["20분 압축 입문"],
+      "strengths": "짧은 입문으로 적합.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 2.1만"
+    },
+    {
+      "title": "코딩 없이 GPT로 메일 업무 자동화! MAKE 초보자 튜토리얼",
+      "url": "https://www.youtube.com/watch?v=Cl6wXL_zQSo",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "시민개발자 구씨", "published": "2024", "duration": "39:24",
+      "depth": "skim", "topics": ["Make", "Gmail", "GPT 자동 답장"],
+      "structure": "검색결과 제목/길이만 확인.", "teaching_techniques": ["실습형"],
+      "strengths": "2년 전 영상인데 5.3만 조회로 Make 입문 클래식.", "problems": "2024년 영상이라 UI/요금제가 이후 크게 바뀌었을 가능성. 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 5.3만"
+    },
+    {
+      "title": "Make(make.com)로 자동화 끝내기 초보도 20분이면 만드는 자동화 시나리오",
+      "url": "https://www.youtube.com/watch?v=gGdsvjrxE54",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "수코딩", "published": "2026-05", "duration": "21:21",
+      "depth": "skim", "topics": ["Make 시나리오"],
+      "structure": "검색결과 제목/길이만 확인.", "teaching_techniques": ["실습형"],
+      "strengths": "7개월 전으로 비교적 최신.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 1.9천"
+    },
+    {
+      "title": "코딩 몰라도 OK! 똑똑한 자동화 파트너 메이크(Make) 시작하기 [왕초보 1편: 가입부터 핵심 개념까지]",
+      "url": "https://www.youtube.com/watch?v=Pn6z_JKe4gA",
+      "type": "video", "lang": "ko", "level": "초급", "creator": "바이브코딩 코리아", "published": "2025", "duration": "17:09",
+      "depth": "skim", "topics": ["Make 가입", "핵심 개념"],
+      "structure": "시리즈 1편(가입~핵심개념).", "teaching_techniques": ["시리즈형 입문"],
+      "strengths": "왕초보 시리즈 구성.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 6.4천"
+    },
+    {
+      "title": "업무자동화 강의, make.com으로 마케팅 자동화까지 전부 끝내기 (zapier 대안)",
+      "url": "https://www.youtube.com/watch?v=KujxvYMwvus",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "이용현 미디어", "published": "2024", "duration": "38:25",
+      "depth": "skim", "topics": ["Make", "Zapier 대안", "마케팅 자동화"],
+      "structure": "검색결과 제목/길이만 확인.", "teaching_techniques": ["실습형"],
+      "strengths": "Zapier 대비 Make 선택 이유 제시.", "problems": "2년 전 영상, 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 2.1만"
+    },
+    {
+      "title": "알고보면 간단한 노코드 make.com 사용법 (클릭 한 번으로 대량의 데이터 수집 자동화)",
+      "url": "https://www.youtube.com/watch?v=bhTk8tik_ik",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "AI 알려주는 남자, 데브남", "published": "2025", "duration": "16:30",
+      "depth": "skim", "topics": ["Make", "데이터 수집"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["실습형"],
+      "strengths": "데이터 수집 자동화에 초점.", "problems": "크롤링은 사이트 약관/저작권 이슈가 있으나 언급 여부 미확인.",
+      "keyframes": "", "views_or_popularity": "조회수 3.8만"
+    },
+    {
+      "title": "문서만 넣으면 AI가 대신 답한다?! 15분만에 n8n으로 RAG Agent 만들기",
+      "url": "https://www.youtube.com/watch?v=N6Ual_n9SaQ",
+      "type": "video", "lang": "ko", "level": "전문가", "creator": "시민개발자 구씨", "published": "2025", "duration": "22:26",
+      "depth": "skim", "topics": ["RAG", "Supabase 벡터DB", "임베딩", "n8n"],
+      "structure": "챕터: 인트로 → RAG란 → Supabase 벡터DB 설정 → 문서 업로드·임베딩 자동화 → n8n RAG Agent 구축 → 아웃트로(한계점).",
+      "teaching_techniques": ["개념→구축→한계"],
+      "strengths": "RAG를 노코드로 구현하고 한계점을 짚음.", "problems": "미시청(챕터만 확인). 구씨 채널 4개 한도로 요약만.",
+      "keyframes": "", "views_or_popularity": "조회수 2.4만"
+    },
+    {
+      "title": "n8n 에이전트 500% 활용해서 업무 자동화 끝내세요 | 12분 실전 압축 가이드",
+      "url": "https://www.youtube.com/watch?v=HeuI4teMkxk",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "이동훈의 루트AI", "published": "2026-02", "duration": "12:22",
+      "depth": "skim", "topics": ["n8n", "앱 연결", "FAQ 챗봇"],
+      "structure": "챕터 7개: n8n이란 → 시작 → 앱 연결 → FAQ 챗봇 → 마무리.", "teaching_techniques": ["압축 가이드"],
+      "strengths": "12분 압축 입문.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 7.3천"
+    },
+    {
+      "title": "코딩 몰라도 됩니다! n8n AI로 3분 만에 자동화 시스템 만드는 법",
+      "url": "https://www.youtube.com/watch?v=2y0LXsZoJAE",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "이동훈의 루트AI", "published": "2026-01", "duration": "",
+      "depth": "skim", "topics": ["n8n AI 빌더", "Slack→Notion", "구글시트 리포트", "한계점"],
+      "structure": "챕터: 용어 정리 → 실습1 슬랙→노션 → 실습2 구글시트→자동 리포트 → 실습3 AI 에이전트 → 실무 팁 → 한계점과 주의사항.", "teaching_techniques": ["AI로 워크플로우 생성"],
+      "strengths": "AI 빌더의 한계점과 주의사항 챕터를 별도로 둠.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 2.1만"
+    },
+    {
+      "title": "클로드 코드 + n8n + Skills로 자동화 완성해서 업무 생산성 10배 상승시키기",
+      "url": "https://www.youtube.com/watch?v=SYKUWLSrKWA",
+      "type": "video", "lang": "ko", "level": "전문가", "creator": "이동훈의 루트AI", "published": "2026-03", "duration": "",
+      "depth": "skim", "topics": ["Claude Code", "n8n", "Skills"],
+      "structure": "검색결과 제목만 확인.", "teaching_techniques": ["도구 결합 시연"],
+      "strengths": "노코드 n8n과 코딩 에이전트의 결합을 다룸.", "problems": "'생산성 10배' 과장 표현. 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 2.7만"
+    },
+    {
+      "title": "왕기초 AI 에이전트 만들기. n8n 무료 가입부터 사용법. 자동화 기초",
+      "url": "https://www.youtube.com/watch?v=p8VN_DRq_Ko",
+      "type": "video", "lang": "ko", "level": "초급", "creator": "엄마, 내가 알려줄게", "published": "2025", "duration": "29:25",
+      "depth": "skim", "topics": ["n8n 가입", "AI 에이전트 기초"],
+      "structure": "검색결과 설명만 확인('대답형 AI vs 행동파 AI 에이전트').", "teaching_techniques": ["비유"],
+      "strengths": "어르신/초심자 눈높이.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 8.9만"
+    },
+    {
+      "title": "n8n 빨리 배우려면 가장 중요한데 다들 놓치는 기초만 눌러담았습니다 (n8n 사용법: 입문부터 AI 자동화 심화까지 과정)",
+      "url": "https://www.youtube.com/watch?v=y9u1IdDYHZQ",
+      "type": "playlist", "lang": "ko", "level": "중급", "creator": "솔브잇", "published": "2025", "duration": "1:23:07 (+ 과정 재생목록)",
+      "depth": "skim", "topics": ["n8n 기초", "웹 스크레이핑 1인 뉴스"],
+      "structure": "'과정' 형태 재생목록: 기초 → 프로젝트(AI 웹 스크레이핑으로 1인 뉴스 17:37).", "teaching_techniques": ["기초 집중 + 프로젝트"],
+      "strengths": "6.7만 조회, 개발자도 시간 낭비하는 포인트를 짚는다는 소개.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 6.7만"
+    },
+    {
+      "title": "AI 시대의 필수 지식 MCP 이 영상 하나로 끝내세요!",
+      "url": "https://www.youtube.com/watch?v=46HxP7kO9oY",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "조코딩 JoCoding", "published": "2025", "duration": "25:25",
+      "depth": "skim", "topics": ["MCP 개념"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["개념+시연"],
+      "strengths": "한국어 MCP 영상 중 조회수가 가장 높은 축(57만).", "problems": "미시청, 1년 전이라 최신 커넥터 방식 반영 여부 불명.",
+      "keyframes": "", "views_or_popularity": "조회수 57만"
+    },
+    {
+      "title": "장담하건데 가장 쉬운 MCP영상이 될 겁니다 | 클로드로 mcp 연결하는 법",
+      "url": "https://www.youtube.com/watch?v=eEtZENgCux4",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "코딩알려주는누나", "published": "2025", "duration": "",
+      "depth": "skim", "topics": ["MCP 연결"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["쉬운 설명"],
+      "strengths": "14만 조회.", "problems": "'가장 쉬운' 식 과장. 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 14만"
+    },
+    {
+      "title": "클로드, 챗GPT 쓴다면 반드시 알아야 합니다 | MCP vs API 뭐가 다른데?",
+      "url": "https://www.youtube.com/watch?v=eT31Ow_ROYk",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "소소한 AI 입문노트 | 소에노", "published": "2026-11", "duration": "",
+      "depth": "skim", "topics": ["MCP vs API"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["개념 비교"],
+      "strengths": "105만 조회로 MCP 계열에서 압도적 인기: 비개발자들의 'MCP가 뭔가' 수요가 큼.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 105만 (1개월 전)"
+    },
+    {
+      "title": "챗GPT, 클로드 진짜 활용법? MCP에 있습니다 | API와의 차이부터 구글 카톡 연동까지",
+      "url": "https://www.youtube.com/watch?v=pRLptrDdxKA",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "에알남, AI 쉽게 알려주는 남자", "published": "2026-11", "duration": "",
+      "depth": "skim", "topics": ["MCP", "구글 연동", "카카오톡 연동"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["시연"],
+      "strengths": "국내 서비스(카카오톡) 연동 사례 포함.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 14만"
+    },
+    {
+      "title": "클로드 쓴다면 당장 이거 써보세요 | 클로드 코워크 15분만에 마스터하기 (비개발자도 클릭 한 번으로)",
+      "url": "https://www.youtube.com/watch?v=HFcVTALckhw",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "소소한 AI 입문노트 | 소에노", "published": "2026-05", "duration": "약 15:00",
+      "depth": "skim", "topics": ["Claude Cowork"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["단기 마스터"],
+      "strengths": "68만 조회: 비개발자용 에이전트(Cowork)에 대한 수요 확인.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 68만"
+    },
+    {
+      "title": "클로드는 이렇게 쓰는 겁니다: 나만의 'AI 업무 시스템' 4단계 구축법",
+      "url": "https://www.youtube.com/watch?v=3Me5BJgsG7E",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "챗대리의 AI연구소", "published": "2026-11", "duration": "",
+      "depth": "skim", "topics": ["AI 업무 시스템", "4단계"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["프레임워크 제시"],
+      "strengths": "34만 조회, 시스템화 접근.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 34만"
+    },
+    {
+      "title": "클로드 채팅·코워크·클로드 코드 완벽 정리 | 프로젝트·커넥터·스킬로 업무 자동화하는 법",
+      "url": "https://www.youtube.com/watch?v=g12PoRxseVM",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "AI 겸임교수 이종범", "published": "2026-03", "duration": "",
+      "depth": "skim", "topics": ["Claude Chat/Cowork/Code", "프로젝트", "커넥터", "스킬"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["제품군 정리"],
+      "strengths": "세 가지 제품 모드 비교는 학습 경로 설계에 참고.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 15만"
+    },
+    {
+      "title": "AI 써도 일이 안 줄었던 이유 | 10분만에 나만의 AI 에이전트 만들기 (클로드 코드)",
+      "url": "https://www.youtube.com/watch?v=Qv3J47JUNOc",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "딸깍 사장 - AI 업무 자동화 마스터", "published": "2026-11", "duration": "",
+      "depth": "skim", "topics": ["Claude Code 에이전트"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["10분 압축"],
+      "strengths": "20만 조회.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 20만"
+    },
+    {
+      "title": "[전체강의 통합본] 클로드 코드 2시간 안에 마스터하기 | 입문→실전→심화 완전 정복",
+      "url": "https://www.youtube.com/watch?v=vxEvo2BLM6A",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "실밸개발자", "published": "2026-04", "duration": "약 2:00:00",
+      "depth": "skim", "topics": ["Claude Code 입문→심화"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["통합 강의"],
+      "strengths": "28만 조회.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 28만"
+    },
+    {
+      "title": "클로드 코드로 100% 자동화 마케팅 에이전트 팀을 만드는 방법 (서브에이전트+스킬+MCP)",
+      "url": "https://www.youtube.com/watch?v=6MJ-pmckowQ",
+      "type": "video", "lang": "ko", "level": "전문가", "creator": "빌더 조쉬 Builder Josh", "published": "2026-05", "duration": "",
+      "depth": "skim", "topics": ["서브에이전트", "스킬", "MCP", "마케팅 에이전트 팀"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["팀 구성 시연"],
+      "strengths": "서브에이전트+스킬+MCP를 하나의 사례로 결합.", "problems": "'100% 자동화' 과장. 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 8.2만"
+    },
+    {
+      "title": "'진짜' 클로드 코드 실무편 | 회사에서 바로 쓰는 AI 에이전트 5단계 완성",
+      "url": "https://www.youtube.com/watch?v=OMC7d4dNgcw",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "오늘 쓰는 AI", "published": "2026-09", "duration": "",
+      "depth": "skim", "topics": ["Claude Code 실무", "에이전트 5단계"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["단계형"],
+      "strengths": "6.7만 조회.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 6.7만"
+    },
+    {
+      "title": "코딩 몰라도 OK - 상위 1% 엔지니어가 알려주는 클로드 코드·코워크·클로드 스킬",
+      "url": "https://www.youtube.com/watch?v=Qvv1CHw-on8",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "AI 콘텐츠 마스터 세인투", "published": "2026-04", "duration": "",
+      "depth": "skim", "topics": ["Claude Code", "Cowork", "Skills"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["제품군 설명"],
+      "strengths": "29만 조회.", "problems": "'상위 1%' 같은 권위 마케팅 표현. 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 29만"
+    },
+    {
+      "title": "나의 AI 에이전트 전환기 (w. 클로드 코드, 오픈클로)",
+      "url": "https://www.youtube.com/watch?v=c-a4GBOxhXQ",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "일잘러 장피엠", "published": "2026-05", "duration": "",
+      "depth": "skim", "topics": ["에이전트 전환 경험", "Claude Code", "OpenClaw"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["경험담"],
+      "strengths": "24만 조회.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 24만"
+    },
+    {
+      "title": "\"10분 만에 앱 완성\" 이제 구글 시트로 다 됩니다! 완전 무료, AI 초보자도 OK!",
+      "url": "https://www.youtube.com/watch?v=vCMYu2T5B4c",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "오빠두엑셀", "published": "2025", "duration": "",
+      "depth": "skim", "topics": ["구글 시트", "Gemini", "앱스스크립트 앱"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["시연"],
+      "strengths": "45만 조회: 엑셀/시트 사용자의 자동화 수요 확인. 같은 채널에 'AI와 앱스 스크립트로 만드는 구글시트 자동화 앱 | 예약 시스템 완성' 챕터형 강의 페이지(oppadu.com)가 있음.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 45만"
+    },
+    {
+      "title": "제미나이로 한 번만 만들면 끝! 노트북 꺼도 매일 무료로 도는 구글 자동화",
+      "url": "https://www.youtube.com/watch?v=3r8ZkP6qbyY",
+      "type": "video", "lang": "ko", "level": "고급", "creator": "시민개발자 구씨", "published": "2026-11", "duration": "",
+      "depth": "skim", "topics": ["Gemini", "앱스스크립트", "트리거 자동 실행"],
+      "structure": "검색결과만 확인.", "teaching_techniques": ["시연"],
+      "strengths": "최신(8일 전). 앱스스크립트 트리거로 PC 꺼져도 실행.", "problems": "미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 3.1만"
+    },
+    {
+      "title": "초보자를 위한 n8n 튜토리얼: 단계별 AI 에이전트 구축 (Metics Media 한국어 더빙)",
+      "url": "https://www.youtube.com/watch?v=PfdnYe2690E",
+      "type": "video", "lang": "ko", "level": "중급", "creator": "Metics Media", "published": "2025", "duration": "",
+      "depth": "skim", "topics": ["n8n 에이전트", "Gmail", "Google Sheets", "중복 방지", "셀프호스팅"],
+      "structure": "챕터 18개: 첫 에이전트 → OpenAI 연결 → 메모리/툴 → 자율 실행 → 트리거/스케줄 → Gmail 출력 → 마크다운 → 시트 로깅 → 중복 방지 → 프로 팁 → 템플릿 → 셀프호스팅.", "teaching_techniques": ["일일 브리핑 에이전트 한 편 완성"],
+      "strengths": "하나의 프로젝트(일일 브리핑)로 전 과정 구성. 14만 조회.", "problems": "해외 영상 한국어 더빙. 미시청.",
+      "keyframes": "", "views_or_popularity": "조회수 14만"
+    },
+    {
+      "title": "n8n 기초 강의 - 노코드 자동화 입문 / 코딩 없이 AI 자동화 전문가가 되는 법, n8n 완벽 가이드 (인프런)",
+      "url": "https://www.inflearn.com/course/ai-자동화-n8n",
+      "type": "course", "lang": "ko", "level": "초급", "creator": "인프런 강사진", "published": "2025", "duration": "",
+      "depth": "skim", "topics": ["n8n"],
+      "structure": "WebSearch 스니펫만 확인: 입문 난이도, 수강평 280개 평점 4.8, 실전 중심 워크플로우 설계.", "teaching_techniques": ["유료 강의형"],
+      "strengths": "인프런 어워드 베스트셀러 표기.", "problems": "상세 커리큘럼 미확인.",
+      "keyframes": "", "views_or_popularity": "평점 4.8 (수강평 280)"
+    },
+    {
+      "title": "노코드 자동화 입문부터 실전까지: n8n 완전정복 (한국 최초 n8n 앰버서더 직강)",
+      "url": "https://www.inflearn.com/course/practical-n8n-automa?cid=341282",
+      "type": "course", "lang": "ko", "level": "초급", "creator": "인프런 강사진", "published": "2025", "duration": "",
+      "depth": "skim", "topics": ["n8n", "API 연동"],
+      "structure": "스니펫: 108,900원, 초급, 후기에 '초반 설명이 지루하다'와 'API 연동까지 다룬다'는 평.", "teaching_techniques": ["유료 강의형"],
+      "strengths": "공식 앰버서더 강사.", "problems": "초반 이론이 지루하다는 후기.",
+      "keyframes": "", "views_or_popularity": ""
+    },
+    {
+      "title": "AI로 자동화를 꿈꿨다며 (패스트캠퍼스 n8n 강의)",
+      "url": "https://fastcampus.co.kr/biz_online_n8n21",
+      "type": "course", "lang": "ko", "level": "중급", "creator": "패스트캠퍼스", "published": "2025", "duration": "프로젝트 6개",
+      "depth": "skim", "topics": ["n8n 설치", "작동 원리", "업무 자동화 프로젝트 6개", "Gmail/구글시트"],
+      "structure": "스니펫: 설치부터 작동 원리, 프로젝트 6개, 14일 무료 클라우드로 첫 실습(Gmail+구글시트).", "teaching_techniques": ["프로젝트형"],
+      "strengths": "프로젝트 중심.", "problems": "'칼퇴' 마케팅 표현. 상세 미확인.",
+      "keyframes": "", "views_or_popularity": ""
+    },
+    {
+      "title": "Make 자동화 사례로 배우는 모든 것 (인프런)",
+      "url": "https://www.inflearn.com/course/ai-make-자동화",
+      "type": "course", "lang": "ko", "level": "중급", "creator": "챗대리", "published": "2025", "duration": "46강 / 약 13시간",
+      "depth": "skim", "topics": ["Make", "블루프린트 실습"],
+      "structure": "스니펫: 46개 강의, 약 13시간, 블루프린트를 내 Make로 불러와 따라하는 실습 자료 제공.", "teaching_techniques": ["블루프린트 임포트", "사례형"],
+      "strengths": "블루프린트 제공으로 따라하기 쉽다는 수강평.", "problems": "상세 목차 미확인.",
+      "keyframes": "", "views_or_popularity": ""
+    },
+    {
+      "title": "누구나 쉽게 배우는 MCP (인프런)",
+      "url": "https://www.inflearn.com/course/누구나-쉽게-배우는-mcp",
+      "type": "course", "lang": "ko", "level": "고급", "creator": "인프런 강사진", "published": "2025", "duration": "",
+      "depth": "skim", "topics": ["파일시스템 MCP", "Gmail MCP"],
+      "structure": "스니펫: 파일시스템/Gmail MCP 실습 중심.", "teaching_techniques": ["실습형"],
+      "strengths": "비개발자 대상 실습.", "problems": "수강평에서 Claude 설정 방식이 바뀌어 초기 설정이 어려웠다는 의견: 도구 UI 변경에 따른 노후화가 강의형 콘텐츠의 약점.",
+      "keyframes": "", "views_or_popularity": ""
+    },
+    {
+      "title": "GPTers 노코드/자동화 커뮤니티 사례 모음 (Make·앱스스크립트·MCP 후기)",
+      "url": "https://www.gpters.org/nocode",
+      "type": "community", "lang": "ko", "level": "mixed", "creator": "GPTers", "published": "2025",
+      "duration": "", "depth": "skim", "topics": ["Make 사례", "Apps Script + Claude", "MCP 연결 성공기"],
+      "structure": "WebSearch로 확인한 글: 'Make로 유튜브 채널 자동 요약(호기롭게 도전~ 결과는?)', '유튜브 설명을 보고 따라해본 클로드+MCP 연결 성공!', '구글 앱스 스크립트와 AI로 상담내용 분석' 등 학습자 후기형 글.",
+      "teaching_techniques": ["학습자 후기", "실패담 공유", "스터디"],
+      "strengths": "비개발자의 시행착오(JSON 쉼표 오류 등)가 생생. 학습자가 어디서 막히는지 파악하기 좋은 자료.", "problems": "품질 편차, 개별 글의 시점이 제각각.",
+      "keyframes": "", "views_or_popularity": ""
+    }
+  ],
+  "insights": [
+    "한국어 고급(자동화/에이전트) 콘텐츠의 축은 4개: n8n(에이전트·RAG), Make(시나리오), Apps Script(구글 시트/폼/캘린더), Claude 계열(MCP·Cowork·Claude Code). 2025 상반기는 n8n/Make/MCP, 2026에는 Claude Code·Cowork·서브에이전트·스킬로 무게중심이 이동했다.",
+    "조회수가 가장 큰 주제는 MCP 설명(105만, 57만)과 Claude Cowork(68만)로 비개발자들이 'MCP가 뭐고 API와 뭐가 다른가'를 가장 궁금해한다. 개념 설명은 USB-C, 식당 주문, API 대비 같은 비유로 푸는 영상이 상위권이다.",
+    "잘 가르치는 영상의 공통 순서: ① 완성품 데모(결과 먼저) → ② 비유로 개념 → ③ 최소 구성으로 첫 실습 → ④ 확장/연동 → ⑤ 한계·주의점. 진용성은 데모 후 인트로, 구씨는 개념 2분 후 바로 실습, 챗대리는 완성 결과를 먼저 보여줬다.",
+    "에이전트 개념 설명의 가장 좋은 틀: '두뇌(모델)·기억(메모리)·손발(툴)' (구씨), '역할이 다른 채팅창 여러 개 + 파일로 인수인계 + 오케스트레이션' (생존AI), '기획자/개발자/테스터를 서브에이전트로 만들어 CEO처럼 지시' (코딩알려주는누나). 워크플로우(고정 순서)와 에이전트(AI가 순서 판단)를 구분하는 기준을 먼저 주는 것이 핵심이다.",
+    "고정된 순서면 워크플로우, 상황 판단이 필요하면 에이전트라는 선택 기준과 에이전트의 한계(프롬프트가 불명확하거나 툴이 많으면 실패)를 처음부터 알려주는 영상이 신뢰도가 높다. 한계를 숨기는 영상은 학습자의 좌절을 키운다.",
+    "초보자가 가장 많이 막히는 지점: ① API 키·크레덴셜 발급(OpenAI 결제 최소 5달러, 구글 OAuth 리다이렉트 URL, Slack 앱 스코프·토큰), ② Claude Desktop JSON 설정 파일의 쉼표/중괄호 오류, ③ Node.js/Docker/셀프호스팅 설치, ④ 영어 UI. 따라서 코스 초반에 '키/토큰 개념과 안전한 보관'을 별도 레슨으로 분리할 필요가 있다.",
+    "도구 UI와 설정 방식이 몇 달 단위로 바뀌어 영상·강의가 빠르게 노후화된다(2025-04 MCP 영상의 수동 JSON 설정, 인프런 MCP 강의의 '설정 방식이 바뀌어 어려웠다'는 후기). 프롬핏은 특정 클릭 순서보다 개념(MCP=표준 연결, 호스트/서버/권한)을 가르치고, 도구별 최신 설정 방법은 공식 문서로 링크하는 구조가 안전하다.",
+    "블루프린트/템플릿 임포트(챗대리), 교재 코드 복붙(조현정), 가이드 문서·시트 양식 제공(구씨·진용성)처럼 '그대로 따라 해볼 수 있는 자료'를 주는 강의가 완주율이 높아 보인다. 또 처음엔 사람이 체크박스로 검수(human-in-the-loop)하고 나중에 완전 자동화하라는 실무 원칙이 좋은 교훈이다.",
+    "조현정 'AI자동화학교' 23강은 가장 체계적인 비개발자 커리큘럼 예: 기본 → 권한 승인·에러 수정 → 트리거 → 최적화 → 보안(API 키를 코드에 넣지 않기) → 실무 연동(견적서/이수증/메일/문자) → Gemini API/외부 API. 한 편 약 10분의 마이크로 레슨이라 프롬핏 레슨 단위로 참고할 만하다.",
+    "보안·권한 교육이 대부분의 한국어 영상에서 약하다. 예외는 조현정(모르는 사람의 코드를 실행하지 말 것, 스크립트 속성에 키 저장). MCP/에이전트 코스에는 '최소 권한, 키 노출 금지, 민감 데이터 공유 설정(데이터 학습 허용 이벤트 주의), 자동 발행 전 사람 검수'를 필수 레슨으로 넣어야 한다.",
+    "Claude Code를 비개발자에게 가르치는 방식은 '코딩이 아니라 내 업무를 언어로 정확히 설명하는 능력' + 5단계(프로젝트 생성→설계서→Plan Mode 검토→셋팅→실행·개선)로 수렴한다(장피엠). 이 틀은 '에이전트 설계서 작성'을 프롬프트 엔지니어링의 연장으로 연결하기 좋다.",
+    "시리즈형(재생목록) 구조의 영상이 많다: 구씨 n8n 튜토리얼 23편, 솔브잇 n8n 과정, 조현정 23강, 진용성 입문→초급. 입문 영상에서 중복 구간을 스킵하라고 북마크를 제공하는 방식(진용성)은 학습 경로 설계에 유용하다.",
+    "유튜브 영상 제목의 과장 표현('상위 1%', '10배 생산성', '100% 자동화', '장담하건대 가장 쉬운', '2027 풀버전')이 흔하다. 프롬핏은 같은 주제를 다룰 때 한계와 실패 사례(AI 환각, 툴 과다, 권한 오류)를 명시해 차별화할 수 있다.",
+    "자동 더빙·자동 자막 오인식(n8n→'NLN', Claude→'클러드')이 많아 학습자가 용어를 잘못 익힐 수 있으므로 프롬핏에는 용어집(영문 표기+한글 발음+한 줄 정의)을 둘 필요가 있다.",
+    "고급 단계의 학습 순서 제안: ① API/키/권한·OAuth 개념 → ② 워크플로우 vs 에이전트 선택 기준 → ③ 노코드 도구 1개(n8n 또는 Make)로 첫 자동화 → ④ 구글 시트 + Apps Script로 업무 자동화 → ⑤ MCP/커넥터로 AI 앱 연결 → ⑥ 에이전트(메모리·툴·시스템 프롬프트) → ⑦ 서브에이전트·스킬(Claude Code/Cowork) → ⑧ 안전·비용·모니터링. 수강생이 한 도구에 락인되지 않도록 도구 비교(Zapier/Make/n8n)를 한 레슨으로 넣는 것을 권장한다.",
+    "이번 조사의 한계: 자막 전문은 1편만 전부 읽고 나머지 deep 영상은 앞부분 3~20%와 챕터/설명을 읽음. 약 35편은 목록 메타데이터만 확인(미시청)했으므로 평가는 잠정적이다. 인프런/패스트캠퍼스 강의는 스니펫 수준이라 커리큘럼 상세는 추가 확인이 필요하다."
+  ]
+}

@@ -30,13 +30,26 @@ interface CardTone {
 const LAVENDER: CardTone = { bg: "md:bg-bg-lavender", label: "text-lavender-strong", pill: "bg-lavender-button" };
 const MINT: CardTone = { bg: "md:bg-bg-mint", label: "text-teal-strong", pill: "bg-teal-strong" };
 
-function CardArt({ image, position, wide }: { image: SiteImage; position: string; wide?: boolean }) {
+/** 세 카드 모두 데스크톱 첫 화면에 들어오므로 eager. 가장 큰 첫 카드(LCP)만 우선순위를 높인다. */
+function CardArt({
+  image,
+  position,
+  wide,
+  lcp,
+}: {
+  image: SiteImage;
+  position: string;
+  wide?: boolean;
+  lcp?: boolean;
+}) {
   return (
     <span className="relative size-[76px] shrink-0 overflow-hidden rounded-control md:absolute md:inset-0 md:size-auto md:rounded-none">
       <Image
         src={image.src}
         alt=""
         fill
+        loading="eager"
+        fetchPriority={lcp ? "high" : undefined}
         sizes={wide ? "(min-width: 1024px) 616px, (min-width: 768px) 100vw, 76px" : "(min-width: 768px) 320px, 76px"}
         className={cn("object-cover", position)}
       />
@@ -50,7 +63,7 @@ const CARD =
 function CourseCard({ course, href }: { course: CourseFacts; href: string }) {
   return (
     <Link href={href} className={cn(CARD, "md:bg-accent md:px-11 md:py-10")}>
-      <CardArt image={IMAGES.bannerStairs} position="object-[85%_50%]" wide />
+      <CardArt image={IMAGES.bannerStairs} position="object-[85%_50%]" wide lcp />
       {/* 좁은 데스크톱(lg 1024 언저리)에서 글자가 계단 그림에 닿아도 흰 글자 대비를 지키도록 왼쪽을 파랑으로 덮는다 */}
       <span
         aria-hidden="true"

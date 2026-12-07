@@ -1,0 +1,58 @@
+---
+id: fixture-qv2-02
+slug: open-lesson
+title: "서술형 퀴즈 강의"
+description: "서술·수정형 문항을 시험하려는 픽스처 강의예요. 테스트에서만 써요."
+course: qv2
+order: 2
+minutes: 12
+readMinutes: 5
+practiceMinutes: 7
+layout: v2
+tools: [chatgpt]
+level: 초급
+lastVerified: 2026-12-01
+status: approved
+outcomes:
+  - 성과
+quiz:
+  - id: q1
+    question: 객관식 질문이에요?
+    options:
+      - { id: a, text: 가 }
+      - { id: b, text: 나 }
+    answerId: a
+    explanation: "가가 정답이에요. 번호는 {{fact:emergency.119}}예요."
+  - id: q2
+    question: 앞 강의에서 배운 것을 되묻는 질문이에요?
+    reviewOf: fixture-qv2-01
+    options:
+      - { id: a, text: 가 }
+      - { id: b, text: 나 }
+    answerId: b
+    explanation: 나가 정답이에요.
+  - id: q3
+    type: open
+    question: 내 말로 한 줄로 써 보세요
+    choices:
+      - { id: a, text: 첫째 보기 글 }
+      - { id: b, text: 둘째 보기 글 }
+    checks:
+      - 목적이 들어갔다
+      - "형식이 들어갔다 {{fact:format.rule}}"
+    modelAnswers:
+      - 모범답안 하나예요
+      - 모범답안 둘이에요
+---
+
+<Today>
+오늘 할 일
+</Today>
+
+<Practice>
+해 보기
+</Practice>
+
+<Check>
+확인
+</Check>

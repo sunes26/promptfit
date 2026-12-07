@@ -1,0 +1,8 @@
+{
+  "kind": "youtube#videoListResponse",
+  "etag": "fixture",
+  "items": [
+    { "kind": "youtube#video", "id": "vid00000001", "statistics": { "viewCount": "125000", "likeCount": "4200", "favoriteCount": "0", "commentCount": "310" } }
+  ],
+  "pageInfo": { "totalResults": 1, "resultsPerPage": 1 }
+}

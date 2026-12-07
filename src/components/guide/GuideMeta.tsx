@@ -5,6 +5,7 @@ const LEVEL_KEY: Record<string, Level> = {
   초급: "beginner",
   중급: "intermediate",
   고급: "advanced",
+  전문가: "expert",
 };
 
 export function toLevel(label: string): Level {

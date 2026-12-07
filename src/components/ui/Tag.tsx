@@ -1,7 +1,8 @@
 import { cn } from "./cn";
+import { ToolMark } from "@/components/ui/ToolLogo";
 
 export type Tool = "chatgpt" | "claude" | "gemini" | "etc";
-export type Level = "beginner" | "intermediate" | "advanced";
+export type Level = "beginner" | "intermediate" | "advanced" | "expert";
 
 const TOOL_META: Record<Tool, { label: string; dot: string }> = {
   chatgpt: { label: "ChatGPT", dot: "bg-tool-chatgpt" },
@@ -14,6 +15,7 @@ const LEVEL_LABEL: Record<Level, string> = {
   beginner: "초급",
   intermediate: "중급",
   advanced: "고급",
+  expert: "전문가",
 };
 
 const BASE =
@@ -28,7 +30,7 @@ export function ToolTag({ tool, className }: ToolTagProps) {
   const meta = TOOL_META[tool];
   return (
     <span className={cn(BASE, className)}>
-      <span aria-hidden="true" className={cn("size-2 rounded-full", meta.dot)} />
+      <ToolMark tool={tool} dotClass={meta.dot} />
       {meta.label}
     </span>
   );

@@ -43,7 +43,7 @@ describe("PromptBlock", () => {
 
   it("ChatGPT 열기 링크는 인코딩된 질문을 담는다", () => {
     render(<PromptBlock tool="chatgpt" text="a b" />);
-    const link = screen.getByRole("link", { name: /ChatGPT에서 열기/ });
+    const link = screen.getByRole("link", { name: /ChatGPT 열기/ });
     expect(link).toHaveAttribute("href", "https://chatgpt.com/?prompt=a%20b");
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
   });

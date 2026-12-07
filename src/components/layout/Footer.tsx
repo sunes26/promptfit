@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { cn } from "@/components/ui/cn";
 import { isEnabled } from "@/lib/flags";
 import { Container } from "./Container";
+import { IntentPrefetchLink } from "./IntentPrefetchLink";
 import { Logo } from "./Logo";
+import { shouldDeferPrefetch } from "./prefetch";
 
 interface FooterColumn {
   title: string;
@@ -15,6 +16,8 @@ interface FooterLink {
   href: string;
   label: string;
   emphasis?: boolean;
+  /** true면 눈에 보이기만 해서는 미리 받지 않는다(큰 데이터를 끌고 오는 화면으로 가는 링크) */
+  deferPrefetch?: boolean;
 }
 
 /** 4안 푸터(31:106): 배우기 / 쓰기 / 정책. 실제로 있는 경로만 건다. */
@@ -27,13 +30,14 @@ const COLUMNS: readonly FooterColumn[] = [
       { href: "/connectors", label: "커넥터" },
       { href: "/mcp", label: "MCP" },
       { href: "/skills", label: "스킬" },
+      { href: "/news", label: "최신 소식" },
     ],
   },
   {
     title: "쓰기",
     links: [
       { href: "/prompts", label: "프롬프트 템플릿" },
-      { href: "/search", label: "검색" },
+      { href: "/search", label: "검색", deferPrefetch: true },
     ],
   },
   {
@@ -62,15 +66,16 @@ function FooterNavColumn({ column }: { column: FooterColumn }) {
       <ul className="mt-2 md:mt-3">
         {column.links.map((link) => (
           <li key={link.href}>
-            <Link
+            <IntentPrefetchLink
               href={link.href}
+              deferPrefetch={link.deferPrefetch === true || shouldDeferPrefetch(link.href)}
               className={cn(
                 "flex min-h-11 items-center text-caption leading-none transition-colors hover:text-accent md:min-h-0 md:py-[5px]",
                 link.emphasis ? "font-bold text-text-primary" : "text-text-secondary",
               )}
             >
               {link.label}
-            </Link>
+            </IntentPrefetchLink>
           </li>
         ))}
       </ul>

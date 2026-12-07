@@ -5,6 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import type { CourseMeta } from "@/lib/content/schema";
 import { lessonHref, type CourseProgressInput, type StepState } from "./course-progress";
+import { lessonLabel } from "./lesson-label";
 import { useCourseProgress } from "./useCourseProgress";
 
 export interface RoadmapStatusProps {
@@ -16,7 +17,7 @@ const HINT = "이전 강의를 먼저 완료하세요";
 
 type Outline = CourseMeta["outline"][number];
 
-function Mark({ order, step }: { order: number; step: StepState }) {
+function Mark({ text, step }: { text: string | number; step: StepState }) {
   return (
     <span
       aria-hidden="true"
@@ -27,7 +28,7 @@ function Mark({ order, step }: { order: number; step: StepState }) {
         step !== "done" && step !== "current" && "bg-bg-surface text-text-secondary",
       )}
     >
-      {step === "done" ? <Check strokeWidth={2.5} className="size-4" /> : order}
+      {step === "done" ? <Check strokeWidth={2.5} className="size-4" /> : text}
     </span>
   );
 }
@@ -55,7 +56,7 @@ function RowBody({ item, step, hasProgress }: RowBodyProps) {
   const current = step === "current";
   return (
     <>
-      <Mark order={item.order} step={step} />
+      <Mark text={item.code ?? item.order} step={step} />
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
         <span className={clsx("text-body-lg font-bold leading-snug", step === "soon" ? "text-text-tertiary" : "text-text-primary")}>
           {item.title}
@@ -84,36 +85,57 @@ function RowBody({ item, step, hasProgress }: RowBodyProps) {
  */
 export function RoadmapStatus({ course, input }: RoadmapStatusProps) {
   const view = useCourseProgress(input);
+  const core = course.outline.filter((o) => o.track !== "optional");
+  const optional = course.outline.filter((o) => o.track === "optional");
+
+  function renderItem(item: Outline) {
+    const lesson = input.lessons.find((l) => l.order === item.order);
+    const step: StepState = lesson ? (view.steps[item.order] ?? "todo") : "soon";
+    const current = step === "current";
+    const tab = current && view.resume?.lesson.id === lesson?.id ? view.resume?.tab : undefined;
+    const row = clsx(
+      "flex min-h-[74px] items-center gap-4 rounded-[16px] px-4 py-4 md:gap-[18px] md:px-[22px] md:py-5",
+      current ? "border-2 border-accent bg-accent-weak" : "border border-border-default bg-bg-card",
+    );
+    const label = lessonLabel({ order: item.order, code: item.code, track: item.track });
+    return (
+      <li key={item.order} aria-current={current ? "step" : undefined}>
+        {lesson ? (
+          <Link
+            href={lessonHref(input.courseSlug, lesson, tab)}
+            aria-label={`${label} ${actionLabel(step, view.hasProgress)}: ${item.title}`}
+            className={row}
+          >
+            <RowBody item={item} step={step} hasProgress={view.hasProgress} />
+          </Link>
+        ) : (
+          <div className={row}>
+            <RowBody item={item} step={step} hasProgress={view.hasProgress} />
+          </div>
+        )}
+      </li>
+    );
+  }
 
   return (
-    <ol aria-label={`${course.title} 로드맵`} className="flex flex-col gap-3 pt-5">
-      {course.outline.map((item) => {
-        const lesson = input.lessons.find((l) => l.order === item.order);
-        const step: StepState = lesson ? (view.steps[item.order] ?? "todo") : "soon";
-        const current = step === "current";
-        const tab = current && view.resume?.lesson.id === lesson?.id ? view.resume?.tab : undefined;
-        const row = clsx(
-          "flex min-h-[74px] items-center gap-4 rounded-[16px] px-4 py-4 md:gap-[18px] md:px-[22px] md:py-5",
-          current ? "border-2 border-accent bg-accent-weak" : "border border-border-default bg-bg-card",
-        );
-        return (
-          <li key={item.order} aria-current={current ? "step" : undefined}>
-            {lesson ? (
-              <Link
-                href={lessonHref(input.courseSlug, lesson, tab)}
-                aria-label={`${item.order}강 ${actionLabel(step, view.hasProgress)}: ${item.title}`}
-                className={row}
-              >
-                <RowBody item={item} step={step} hasProgress={view.hasProgress} />
-              </Link>
-            ) : (
-              <div className={row}>
-                <RowBody item={item} step={step} hasProgress={view.hasProgress} />
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ol>
+    <>
+      <ol aria-label={`${course.title} 로드맵`} className="flex flex-col gap-3 pt-5">
+        {core.map(renderItem)}
+      </ol>
+      {optional.length > 0 ? (
+        <section aria-labelledby="optional-modules-title" className="mt-8">
+          <h3 id="optional-modules-title" className="text-h4 font-bold text-text-primary">
+            선택 모듈
+          </h3>
+          <p className="mt-1 text-body-sm text-text-secondary">
+            원할 때 골라 듣는 강의예요. 수료에는 들어가지 않아요.
+            {view.optionalTotal > 0 ? ` (${view.optionalDone}/${view.optionalTotal} 완료)` : ""}
+          </p>
+          <ol aria-label={`${course.title} 선택 모듈`} className="flex flex-col gap-3 pt-4">
+            {optional.map(renderItem)}
+          </ol>
+        </section>
+      ) : null}
+    </>
   );
 }

@@ -2,9 +2,8 @@
 
 import MiniSearch from "minisearch";
 import { useCallback, useRef, useState } from "react";
+import { SEARCH_INDEX_URL } from "@/lib/search/index-url";
 import { SEARCH_OPTIONS, type SearchDoc } from "@/lib/search/options";
-
-const INDEX_URL = "/search-index.json";
 
 export type IndexState =
   | { status: "idle" }
@@ -21,7 +20,8 @@ export function useSearchIndex(): { state: IndexState; load: () => void } {
     if (requested.current) return;
     requested.current = true;
     setState({ status: "loading" });
-    fetch(INDEX_URL)
+    // 입력 중인 화면보다 먼저 받을 이유가 없어 낮은 우선순위로 받는다(RequestInit.priority).
+    fetch(SEARCH_INDEX_URL, { priority: "low" })
       .then((res) => {
         if (!res.ok) throw new Error(`index ${res.status}`);
         return res.text();

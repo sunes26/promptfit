@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { cn } from "@/components/ui/cn";
-import { categoryImage, isPhoto } from "./categoryImage";
 import { fillTemplate } from "./fillTemplate";
 import { openOnPlainClick, PromptBadges, type PromptItem } from "./PromptCard";
 import { PromptCopyButton } from "./PromptCopyButton";
@@ -18,25 +16,7 @@ export interface PromptRowProps {
   selected?: boolean;
 }
 
-function RowThumb({ category }: { category: string }) {
-  const image = categoryImage(category);
-  const photo = isPhoto(image);
-  return (
-    <Image
-      src={image.src}
-      width={image.width}
-      height={image.height}
-      alt=""
-      sizes="88px"
-      className={cn(
-        "hidden h-16 w-[88px] shrink-0 rounded-control sm:block",
-        photo ? "object-cover" : "bg-bg-surface object-contain p-1",
-      )}
-    />
-  );
-}
-
-/** 목록 보기의 한 줄(검색 결과 줄과 같은 모양): 작은 그림·제목·배지·한 줄 미리보기·도구·저장·복사. */
+/** 목록 보기의 한 줄(검색 결과 줄과 같은 모양, 그림 없음): 제목·배지·한 줄 미리보기·도구·저장·복사. */
 export function PromptRow({ prompt, onOpen, selected = false }: PromptRowProps) {
   const href = `/prompts/${prompt.slug}`;
   const blankText = fillTemplate(prompt.template, {}, prompt.variables);
@@ -49,7 +29,6 @@ export function PromptRow({ prompt, onOpen, selected = false }: PromptRowProps) 
         selected && "bg-accent-weak",
       )}
     >
-      <RowThumb category={prompt.category} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="text-h4 font-bold text-text-primary">

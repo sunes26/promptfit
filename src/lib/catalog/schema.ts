@@ -24,26 +24,45 @@ const itemBase = {
   path: z.string().optional(),
 };
 
-export const mcpItemSchema = z.object({
-  ...itemBase,
-  connection: z.enum(["connector", "remote", "local"]),
-  tools: z.array(z.enum(["claude", "chatgpt", "gemini"])).min(1),
-});
 
 /** 상세 탭 내용. 저장소의 README·SKILL.md에서 확인한 것만 쓴다 */
+/** 첫 부탁은 그대로 붙여 넣는 완성 문장이어야 한다. [글 붙여 넣기] 같은 자리표시는 안 된다 */
+const pasteReady = z
+  .string()
+  .min(2)
+  .refine((text) => !/\[[^\]\n]*\]/.test(text), "대괄호 자리표시 대신 실제 예시를 넣어요");
+
 export const detailsSchema = z.object({
+  /** 이런 분께 좋아요 */
+  forWho: z.string().min(5),
   can: z.array(z.string().min(5)).min(1).max(4),
+  /** 이렇게 써요: 실제 사용 흐름 */
+  steps: z.array(z.string().min(5)).min(2).max(4),
+  /** 받게 되는 결과물 */
+  result: z.string().min(5),
   before: z.array(z.string().min(5)).max(3),
-  firstPrompt: z.string().min(2),
+  firstPrompt: pasteReady,
   firstHint: z.string().min(5),
   check: z.string().min(5).nullable(),
   /** 스킬 폴더를 마지막으로 고친 커밋 날짜 */
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 
+export const skillLevels = ["beginner", "intermediate", "advanced", "expert"] as const;
+
+export const mcpItemSchema = z.object({
+  ...itemBase,
+  connection: z.enum(["connector", "remote", "local"]),
+  tools: z.array(z.enum(["claude", "chatgpt", "gemini"])).min(1),
+  level: z.enum(skillLevels),
+  details: detailsSchema,
+});
+
 export const skillItemSchema = z.object({
   ...itemBase,
   repo: repoName,
+  /** 누구에게 맞는지: 초보자·중급자·고급자·전문가 */
+  level: z.enum(skillLevels),
   english: z.string().min(1),
   platforms: z.array(z.enum(["claude-app", "claude-code", "other"])).min(1),
   details: detailsSchema,

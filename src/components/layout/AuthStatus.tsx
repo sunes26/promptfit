@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -35,7 +37,18 @@ export function AuthStatus() {
       await createSupabaseBrowserClient().auth.signOut();
       setMember(null);
     };
-    return <UserMenu nickname={member.nickname} onLogout={onLogout} />;
+    return (
+      <>
+        <Link
+          href="/me#bookmarks"
+          aria-label="북마크"
+          className="inline-flex size-11 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-bg-surface"
+        >
+          <Bookmark size={20} strokeWidth={1.75} aria-hidden="true" />
+        </Link>
+        <UserMenu nickname={member.nickname} onLogout={onLogout} />
+      </>
+    );
   }
   return (
     <>

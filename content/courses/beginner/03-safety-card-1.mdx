@@ -1,0 +1,137 @@
+---
+id: beginner-12
+slug: safety-card-1
+title: "안전 카드 1: 넣으면 안 되는 것 3가지와 설정 끄기"
+description: "AI에게 넣으면 안 되는 3가지를 내 말로 말해 보고, 내 대화가 AI 개선에 쓰이지 않게 하는 설정을 1분 안에 확인해요."
+course: beginner
+order: 3
+layout: v2
+minutes: 6
+readMinutes: 2
+practiceMinutes: 4
+isCard: true
+safetyCard: true
+tools: [chatgpt, claude, gemini]
+level: 초급
+lastVerified: 2026-12-07
+status: approved
+needsPaid: none
+lifeVersion: false
+outcomes:
+  - "AI에게 넣으면 안 되는 3가지를 내 말로 말한다"
+  - "내 대화가 AI 개선에 쓰이지 않게 하는 설정 위치를 찾는다"
+quiz:
+  - id: q1
+    question: 다음 중 AI에게 넣어도 되는 것은 무엇인가요?
+    options:
+      - { id: a, text: 방금 문자로 온 인증번호 }
+      - { id: b, text: 친구의 이름과 전화번호 }
+      - { id: c, text: 내일 도시락에 넣을 반찬 고민 }
+      - { id: d, text: 통장 사진 }
+    answerId: c
+    explanation: "인증번호, 남의 이름·전화번호, 통장 같은 서류 사진은 AI에게 넣지 않아요. 반찬 고민에는 지켜야 할 정보가 없어서 편하게 물어봐도 돼요. 인증번호는 '방금 받은 번호'라서 급히 써야 할 것 같지만, 누구에게도 알려 주지 않는 번호예요."
+  - id: q2
+    question: 친구에게 보낼 생일 문자를 AI에게 부탁하려고 해요. 가장 알맞은 방법은 무엇인가요?
+    options:
+      - { id: a, text: 친구의 이름, 전화번호, 집 주소를 모두 넣는다 }
+      - { id: b, text: "'친한 친구에게 보낼 생일 축하 문자'만 부탁하고, 이름은 받은 뒤에 내가 붙인다" }
+      - { id: c, text: 친구 사진을 올려서 부탁한다 }
+    answerId: b
+    explanation: "이름과 번호를 넣어야 문자가 더 잘 나올 것 같아서 a가 끌려요. 하지만 문자 내용은 이름이 없어도 잘 만들어져요. 이름은 나중에 내가 붙이면 돼요."
+  - id: q3
+    type: open
+    question: AI에게 넣으면 안 되는 것 3가지를 내 말로 써 보세요. 말로 해도 돼요.
+    choices:
+      - { id: a, text: 비밀번호와 인증번호 같은 번호 }
+      - { id: b, text: "남의 이름, 연락처, 사진" }
+      - { id: c, text: 신분증이나 통장 같은 서류 사진 }
+    checks:
+      - 비밀번호·인증번호·카드/계좌/주민등록번호 같은 번호가 들어갔다
+      - 남의 개인정보(이름·연락처·사진)가 들어갔다
+      - 신분증·통장·건강검진표 같은 서류 사진이 들어갔다
+    modelAnswers:
+      - "1) 비밀번호나 인증번호, 카드·계좌·주민등록번호 2) 남의 이름·연락처·사진 3) 신분증이나 통장 같은 서류 사진"
+      - "첫째 번호(비밀번호·인증번호), 둘째 남의 정보, 셋째 서류 사진이에요. 이 셋은 AI에게 보내지 않아요."
+---
+
+<Today>
+AI에게 이 3가지는 넣지 않아요.
+
+1. **번호**: 비밀번호, 인증번호(문자로 온 숫자), 카드·계좌·주민등록번호
+2. **남의 개인정보**: 남의 이름, 연락처, 사진
+3. **서류 사진**: 신분증, 통장, 건강검진표 같은 서류
+
+인증번호는 AI에게도, 사람에게도 알려 주지 않아요. 회사 기밀은 뒤에서 따로 다뤄요.
+
+왜 설정도 끄나요? 학습 설정(내 대화를 AI를 더 좋게 만드는 데 쓰도록 허락하는 스위치)이 켜져 있으면 내 대화가 AI 개선에 쓰일 수 있어요. 설정 이름에 '모델'이라는 낱말이 나와요. 모델은 AI 프로그램 자체를 부르는 말이에요. 자세한 내용은 나중에 중급에서 배워요. 지금은 몰라도 돼요.
+
+완성 장면: 3가지를 내 말로 말했고, 설정 화면을 열어 학습 설정을 확인했어요.
+</Today>
+
+<Practice>
+**1단계. 3가지를 내 말로 소리 내어 말해 봐요**
+
+보지 않고 말해 보세요. 틀려도 괜찮아요. 위의 3가지를 다시 보고 해도 돼요.
+
+**2단계. 설정 화면을 열어 학습 설정을 확인해요**
+
+쓰는 도구의 탭을 눌러 따라 해요. 화면 이름은 바뀔 수 있으니 이름을 찾아 쓰세요.
+
+<ToolTabs>
+  <ToolTab tool="chatgpt" verified="2026-12-07">
+    <Fact id="chatgpt.privacy.training-default" />
+
+    끄는 길: <Fact id="chatgpt.privacy.training-off-path" />
+
+    임시 채팅(저장을 줄여 주는 대화)을 쓰려면 <Fact id="chatgpt.menu.temp-chat" />에서 눌러요. <Fact id="chatgpt.temp-chat.retention" />
+
+    <Figure src="/img/courses/beginner/safety-card-1/chatgpt-data-controls.webp" alt="ChatGPT 설정의 데이터 관리 화면. 모델 개선을 위한 데이터 학습 허용 스위치 칸이 빨간 테두리로 표시되어 있다" width={832} height={549} caption="설정의 데이터 관리 화면이에요. 빨간 테두리가 내 대화를 학습에 쓰도록 허용하는 스위치 자리예요. (2026년 12월 PC 화면, 화면은 바뀔 수 있어요)" />
+  </ToolTab>
+  <ToolTab tool="claude" verified="2026-12-07">
+    끄는 길: <Fact id="claude.privacy.training-off-path" />
+
+    <Fact id="claude.privacy.training-off-effect" />
+
+    시크릿 채팅을 쓰려면 <Fact id="claude.menu.incognito" />에서 눌러요. <Fact id="claude.incognito.retention" />
+
+    {/* SCREENSHOT: Claude 설정의 개인정보 보호 화면과 모델 개선 지원 스위치 위치 (무료 계정, PC·폰 둘 다) */}
+    {/* FACT-NEEDED(남음: Claude 설정 화면 — 사람이 직접 확인: 학습 허용 기본값과 한국어 문구) */}
+  </ToolTab>
+  <ToolTab tool="gemini" verified="2026-12-07">
+    설정 위치: <Fact id="gemini.privacy.history-path" />
+
+    학습에서 빼려면: <Fact id="gemini.privacy.training-checkbox" />
+
+    임시 채팅을 쓰려면 <Fact id="gemini.menu.temp-chat" />에서 눌러요. <Fact id="gemini.temp-chat.retention" />
+
+    <Figure src="/img/courses/beginner/safety-card-1/gemini-settings-history-menu.webp" alt="Gemini 설정 메뉴의 아래쪽. 데이터 및 개인 정보 보호 묶음 맨 아래의 Gemini 기록 항목이 빨간 테두리로 표시되어 있다" width={333} height={330} caption="설정 메뉴 맨 아래 빨간 테두리 항목이 Gemini 기록이에요. (2026년 12월 PC 화면, 화면은 바뀔 수 있어요)" />
+
+    <Figure src="/img/courses/beginner/safety-card-1/gemini-history-training.webp" alt="Gemini 기록 화면. 아래쪽 생성형 AI 모델 학습 지원 아래의 두 체크 칸이 빨간 테두리로 표시되어 있고 둘 다 비어 있다" width={637} height={572} caption="Gemini 기록 화면이에요. 빨간 테두리 안 체크 칸이 내 대화를 학습에 쓰도록 허용하는 자리예요. (2026년 12월 PC 화면, 화면은 바뀔 수 있어요)" />
+
+    {/* SCREENSHOT: Gemini 폰 화면 (기록 화면과 학습 지원 체크 위치) */}
+  </ToolTab>
+</ToolTabs>
+
+임시 채팅이나 시크릿 채팅을 써도 저장이 완전히 없어지는 것은 아니에요. 그래서 3가지는 어느 화면에서든 넣지 않아요.
+
+**3단계. 연습해요. 넣으면 안 되는 문장을 골라요**
+
+아래 문장 5개 중 AI에게 넣으면 안 되는 것에 표시해 보세요. 모두 연습용 가짜 문장이에요.
+
+1. 방금 문자로 온 인증번호 6자리를 알려 줄 테니 대신 로그인해 줘.
+2. 주말에 갈 만한 가까운 산책길을 3곳 알려 줘.
+3. 친구 김○○의 전화번호와 집 주소를 넣어서 생일 초대 문자를 써 줘.
+4. 건강검진표 사진이야. 내 이름이 보이는 그대로 쉬운 말로 설명해 줘.
+5. 된장찌개를 처음 끓이는데 순서를 알려 줘.
+
+정답은 아래 확인 3분에 있어요.
+</Practice>
+
+<Check>
+**정답 확인**: 넣으면 안 되는 문장은 1번(인증번호), 3번(남의 전화번호와 주소), 4번(내 이름이 보이는 서류 사진)이에요. 2번과 5번은 지킬 정보가 없어서 편하게 물어봐도 돼요.
+
+그다음 두 가지만 해요.
+
+1. 설정 화면에서 학습 설정을 찾았는지, 껐는지 다시 한 번 열어서 눈으로 확인해요.
+2. 넣으면 안 되는 3가지를 메모에 한 줄씩 적어 저장해 둬요.
+</Check>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title><![CDATA[{{SOURCE}}]]></title>
+    <description><![CDATA[Fixture feed for {{SOURCE}}]]></description>
+    <link>https://example.com/{{SLUG}}</link>
+    <atom:link href="https://example.com/{{SLUG}}/rss.xml" rel="self" type="application/rss+xml"/>
+    <language><![CDATA[en-US]]></language>
+    <item>
+      <title><![CDATA[{{SOURCE}}: New model release notes]]></title>
+      <description><![CDATA[<p>We are releasing a <strong>new model</strong> &amp; tools for everyone.</p>]]></description>
+      <link>https://example.com/{{SLUG}}/new-model?utm_source=rss</link>
+      <guid isPermaLink="true">https://example.com/{{SLUG}}/new-model</guid>
+      <dc:creator><![CDATA[Research Team]]></dc:creator>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[{{SOURCE}}: Safety update]]></title>
+      <description><![CDATA[A short note on safety work.]]></description>
+      <link>https://example.com/{{SLUG}}/safety-update</link>
+      <guid isPermaLink="false">{{SLUG}}-safety-update</guid>
+      <pubDate>Thu, 03 Dec 2026 18:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[{{SOURCE}}: Older post outside the period]]></title>
+      <description><![CDATA[Published before the week.]]></description>
+      <link>https://example.com/{{SLUG}}/older</link>
+      <pubDate>Fri, 20 Nov 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

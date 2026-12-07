@@ -14,7 +14,7 @@ export function SearchIdle() {
       </section>
       <p className="text-body text-text-secondary">
         처음이면{" "}
-        <Link href="/courses/beginner" className="font-medium text-accent underline underline-offset-2">
+        <Link href="/courses/beginner" prefetch={false} className="font-medium text-accent underline underline-offset-2">
           초급 코스 1강부터
         </Link>{" "}
         시작해 보세요.

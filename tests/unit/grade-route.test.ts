@@ -1,6 +1,13 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { POST } from "@/app/api/quiz/grade/route";
-import { resetRateLimit } from "@/lib/rate-limit";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// 라우트 동작만 검사한다. 실제 강의 문구가 바뀌어도 깨지지 않게 픽스처 코스(qv2)를 쓴다.
+const FIXTURE = path.join("tests", "fixtures", "content-quiz-v2");
+const LESSON = "fixture-qv2-01"; // q1 정답 a, q2 정답 b
+
+type PostFn = (req: Request) => Promise<Response>;
+let POST: PostFn;
+let resetRateLimit: () => void;
 
 function req(body: unknown, ip = "1.1.1.1", raw = false): Request {
   return new Request("http://localhost/api/quiz/grade", {
@@ -11,10 +18,17 @@ function req(body: unknown, ip = "1.1.1.1", raw = false): Request {
 }
 
 describe("POST /api/quiz/grade", () => {
-  beforeEach(resetRateLimit);
+  beforeEach(async () => {
+    vi.resetModules();
+    vi.stubEnv("CONTENT_DIR", FIXTURE);
+    POST = (await import("@/app/api/quiz/grade/route")).POST;
+    resetRateLimit = (await import("@/lib/rate-limit")).resetRateLimit;
+    resetRateLimit();
+  });
+  afterEach(() => vi.unstubAllEnvs());
 
   it("채점 결과와 해설을 돌려준다", async () => {
-    const res = await POST(req({ lessonId: "beginner-03", answers: { q1: "b", q2: "a", q3: "b" } }));
+    const res = await POST(req({ lessonId: LESSON, answers: { q1: "a", q2: "a" } }));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.success).toBe(true);
@@ -24,7 +38,7 @@ describe("POST /api/quiz/grade", () => {
   });
 
   it("답하지 않은 문항이 있으면 정답 없이 400", async () => {
-    const res = await POST(req({ lessonId: "beginner-03", answers: { q1: "b" } }));
+    const res = await POST(req({ lessonId: LESSON, answers: { q1: "a" } }));
     expect(res.status).toBe(400);
     const body = await res.json();
     expect(body.success).toBe(false);
@@ -32,11 +46,11 @@ describe("POST /api/quiz/grade", () => {
   });
 
   it("모두 맞으면 allCorrect", async () => {
-    const first = await (await POST(req({ lessonId: "beginner-03", answers: { q1: "a", q2: "a", q3: "a" } }))).json();
+    const first = await (await POST(req({ lessonId: LESSON, answers: { q1: "a", q2: "a" } }))).json();
     const answers = Object.fromEntries(
       first.data.results.map((r: { questionId: string; correctOptionId: string }) => [r.questionId, r.correctOptionId]),
     );
-    const body = await (await POST(req({ lessonId: "beginner-03", answers }))).json();
+    const body = await (await POST(req({ lessonId: LESSON, answers }))).json();
     expect(body.data.allCorrect).toBe(true);
   });
 

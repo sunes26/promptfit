@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <title>{{SOURCE}}</title>
+  <link rel="self" type="application/atom+xml" href="https://example.com/{{SLUG}}/feed"/>
+  <link rel="alternate" type="text/html" href="https://example.com/{{SLUG}}"/>
+  <updated>2026-12-04T17:49:28Z</updated>
+  <id>https://example.com/{{SLUG}}/feed</id>
+  <entry>
+    <title type="html"><![CDATA[{{SOURCE}}: Faster inference with new kernels]]></title>
+    <link rel="alternate" type="text/html" href="https://example.com/{{SLUG}}/faster-inference"/>
+    <id>https://example.com/{{SLUG}}/?p=125118</id>
+    <updated>2026-12-04T17:49:28Z</updated>
+    <published>2026-12-04T09:49:23Z</published>
+    <author><name>Jane Doe</name></author>
+    <summary type="html"><![CDATA[<img width="768" src="https://example.com/a.jpg" alt="x" /> Speed up <em>inference</em> on GPUs. The post walks through the new kernels.]]></summary>
+  </entry>
+  <entry>
+    <title>{{SOURCE}}: Old tutorial</title>
+    <link rel="alternate" href="https://example.com/{{SLUG}}/old-tutorial"/>
+    <id>https://example.com/{{SLUG}}/old</id>
+    <updated>2026-10-01T10:00:00Z</updated>
+    <summary>Outside the period.</summary>
+  </entry>
+</feed>

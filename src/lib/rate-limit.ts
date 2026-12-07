@@ -17,10 +17,16 @@ export interface RateLimitResult {
 }
 
 const MAX_KEYS = 5000;
-const hits = new Map<string, readonly number[]>();
+/** 키마다 자기 창 길이를 함께 기억한다(정리할 때 호출한 쪽의 창이 아니라 각자의 창으로 판단한다). */
+interface Entry {
+  readonly stamps: readonly number[];
+  readonly windowMs: number;
+}
 
-function prune(now: number, windowMs: number): void {
-  for (const [key, stamps] of hits) {
+const hits = new Map<string, Entry>();
+
+function prune(now: number): void {
+  for (const [key, { stamps, windowMs }] of hits) {
     const last = stamps[stamps.length - 1];
     if (last === undefined || now - last >= windowMs) hits.delete(key);
   }
@@ -28,14 +34,14 @@ function prune(now: number, windowMs: number): void {
 
 export function rateLimit(key: string, opts: RateLimitOptions): RateLimitResult {
   const now = Date.now();
-  if (hits.size > MAX_KEYS) prune(now, opts.windowMs);
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < opts.windowMs);
+  if (hits.size > MAX_KEYS) prune(now);
+  const recent = (hits.get(key)?.stamps ?? []).filter((t) => now - t < opts.windowMs);
   if (recent.length >= opts.limit) {
-    hits.set(key, recent);
+    hits.set(key, { stamps: recent, windowMs: opts.windowMs });
     const oldest = recent[0] ?? now;
     return { ok: false, retryAfter: Math.max(1, Math.ceil((oldest + opts.windowMs - now) / 1000)) };
   }
-  hits.set(key, [...recent, now]);
+  hits.set(key, { stamps: [...recent, now], windowMs: opts.windowMs });
   return { ok: true, retryAfter: 0 };
 }
 

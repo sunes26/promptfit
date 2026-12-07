@@ -18,7 +18,10 @@ const FEATURES: readonly Feature[] = [
 /** 칸 위치. Tailwind가 찾을 수 있게 클래스 전체를 적어 둔다. */
 const OFFSET = ["left-0", "-left-full", "-left-[200%]", "-left-[300%]"] as const;
 
-/** 아이콘 띠(960×320)에서 index번째 칸(1/4)만 보이게 잘라 낸다. */
+/**
+ * 아이콘 띠(960×320, 3:1)에서 index번째 칸(1/4)만 보이게 잘라 낸다.
+ * 그림은 480×160(3:1 그대로)으로 그리고, 가운데 부분 96px만 보이게 위로 올린다.
+ */
 function StripIcon({ index }: { index: number }) {
   const strip = IMAGES.iconStripB;
   return (
@@ -29,7 +32,7 @@ function StripIcon({ index }: { index: number }) {
         width={strip.width}
         height={strip.height}
         sizes="480px"
-        className={`absolute top-[-28.13%] h-[156.25%] w-[400%] max-w-none ${OFFSET[index] ?? "left-0"}`}
+        className={`absolute top-[-33.33%] h-[166.67%] w-[400%] max-w-none ${OFFSET[index] ?? "left-0"}`}
       />
     </span>
   );

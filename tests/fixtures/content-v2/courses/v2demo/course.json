@@ -1,0 +1,16 @@
+{
+  "id": "v2demo",
+  "slug": "v2demo",
+  "level": "초급",
+  "title": "v2 레이아웃 시험 코스",
+  "status": "open",
+  "visibility": "public",
+  "summary": "v2 강의 레이아웃을 시험하는 픽스처 코스예요.",
+  "description": "v2 강의 레이아웃을 시험하는 픽스처 코스예요. 테스트에서만 써요.",
+  "outcomes": [{ "title": "성과", "detail": "세부" }],
+  "outline": [
+    { "order": 1, "title": "v2 샘플 강의", "goal": "목표", "minutes": 18, "quizCount": 3, "readMinutes": 6, "practiceMinutes": 12 },
+    { "order": 2, "title": "v2 짧은 카드", "goal": "목표", "minutes": 5, "quizCount": 3, "isCard": true, "readMinutes": 2, "practiceMinutes": 3 }
+  ],
+  "next": null
+}

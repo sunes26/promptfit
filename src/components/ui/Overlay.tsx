@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import clsx from "clsx";
 import { useBodyScrollLock } from "./useBodyScrollLock";
 import { useFocusTrap } from "./useFocusTrap";
+import { useRestoreFocus, type RestoreTarget } from "./useRestoreFocus";
 
 export type OverlayPlacement = "center" | "left" | "right" | "bottom";
 
@@ -24,6 +25,8 @@ export interface OverlayProps {
    */
   dim?: boolean;
   keepOpenSelector?: string;
+  /** 닫을 때 초점을 돌려줄 요소를 찾는 함수. 없거나 못 찾으면 열기 전에 초점이 있던 요소로 돌려준다 */
+  restoreTarget?: RestoreTarget;
   children: ReactNode;
 }
 
@@ -60,6 +63,7 @@ export function Overlay({
   closeOnBackdrop = true,
   dim = true,
   keepOpenSelector,
+  restoreTarget,
   children,
 }: OverlayProps) {
   const [mounted, setMounted] = useState(false);
@@ -79,6 +83,8 @@ export function Overlay({
     return () => window.clearTimeout(timer);
   }, [open]);
 
+  // 열기 전 초점은 트랩·패널이 초점을 옮기기 전에 기억해야 하므로 먼저 부른다(모달·비모달 공통)
+  useRestoreFocus(open, restoreTarget);
   useBodyScrollLock(open && dim);
   useFocusTrap(panelRef, open && mounted && dim);
 

@@ -65,7 +65,7 @@ export function SearchNoResults({ query, suggestions, suggestionCount }: SearchN
           text={first ? `"${query}"이 아니라 "${first}"일 수 있어요. 맞춤법과 띄어쓰기를 확인해요.` : "맞춤법과 띄어쓰기를 확인해요."}
         >
           {first ? (
-            <Link href={searchHref(first)} replace scroll={false} className={buttonClasses("primary", "md", false)}>
+            <Link href={searchHref(first)} prefetch={false} replace scroll={false} className={buttonClasses("primary", "md", false)}>
               &apos;{first}&apos;{directionParticle(first)} 찾기 ({suggestionCount}개)
             </Link>
           ) : null}
@@ -74,7 +74,7 @@ export function SearchNoResults({ query, suggestions, suggestionCount }: SearchN
           <ul className="flex flex-wrap gap-x-4">
             {BROWSE.map((b) => (
               <li key={b.href}>
-                <Link href={b.href} className="link inline-flex min-h-11 items-center text-body-sm">
+                <Link href={b.href} prefetch={false} className="link inline-flex min-h-11 items-center text-body-sm">
                   {b.label}
                 </Link>
               </li>

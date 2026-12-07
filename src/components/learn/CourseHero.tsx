@@ -3,12 +3,14 @@ import { Container } from "@/components/layout/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { CourseMeta } from "@/lib/content/schema";
-import { SITE } from "@/lib/site";
+import Link from "next/link";
 import { CourseProgressBox } from "./CourseProgressBox";
+import { buildCourseProgressInput } from "./course-input";
 import type { LessonRef } from "./course-progress";
 import { courseMetaParts } from "./course-stats";
 import { courseImage } from "./course-visual";
 import { WaitlistButton } from "./WaitlistButton";
+import { EXPERIENCED_COURSE } from "./safety-gate";
 
 export interface CourseHeroProps {
   course: CourseMeta;
@@ -26,7 +28,7 @@ export function CourseHero({ course, lessons }: CourseHeroProps) {
 
   return (
     <Container className="pt-2">
-      <Breadcrumb baseUrl={SITE.url} items={[{ label: "학습 코스", href: "/courses" }, { label: course.title }]} />
+      <Breadcrumb items={[{ label: "학습 코스", href: "/courses" }, { label: course.title }]} />
       <div className="grid gap-5 pb-10 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-x-12 lg:gap-y-5 lg:pb-11 lg:pt-5">
         <div className="flex flex-col items-start gap-4 lg:self-end">
           <Badge variant="new">{course.level}</Badge>
@@ -53,22 +55,26 @@ export function CourseHero({ course, lessons }: CourseHeroProps) {
 
         <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
           {showProgress ? (
-            <CourseProgressBox
-              input={{
-                courseId: course.slug,
-                courseSlug: course.slug,
-                courseTitle: course.title,
-                total: course.outline.length,
-                orders: course.outline.map((o) => o.order),
-                lessons,
-              }}
-            />
+            <CourseProgressBox input={buildCourseProgressInput(course, lessons)} />
           ) : (
             <div className="max-w-sm">
-              <p className="mb-3 text-body-sm text-text-secondary">준비 중인 코스예요. 공개되면 알려 드릴게요.</p>
+              <p className="mb-3 text-body-sm text-text-secondary">
+                준비 중인 코스예요. 공개되면 알려 드릴게요.
+              </p>
               <WaitlistButton courseId={course.slug} variant="primary" size="lg" />
             </div>
           )}
+          {showProgress && course.slug === EXPERIENCED_COURSE ? (
+            <p className="mt-4 text-body-sm text-text-secondary">
+              AI를 이미 써 보셨나요?{" "}
+              <Link
+                href={`/courses/${course.slug}/experienced`}
+                className="link inline-flex min-h-11 items-center font-bold"
+              >
+                이미 써 봤어요
+              </Link>
+            </p>
+          ) : null}
         </div>
       </div>
     </Container>

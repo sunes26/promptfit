@@ -1,0 +1,17 @@
+{
+  "id": "gamma",
+  "slug": "gamma",
+  "level": "초급",
+  "title": "gamma 코스",
+  "status": "open",
+  "visibility": "public",
+  "summary": "개편 호환 픽스처 코스예요.",
+  "description": "합쳐진 강의와 선택 트랙을 확인하는 픽스처 코스예요.",
+  "outcomes": [{ "title": "성과", "detail": "세부" }],
+  "outline": [
+    { "order": 1, "title": "구체적으로 묻기", "goal": "목표", "minutes": 5, "quizCount": 2 },
+    { "order": 2, "title": "카드", "goal": "목표", "minutes": 5, "quizCount": 2, "code": "0", "isCard": true },
+    { "order": 101, "title": "선택 모듈", "goal": "목표", "minutes": 5, "quizCount": 2, "track": "optional", "code": "M1" }
+  ],
+  "next": null
+}

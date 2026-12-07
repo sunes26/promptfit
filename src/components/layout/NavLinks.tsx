@@ -1,13 +1,19 @@
 "use client";
 
-import Link from "next/link";
+import { useId } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/components/ui/cn";
+import { IntentPrefetchLink } from "./IntentPrefetchLink";
+import { shouldDeferPrefetch } from "./prefetch";
 
 export interface NavItem {
   readonly href: string;
   readonly label: string;
+  readonly badge?: string;
 }
+
+/** 배지가 있는 메뉴를 스크린리더에 풀어 읽어 주는 보조 설명 */
+const BADGE_DESCRIPTION = "새 메뉴";
 
 interface NavLinksProps {
   items: readonly NavItem[];
@@ -30,20 +36,23 @@ export function NavLinksView({
   pathname,
 }: NavLinksProps & { pathname: string | null }) {
   const vertical = orientation === "vertical";
+  const descriptionId = useId();
 
   return (
-    <ul className={cn("flex", vertical ? "flex-col py-2" : "items-center gap-2 2xl:gap-5", className)}>
+    <ul className={cn("flex", vertical ? "flex-col py-2" : "items-center gap-1 min-[1400px]:gap-2 2xl:gap-5", className)}>
       {items.map((item) => {
         const active = isActivePath(pathname, item.href);
         return (
           <li key={item.href} className={vertical ? undefined : "h-[76px]"}>
-            <Link
+            <IntentPrefetchLink
               href={item.href}
+              deferPrefetch={shouldDeferPrefetch(item.href)}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
+              aria-describedby={item.badge ? `${descriptionId}-${item.href}` : undefined}
               className={cn(
                 "relative flex min-h-11 items-center whitespace-nowrap text-body-sm leading-none transition-colors",
-                vertical ? "px-5 py-3" : "h-full px-3",
+                vertical ? "px-5 py-3" : "h-full px-2 min-[1400px]:px-3",
                 active ? "font-bold text-accent-strong" : "font-medium text-text-primary hover:text-accent",
                 active &&
                   (vertical
@@ -52,7 +61,20 @@ export function NavLinksView({
               )}
             >
               {item.label}
-            </Link>
+              {item.badge ? (
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 inline-flex items-center rounded-full bg-accent-badge px-1.5 py-[3px] text-[10px] font-bold leading-none tracking-[0.02em] text-accent"
+                >
+                  {item.badge}
+                </span>
+              ) : null}
+            </IntentPrefetchLink>
+            {item.badge ? (
+              <span id={`${descriptionId}-${item.href}`} className="sr-only">
+                {BADGE_DESCRIPTION}
+              </span>
+            ) : null}
           </li>
         );
       })}

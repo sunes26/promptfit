@@ -14,7 +14,7 @@ export function SearchTermLinks({ terms }: SearchTermLinksProps) {
     <ul className="mt-3 flex flex-wrap gap-2">
       {terms.map((t) => (
         <li key={t}>
-          <Link href={searchHref(t)} replace scroll={false} className={LINK_CLASS}>
+          <Link href={searchHref(t)} prefetch={false} replace scroll={false} className={LINK_CLASS}>
             {t}
           </Link>
         </li>

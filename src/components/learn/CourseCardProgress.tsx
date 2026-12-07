@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import type { CourseMeta } from "@/lib/content/schema";
 import { useProgress } from "@/lib/progress/hooks";
+import { buildCourseProgressInput } from "./course-input";
 import { deriveCourseView, type LessonRef } from "./course-progress";
 
 export interface CourseCardProgressProps {
@@ -17,18 +18,11 @@ const EMPTY: readonly LessonRef[] = [];
 /** 코스 카드 아래 진행 막대와 "40% 진행했어요" 줄(시안 31:63). 서버와 첫 렌더는 "시작 전". */
 export function CourseCardProgress({ course, lessons = EMPTY }: CourseCardProgressProps) {
   const state = useProgress();
-  const total = course.outline.length;
   const input = useMemo(
-    () => ({
-      courseId: course.slug,
-      courseSlug: course.slug,
-      courseTitle: course.title,
-      total,
-      orders: course.outline.map((o) => o.order),
-      lessons,
-    }),
-    [course.slug, course.title, course.outline, lessons, total],
+    () => buildCourseProgressInput(course, lessons),
+    [course, lessons],
   );
+  const total = input.total;
   const view = useMemo(() => deriveCourseView(state, input), [state, input]);
   const percent = total > 0 ? Math.round((view.done / total) * 100) : 0;
   const caption = view.complete ? "수료했어요" : view.done > 0 ? `${percent}% 진행했어요` : "시작 전";

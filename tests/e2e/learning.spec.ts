@@ -1,7 +1,22 @@
 import { expect, test, type Page } from "@playwright/test";
+import {
+  beginnerCoreCount,
+  choiceQuestions,
+  correctOption,
+  escapeRegExp,
+  FIRST_LESSON,
+  lessonPath,
+  openQuestions,
+  SECOND_LESSON,
+  wrongOption,
+} from "./helpers/beginner-content";
 
-const LESSON = "/courses/beginner/what-is-ai";
-const NEXT_LESSON_TITLE = "ChatGPT·Claude·Gemini 가입하고 첫 대화";
+const LESSON = lessonPath(FIRST_LESSON);
+const NEXT_LESSON_TITLE = SECOND_LESSON.title;
+const CHOICES = choiceQuestions(FIRST_LESSON);
+const OPENS = openQuestions(FIRST_LESSON);
+/** 틀렸다가 다시 풀 문항(첫 객관식). */
+const TRIAL = CHOICES[0];
 
 /** 테스트마다 다른 가짜 IP로 보내서 요청 제한(메모리)이 서로 섞이지 않게 한다. */
 async function useFreshIp(page: Page): Promise<void> {
@@ -15,31 +30,42 @@ async function openQuiz(page: Page): Promise<void> {
   await expect(page.getByRole("tab", { name: /확인 퀴즈/ })).toHaveAttribute("aria-selected", "true");
 }
 
-/** 1강 퀴즈: 한 문제를 틀렸다가 다시 풀어 모두 맞힌다. 완료 모달이 열린 상태로 끝난다. */
+/** 서술·수정형(생각해 보기)은 "내 답 확인하기"를 한 번 눌러 답한 것으로 센다. */
+async function confirmOpenAnswers(page: Page): Promise<void> {
+  for (let i = 0; i < OPENS.length; i += 1) {
+    await page.getByRole("button", { name: "내 답 확인하기" }).first().click();
+  }
+}
+
+/** 1강 퀴즈: 첫 객관식을 틀렸다가 다시 풀어 모두 통과한다. 완료 모달이 열린 상태로 끝난다. */
 async function passLessonOne(page: Page): Promise<void> {
   await openQuiz(page);
-  const grade = page.getByRole("button", { name: "채점하기" });
+  const grade = page.getByRole("button", { name: /^채점하/ });
   await expect(grade).toBeDisabled();
 
-  await page.getByRole("radio", { name: "오늘 주가를 정확히 맞히기" }).click();
-  await page.getByRole("radio", { name: "그럴듯하지만 틀린 내용을 말할 때가 있어서" }).click();
+  await page.getByRole("radio", { name: wrongOption(TRIAL).text, exact: true }).click();
+  for (const q of CHOICES.slice(1)) await page.getByRole("radio", { name: correctOption(q).text, exact: true }).click();
+  await confirmOpenAnswers(page);
+  await expect(grade).toBeEnabled();
   await grade.click();
 
-  await expect(page.getByText("2문항 중 1문항 맞았어요")).toBeVisible();
+  await expect(
+    page.getByText(`객관식 ${CHOICES.length}문항 중 ${CHOICES.length - 1}문항 맞았어요`),
+  ).toBeVisible();
   await expect(page.getByText("오답", { exact: true })).toBeVisible();
   await expect(page.getByText("왜 틀렸나요")).toBeVisible();
-  await expect(page.getByText("글을 읽고 정리하거나 새 글을 쓰는 일이")).toBeVisible();
+  await expect(page.getByText(TRIAL.explanation.slice(0, 20))).toBeVisible();
 
   await page.getByRole("button", { name: "틀린 문제 다시 풀기" }).click();
-  await expect(page.getByRole("heading", { name: /대화형 AI가 가장 잘하는 일은/ })).toBeFocused();
-  await page.getByRole("radio", { name: "긴 글을 요약하고 초안을 쓰기" }).click();
-  await page.getByRole("button", { name: "채점하기" }).click();
+  await expect(page.getByRole("heading", { name: new RegExp(escapeRegExp(TRIAL.question)) })).toBeFocused();
+  await page.getByRole("radio", { name: correctOption(TRIAL).text, exact: true }).click();
+  await page.getByRole("button", { name: /^채점하/ }).click();
 
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("heading", { name: "1강 완료" })).toBeVisible();
-  await expect(dialog.getByText("다 맞았어요!")).toBeVisible();
-  await expect(dialog.getByText("2/2")).toBeVisible();
+  await expect(dialog.getByText(/다 맞았어요!/)).toBeVisible();
+  await expect(dialog.getByText(`${CHOICES.length}/${CHOICES.length}`)).toBeVisible();
 }
 
 test.beforeEach(async ({ page }) => {
@@ -50,7 +76,7 @@ test("(a) 퀴즈: 오답 → 해설 → 다시 풀기 → 완료 모달 → 다�
   await passLessonOne(page);
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("link", { name: `다음 강 듣기: ${NEXT_LESSON_TITLE}` }).click();
-  await expect(page).toHaveURL(/\/courses\/beginner\/first-chat$/);
+  await expect(page).toHaveURL(new RegExp(`${escapeRegExp(lessonPath(SECOND_LESSON))}$`));
   await expect(page.getByRole("heading", { level: 1, name: NEXT_LESSON_TITLE })).toBeVisible();
 });
 
@@ -62,10 +88,10 @@ test("(b) 완료 뒤: 이어서 듣기 띠와 로드맵 1강 완료", async ({ p
   await page.goto("/courses");
   const band = page.locator("section", { has: page.locator("#start-title") });
   await expect(band.getByRole("heading", { level: 2 })).toHaveText(`초급 2강 · ${NEXT_LESSON_TITLE}`);
-  await expect(band.getByText("초급 코스 1 / 10강 완료")).toBeVisible();
+  await expect(band.getByText(`초급 코스 1 / ${beginnerCoreCount()}강 완료`)).toBeVisible();
   await expect(band.getByRole("link", { name: "이어서 듣기" })).toHaveAttribute(
     "href",
-    /\/courses\/beginner\/first-chat/,
+    new RegExp(escapeRegExp(lessonPath(SECOND_LESSON))),
   );
 
   await page.goto("/courses/beginner");
@@ -78,7 +104,7 @@ test("(b) 완료 뒤: 이어서 듣기 띠와 로드맵 1강 완료", async ({ p
 
   // 다시 들어오면 통과한 채점 화면을 보여 준다.
   await page.goto(`${LESSON}#quiz`);
-  await expect(page.getByText("2문항 중 2문항 맞았어요")).toBeVisible();
+  await expect(page.getByText(`객관식 ${CHOICES.length}문항 중 ${CHOICES.length}문항 맞았어요`)).toBeVisible();
   await expect(page.getByRole("button", { name: "다시 풀어 보기" })).toBeVisible();
 });
 
@@ -99,4 +125,12 @@ test("(c) 강의 요청 폼: 너무 짧으면 안내, 올바르면 접수", asyn
   await box.getByRole("button", { name: "Claude" }).click();
   await box.getByRole("button", { name: "요청 보내기" }).click();
   await expect(box.getByRole("status")).toContainText("요청을 받았어요");
+});
+
+test("(d) 첫 강(v2): 오늘 할 일·해 보기·확인 3분·확인 퀴즈 탭이 모두 있다", async ({ page }) => {
+  await page.goto(LESSON);
+  await expect(page.getByRole("heading", { level: 1, name: FIRST_LESSON.title })).toBeVisible();
+  for (const name of ["오늘 할 일", "해 보기", "확인 3분", "확인 퀴즈"]) {
+    await expect(page.getByRole("tab", { name: new RegExp(escapeRegExp(name)) })).toBeVisible();
+  }
 });

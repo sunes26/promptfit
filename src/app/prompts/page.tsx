@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { PromptList } from "@/components/prompt/PromptList";
 import { getPrompts } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const DESCRIPTION =
   "빈칸만 채워서 붙여 넣으면 되는 프롬프트 템플릿 모음. 회의록 정리, 메일 쓰기, 엑셀 수식처럼 업무에서 바로 써요.";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: "프롬프트 템플릿",
   description: DESCRIPTION,
   alternates: { canonical: "/prompts" },
-  openGraph: { type: "website", title: "프롬프트 템플릿", description: DESCRIPTION, url: "/prompts" },
+  ...pageOpenGraph({ path: "/prompts", title: "프롬프트 템플릿", description: DESCRIPTION }),
 };
 
 export default function PromptsPage() {

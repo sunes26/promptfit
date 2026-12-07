@@ -11,10 +11,14 @@ export interface CourseCardProps {
   course: CourseMeta;
   /** 공개된 강의 목록. 진행 막대를 칠할 때 쓴다. */
   lessons?: readonly LessonRef[];
+  /** 첫 화면에 보이는 카드면 그림을 바로 받는다(기본은 lazy). */
+  eager?: boolean;
+  /** 쪽의 LCP 그림이면 eager에 더해 높은 우선순위로 받는다. */
+  lcp?: boolean;
 }
 
 /** 코스 목록 카드(시안 31:52). 제목 링크가 카드 전체를 덮는다. 호버 효과는 두지 않는다. */
-export function CourseCard({ course, lessons }: CourseCardProps) {
+export function CourseCard({ course, lessons, eager = false, lcp = false }: CourseCardProps) {
   const open = course.status === "open";
   const image = courseImage(course.level);
   const headingId = `course-${course.slug}-title`;
@@ -29,6 +33,8 @@ export function CourseCard({ course, lessons }: CourseCardProps) {
           src={image.src}
           alt=""
           fill
+          loading={eager || lcp ? "eager" : "lazy"}
+          fetchPriority={lcp ? "high" : undefined}
           sizes="(min-width: 768px) 33vw, 100vw"
           className="object-cover object-right-bottom"
         />

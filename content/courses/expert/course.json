@@ -1,0 +1,29 @@
+{
+  "id": "expert",
+  "slug": "expert",
+  "level": "전문가",
+  "title": "전문가 코스",
+  "status": "coming-soon",
+  "visibility": "hidden",
+  "summary": "팀과 조직의 AI 업무 시스템을 책임지는 분을 위한 코스예요. 평가·감시·비용·책임을 다뤄요.",
+  "description": "고급을 마친 분이 남이 쓰는 AI 시스템을 평가하고 감시하는 코스예요. 성공 기준과 골든셋, 오류 분석, AI 심사 검증, 위험 설계, 비용 계산, 운영 지표, 책임과 개인정보를 샘플 시스템으로 연습해요. 개발자 코스가 아니에요.",
+  "outcomes": [
+    {"title": "성공 기준과 시험 문제 모음 만들기", "detail": "측정할 수 있는 기준과 골든셋 10~20개를 만들어 개선용과 점검용으로 나눠요."},
+    {"title": "실패 유형 분석하기", "detail": "응답 20개를 읽고 실패 유형표를 만들어요."},
+    {"title": "AI 심사 검증하기", "detail": "AI 심사 기준을 사람 채점과 비교해 일치도를 확인해요."},
+    {"title": "위험과 비용 설계하기", "detail": "도구 연결의 위험을 구조로 막고 최악 시나리오 비용을 계산해요."},
+    {"title": "운영하며 책임지기", "detail": "로그의 지표를 읽고 모델이 바뀔 때 골든셋을 다시 돌리며 출시 전 점검표로 심사해요."}
+  ],
+  "outline": [
+    {"order": 1, "title": "만들기 전에 성공 기준 정하기", "goal": "측정 가능한 기준과 골든셋(시험 문제 모음) 10~20개를 만든다", "minutes": 25, "quizCount": 3, "readMinutes": 8, "practiceMinutes": 17},
+    {"order": 2, "title": "오류 분석", "goal": "샘플 응답 20개를 읽고 실패 유형표를 만든다", "minutes": 25, "quizCount": 3, "readMinutes": 8, "practiceMinutes": 17},
+    {"order": 3, "title": "AI 심사 검증", "goal": "규칙 기반과 AI 심사의 2단 구조와 한계를 말하고 AI 심사를 사람 채점과 비교한다", "minutes": 20, "quizCount": 3, "readMinutes": 6, "practiceMinutes": 14},
+    {"order": 4, "title": "컨텍스트 설계", "goal": "컨텍스트 창 안에 무엇을 넣을지 설계한다", "minutes": 14, "quizCount": 3, "readMinutes": 6, "practiceMinutes": 8},
+    {"order": 5, "title": "도구·MCP·위임의 위험 설계", "goal": "위협 3조건 중 하나를 빼는 구조를 설계하고, 권고와 보장을 구분한다", "minutes": 18, "quizCount": 3, "readMinutes": 7, "practiceMinutes": 11},
+    {"order": 6, "title": "비용 설계", "goal": "최악 시나리오 비용을 계산한다", "minutes": 12, "quizCount": 3, "readMinutes": 5, "practiceMinutes": 7},
+    {"order": 7, "title": "로그 읽기와 운영 지표, 모델 변경 대응", "goal": "실패율·지연·비용 지표를 읽고 모델이 바뀔 때 골든셋을 다시 돌린다", "minutes": 18, "quizCount": 3, "readMinutes": 6, "practiceMinutes": 12},
+    {"order": 8, "title": "책임·개인정보·저작권", "goal": "내 자동화가 걸리는 법·규정과 확인할 곳을 정리한다", "minutes": 18, "quizCount": 3, "readMinutes": 7, "practiceMinutes": 11},
+    {"order": 9, "title": "캡스톤: 출시 전 점검과 설계서", "goal": "내 자동화를 점검표로 심사하고 한 장 설계서를 남긴다", "minutes": 18, "quizCount": 3, "readMinutes": 5, "practiceMinutes": 13}
+  ],
+  "next": null
+}

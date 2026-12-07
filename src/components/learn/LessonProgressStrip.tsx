@@ -16,8 +16,8 @@ export interface LessonProgressStripProps {
  * 모바일에서는 띠 전체가 "목차" 버튼이 되어 강의 목록을 펼친다(details, 열고 닫을 때만 움직임).
  */
 export function LessonProgressStrip({ course, lessons, currentSlug }: LessonProgressStripProps) {
-  const lessonIds = lessons.map((l) => l.id);
-  const total = course.outline.length;
+  const coreLessons = lessons.filter((l) => l.track !== "optional");
+  const total = course.outline.filter((o) => o.track !== "optional").length;
   const label = `${course.title} 진행률`;
 
   return (
@@ -30,12 +30,12 @@ export function LessonProgressStrip({ course, lessons, currentSlug }: LessonProg
           >
             {course.title}
           </Link>
-          <StripProgress lessonIds={lessonIds} total={total} label={label} />
+          <StripProgress lessons={coreLessons} total={total} label={label} />
         </div>
         <details className="group lg:hidden">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
             <span className="shrink-0 text-caption font-bold text-text-primary">{course.title}</span>
-            <StripProgress lessonIds={lessonIds} total={total} label={label} decorative className="flex-1" />
+            <StripProgress lessons={coreLessons} total={total} label={label} decorative className="flex-1" />
             <span className="inline-flex shrink-0 items-center gap-0.5 text-caption font-bold text-accent-strong">
               목차
               <ChevronDown

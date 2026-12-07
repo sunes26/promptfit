@@ -2,28 +2,30 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { ContinueBand } from "@/components/learn/ContinueBand";
 import { CourseCard } from "@/components/learn/CourseCard";
+import { DiagnosticEntry } from "@/components/learn/DiagnosticEntry";
 import { CourseRequestSection } from "@/components/learn/CourseRequestSection";
+import { buildCourseProgressInput, toLessonRef } from "@/components/learn/course-input";
 import type { LessonRef } from "@/components/learn/course-progress";
 import { courseMetaParts } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { getCourses, getLessons, type PublicLesson } from "@/lib/content";
+import { getLessons, getVisibleCourses, type PublicLesson } from "@/lib/content";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
+import { pageOpenGraph } from "@/lib/seo/open-graph";
 
-const DESCRIPTION = "초급에서 고급까지 한 길로 이어서 배워요. 모든 강의는 무료예요.";
+const DESCRIPTION =
+  "AI를 처음 쓰는 분을 위한 초급 코스가 열려 있어요. 좋은 질문 쓰는 법부터 안전하게 쓰는 법까지 무료로 배워요. 중급·고급은 준비 중이에요.";
 
 export const metadata: Metadata = {
   title: "학습 코스",
   description: DESCRIPTION,
   alternates: { canonical: "/courses" },
-  openGraph: { type: "website", title: "학습 코스", description: DESCRIPTION, url: "/courses" },
+  ...pageOpenGraph({ path: "/courses", title: "학습 코스", description: DESCRIPTION }),
 };
 
-function toRef(l: PublicLesson): LessonRef {
-  return { id: l.id, slug: l.slug, title: l.title, order: l.order };
-}
+const toRef = (l: PublicLesson): LessonRef => toLessonRef(l);
 
 export default function CoursesPage() {
-  const courses = getCourses();
+  const courses = getVisibleCourses();
   const first = courses.find((c) => c.status === "open");
   const firstLessons = first ? getLessons(first.slug) : [];
   const firstLesson = firstLessons[0];
@@ -45,18 +47,12 @@ export default function CoursesPage() {
             짧은 강의와 퀴즈로 이어지는 코스예요. 순서대로 따라가면 프롬프트 쓰는 감각이 생겨요. 모든 강의는
             무료예요.
           </p>
+          <DiagnosticEntry lessons={firstLessons.map(toRef)} />
         </header>
 
         {first && startHref ? (
           <ContinueBand
-            input={{
-              courseId: first.slug,
-              courseSlug: first.slug,
-              courseTitle: first.title,
-              total: first.outline.length,
-              orders: first.outline.map((o) => o.order),
-              lessons: firstLessons.map(toRef),
-            }}
+            input={buildCourseProgressInput(first, firstLessons.map(toRef))}
             levelLabel={first.level}
             courseTotal={courses.length}
             startHref={startHref}
@@ -69,9 +65,12 @@ export default function CoursesPage() {
             전체 코스
           </h2>
           <div className="grid gap-5 md:grid-cols-3 md:gap-6">
-            {courses.map((course) => (
+            {/* 첫 카드는 모바일의 LCP, 세 카드 모두 데스크톱 첫 화면에 들어온다. */}
+            {courses.map((course, index) => (
               <CourseCard
                 key={course.slug}
+                eager
+                lcp={index === 0}
                 course={course}
                 lessons={course.slug === first?.slug ? firstLessons.map(toRef) : undefined}
               />

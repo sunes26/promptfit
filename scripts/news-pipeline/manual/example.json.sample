@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "url": "https://example.com/some-ai-announcement",
+      "title": "에디터가 직접 넣는 소식 제목",
+      "summary": "선택. 한두 문장 요약(없으면 note를 요약으로 씀).",
+      "author": "선택. 작성자 또는 출처 기관",
+      "publishedAt": "2026-12-02T09:00:00+09:00",
+      "note": "선택. 에디터 메모(선정 이유 등)",
+      "tier": 1,
+      "language": "ko"
+    }
+  ]
+}

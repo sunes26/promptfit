@@ -1,7 +1,11 @@
 import "server-only";
 import { getConnectorCatalog, getMcpCatalog, getSkillCatalog } from "@/lib/catalog";
-import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
+import type { CatalogCardData } from "@/lib/catalog/view";
+import { getGuides, getLessons, getPrompts, getVisibleCourses } from "@/lib/content";
+import { getDiagnosticLastVerified } from "@/lib/content/diagnostic.server";
+import { getGlossaryVerifiedAt } from "@/lib/content/glossary";
 import { guideGroupPath, guidePath } from "@/lib/content/guide-groups";
+import { NEWS_BASE_PATH, getAllWeeks, newsItemPath, newsWeekPath } from "@/lib/news";
 
 export interface CanonicalUrl {
   path: string;
@@ -17,12 +21,25 @@ function latest(dates: readonly string[], fallback: string): string {
   return dates.reduce((a, b) => (a > b ? a : b), fallback);
 }
 
+function itemUrls(base: string, items: readonly CatalogCardData[], fallback: string): CanonicalUrl[] {
+  return items.map((i): CanonicalUrl => ({
+    path: `${base}/${i.slug}`,
+    lastModified: i.details?.updated ?? fallback,
+    priority: 0.6,
+    changeFrequency: "monthly",
+  }));
+}
+
 /** 사이트맵과 llms.txt가 같이 쓰는 색인 대상 URL 목록. /all, ?tab, /search는 넣지 않는다. */
 export function getCanonicalUrls(): CanonicalUrl[] {
-  const courses = getCourses().filter((c) => c.status === "open");
+  const courses = getVisibleCourses().filter((c) => c.status === "open");
   const lessons = getLessons();
   const guides = getGuides();
   const prompts = getPrompts();
+  const mcp = getMcpCatalog();
+  const skills = getSkillCatalog();
+  const newsWeeks = getAllWeeks();
+  const newsDates = newsWeeks.map((w) => w.publishedAt);
 
   const lessonDates = lessons.map((l) => l.lastVerified);
   const guideDates = guides.map((g) => g.lastVerified);
@@ -32,6 +49,7 @@ export function getCanonicalUrls(): CanonicalUrl[] {
   return [
     { path: "/", lastModified: latest(all, LEGAL_DATE), priority: 1, changeFrequency: "weekly" },
     { path: "/courses", lastModified: latest(lessonDates, LEGAL_DATE), priority: 0.9, changeFrequency: "weekly" },
+    { path: "/courses/diagnostic", lastModified: getDiagnosticLastVerified(), priority: 0.7, changeFrequency: "monthly" },
     ...courses.map((c): CanonicalUrl => ({
       path: `/courses/${c.slug}`,
       lastModified: latest(
@@ -70,8 +88,26 @@ export function getCanonicalUrls(): CanonicalUrl[] {
       changeFrequency: "monthly",
     })),
     { path: "/connectors", lastModified: getConnectorCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
-    { path: "/mcp", lastModified: getMcpCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
-    { path: "/skills", lastModified: getSkillCatalog().lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    { path: "/mcp", lastModified: mcp.lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    ...itemUrls("/mcp", mcp.items, mcp.lastVerified),
+    { path: "/skills", lastModified: skills.lastVerified, priority: 0.7, changeFrequency: "weekly" },
+    ...itemUrls("/skills", skills.items, skills.lastVerified),
+    { path: NEWS_BASE_PATH, lastModified: latest(newsDates, LEGAL_DATE), priority: 0.8, changeFrequency: "weekly" },
+    ...newsWeeks.map((w): CanonicalUrl => ({
+      path: newsWeekPath(w.slug),
+      lastModified: w.publishedAt,
+      priority: 0.7,
+      changeFrequency: "monthly",
+    })),
+    ...newsWeeks.flatMap((w) =>
+      w.items.map((i): CanonicalUrl => ({
+        path: newsItemPath(w.slug, i.id),
+        lastModified: w.publishedAt,
+        priority: 0.6,
+        changeFrequency: "monthly",
+      })),
+    ),
+    { path: "/glossary", lastModified: getGlossaryVerifiedAt(), priority: 0.6, changeFrequency: "monthly" },
     { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/contact", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },

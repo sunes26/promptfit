@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { IMAGES } from "@/lib/images";
 import { useHydrated, useProgress } from "@/lib/progress/hooks";
+import { lessonLabel } from "./lesson-label";
 import {
   deriveCourseView,
   lessonHref,
@@ -35,11 +36,13 @@ function Banner({ pill, children }: { pill: string; children: ReactNode }) {
       data-surface="dark"
       className="relative mt-2 flex min-h-[19rem] items-center overflow-hidden rounded-[28px] bg-accent px-6 py-9 md:px-14 md:py-11"
     >
-      {/* 모바일에서는 숨기는 그림이라 eager로 당겨 받지 않는다(기본 lazy). */}
+      {/* 데스크톱 첫 화면의 LCP 그림이라 eager + 높은 우선순위로 받는다. 모바일에서는 숨겨진다. */}
       <Image
         src={IMAGES.bannerStairs.src}
         alt=""
         fill
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 1440px) 1296px, 100vw"
         className="hidden object-cover object-right md:block"
       />
@@ -147,7 +150,7 @@ export function ContinueBand({ input, levelLabel, courseTotal, startHref, meta }
       <h2 id="start-title" className="text-h3 font-bold md:text-h2">
         {finished || !resume
           ? `${levelLabel} 코스를 모두 마쳤어요`
-          : `${levelLabel} ${resume.lesson.order}강 · ${resume.lesson.title}`}
+          : `${levelLabel} ${lessonLabel(resume.lesson)} · ${resume.lesson.title}`}
       </h2>
       <p className="text-body-sm">{finished ? "수료 배지를 확인해 보세요." : where}</p>
       <ResumeStats

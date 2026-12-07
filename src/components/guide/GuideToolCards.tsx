@@ -22,7 +22,7 @@ const COLUMNS: Record<number, string> = {
   4: "md:grid-cols-2 xl:grid-cols-4",
 };
 
-function ToolCard({ id, count }: GuideToolCardData) {
+function ToolCard({ id, count, first }: GuideToolCardData & { first: boolean }) {
   const image = GUIDE_GROUP_IMAGE[id];
   const label = GUIDE_GROUP_LABEL[id];
   return (
@@ -41,6 +41,8 @@ function ToolCard({ id, count }: GuideToolCardData) {
             src={image.src}
             alt=""
             fill
+            loading="eager"
+            fetchPriority={first ? "high" : undefined}
             sizes="(min-width: 768px) 416px, 120px"
             className={isPhoto(id) ? "object-cover" : "object-contain p-3"}
           />
@@ -65,8 +67,9 @@ export function GuideToolCards({ groups }: GuideToolCardsProps) {
   if (groups.length === 0) return null;
   return (
     <ul className={cn("grid gap-3.5 md:gap-6", COLUMNS[groups.length] ?? "md:grid-cols-3")}>
-      {groups.map((group) => (
-        <ToolCard key={group.id} {...group} />
+      {/* 카드가 모두 첫 화면에 들어오므로 그림을 바로 받고, 첫 카드(LCP)만 우선순위를 높인다. */}
+      {groups.map((group, index) => (
+        <ToolCard key={group.id} {...group} first={index === 0} />
       ))}
     </ul>
   );

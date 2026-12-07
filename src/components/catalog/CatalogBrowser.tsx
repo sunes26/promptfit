@@ -3,12 +3,10 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Search, SearchX } from "lucide-react";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { cn } from "@/components/ui/cn";
 import { isEnabled } from "@/lib/flags";
 import {
-  countByCategory,
   filterCatalog,
   sortCatalog,
   type CatalogCardData,
@@ -17,6 +15,8 @@ import {
 import { CatalogCard, type CatalogCardCopy } from "./CatalogCard";
 import { CatalogDrawer } from "./CatalogDrawer";
 import { CatalogFilters, type FilterGroup, type SortOption } from "./CatalogFilters";
+import { useCatalogDetails } from "./useCatalogDetails";
+import { useCatalogSearchText } from "./useCatalogSearchText";
 
 export const PAGE_SIZE = 10;
 /** 광고는 이 순서의 카드 다음 줄에 넣는다 */
@@ -28,7 +28,6 @@ export interface CatalogBrowserProps {
   /** 분류 칩과 목록 사이(도움말, 모음 영역) */
   middle?: ReactNode;
   items: readonly CatalogCardData[];
-  categories: readonly string[];
   groups: readonly FilterGroup[];
   sorts: readonly SortOption[];
   search: { id: string; label: string; placeholder: string };
@@ -37,14 +36,32 @@ export interface CatalogBrowserProps {
   detailLabel?: string;
   /** 상세 탭 출처 줄 대신 보여 줄 한 줄 */
   detailNote?: string;
+  /** 항목별 페이지가 있으면 그 목록 주소(예: /skills). 서랍에 "이 스킬 페이지로 보기" 링크가 생긴다 */
+  itemBasePath?: string;
 }
 
 type Selected = Record<string, readonly string[]>;
 
+/** 항목별 페이지 경로 → 상세 검색 글 JSON 주소. 목록 화면에는 검색 글이 없어 검색할 때 받아 온다(커넥터는 없음) */
+const SEARCH_TEXT_URL: Readonly<Record<string, string>> = {
+  "/skills": "/api/catalog/search/skills",
+  "/mcp": "/api/catalog/search/mcp",
+};
+
 /** 검색·분류 칩·체크박스·정렬·쪽 나누기를 브라우저에서 처리하는 MCP·스킬 목록. */
-export function CatalogBrowser({ heading, middle, items, categories, groups, sorts, search, copy, detailLabel, detailNote }: CatalogBrowserProps) {
+export function CatalogBrowser({
+  heading,
+  middle,
+  items,
+  groups,
+  sorts,
+  search,
+  copy,
+  detailLabel,
+  detailNote,
+  itemBasePath,
+}: CatalogBrowserProps) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string | null>(null);
   const [selected, setSelected] = useState<Selected>({});
   const [sort, setSort] = useState<CatalogSort>(sorts[0]?.value ?? "popular");
   const [page, setPage] = useState(1);
@@ -54,12 +71,15 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
     setOpenSlug(slug);
     setLastSlug(slug);
   };
-  const detailItem = items.find((i) => i.slug === lastSlug) ?? null;
+  const listItem = items.find((i) => i.slug === lastSlug) ?? null;
+  const { item: detailItem, error: detailsError } = useCatalogDetails(listItem, openSlug !== null);
+  const searchTextUrl = itemBasePath ? SEARCH_TEXT_URL[itemBasePath] : undefined;
+  const { texts: extraText, warmUp: warmUpSearchText, loadOnInput: loadSearchTextOnInput } = useCatalogSearchText(searchTextUrl);
+  const pageHref = itemBasePath ? (slug: string) => `${itemBasePath}/${slug}` : undefined;
 
-  const chips = useMemo(() => countByCategory(items, categories), [items, categories]);
   const visible = useMemo(
-    () => sortCatalog(filterCatalog(items, { category, query, facets: selected }), sort),
-    [items, category, query, selected, sort],
+    () => sortCatalog(filterCatalog(items, { category: null, query, facets: selected }, extraText), sort),
+    [items, query, selected, sort, extraText],
   );
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const current = Math.min(page, totalPages);
@@ -81,7 +101,6 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
   };
   const reset = () => {
     setSelected({});
-    setCategory(null);
     setQuery("");
     setSort(sorts[0]?.value ?? "popular");
     setPage(1);
@@ -119,25 +138,19 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
             id={search.id}
             type="search"
             value={query}
-            onChange={(e) => change(setQuery)(e.target.value)}
+            onFocus={warmUpSearchText}
+            onChange={(e) => {
+              loadSearchTextOnInput();
+              change(setQuery)(e.target.value);
+            }}
             placeholder={search.placeholder}
             className="min-h-13 w-full appearance-none rounded-card border border-border-input bg-bg-card pl-[52px] pr-[22px] text-body-sm text-text-primary placeholder:text-text-placeholder focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="분류">
-        <Chip selected={category === null} onClick={() => change(setCategory)(null)}>
-          전체 {items.length}
-        </Chip>
-        {chips.map((c) => (
-          <Chip key={c.name} selected={category === c.name} onClick={() => change(setCategory)(c.name)}>
-            {c.name} {c.count}
-          </Chip>
-        ))}
-      </div>
 
-      <div className="mt-8 border-t border-border-default pt-8">{middle}</div>
+      {middle ? <div className="mt-8 border-t border-border-default pt-8">{middle}</div> : null}
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
         <aside className="hidden md:block" aria-label="필터">
@@ -153,7 +166,7 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
         <div>
           <div className="flex items-center justify-between text-body-sm text-text-secondary">
             <p aria-live="polite">
-              {category ?? "전체"} · {sortLabel} · {visible.length}개
+              전체 · {sortLabel} · {visible.length}개
             </p>
             {visible.length > 0 ? (
               <p className="tabular-nums">
@@ -179,7 +192,13 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
             <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2 lg:gap-6">
               {pageItems.map((item, i) => (
                 <CardSlot key={item.slug} withAd={showAd && i === AD_AFTER - 1}>
-                  <CatalogCard item={item} copy={copy} onOpen={detailLabel ? openDetail : undefined} selected={openSlug === item.slug} />
+                  <CatalogCard
+                    item={item}
+                    copy={copy}
+                    onOpen={detailLabel ? openDetail : undefined}
+                    selected={openSlug === item.slug}
+                    pageHref={pageHref?.(item.slug)}
+                  />
                 </CardSlot>
               ))}
             </ul>
@@ -191,7 +210,17 @@ export function CatalogBrowser({ heading, middle, items, categories, groups, sor
         </div>
       </div>
       {detailLabel ? (
-        <CatalogDrawer item={detailItem} open={openSlug !== null} onClose={() => setOpenSlug(null)} kindLabel={detailLabel} tagsLabel={copy.tagsLabel} onSelect={openDetail} detailNote={detailNote} />
+        <CatalogDrawer
+          item={detailItem}
+          open={openSlug !== null}
+          onClose={() => setOpenSlug(null)}
+          kindLabel={detailLabel}
+          tagsLabel={copy.tagsLabel}
+          onSelect={openDetail}
+          detailNote={detailNote}
+          pageHref={pageHref}
+          detailsError={detailsError}
+        />
       ) : null}
     </>
   );
@@ -218,25 +247,38 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
     onPage(p);
     document.getElementById("main")?.scrollIntoView({ block: "start" });
   };
+  const arrow = (dir: "prev" | "next") => {
+    const prev = dir === "prev";
+    const Icon = prev ? ChevronLeft : ChevronRight;
+    return (
+      <button
+        type="button"
+        aria-label={prev ? "이전 페이지" : "다음 페이지"}
+        disabled={prev ? page <= 1 : page >= totalPages}
+        onClick={() => go(prev ? page - 1 : page + 1)}
+        className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
+      >
+        <Icon aria-hidden="true" strokeWidth={1.75} className="size-5" />
+      </button>
+    );
+  };
   return (
     <nav aria-label="페이지 이동" className="mt-8">
-      <ul className="flex items-center gap-1">
-        <li>
-          <button
-            type="button"
-            aria-label="이전 페이지"
-            disabled={page <= 1}
-            onClick={() => go(page - 1)}
-            className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
-          >
-            <ChevronLeft aria-hidden="true" strokeWidth={1.75} className="size-5" />
-          </button>
-        </li>
+      {/* 휴대폰: 쪽 번호가 많으면 화면을 넘치므로 "3 / 9"로 줄여 보여 준다 */}
+      <div className="flex items-center gap-3 lg:hidden">
+        {arrow("prev")}
+        <p className="text-body-sm font-medium text-text-secondary">
+          <span className="font-bold text-text-primary">{page}</span> / {totalPages}
+        </p>
+        {arrow("next")}
+      </div>
+      <ul className="hidden items-center gap-1 lg:flex">
+        <li>{arrow("prev")}</li>
         {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
           <li key={p}>
+            {/* 보이는 숫자가 곧 이름이다(aria-label을 따로 달면 화면 글자와 이름이 달라진다) */}
             <button
               type="button"
-              aria-label={`${p}페이지`}
               aria-current={p === page ? "page" : undefined}
               onClick={() => go(p)}
               className={cn(
@@ -248,17 +290,7 @@ function PageButtons({ page, totalPages, onPage }: { page: number; totalPages: n
             </button>
           </li>
         ))}
-        <li>
-          <button
-            type="button"
-            aria-label="다음 페이지"
-            disabled={page >= totalPages}
-            onClick={() => go(page + 1)}
-            className={cn(PAGE_CELL, "text-text-secondary hover:bg-bg-surface disabled:text-border-strong")}
-          >
-            <ChevronRight aria-hidden="true" strokeWidth={1.75} className="size-5" />
-          </button>
-        </li>
+        <li>{arrow("next")}</li>
       </ul>
     </nav>
   );

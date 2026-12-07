@@ -1,0 +1,38 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/link", () => ({
+  default: ({ prefetch, children, ...rest }: { prefetch?: unknown; children: React.ReactNode } & Record<string, unknown>) => (
+    <a data-prefetch={String(prefetch)} {...rest}>
+      {children}
+    </a>
+  ),
+}));
+
+import { Header } from "./Header";
+
+afterEach(cleanup);
+
+describe("Header", () => {
+  it("검색 링크 둘(큰 화면·모바일)은 뜻을 보일 때까지 미리 받지 않는다", () => {
+    const { container } = render(<Header />);
+    const links = [...container.querySelectorAll<HTMLAnchorElement>('a[href="/search"]')];
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link).toHaveAttribute("data-prefetch", "false");
+  });
+
+  it("큰 화면 검색 링크 글은 검색 범위를 모두 알린다", () => {
+    render(<Header />);
+    expect(screen.getByRole("link", { name: "강의·가이드·템플릿·스킬·MCP 검색" })).toHaveAttribute("href", "/search");
+  });
+
+  it("로고 링크의 접근 가능한 이름은 보이는 글(프롬핏)로 시작한다(WCAG 2.5.3)", () => {
+    render(<Header />);
+    const logo = screen.getAllByRole("link").find((a) => a.getAttribute("href") === "/" && /프롬핏/.test(a.textContent ?? ""));
+    expect(logo).toBeDefined();
+    expect(logo).not.toHaveAttribute("aria-label");
+    expect(logo!.textContent?.trim().startsWith("프롬핏")).toBe(true);
+    expect(screen.getByRole("link", { name: /^프롬핏/ })).toBe(logo);
+  });
+});

@@ -6,6 +6,7 @@ const COURSE_IMAGE: Readonly<Record<Level, SiteImage>> = {
   초급: IMAGES.chatBubbles,
   중급: IMAGES.checklist,
   고급: IMAGES.bannerStairs,
+  전문가: IMAGES.bannerStairs,
 };
 
 export function courseImage(level: Level): SiteImage {

@@ -27,7 +27,7 @@ function uniqueCategories(prompts: readonly LibraryPrompt[]): string[] {
   return [...new Set(prompts.map((p) => p.category))];
 }
 
-function PromptCard({ prompt, eager }: { prompt: LibraryPrompt; eager: boolean }) {
+function PromptCard({ prompt }: { prompt: LibraryPrompt }) {
   const img = promptImage(prompt.slug);
   return (
     <Link href={`/prompts/${prompt.slug}`} className="group block">
@@ -37,7 +37,7 @@ function PromptCard({ prompt, eager }: { prompt: LibraryPrompt; eager: boolean }
           alt=""
           fill
           sizes="(min-width: 1280px) 416px, (min-width: 768px) 33vw, 100vw"
-          loading={eager ? "eager" : "lazy"}
+          loading="lazy"
           className="object-cover"
         />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[110px] bg-gradient-to-b from-transparent to-black/50" />
@@ -98,9 +98,9 @@ export function PromptLibrary({ prompts }: Props) {
         </div>
 
         <ul aria-label="프롬프트 목록" className="mt-7 grid gap-8 md:grid-cols-3 md:gap-6">
-          {visible.map((p, i) => (
+          {visible.map((p) => (
             <li key={p.slug}>
-              <PromptCard prompt={p} eager={i === 0} />
+              <PromptCard prompt={p} />
             </li>
           ))}
         </ul>

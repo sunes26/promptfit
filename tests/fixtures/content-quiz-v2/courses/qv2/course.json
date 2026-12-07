@@ -1,0 +1,33 @@
+{
+  "id": "qv2",
+  "slug": "qv2",
+  "level": "초급",
+  "title": "qv2 코스",
+  "status": "open",
+  "visibility": "public",
+  "summary": "픽스처 코스 요약이에요.",
+  "description": "픽스처 코스 설명이에요. 테스트에서만 써요.",
+  "outcomes": [
+    {
+      "title": "성과",
+      "detail": "세부"
+    }
+  ],
+  "outline": [
+    {
+      "order": 1,
+      "title": "첫 강의",
+      "goal": "목표",
+      "minutes": 5,
+      "quizCount": 3
+    },
+    {
+      "order": 2,
+      "title": "둘째 강의",
+      "goal": "목표",
+      "minutes": 12,
+      "quizCount": 3
+    }
+  ],
+  "next": null
+}

@@ -16,6 +16,7 @@ const base: CourseMeta = {
   level: "초급",
   title: "초급 코스",
   status: "open",
+  visibility: "public",
   summary: "AI를 처음 쓰는 분을 위한 코스예요.",
   description: "AI를 처음 쓰는 분을 위한 코스예요. 순서대로 들어요.",
   outcomes: [

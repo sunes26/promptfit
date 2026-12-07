@@ -154,7 +154,8 @@ function nearest(word: string, vocabulary: readonly string[]): Scored[] {
  */
 export function suggestTerms(query: string, vocabulary: readonly string[], max = 3): string[] {
   const words = query.trim().split(/\s+/).filter(Boolean);
-  const candidates = words.flatMap((w) => nearest(w, vocabulary));
+  // 한 글자 낱말(한·할·일…)은 관형사·조사 같은 흔한 말이라 오타로 보지 않는다("보고서 한 장으로"가 "하나"로 추천되던 문제).
+  const candidates = words.filter((w) => Array.from(w).length >= 2).flatMap((w) => nearest(w, vocabulary));
   const joined = words.length > 1 ? nearest(words.join(""), vocabulary) : [];
   const best = new Map<string, number>();
   for (const { term, distance } of [...candidates, ...joined]) {

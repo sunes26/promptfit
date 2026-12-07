@@ -1,0 +1,79 @@
+---
+id: fixture-v2-01
+slug: v2-sample
+title: "v2 샘플 강의"
+description: "4칸 레이아웃(오늘 할 일·해 보기·확인 3분·퀴즈)을 시험하는 픽스처 강의예요."
+course: v2demo
+order: 1
+layout: v2
+minutes: 18
+readMinutes: 6
+practiceMinutes: 12
+tools: [chatgpt]
+level: 초급
+lastVerified: 2026-12-01
+status: approved
+needsPaid: optional
+freeAlternative: "무료 계정으로도 같은 질문을 할 수 있어요"
+lifeVersion: true
+savePoints:
+  - { id: after-prompt, label: 첫 질문까지 }
+outcomes:
+  - 4칸 화면을 시험한다
+quiz:
+  - id: q1
+    question: 첫 번째 객관식 질문이에요?
+    options:
+      - { id: a, text: 가 }
+      - { id: b, text: 나 }
+    answerId: a
+    explanation: 가가 정답이에요.
+  - id: q2
+    question: 두 번째 객관식 질문이에요?
+    options:
+      - { id: a, text: 다 }
+      - { id: b, text: 라 }
+    answerId: b
+    explanation: 라가 정답이에요.
+  - id: q3
+    type: open
+    question: 내 말로 한 문장 써 보세요
+    checks: ["목적이 있다", "형식이 있다"]
+    modelAnswers: ["모범답안 하나예요", "모범답안 둘이에요"]
+---
+
+<Today>
+오늘은 AI에게 첫 질문을 해 봐요. 결과 장면: 답이 한 장에 정리돼 나와요.
+
+<More>
+<Concept>
+개념 본문 FIXTURE_CONCEPT
+</Concept>
+
+<Example>
+예시 본문 FIXTURE_EXAMPLE
+</Example>
+
+<SelfCheck items={["목적을 썼나요", "형식을 정했나요", "자료를 붙였나요"]} />
+</More>
+</Today>
+
+<Practice>
+<StuckLink />
+
+1. 질문을 입력해요. FIXTURE_PRACTICE
+
+<SavePoint id="after-prompt" />
+
+<Variant who="work">직장 버전 FIXTURE_WORK</Variant>
+
+<Variant who="life">생활 버전 FIXTURE_LIFE</Variant>
+
+<Stuck>
+화면이 안 열리면 새로 고침해 보세요. FIXTURE_STUCK
+</Stuck>
+</Practice>
+
+<Check>
+틀린 곳 1개를 찾아보세요. FIXTURE_CHECK
+</Check>
