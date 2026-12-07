@@ -1,0 +1,27 @@
+{
+  "policy": { "warnAfterDays": 90, "reportAfterDays": 150 },
+  "facts": [
+    {
+      "id": "emergency.119",
+      "kind": "contact",
+      "label": "응급 신고 번호(픽스처)",
+      "value": "119",
+      "tools": ["etc"],
+      "sourceUrls": ["https://example.com/a", "https://example.com/b"],
+      "verifiedAt": "2026-12-01",
+      "confidence": "H",
+      "owner": "tester"
+    },
+    {
+      "id": "format.rule",
+      "kind": "feature",
+      "label": "형식 규칙(픽스처)",
+      "value": "표 형식",
+      "tools": ["etc"],
+      "sourceUrls": ["https://example.com/a", "https://example.com/b"],
+      "verifiedAt": "2026-12-01",
+      "confidence": "H",
+      "owner": "tester"
+    }
+  ]
+}

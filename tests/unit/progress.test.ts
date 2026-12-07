@@ -237,7 +237,6 @@ describe("parseProgress (hand-written validator)", () => {
   });
 
   it.each([
-    ["unknown tab", { ...valid, lessons: { l1: { ...valid.lessons.l1, tabsSeen: ["video"] } } }],
     ["non-numeric order", { ...valid, lastPosition: { c: { ...valid.lastPosition.c, order: "1" } } }],
     ["bad bookmark type", { ...valid, bookmarks: [{ ...valid.bookmarks[0], type: "x" }] }],
     ["array for record", { ...valid, badges: [] }],
@@ -245,5 +244,181 @@ describe("parseProgress (hand-written validator)", () => {
   ])("rejects %s", async (_label, raw) => {
     const { parseProgress, ProgressParseError } = await import("@/lib/progress/schema");
     expect(() => parseProgress(raw)).toThrow(ProgressParseError);
+  });
+});
+
+/* ---------- 규격 v2(C1): 옛 저장값 호환과 새 값 허용 ---------- */
+
+const T = "2026-10-01T00:00:00.000Z";
+const BEGINNER_IDS = Array.from({ length: 10 }, (_, i) => `beginner-${String(i + 1).padStart(2, "0")}`);
+
+/** 규격 v2 이전 코드가 실제로 저장하던 모양 그대로(새 필드 없음). */
+function legacyLesson(id: string, extra: Record<string, unknown> = {}) {
+  return { lessonId: id, courseId: "beginner", tabsSeen: ["concept", "example", "practice", "quiz"], ...extra };
+}
+
+/** 사용자가 10강을 모두 마치고 수료 배지까지 받은 저장값 */
+const LEGACY_COMPLETED = {
+  version: 1,
+  lessons: Object.fromEntries(
+    BEGINNER_IDS.map((id) => [
+      id,
+      legacyLesson(id, {
+        quizPassedAt: T,
+        completedAt: T,
+        lastQuiz: { answers: { q1: "b", q2: "b" }, correctIds: ["q1", "q2"], at: T },
+      }),
+    ]),
+  ),
+  lastPosition: {
+    beginner: {
+      lessonId: "beginner-10",
+      lessonSlug: "safe-use-next-steps",
+      lessonTitle: "안전하게 쓰기와 다음 단계",
+      order: 10,
+      tab: "quiz",
+      at: T,
+    },
+  },
+  badges: { beginner: { earnedAt: T } },
+  waitlist: ["intermediate"],
+  bookmarks: [{ type: "lesson", id: "beginner-03", href: "/courses/beginner/be-specific", title: "구체적으로", at: T }],
+};
+
+/** 03강만 듣고 있는 사용자(마지막 위치가 옛 탭 concept) */
+const LEGACY_IN_PROGRESS = {
+  version: 1,
+  lessons: { "beginner-03": { lessonId: "beginner-03", courseId: "beginner", tabsSeen: ["concept"] } },
+  lastPosition: {
+    beginner: {
+      lessonId: "beginner-03",
+      lessonSlug: "be-specific",
+      lessonTitle: "좋은 질문의 기본",
+      order: 3,
+      tab: "concept",
+      at: T,
+    },
+  },
+  badges: {},
+  waitlist: [],
+  bookmarks: [],
+};
+
+const LEGACY_EMPTY = { version: 1, lessons: {}, lastPosition: {}, badges: {}, waitlist: [], bookmarks: [] };
+
+describe("옛 진도 저장값(규격 v2 이전)이 새 검사기를 통과한다", () => {
+  it.each([
+    ["10강 완료 + 수료 배지", LEGACY_COMPLETED],
+    ["03강 진행 중, lastPosition.tab = concept", LEGACY_IN_PROGRESS],
+    ["빈 저장값", LEGACY_EMPTY],
+  ])("parseProgress가 %s를 그대로 돌려준다(새 필드를 덧붙이지 않는다)", async (_label, raw) => {
+    const { parseProgress } = await import("@/lib/progress/schema");
+    expect(parseProgress(raw)).toEqual(raw);
+  });
+
+  it("localStorage의 옛 저장값을 스토어가 버리지 않고 읽는다", async () => {
+    window.localStorage.setItem(KEY, JSON.stringify(LEGACY_COMPLETED));
+    const m = await freshStore();
+    const s = m.progressStore.getSnapshot();
+    expect(s).not.toBe(m.EMPTY_PROGRESS);
+    expect(Object.keys(s.lessons)).toHaveLength(10);
+    expect(s.badges.beginner?.earnedAt).toBe(T);
+    expect(s.waitlist).toEqual(["intermediate"]);
+    expect(courseProgress(s, "beginner", BEGINNER_IDS).complete).toBe(true);
+    expect(lessonStatus(s, "beginner-07")).toBe("done");
+  });
+
+  it("옛 진도 위에서 새 동작을 해도 기존 값이 남는다(03강 진행 중 → 퀴즈 탭 열기)", async () => {
+    window.localStorage.setItem(KEY, JSON.stringify(LEGACY_IN_PROGRESS));
+    const m = await freshStore();
+    m.progressStore.markTabSeen("beginner", { id: "beginner-03", slug: "be-specific", title: "t", order: 3 }, "quiz");
+    const lesson = m.progressStore.getSnapshot().lessons["beginner-03"];
+    expect(lesson?.tabsSeen).toEqual(["concept", "quiz"]);
+    expect(lessonStatus(m.progressStore.getSnapshot(), "beginner-03")).toBe("started");
+  });
+
+  it("옛 저장값으로 코스 진도(deriveCourseView)가 같은 결과를 낸다", async () => {
+    const { parseProgress } = await import("@/lib/progress/schema");
+    const { deriveCourseView } = await import("@/components/learn/course-progress");
+    const lessons = BEGINNER_IDS.map((id, i) => ({ id, slug: `s${i + 1}`, title: `t${i + 1}`, order: i + 1 }));
+    const input = {
+      courseId: "beginner",
+      courseSlug: "beginner",
+      courseTitle: "초급 코스",
+      total: 10,
+      orders: lessons.map((l) => l.order),
+      lessons,
+    };
+    const done = deriveCourseView(parseProgress(LEGACY_COMPLETED), input);
+    expect(done).toMatchObject({ done: 10, total: 10, complete: true, hasProgress: true });
+    const part = deriveCourseView(parseProgress(LEGACY_IN_PROGRESS), input);
+    expect(part).toMatchObject({ done: 0, complete: false, hasProgress: true });
+    expect(part.resume?.lesson.id).toBe("beginner-03");
+    expect(part.resume?.tab).toBe("concept");
+    expect(deriveCourseView(parseProgress(LEGACY_EMPTY), input)).toMatchObject({ done: 0, hasProgress: false });
+  });
+});
+
+describe("미래 탭 값(today·check)과 새 선택 필드", () => {
+  it("today·check 탭 값을 tabsSeen과 lastPosition에서 받아들인다", async () => {
+    const { parseProgress } = await import("@/lib/progress/schema");
+    const raw = {
+      ...LEGACY_IN_PROGRESS,
+      lessons: { "beginner-03": legacyLesson("beginner-03", { tabsSeen: ["today", "practice", "check", "quiz"] }) },
+      lastPosition: { beginner: { ...LEGACY_IN_PROGRESS.lastPosition.beginner, tab: "check" } },
+    };
+    const parsed = parseProgress(raw);
+    expect(parsed.lessons["beginner-03"]?.tabsSeen).toEqual(["today", "practice", "check", "quiz"]);
+    expect(parsed.lastPosition.beginner?.tab).toBe("check");
+  });
+
+  it("알 수 없는 탭 값은 그 값만 버리고 진도는 살린다", async () => {
+    const { parseProgress } = await import("@/lib/progress/schema");
+    const raw = { ...LEGACY_EMPTY, lessons: { a: legacyLesson("a", { tabsSeen: ["recap", "quiz"] }) } };
+    expect(parseProgress(raw).lessons.a?.tabsSeen).toEqual(["quiz"]);
+  });
+
+  it("savePoints·check·selfChecks를 읽고 그대로 돌려준다", async () => {
+    const { parseProgress } = await import("@/lib/progress/schema");
+    const extra = {
+      savePoints: ["after-signup"],
+      check: { verified: true, safeToUpload: false, saved: true, at: T },
+      selfChecks: { q3: 2 },
+    };
+    const raw = { ...LEGACY_EMPTY, lessons: { a: legacyLesson("a", extra) } };
+    expect(parseProgress(raw).lessons.a).toMatchObject(extra);
+  });
+
+  it("새 선택 필드의 모양이 틀리면 그 필드만 버리고 진도는 살린다", async () => {
+    const { parseProgress } = await import("@/lib/progress/schema");
+    const raw = {
+      ...LEGACY_EMPTY,
+      lessons: {
+        a: legacyLesson("a", {
+          completedAt: T,
+          savePoints: "after-signup",
+          check: { verified: "yes" },
+          selfChecks: { q3: "two" },
+        }),
+      },
+    };
+    const lesson = parseProgress(raw).lessons.a;
+    expect(lesson).toBeDefined();
+    expect(lesson?.completedAt).toBe(T);
+    expect(lesson).not.toHaveProperty("savePoints");
+    expect(lesson).not.toHaveProperty("check");
+    expect(lesson).not.toHaveProperty("selfChecks");
+  });
+
+  it("new 필드가 든 강을 스토어가 저장·복원해도 새 값이 보존된다", async () => {
+    const a = await freshStore();
+    a.progressStore.markTabSeen("beginner", { id: "x", slug: "x", title: "x", order: 1 }, "today");
+    const withExtra = {
+      ...JSON.parse(window.localStorage.getItem(KEY) ?? "{}"),
+    } as { lessons: Record<string, Record<string, unknown>> };
+    withExtra.lessons.x = { ...withExtra.lessons.x, savePoints: ["p1"], selfChecks: { q3: 1 } };
+    window.localStorage.setItem(KEY, JSON.stringify(withExtra));
+    const b = await freshStore();
+    expect(b.progressStore.getSnapshot().lessons.x).toMatchObject({ tabsSeen: ["today"], savePoints: ["p1"], selfChecks: { q3: 1 } });
   });
 });

@@ -16,7 +16,9 @@
     "content:validate": "vitest run tests/unit/content.test.ts",
     "img:webp": "node scripts/to-webp.mjs",
     "font:subset": "node scripts/build-font-subset.mjs",
-    "icons:build": "node scripts/build-brand-icons.mjs"
+    "icons:build": "node scripts/build-brand-icons.mjs",
+    "facts:report": "node scripts/facts-report.mjs",
+    "news:collect": "tsx scripts/news-pipeline/cli.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -26,6 +28,7 @@
     "@supabase/supabase-js": "^2.118.0",
     "@types/mdx": "^2.0.14",
     "clsx": "^2.1.1",
+    "fast-xml-parser": "^5.12.1",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.61.0",
@@ -57,6 +60,7 @@
     "prettier": "^3.9.10",
     "sharp": "^0.35.5",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.0.5"

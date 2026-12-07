@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { track } from "@/lib/analytics";
 import { progressStore, useProgress, type TabId } from "@/lib/progress";
 
 export interface TrackedLesson {
@@ -27,6 +28,14 @@ export function useLessonTracking(
 ): LessonTrackingResult {
   const state = useProgress();
   const { id, slug, title, order } = lesson;
+
+  // 강의를 연 첫 순간 한 번만 보낸다(탭을 옮겨도, 같은 화면을 다시 그려도 다시 보내지 않는다).
+  const started = useRef<string | null>(null);
+  useEffect(() => {
+    if (active === null || started.current === id) return;
+    started.current = id;
+    track("lesson_start", { lesson_id: id, course_id: courseId });
+  }, [active, id, courseId]);
 
   useEffect(() => {
     if (active === null) return;

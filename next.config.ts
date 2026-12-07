@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
+import { buildMergedRedirects } from "./src/lib/content/merged-redirects";
 
 /** 파일명에 해시가 없는 정적 파일: 하루 캐시, 그 뒤 일주일은 낡은 걸 먼저 보여 주며 갱신(immutable 아님) */
 const STATIC_FILE_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
@@ -45,6 +46,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // 합쳐서 사라진 강의(mergedInto)의 옛 주소는 새 강의로 영구 이동(308)한다.
+  async redirects() {
+    return buildMergedRedirects();
   },
   async headers() {
     return [

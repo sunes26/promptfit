@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getCourse,
-  getCourses,
   getLesson,
   getLessons,
+  getVisibleCourses,
   type CourseMeta,
   type PublicLesson,
 } from "@/lib/content";
+import { coreOutline } from "@/components/learn/course-input";
+import { lessonLabel } from "@/components/learn/lesson-label";
 import type { BreadcrumbEntry } from "@/lib/seo/jsonld";
 import { lessonKeywords as buildLessonKeywords } from "@/lib/seo/lesson-keywords";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
@@ -24,11 +26,18 @@ export interface ResolvedLesson {
   lessons: PublicLesson[];
   total: number;
   path: string;
-  next?: { href: string; title: string };
+  next?: { href: string; title: string; label: string };
+}
+
+/** 같은 트랙(코어는 코어끼리, 선택은 선택끼리)에서 order가 바로 다음인 공개 강의. 트랙 끝이면 없다. */
+export function nextInTrack(lessons: readonly PublicLesson[], lesson: PublicLesson): PublicLesson | undefined {
+  return lessons
+    .filter((l) => l.track === lesson.track && l.order > lesson.order)
+    .sort((a, b) => a.order - b.order)[0];
 }
 
 export function allLessonParams(): LessonParams[] {
-  return getCourses().flatMap((c) => getLessons(c.slug).map((l) => ({ course: c.slug, lesson: l.slug })));
+  return getVisibleCourses().flatMap((c) => getLessons(c.slug).map((l) => ({ course: c.slug, lesson: l.slug })));
 }
 
 export function resolveLesson(courseSlug: string, lessonSlug: string): ResolvedLesson {
@@ -36,15 +45,15 @@ export function resolveLesson(courseSlug: string, lessonSlug: string): ResolvedL
   const lesson = course ? getLesson(course.slug, lessonSlug) : undefined;
   if (!course || !lesson) notFound();
   const lessons = getLessons(course.slug);
-  const following = lessons.find((l) => l.order === lesson.order + 1);
+  const following = nextInTrack(lessons, lesson);
   return {
     course,
     lesson,
     lessons,
-    total: course.outline.length,
+    total: coreOutline(course).length,
     path: `/courses/${course.slug}/${lesson.slug}`,
     next: following
-      ? { href: `/courses/${course.slug}/${following.slug}`, title: following.title }
+      ? { href: `/courses/${course.slug}/${following.slug}`, title: following.title, label: lessonLabel(following) }
       : undefined,
   };
 }
@@ -59,7 +68,7 @@ export function lessonCrumbs(r: ResolvedLesson, extra?: BreadcrumbEntry): Breadc
     { name: "홈", path: "/" },
     { name: "학습 코스", path: "/courses" },
     { name: r.course.title, path: `/courses/${r.course.slug}` },
-    { name: `${r.lesson.order}강`, path: r.path },
+    { name: lessonLabel(r.lesson), path: r.path },
     ...(extra ? [extra] : []),
   ];
 }

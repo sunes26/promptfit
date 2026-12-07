@@ -21,6 +21,7 @@ const course: CourseMeta = {
   level: "초급",
   title: "초급 코스",
   status: "open",
+  visibility: "public",
   summary: "s",
   description: "d",
   outcomes: [{ title: "a", detail: "b" }],

@@ -1,0 +1,38 @@
+{
+  "policy": { "warnAfterDays": 90, "reportAfterDays": 150 },
+  "facts": [
+    {
+      "id": "demo.fresh",
+      "kind": "limit",
+      "label": "최근에 확인한 사실",
+      "value": "하루 3개까지 올릴 수 있어요.",
+      "tools": ["chatgpt"],
+      "sourceUrls": ["https://example.com/a", "https://example.com/b"],
+      "verifiedAt": "2026-12-01",
+      "confidence": "H",
+      "owner": "tester"
+    },
+    {
+      "id": "demo.old",
+      "kind": "menu",
+      "label": "오래된 사실",
+      "value": "설정 → 데이터 관리",
+      "tools": ["claude"],
+      "sourceUrls": ["https://example.com/c"],
+      "verifiedAt": "2026-01-10",
+      "confidence": "M",
+      "owner": "tester"
+    },
+    {
+      "id": "demo.unverified",
+      "kind": "menu",
+      "label": "확인 못 한 사실",
+      "value": "(미확인)",
+      "tools": ["gemini"],
+      "sourceUrls": [],
+      "verifiedAt": "2026-12-01",
+      "confidence": "L",
+      "owner": "tester"
+    }
+  ]
+}

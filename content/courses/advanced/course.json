@@ -1,0 +1,267 @@
+{
+  "id": "advanced",
+  "slug": "advanced",
+  "level": "고급",
+  "title": "고급 코스",
+  "status": "open",
+  "visibility": "public",
+  "summary": "초급·중급을 마친 직장인·자영업자가 반복 업무를 자동화하고, 맡긴 뒤 검증하고, 안전하게 운영하는 코스예요. 가입 없이도 무료 경로로 끝까지 따라 할 수 있어요.",
+  "description": "내 일 3개를 대화·워크플로우·에이전트로 나누는 것에서 시작해요. 노코드 자동화 1건을 만들어 테스트 3회를 성공시키고, 그 안에서 만나는 API 키·권한·한도를 익혀요. 요청과 응답 읽기, 구글 시트 스크립트 읽고 적용하기, 커넥터·MCP 연결 전 점검표, 에이전트 설계서까지 이어요. 마지막은 맡긴 결과물에서 오류를 찾는 검증과 비용·보안·유지보수 점검표로 마무리해요. 유료 플랜이나 선불 결제가 필요한 일부 강은 강의 머리에 표시하고, 무료 경로(고정 샘플 응답, 모의 화면)를 함께 줘요. 폴더 일 맡기기·첫 페이지 만들기 등 5강은 선택이에요.",
+  "outcomes": [
+    {
+      "title": "내 일 3개를 판별하고 다시 고르기",
+      "detail": "판별 질문 3개로 대화·워크플로우·에이전트를 나누고, 다시 고르기 카드에서 바뀐 이유를 근거 문장으로 적어요."
+    },
+    {
+      "title": "키와 한도 다루기",
+      "detail": "API 키가 무엇인지 설명하고, 보관 점검표 5항목 중 4개를 채우며, 노출 시 3단계 대응과 결제 한도·실행 상한을 정해요."
+    },
+    {
+      "title": "자동화 1건 3회 성공시키기",
+      "detail": "노코드 도구로 자동화 1건을 만들어 테스트 데이터로 3회 성공시켜요. 무료 경로는 AI 단계를 고정 샘플 응답으로 대신해요."
+    },
+    {
+      "title": "연결 전 점검표 통과하기",
+      "detail": "커넥터·MCP를 연결하기 전에 점검표 5줄 중 4줄을 통과해요."
+    },
+    {
+      "title": "맡긴 결과물 검산하기",
+      "detail": "샘플 결과물에 심어 둔 오류 3개 중 2개 이상을 찾고, 사람이 승인할 행동과 되돌릴 수 없는 행동의 규칙을 정해요."
+    },
+    {
+      "title": "에이전트 설계서 쓰기",
+      "detail": "역할 1줄, 도구 2~3개, 금지사항 3개 이상, 사람 승인 지점, 맡기면 안 되는 일 3개를 설계서 한 장에 채워요."
+    }
+  ],
+  "outline": [
+    {
+      "order": 1,
+      "title": "시작 전 확인: 준비물과 사전 체크",
+      "goal": "내 컴퓨터·계정 준비물과 결제 조건을 확인하고, 중급에서 익힌 세 가지를 점검해요",
+      "minutes": 15,
+      "quizCount": 3,
+      "track": "core",
+      "code": "0",
+      "isCard": false,
+      "readMinutes": 5,
+      "practiceMinutes": 10
+    },
+    {
+      "order": 2,
+      "title": "맡기는 3단계, 가볍게 알아보기",
+      "goal": "대화·워크플로우·에이전트를 '누가 다음 단계를 정하나'로 나누고, 내 일 3개에 판별 질문을 적용해요",
+      "minutes": 15,
+      "quizCount": 3,
+      "track": "core",
+      "code": "1",
+      "isCard": false,
+      "readMinutes": 6,
+      "practiceMinutes": 9
+    },
+    {
+      "order": 3,
+      "title": "노코드 자동화: 구성 요소 이해",
+      "goal": "시작 신호·할 일·갈림길·데이터 연결을 읽고, 가입 없이 내 일 하나의 흐름을 설계해요",
+      "minutes": 18,
+      "quizCount": 3,
+      "track": "core",
+      "code": "2",
+      "isCard": false,
+      "readMinutes": 8,
+      "practiceMinutes": 10
+    },
+    {
+      "order": 4,
+      "title": "자동화 1건 만들기 ① 가입·연결",
+      "goal": "자동화 도구에 가입해 메일이 오면 시작되는 첫 칸을 연결하고, 승인 화면의 범위를 읽어요",
+      "minutes": 20,
+      "quizCount": 3,
+      "track": "core",
+      "code": "3",
+      "isCard": false,
+      "readMinutes": 4,
+      "practiceMinutes": 16
+    },
+    {
+      "order": 5,
+      "title": "자동화 1건 만들기 ②: 흐름 완성과 테스트 3회",
+      "goal": "메일이 오면 시트에 한 줄이 쌓이는 흐름을 완성하고 테스트 3회를 성공시켜요",
+      "minutes": 22,
+      "quizCount": 5,
+      "track": "core",
+      "code": "4",
+      "isCard": false,
+      "readMinutes": 4,
+      "practiceMinutes": 18
+    },
+    {
+      "order": 6,
+      "title": "키·권한·한도: 앞에서 만난 열쇠",
+      "goal": "API 키 보관 점검표를 채우고, 노출 시 3단계 대응과 결제 한도·실행 상한을 정해요",
+      "minutes": 22,
+      "quizCount": 3,
+      "track": "core",
+      "code": "5",
+      "isCard": false,
+      "readMinutes": 7,
+      "practiceMinutes": 15
+    },
+    {
+      "order": 7,
+      "title": "요청과 응답 읽기, 비용이 쌓이는 모양",
+      "goal": "요청과 응답을 읽고, 대화가 길어질수록 입력 비용이 쌓이는 모양을 10턴 계산표로 확인해요",
+      "minutes": 20,
+      "quizCount": 3,
+      "track": "core",
+      "code": "6",
+      "isCard": false,
+      "readMinutes": 7,
+      "practiceMinutes": 13
+    },
+    {
+      "order": 8,
+      "title": "구글 시트·Apps Script ① 코드와 권한 읽기",
+      "goal": "AI가 쓴 시트 스크립트를 줄별로 읽고, 승인 화면의 권한이 내 일에 맞는지 따져요",
+      "minutes": 18,
+      "quizCount": 3,
+      "track": "core",
+      "code": "7",
+      "isCard": false,
+      "readMinutes": 4,
+      "practiceMinutes": 14
+    },
+    {
+      "order": 9,
+      "title": "구글 시트·Apps Script ② 적용하고 테스트하기",
+      "goal": "시트에 스크립트를 붙여 요약 열을 채우고, 테스트 3건으로 틀린 값을 찾아 고쳐요",
+      "minutes": 20,
+      "quizCount": 3,
+      "track": "core",
+      "code": "8",
+      "isCard": false,
+      "readMinutes": 4,
+      "practiceMinutes": 16
+    },
+    {
+      "order": 10,
+      "title": "커넥터·MCP: 연결하기 전에 점검하기",
+      "goal": "연결 전 위험한 3조건과 점검표 5줄을 작성하고 4줄 이상 통과해요",
+      "minutes": 24,
+      "quizCount": 5,
+      "track": "core",
+      "code": "9",
+      "isCard": false,
+      "readMinutes": 7,
+      "practiceMinutes": 17
+    },
+    {
+      "order": 11,
+      "title": "에이전트 설계서: 맡길 일과 막을 일을 종이 한 장에",
+      "goal": "역할·도구·금지사항·사람 승인 지점·맡기면 안 되는 일을 설계서 한 장에 채워요",
+      "minutes": 23,
+      "quizCount": 3,
+      "track": "core",
+      "code": "10",
+      "isCard": false,
+      "readMinutes": 7,
+      "practiceMinutes": 16
+    },
+    {
+      "order": 12,
+      "title": "[카드] 다시 고르기: 내 일 3개 다시 나누기",
+      "goal": "처음에 나눈 내 일 3개를 판별 질문으로 다시 분류하고, 바뀐 이유를 적어요",
+      "minutes": 5,
+      "quizCount": 3,
+      "track": "core",
+      "code": "11",
+      "isCard": true,
+      "readMinutes": 1,
+      "practiceMinutes": 4
+    },
+    {
+      "order": 13,
+      "title": "맡긴 뒤 검증하기: 샘플 결과물에서 오류 찾기",
+      "goal": "AI가 다 했다고 한 샘플 결과물에서 심어 둔 오류를 찾고, 사람이 승인할 행동을 정해요",
+      "minutes": 24,
+      "quizCount": 3,
+      "track": "core",
+      "code": "12",
+      "isCard": false,
+      "readMinutes": 7,
+      "practiceMinutes": 17
+    },
+    {
+      "order": 14,
+      "title": "운영: 비용·보안·유지보수 점검표",
+      "goal": "비용 한도·정보 경계·점검 주기·모델 변경 대처를 점검표 한 장에 정해요",
+      "minutes": 20,
+      "quizCount": 5,
+      "track": "core",
+      "code": "13",
+      "isCard": false,
+      "readMinutes": 7,
+      "practiceMinutes": 13
+    },
+    {
+      "order": 101,
+      "title": "폴더 일 맡기기: 복사본으로 안전하게 시작하기",
+      "goal": "복사본 폴더만 열어 일을 맡기고, 원본이 그대로인지 확인하고 되돌려요",
+      "minutes": 25,
+      "quizCount": 3,
+      "track": "optional",
+      "code": "E0",
+      "isCard": false,
+      "readMinutes": 8,
+      "practiceMinutes": 17
+    },
+    {
+      "order": 102,
+      "title": "말로 만드는 첫 페이지: 한 장 설명서와 페이지 하나",
+      "goal": "한 쪽 설명서(PRD)를 쓰고, AI가 만든 웹 페이지 파일을 읽은 뒤 열어 봐요",
+      "minutes": 20,
+      "quizCount": 3,
+      "track": "optional",
+      "code": "E1",
+      "isCard": false,
+      "readMinutes": 6,
+      "practiceMinutes": 14
+    },
+    {
+      "order": 103,
+      "title": "웹사이트 올리기: 공개 전에 노출 위험 점검하기",
+      "goal": "공개 전에 새어 나갈 정보 2가지를 찾아 지우고, 올린 뒤 주소를 열어 확인해요",
+      "minutes": 25,
+      "quizCount": 3,
+      "track": "optional",
+      "code": "E2",
+      "isCard": false,
+      "readMinutes": 6,
+      "practiceMinutes": 19
+    },
+    {
+      "order": 104,
+      "title": "[카드] 코딩 AI 고르는 기준 5가지",
+      "goal": "코딩 AI 고르는 기준 5가지와 확인일 한 줄로 내가 고른 이유를 써요",
+      "minutes": 7,
+      "quizCount": 3,
+      "track": "optional",
+      "code": "E3",
+      "isCard": true,
+      "readMinutes": 2,
+      "practiceMinutes": 5
+    },
+    {
+      "order": 105,
+      "title": "첫 에이전트 만들기: 설계서대로 샘플 일 3건 처리하기",
+      "goal": "설계서를 지시문으로 옮기고 샘플 일 3건이 설계서대로 처리되는지 표로 확인해요",
+      "minutes": 22,
+      "quizCount": 3,
+      "track": "optional",
+      "code": "E4",
+      "isCard": false,
+      "readMinutes": 4,
+      "practiceMinutes": 18
+    }
+  ],
+  "next": "expert"
+}

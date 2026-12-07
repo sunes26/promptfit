@@ -1,8 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/llms.txt/route";
+import { coreMinutes, formatStudyTime, lessonCount } from "@/components/learn/course-stats";
+import { lessonLabel } from "@/components/learn/lesson-label";
 import { getMcpItems, getSkillItems } from "@/lib/catalog";
+import { getCourse, getLessons } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo/jsonld";
 
+// 운영 빌드처럼 approved 강의만 본다(초안 강의는 어디에도 나오면 안 된다).
+vi.stubEnv("CONTENT_SHOW_DRAFTS", "0");
 const res = GET();
 const bodyPromise = res.text();
 
@@ -24,7 +29,36 @@ describe("llms.txt", () => {
     const body = await bodyPromise;
     expect(body.startsWith("# 프롬핏 (Promptfit)\n\n> ")).toBe(true);
     const h2 = body.split("\n").filter((l) => l.startsWith("## "));
-    expect(h2).toEqual(["## 코스", "## 가이드", "## 템플릿", "## 목록 페이지", "## 스킬", "## MCP 서버"]);
+    expect(h2).toEqual(["## 코스", "## 가이드", "## 템플릿", "## 최신 소식", "## 목록 페이지", "## 스킬", "## MCP 서버"]);
+  });
+
+  it("코스 묶음에는 열린 초·중·고급이 있고 숨김 전문가 코스·초안 강의는 없다", async () => {
+    const body = await bodyPromise;
+    const section = sectionOf(body, "코스");
+    for (const c of ["beginner", "intermediate", "advanced"]) {
+      expect(section).toContain(`](${absoluteUrl(`/courses/${c}`)})`);
+    }
+    expect(section).not.toContain("/courses/expert");
+    expect(body).not.toContain("전문가 코스");
+    for (const slug of ["folder-delegate", "publish-site", "build-first-agent"]) {
+      expect(body).not.toContain(`/courses/advanced/${slug}`);
+    }
+  });
+
+  it("초급 코스 줄에 핵심 강 수와 시간을 쓰고 강 줄에 번호 표시와 분량을 쓴다", async () => {
+    const section = sectionOf(await bodyPromise, "코스");
+    const beginner = getCourse("beginner")!;
+    expect(section).toContain(`(핵심 ${lessonCount(beginner)}강 · ${formatStudyTime(coreMinutes(beginner))}`);
+    const first = getLessons("beginner")[0];
+    expect(section).toContain(`[${beginner.title} ${lessonLabel(first)} ${first.title}]`);
+    expect(section).toContain(`(약 ${first.minutes}분`);
+  });
+
+  it("합쳐진 강과 숨김 코스의 주소는 어디에도 없다", async () => {
+    const body = await bodyPromise;
+    expect(body).not.toContain("/courses/expert");
+    const lessonSlugs = new Set(getLessons().map((l) => l.slug));
+    for (const m of body.matchAll(/\/courses\/beginner\/([a-z0-9-]+)\)/g)) expect(lessonSlugs.has(m[1])).toBe(true);
   });
 
   it("스킬 전체를 설명과 함께 항목 주소로 나열한다", async () => {

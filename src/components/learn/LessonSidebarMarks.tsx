@@ -4,35 +4,36 @@ import { Check } from "lucide-react";
 import clsx from "clsx";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useProgress } from "@/lib/progress/hooks";
-import { lessonStatus } from "@/lib/progress/selectors";
+import { effectiveStatus, type LessonKey } from "@/lib/progress/selectors";
 
-function useDone(lessonId?: string): boolean {
+function useDone(lesson?: LessonKey): boolean {
   const state = useProgress();
-  return lessonId ? lessonStatus(state, lessonId) === "done" : false;
+  return lesson ? effectiveStatus(state, lesson) === "done" : false;
 }
 
 /** 강의 목록 앞 표시(시안 31:279): 완료는 ✓, 아니면 순서 숫자. */
-export function LessonMark({ lessonId, order, current }: { lessonId?: string; order: number; current: boolean }) {
-  const done = useDone(lessonId);
+export function LessonMark({ lesson, text, current }: { lesson?: LessonKey; text: string | number; current: boolean }) {
+  const done = useDone(lesson);
   return (
     <span
       aria-hidden="true"
       className={clsx(
-        "inline-flex w-4 shrink-0 justify-center pt-0.5 text-label font-bold",
+        "inline-flex min-w-4 shrink-0 justify-center pt-0.5 text-label font-bold",
         current ? "text-accent-strong" : "text-text-tertiary",
       )}
     >
-      {done ? <Check strokeWidth={2.5} className="size-3.5" /> : order}
+      {done ? <Check strokeWidth={2.5} className="size-3.5" /> : text}
     </span>
   );
 }
 
-export function DoneText({ lessonId }: { lessonId?: string }) {
-  return useDone(lessonId) ? <span className="sr-only">완료, </span> : null;
+export function DoneText({ lesson }: { lesson?: LessonKey }) {
+  return useDone(lesson) ? <span className="sr-only">완료, </span> : null;
 }
 
 export interface StripProgressProps {
-  lessonIds: readonly string[];
+  /** 수료 기준(코어) 강의 */
+  lessons: readonly LessonKey[];
   total: number;
   label: string;
   /** true면 화면 읽기 프로그램에서 숨긴 막대(접는 목차 버튼 안에서 쓴다) */
@@ -41,9 +42,9 @@ export interface StripProgressProps {
 }
 
 /** 강의 화면 위 띠의 코스 진행 막대와 "2 / 10"(시안 31:270). */
-export function StripProgress({ lessonIds, total, label, decorative = false, className }: StripProgressProps) {
+export function StripProgress({ lessons, total, label, decorative = false, className }: StripProgressProps) {
   const state = useProgress();
-  const done = lessonIds.filter((id) => lessonStatus(state, id) === "done").length;
+  const done = lessons.filter((l) => effectiveStatus(state, l) === "done").length;
   const percent = total > 0 ? (Math.min(done, total) / total) * 100 : 0;
   return (
     <span className={clsx("flex min-w-0 items-center gap-3", className)}>

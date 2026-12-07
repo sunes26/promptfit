@@ -2,13 +2,16 @@ import { reportError } from "@/lib/monitoring";
 import {
   reduceBadge,
   reduceBookmark,
+  reduceCheck,
   reduceComplete,
   reduceQuiz,
+  reduceSavePoint,
+  reduceSelfCheck,
   reduceTabSeen,
   reduceWaitlist,
 } from "./reducers";
 import { parseProgress } from "./schema";
-import type { BookmarkItem, LessonRef, ProgressState, QuizResult, TabId } from "./types";
+import type { BookmarkItem, CheckPatch, LessonRef, ProgressState, QuizResult, TabId } from "./types";
 
 export const STORAGE_KEY = "promptfit:progress:v1";
 
@@ -104,6 +107,15 @@ export const progressStore = {
   },
   recordQuiz(courseId: string, lessonId: string, r: QuizResult): void {
     update((s) => reduceQuiz(s, courseId, lessonId, r));
+  },
+  saveSelfCheck(courseId: string, lessonId: string, questionId: string, checked: number): void {
+    update((s) => reduceSelfCheck(s, courseId, lessonId, questionId, checked));
+  },
+  markSavePoint(courseId: string, lessonId: string, savePointId: string, reached = true): void {
+    update((s) => reduceSavePoint(s, courseId, lessonId, savePointId, reached));
+  },
+  saveCheck(courseId: string, lessonId: string, patch: CheckPatch): void {
+    update((s) => reduceCheck(s, courseId, lessonId, patch));
   },
   completeLesson(courseId: string, lessonId: string): void {
     update((s) => reduceComplete(s, courseId, lessonId));

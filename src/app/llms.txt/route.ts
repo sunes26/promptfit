@@ -1,19 +1,18 @@
 import { getMcpItems, getSkillItems } from "@/lib/catalog";
-import { getCourses, getGuides, getLessons, getPrompts } from "@/lib/content";
-import { absoluteUrl } from "@/lib/seo/jsonld";
+import { getGuides, getLessons, getPrompts, getVisibleCourses } from "@/lib/content";
+import { courseLlmsLines, llmsLine } from "@/lib/seo/llms-courses";
+import { getAllWeeks, newsItemPath, newsWeekPath } from "@/lib/news";
 import { SITE } from "@/lib/site";
 import { guidePath } from "@/lib/content/guide-groups";
 
-const oneLine = (text: string): string => text.replace(/\s+/g, " ").trim();
-
-const line = (title: string, path: string, desc: string): string =>
-  `- [${oneLine(title)}](${absoluteUrl(path)}): ${oneLine(desc)}`;
+const line = llmsLine;
 
 const LIST_PAGES: readonly (readonly [string, string, string])[] = [
   ["커넥터", "/connectors", "ChatGPT·Claude·Gemini에 연결할 수 있는 앱과 서비스 목록"],
   ["MCP 서버", "/mcp", "AI에 외부 도구를 붙여 주는 MCP 서버 모음"],
   ["스킬", "/skills", "Claude 스킬을 골라 설치하는 방법과 목록"],
   ["프롬프트 템플릿", "/prompts", "바로 복사해 쓰는 프롬프트 템플릿 목록"],
+  ["AI 용어 풀이", "/glossary", "프롬프트·환각·토큰 같은 말을 쉬운 말로 먼저 풀어 쓴 용어 사전"],
 ];
 
 /** 항목 페이지(/skills/<slug>, /mcp/<slug>)를 가리키는 줄들 */
@@ -23,17 +22,16 @@ const catalogLines = (
 ): string[] => items.map((i) => line(i.name, `${base}/${i.slug}`, i.description));
 
 export function GET(): Response {
-  const courses = getCourses().filter((c) => c.status === "open");
+  const courses = getVisibleCourses().filter((c) => c.status === "open");
   const lessons = getLessons();
 
-  const courseLines = courses.flatMap((c) => [
-    line(c.title, `/courses/${c.slug}`, c.summary),
-    ...lessons
-      .filter((l) => l.course === c.slug)
-      .map((l) => line(`${c.title} ${l.order}강 ${l.title}`, `/courses/${c.slug}/${l.slug}`, l.description)),
-  ]);
+  const courseLines = courseLlmsLines(courses, lessons);
   const guideLines = getGuides().map((g) => line(g.title, guidePath(g), g.description));
   const promptLines = getPrompts().map((p) => line(p.title, `/prompts/${p.slug}`, p.description));
+  const newsLines = getAllWeeks().flatMap((w) => [
+    line(`최신 소식 ${w.label}`, newsWeekPath(w.slug), w.description),
+    ...w.items.map((i) => line(i.title, newsItemPath(w.slug, i.id), i.subtitle)),
+  ]);
   const listLines = LIST_PAGES.map(([title, path, desc]) => line(title, path, desc));
 
   const body = [
@@ -51,6 +49,9 @@ export function GET(): Response {
     "",
     "## 템플릿",
     ...promptLines,
+    "",
+    "## 최신 소식",
+    ...newsLines,
     "",
     "## 목록 페이지",
     ...listLines,

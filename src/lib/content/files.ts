@@ -31,6 +31,18 @@ export function listMdx(dir: string): string[] {
     .sort();
 }
 
+/** content/courses/<코스>/course.json 의 rel 경로 목록(정렬됨). course.json이 없는 폴더는 건너뛴다. */
+export function listCourseFiles(): string[] {
+  const abs = path.join(/*turbopackIgnore: true*/ CONTENT_ROOT, "courses");
+  if (!fs.existsSync(abs)) return [];
+  return fs
+    .readdirSync(/*turbopackIgnore: true*/ abs, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => path.posix.join("courses", e.name, "course.json"))
+    .filter((rel) => fs.existsSync(path.join(/*turbopackIgnore: true*/ CONTENT_ROOT, rel)))
+    .sort();
+}
+
 export function readContent<S extends z.ZodType>(rel: string, schema: S): ContentFile<z.infer<S>> {
   const abs = path.join(/*turbopackIgnore: true*/ CONTENT_ROOT, rel);
   const raw = fs.readFileSync(abs, "utf8");

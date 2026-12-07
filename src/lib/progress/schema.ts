@@ -13,8 +13,12 @@ export class ProgressParseError extends Error {
 
 type Rec = Record<string, unknown>;
 
-const TABS: readonly TabId[] = ["concept", "example", "practice", "quiz"];
+const TABS: readonly TabId[] = ["concept", "example", "practice", "quiz", "today", "check"];
 const BOOKMARK_TYPES: readonly BookmarkItem["type"][] = ["lesson", "guide", "prompt"];
+
+function isTab(v: unknown): v is TabId {
+  return typeof v === "string" && (TABS as readonly string[]).includes(v);
+}
 
 function fail(path: string): never {
   throw new ProgressParseError(path);
@@ -59,18 +63,51 @@ function lastQuiz(v: unknown, path: string): LessonProgress["lastQuiz"] {
   };
 }
 
+/*
+ * 규격 v2에서 늘어난 선택 필드는 "모양이 틀리면 그 필드만 버린다".
+ * 새 필드 하나가 깨졌다고 사용자의 진도 전체(ProgressParseError)를 잃지 않게 하려는 것이다.
+ */
+function optSavePoints(v: unknown): string[] | undefined {
+  if (!Array.isArray(v) || !v.every((x) => typeof x === "string")) return undefined;
+  return v as string[];
+}
+
+function optCheck(v: unknown): LessonProgress["check"] {
+  if (typeof v !== "object" || v === null || Array.isArray(v)) return undefined;
+  const o = v as Rec;
+  if (typeof o.at !== "string") return undefined;
+  const flags = (["verified", "safeToUpload", "saved"] as const).flatMap((k) =>
+    typeof o[k] === "boolean" ? [[k, o[k] as boolean] as const] : [],
+  );
+  return { ...Object.fromEntries(flags), at: o.at };
+}
+
+function optSelfChecks(v: unknown): Record<string, number> | undefined {
+  if (typeof v !== "object" || v === null || Array.isArray(v)) return undefined;
+  const entries = Object.entries(v as Rec);
+  if (!entries.every(([, n]) => typeof n === "number" && Number.isFinite(n))) return undefined;
+  return Object.fromEntries(entries) as Record<string, number>;
+}
+
 function lesson(v: unknown, path: string): LessonProgress {
   const o = obj(v, path);
   const quiz = lastQuiz(o.lastQuiz, `${path}.lastQuiz`);
   const passed = optStr(o.quizPassedAt, `${path}.quizPassedAt`);
   const completed = optStr(o.completedAt, `${path}.completedAt`);
+  const savePoints = optSavePoints(o.savePoints);
+  const check = optCheck(o.check);
+  const selfChecks = optSelfChecks(o.selfChecks);
   return {
     lessonId: str(o.lessonId, `${path}.lessonId`),
     courseId: str(o.courseId, `${path}.courseId`),
-    tabsSeen: arr(o.tabsSeen, `${path}.tabsSeen`).map((x, i) => oneOf(x, TABS, `${path}.tabsSeen.${i}`)),
+    // 모르는 탭 값(옛 앱이 미래 값을 읽는 경우)은 버리고 진도는 살린다.
+    tabsSeen: arr(o.tabsSeen, `${path}.tabsSeen`).filter(isTab),
     ...(passed !== undefined ? { quizPassedAt: passed } : {}),
     ...(completed !== undefined ? { completedAt: completed } : {}),
     ...(quiz !== undefined ? { lastQuiz: quiz } : {}),
+    ...(savePoints !== undefined ? { savePoints } : {}),
+    ...(check !== undefined ? { check } : {}),
+    ...(selfChecks !== undefined ? { selfChecks } : {}),
   };
 }
 
@@ -82,7 +119,7 @@ function position(v: unknown, path: string): LastPosition {
     lessonSlug: str(o.lessonSlug, `${path}.lessonSlug`),
     lessonTitle: str(o.lessonTitle, `${path}.lessonTitle`),
     order: o.order,
-    tab: oneOf(o.tab, TABS, `${path}.tab`),
+    tab: isTab(o.tab) ? o.tab : "concept",
     at: str(o.at, `${path}.at`),
   };
 }

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { IMAGES } from "@/lib/images";
 import { useHydrated, useProgress } from "@/lib/progress/hooks";
+import { lessonLabel } from "./lesson-label";
 import {
   deriveCourseView,
   lessonHref,
@@ -149,7 +150,7 @@ export function ContinueBand({ input, levelLabel, courseTotal, startHref, meta }
       <h2 id="start-title" className="text-h3 font-bold md:text-h2">
         {finished || !resume
           ? `${levelLabel} 코스를 모두 마쳤어요`
-          : `${levelLabel} ${resume.lesson.order}강 · ${resume.lesson.title}`}
+          : `${levelLabel} ${lessonLabel(resume.lesson)} · ${resume.lesson.title}`}
       </h2>
       <p className="text-body-sm">{finished ? "수료 배지를 확인해 보세요." : where}</p>
       <ResumeStats

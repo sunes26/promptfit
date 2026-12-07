@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Award, CheckCircle2, type LucideIcon } from "lucide-react";
-import { lessonStatus, type ProgressState } from "@/lib/progress";
+import { lessonLabel } from "@/components/learn/lesson-label";
+import { effectiveRecord, effectiveStatus, type ProgressState } from "@/lib/progress";
 import { formatDate } from "./format";
 import type { MeCourse } from "./types";
 
@@ -31,8 +32,8 @@ export function CompletedList({ courses, state }: ListProps) {
   const done = courses
     .flatMap((course) =>
       course.lessons
-        .filter((l) => lessonStatus(state, l.id) === "done")
-        .map((lesson) => ({ course, lesson, at: state.lessons[lesson.id]?.completedAt ?? "" })),
+        .filter((l) => effectiveStatus(state, l) === "done")
+        .map((lesson) => ({ course, lesson, at: effectiveRecord(state, lesson)?.completedAt ?? "" })),
     )
     .sort((a, b) => b.at.localeCompare(a.at));
   if (done.length === 0) {
@@ -54,7 +55,7 @@ export function CompletedList({ courses, state }: ListProps) {
           >
             <CheckCircle2 aria-hidden="true" strokeWidth={2} className="size-5 shrink-0 text-teal" />
             <span className="min-w-0 flex-1 text-body-sm text-text-primary">
-              {lesson.order}강 · {lesson.title}
+              {lessonLabel(lesson)} · {lesson.title}
             </span>
             <span className="shrink-0 text-caption text-text-secondary">{formatDate(at)}</span>
           </Link>

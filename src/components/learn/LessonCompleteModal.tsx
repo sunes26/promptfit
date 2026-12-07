@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { lessonLabel } from "./lesson-label";
 import { requestCourse } from "./quizClient";
 
 export interface LessonCompleteModalProps {
@@ -11,10 +12,12 @@ export interface LessonCompleteModalProps {
   onClose: () => void;
   courseSlug: string;
   courseTitle: string;
-  lesson: { order: number; title: string };
+  lesson: { order: number; title: string; code?: string; track?: "core" | "optional" };
   score: { correct: number; total: number };
   progress: { done: number; total: number; complete: boolean };
-  next?: { href: string; title: string };
+  /** 서술·수정형(생각해 보기) 문항 수. 점수(객관식)와 따로 보여 준다. */
+  reflection?: number;
+  next?: { href: string; title: string; label?: string };
 }
 
 const MIN_REQUEST = 5;
@@ -89,6 +92,7 @@ export function LessonCompleteModal({
   lesson,
   score,
   progress,
+  reflection = 0,
   next,
 }: LessonCompleteModalProps) {
   const titleId = useId();
@@ -100,7 +104,7 @@ export function LessonCompleteModal({
       : undefined;
 
   return (
-    <Modal open={open} onClose={onClose} eyebrow={`${lesson.order}강 · 확인 퀴즈`} titleId={titleId}>
+    <Modal open={open} onClose={onClose} eyebrow={`${lessonLabel(lesson)} · 확인 퀴즈`} titleId={titleId}>
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3">
           <span
@@ -110,19 +114,21 @@ export function LessonCompleteModal({
           >
             {score.correct}/{score.total}
           </span>
-          <p className="text-body-sm font-bold text-teal-strong">다 맞았어요!</p>
+          <p className="text-body-sm font-bold text-teal-strong">
+            다 맞았어요!{reflection > 0 ? ` 생각해 보기 ${reflection}개도 확인했어요.` : ""}
+          </p>
         </div>
 
         <div>
           <h2 id={titleId} className="text-h2 font-bold text-text-primary">
-            {`${lesson.order}강 완료`}
+            {`${lessonLabel(lesson)} 완료`}
           </h2>
           <p className="mt-1 text-body-sm text-text-secondary">
             {`「${lesson.title}」을 마쳤어요.`}
             {progress.complete
               ? ` ${courseTitle}를 모두 들었어요.`
               : next
-                ? ` ${lesson.order + 1}강이 열렸어요.`
+                ? " 다음 강이 열렸어요."
                 : ""}
           </p>
         </div>

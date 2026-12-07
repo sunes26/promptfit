@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { CourseHero } from "@/components/learn/CourseHero";
+import { DiagnosticEntry } from "@/components/learn/DiagnosticEntry";
 import { CourseOutcomes } from "@/components/learn/CourseOutcomes";
+import { buildCourseProgressInput, toLessonRef } from "@/components/learn/course-input";
+import { CourseRevisionNotice } from "@/components/learn/CourseRevisionNotice";
 import type { LessonRef } from "@/components/learn/course-progress";
 import { CourseRelated, type CourseRelatedLink } from "@/components/learn/CourseRelated";
 import { CourseRoadmap } from "@/components/learn/CourseRoadmap";
 import { NextCourseWaitlist } from "@/components/learn/NextCourseWaitlist";
-import { lessonCount } from "@/components/learn/course-stats";
+import { coreMinutes, lessonCount } from "@/components/learn/course-stats";
 import { AdSlot } from "@/components/ui/AdSlot";
-import { getCourse, getCourses, getLessons, type CourseMeta } from "@/lib/content";
+import { getCourse, getLessons, getVisibleCourses, type CourseMeta } from "@/lib/content";
 import { isCourseIndexable } from "@/lib/seo/indexable";
 import { breadcrumbJsonLd, courseJsonLd, JsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
@@ -32,7 +35,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 export function generateStaticParams(): { course: string }[] {
-  return getCourses().map((c) => ({ course: c.slug }));
+  return getVisibleCourses().map((c) => ({ course: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -79,7 +82,7 @@ export default async function CoursePage({ params }: PageProps) {
   if (!course) notFound();
 
   const lessons = getLessons(course.slug);
-  const refs: LessonRef[] = lessons.map((l) => ({ id: l.id, slug: l.slug, title: l.title, order: l.order }));
+  const refs: LessonRef[] = lessons.map(toLessonRef);
   const next = course.next ? getCourse(course.next) : undefined;
   const open = course.status === "open";
 
@@ -97,7 +100,14 @@ export default async function CoursePage({ params }: PageProps) {
             description: course.description,
             path: `/courses/${course.slug}`,
             level: course.level,
-            lessonCount: lessonCount(course),
+            coreMinutes: coreMinutes(course),
+            parts: lessons.map((l) => ({
+              name: l.title,
+              path: `/courses/${course.slug}/${l.slug}`,
+              minutes: l.minutes,
+              isCard: l.isCard,
+              track: l.track,
+            })),
             outcomes: course.outcomes.map((o) => o.title),
             dateModified: newestVerified(lessons),
           }),
@@ -115,6 +125,8 @@ export default async function CoursePage({ params }: PageProps) {
               ? `강의 ${lessonCount(course)}개를 순서대로 들어요. 강의 끝 퀴즈를 모두 맞히면 강의가 완료돼요.`
               : `강의 ${lessonCount(course)}개를 준비하고 있어요. 공개되면 여기서 순서대로 들을 수 있어요.`}
           </p>
+          {open && course.slug === "beginner" ? <DiagnosticEntry lessons={refs} className="mt-4 text-body-sm text-text-secondary" /> : null}
+          {open ? <CourseRevisionNotice input={buildCourseProgressInput(course, refs)} className="mt-4" /> : null}
           <CourseRoadmap course={course} lessons={refs} />
           <AdSlot size="leaderboard" className="mt-10" />
         </section>

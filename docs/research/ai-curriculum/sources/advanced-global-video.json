@@ -1,0 +1,1182 @@
+{
+ "segment": "advanced-global-video",
+ "collected_at": "2026-12-07",
+ "sources": [
+  {
+   "title": "MCP 101 for Non-Developers",
+   "url": "https://www.youtube.com/watch?v=dTyGJJSOTJs",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Greg Baugues",
+   "published": "2025-05",
+   "duration": "8:07",
+   "depth": "deep",
+   "topics": [
+    "MCP",
+    "로컬 vs 원격 MCP 서버",
+    "MCP 클라이언트",
+    "보안"
+   ],
+   "structure": "0:00 데모(시간 모르는 Claude에 datetime 도구 연결) → 1:08 서버 코드 3줄 → 1:50 비유(마인크래프트 인벤토리, LLM용 API) → 2:14 YouTube API+파일시스템 복합 데모 → 3:25 앱스토어 비유 → 3:57 보안(도구 바꿔치기, 프롬프트 인젝션) → 4:38 로컬 vs 원격 서버 → 5:42 클라이언트와 비용 → 6:37 비개발자 조언",
+   "teaching_techniques": [
+    "첫 60초 라이브 데모",
+    "일상 비유(마인크래프트 인벤토리)",
+    "코드를 보여주되 읽을 필요 없다고 안내",
+    "보안 경고를 함께 제시"
+   ],
+   "strengths": "개념 설명 전에 데모부터 보여줘 비개발자 이해가 빠름. 로컬/원격 구분과 보안 위험을 정직하게 짚음. 댓글에서도 '블록 다이어그램만 있는 영상이 아니라 좋다'는 반응.",
+   "problems": "2025-06 기준 정보가 낡음: '원격 MCP는 월 $100 Claude Max 필요', 'ChatGPT는 MCP 미지원'이라는 주장은 2026-12 현재 사실과 다를 가능성이 큼(댓글에도 $20 플랜에서 가능하다는 정정). 가격/플랜/지원 현황은 반드시 재검증.",
+   "keyframes": "챕터 구조와 전체 트랜스크립트(0:00-8:06) 읽음. 프레임 샘플링은 하지 않음(데모 화면은 Claude 설정>통합 화면과 코드 에디터라고 화자가 설명).",
+   "views_or_popularity": "조회 약 6.9천, 좋아요 235"
+  },
+  {
+   "title": "Mastering Claude Code in 30 minutes",
+   "url": "https://www.youtube.com/watch?v=6eBSHbLKuN0",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Anthropic (Boris Cherny)",
+   "published": "2025-05",
+   "duration": "28:07",
+   "depth": "deep",
+   "topics": [
+    "Claude Code",
+    "코드베이스 Q&A",
+    "계획 후 실행",
+    "컨텍스트 관리",
+    "허용 도구 설정",
+    "검증 루프"
+   ],
+   "structure": "0:00 소개 → 2:52 환경 설정(터미널 설정, 허용 도구, 음성 입력) → 4:12 코드베이스 Q&A부터 시작 → 7:51 편집(먼저 계획 요청, 커밋/푸시 한 줄) → 9:49 팀 도구 연결(MCP, CLAUDE.md) → 11:58 컨텍스트 관리 → 14:32 고급 설정 → 17:32 단축키/워크플로",
+   "teaching_techniques": [
+    "라이브 발표",
+    "팁 번호 슬라이드",
+    "온보딩 사례 제시",
+    "검증 수단(테스트/스크린샷)을 주면 스스로 반복 개선한다는 원리 설명"
+   ],
+   "strengths": "'처음엔 편집 말고 질문부터', '코드 쓰기 전에 계획 먼저', 'AI가 스스로 결과를 확인할 수단을 줘라'라는 비개발자에게도 통하는 원칙이 명확. 온보딩 2~3주가 2~3일로 줄었다는 실사례.",
+   "problems": "개발자 청중 대상이라 터미널/Node.js/Git 전제. 2025-05 시점이라 이후 추가된 기능(스킬, 훅, 서브에이전트 정식화 등)은 빠짐. 비개발자에겐 용어 장벽.",
+   "keyframes": "190초: 'Optimize your setup' 슬라이드(설정 항목 표). 720초: 'Tip #3 도구 가르치기 / Tip #4 작업에 맞춘 워크플로' 슬라이드. 1100초: 발표자 단독 샷, 컨텍스트/슬래시 명령 관련 자막이 보임.",
+   "views_or_popularity": "조회 약 194만, 좋아요 4만"
+  },
+  {
+   "title": "Vibe Coding Fundamentals In 33 minutes",
+   "url": "https://www.youtube.com/watch?v=iLCDSY2XX7E",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "Tina Huang",
+   "published": "2025",
+   "duration": "33:23",
+   "depth": "deep",
+   "topics": [
+    "바이브 코딩 정의",
+    "PRD",
+    "사고의 4단계",
+    "체크포인트",
+    "디버깅",
+    "컨텍스트",
+    "Replit/Windsurf"
+   ],
+   "structure": "0:00 정의(Karpathy 2025-02 트윗) → 2:38 Replit x DeepLearning.AI 강의의 5대 기본기(사고, 프레임워크, 체크포인트, 디버깅, 컨텍스트) → 4:23 PRD 예시(논리/분석/계산/절차적 사고를 PRD 섹션에 대응) → 도구 시연 → 실전 팁",
+   "teaching_techniques": [
+    "중간 평가 질문",
+    "PRD 실물 예시",
+    "프레임워크로 구조화",
+    "시연"
+   ],
+   "strengths": "'무엇을 만들지 먼저 생각하고 PRD로 쓴다'는 비개발자에게 가장 중요한 습관을 구조화. 도구와 무관한 원칙 중심.",
+   "problems": "앞 절반만 상세 확인, 후반 시연/팁은 챕터 수준. 도구 UI와 모델 이름은 2025 기준이라 낡을 수 있음. 일부 스폰서 구간.",
+   "keyframes": "프레임 샘플링 시도했으나 시크 후 종료 화면(추천 영상)만 잡혀 화면 내용 확인 불가. 트랜스크립트의 PRD 설명으로 PRD 문서 화면이 사용됨을 확인.",
+   "views_or_popularity": "조회 약 115만, 좋아요 3.1만"
+  },
+  {
+   "title": "n8n Quick Start Tutorial: Build Your First AI Agent [2026]",
+   "url": "https://www.youtube.com/watch?v=GuaKeDS6UKU",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "n8n (Flowgrammer, Max)",
+   "published": "2026-03",
+   "duration": "20:51",
+   "depth": "deep",
+   "topics": [
+    "n8n",
+    "트리거/액션",
+    "IF 노드",
+    "아이템 배열",
+    "LLM 체인",
+    "AI 에이전트",
+    "데이터 테이블",
+    "Q&A 챗봇"
+   ],
+   "structure": "Intro → Build Ingest flow(폼 트리거, IF 조건, Edit Fields, No-op 참조 노드, 기본 LLM 체인으로 태그 생성) → 데이터 테이블 저장 → 두 번째 워크플로: 채팅 트리거와 AI 에이전트가 테이블을 도구로 질의",
+   "teaching_techniques": [
+    "완성 템플릿 제공",
+    "데이터 고정(pin)으로 반복 테스트",
+    "단계마다 실행해 출력 확인",
+    "핵심 개념(각 노드는 아이템 배열을 처리)을 중간에 별도 설명"
+   ],
+   "strengths": "6년 강의 경험자가 'AI 빌더에 맡기기 전에 기초 몇 가지를 직접 익혀라'고 조언. 데이터 흐름 개념을 정확히 설명. 공식 채널이라 UI/기능이 최신.",
+   "problems": "'어느 정도 기술 지식을 가정'한다고 스스로 밝혀 비개발자에겐 표현식/JSON 개념이 장벽. 버전 의존(영상 시점 UI와 달라질 수 있음). 자동 번역 자막은 어색.",
+   "keyframes": "프레임 샘플링은 하지 않고 챕터+트랜스크립트 앞 8분 확인.",
+   "views_or_popularity": "조회 약 56만"
+  },
+  {
+   "title": "AI Agents, Clearly Explained",
+   "url": "https://www.youtube.com/watch?v=FwOTs4UxQS4",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Jeff Su",
+   "published": "2025",
+   "duration": "10:08",
+   "depth": "deep",
+   "topics": [
+    "LLM",
+    "AI 워크플로",
+    "AI 에이전트",
+    "RAG",
+    "ReAct"
+   ],
+   "structure": "Level 1 LLM(수동적, 개인 데이터 모름) → Level 2 AI 워크플로(사람이 정한 경로, Make.com 예시: Google Sheets→Perplexity→Claude→SNS 초안, 매일 8시 실행) → Level 3 AI 에이전트(스스로 추론+도구 사용+반복 개선)",
+   "teaching_techniques": [
+    "3단계 레벨업 구조",
+    "커피챗 일정 질문이라는 하나의 일관된 예시",
+    "Make 실제 시나리오 화면",
+    "용어(RAG, ReAct)를 '생각보다 쉽다'로 해체"
+   ],
+   "strengths": "워크플로와 에이전트의 차이를 '누가 결정하느냐(사람 vs AI)'로 한 줄 정의. 비기술자 대상으로 가장 잘 정리된 입문 영상 중 하나.",
+   "problems": "후반 에이전트 부분은 텍스트 앞 5.5분만 확인. 일부 사례(Make 튜토리얼 따라하기)는 2025 UI 기준.",
+   "keyframes": "프레임 샘플링 미수행. 트랜스크립트에서 Make 시나리오 화면 사용 확인.",
+   "views_or_popularity": "조회 약 591만, 좋아요 11만"
+  },
+  {
+   "title": "How We Build Effective Agents: Barry Zhang, Anthropic",
+   "url": "https://www.youtube.com/watch?v=D7_ipDqhtwk",
+   "type": "video",
+   "lang": "en",
+   "level": "전문가",
+   "creator": "AI Engineer (Barry Zhang, Anthropic)",
+   "published": "2025",
+   "duration": "15:09",
+   "depth": "deep",
+   "topics": [
+    "에이전트 vs 워크플로",
+    "언제 에이전트를 만들까",
+    "단순함",
+    "에이전트 입장에서 생각하기"
+   ],
+   "structure": "3원칙(모든 곳에 에이전트를 쓰지 말 것 / 단순하게 / 에이전트처럼 생각하기) → 진화(단일 호출→워크플로→에이전트) → 체크리스트(작업 복잡도, 가치, 핵심 능력 위험 제거, 오류 비용과 발견 난이도) → 코딩이 좋은 사례인 이유",
+   "teaching_techniques": [
+    "의사결정 체크리스트",
+    "비용 계산 예(작업당 10센트면 3~5만 토큰)",
+    "읽기 전용/사람 개입으로 위험 완화 제안"
+   ],
+   "strengths": "'결정 트리를 그릴 수 있으면 워크플로로 짜라'는 기준이 비개발자 자동화 설계에도 직접 적용됨.",
+   "problems": "개발자 대상. 앞 5분만 정독, 후반(단순함/에이전트처럼 생각하기)은 챕터 수준.",
+   "keyframes": "프레임 샘플링 미수행.",
+   "views_or_popularity": "조회 약 61만"
+  },
+  {
+   "title": "Claude Agent Skills Explained",
+   "url": "https://www.youtube.com/watch?v=fOxC44g8vig",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Anthropic",
+   "published": "2025-10",
+   "duration": "3:14",
+   "depth": "deep",
+   "topics": [
+    "Agent Skills",
+    "점진적 공개",
+    "CLAUDE.md",
+    "MCP",
+    "서브에이전트"
+   ],
+   "structure": "스킬이란(전문지식 폴더) → 작동 원리(시작 시 이름/설명만 로드, 일치하면 SKILL.md 로드, 참조 파일은 필요 시) → 스킬 vs CLAUDE.md → 스킬 vs MCP(MCP는 데이터 연결, 스킬은 활용법) → 스킬 vs 서브에이전트 → 종합",
+   "teaching_techniques": [
+    "개념 비교표식 대비",
+    "한 문장 요약('MCP는 데이터에 연결, 스킬은 무엇을 할지 가르친다')"
+   ],
+   "strengths": "3분 만에 CLAUDE.md, 스킬, MCP, 서브에이전트의 역할 구분을 정리. 공식 자료라 정확.",
+   "problems": "너무 짧아 실습 없음. 이후 제품 변경(플러그인, 마켓플레이스 등) 미반영 가능.",
+   "keyframes": "프레임 샘플링 미수행.",
+   "views_or_popularity": "조회 약 26만"
+  },
+  {
+   "title": "How to Use OpenAI Codex (Step-by-Step Tutorial)",
+   "url": "https://www.youtube.com/watch?v=7XzjQa8z0uc",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "Kevin Stratvert",
+   "published": "2026-11",
+   "duration": "17:11",
+   "depth": "deep",
+   "topics": [
+    "Codex 데스크톱",
+    "프로젝트 폴더",
+    "자연어 요청",
+    "Git",
+    "병렬 에이전트",
+    "스킬",
+    "클라우드 핸드오프"
+   ],
+   "structure": "0:00 개요 → 설치(ChatGPT 데스크톱 앱에서 Codex 선택) → 프로젝트=컴퓨터 폴더 → 쿠키샵 타이쿤 게임을 평문 프롬프트로 생성(약 3분 10초) → 변경/미리보기/테스트 → Git으로 변경 추적 → 병렬 에이전트 → 스킬 → 클라우드 핸드오프",
+   "teaching_techniques": [
+    "하나의 프로젝트(게임)를 끝까지 만들기",
+    "프롬프트 전문을 설명란에 제공",
+    "결과 파일을 열어 확인하는 습관 시연"
+   ],
+   "strengths": "비개발자가 터미널 없이 시작할 수 있는 흐름. '프로젝트는 폴더'라는 설명이 명쾌. 최신(약 1개월 전).",
+   "problems": "앞 3분만 정독. 데스크톱 앱 UI/요금제는 빠르게 변함.",
+   "keyframes": "프레임 샘플링 미수행.",
+   "views_or_popularity": "조회 약 29만"
+  },
+  {
+   "title": "Claude Code for Non-Coders (6 Hour Course)",
+   "url": "https://www.youtube.com/watch?v=jdbOVepEtUE",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "Nate Herk | AI Automation",
+   "published": "2026-08",
+   "duration": "5:59:00",
+   "depth": "skim",
+   "topics": [
+    "Claude Code 입문",
+    "스킬",
+    "서브에이전트",
+    "세컨드 브레인",
+    "클라우드 자동화"
+   ],
+   "structure": "설명란 기준: 첫 프롬프트부터 스킬, 서브에이전트, 세컨드 브레인, 클라우드에서 도는 자동화까지 단계별. 챕터 16개 확인(제목 미정독). 'From Beginner to AI Native' 인트로.",
+   "teaching_techniques": [
+    "풀 코스 라이브 빌드",
+    "타임스탬프 제공"
+   ],
+   "strengths": "비개발자를 명시 타깃으로 한 장편 코스, 조회 44만으로 수요 입증.",
+   "problems": "6시간이라 완주 부담. 홍보(Skool 커뮤니티) 포함. 본문 미시청.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 44만"
+  },
+  {
+   "title": "Claude Code for Non-Coders | A Complete Beginner's Guide",
+   "url": "https://www.youtube.com/watch?v=S5ULIoThOIM",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "Chase AI",
+   "published": "2025",
+   "duration": "39:01",
+   "depth": "skim",
+   "topics": [
+    "Claude Code",
+    "n8n",
+    "비개발자 입문"
+   ],
+   "structure": "제목/설명만 확인(해시태그 n8n, CodingForBeginners, ClaudeCode).",
+   "teaching_techniques": [
+    "초보자 대상 가이드"
+   ],
+   "strengths": "비개발자 명시 타깃.",
+   "problems": "트랜스크립트가 열리지 않아 본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 6.6만"
+  },
+  {
+   "title": "All 35 Claude Code Concepts Explained for Non Coders",
+   "url": "https://www.youtube.com/watch?v=UAMAAoSPu8o",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Chase AI",
+   "published": "2026-05",
+   "duration": "56:36",
+   "depth": "skim",
+   "topics": [
+    "Claude Code 개념 35개"
+   ],
+   "structure": "제목 기준: 개념 사전식 구성.",
+   "teaching_techniques": [
+    "개념 목록식"
+   ],
+   "strengths": "용어 정리 수요에 부합.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 11만"
+  },
+  {
+   "title": "Full Claude Code Tutorial for Non-Technical Beginners in 2026 (step-by-step)",
+   "url": "https://www.youtube.com/watch?v=bqJzIWAEn40",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Futurepedia",
+   "published": "2026-05",
+   "duration": "40:52",
+   "depth": "skim",
+   "topics": [
+    "Claude Code",
+    "비기술자"
+   ],
+   "structure": "제목 기준 단계별 튜토리얼.",
+   "teaching_techniques": [
+    "단계별 따라하기"
+   ],
+   "strengths": "비기술자 명시, 조회 25만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 25만"
+  },
+  {
+   "title": "Claude Code - Full Tutorial for Beginners",
+   "url": "https://www.youtube.com/watch?v=ntDIxaeo3Wg",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "Tech With Tim",
+   "published": "2026-03",
+   "duration": "35:49",
+   "depth": "skim",
+   "topics": [
+    "Claude Code"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "튜토리얼"
+   ],
+   "strengths": "조회 211만의 대표적 입문 영상.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 211만"
+  },
+  {
+   "title": "Learn 99% Of Claude Code in One Video",
+   "url": "https://www.youtube.com/watch?v=3TwbE7gv6qo",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Tech With Tim",
+   "published": "2026-11",
+   "duration": "48:21",
+   "depth": "skim",
+   "topics": [
+    "Claude Code 종합"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "종합 정리"
+   ],
+   "strengths": "최신(1개월 전).",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 41만"
+  },
+  {
+   "title": "CLAUDE CODE FULL COURSE 4 HOURS: Build & Sell (2026)",
+   "url": "https://www.youtube.com/watch?v=QoQBzR1NIqI",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Nick Saraev",
+   "published": "2026-03",
+   "duration": "4:10:43",
+   "depth": "skim",
+   "topics": [
+    "Claude Code",
+    "수익화"
+   ],
+   "structure": "제목 기준: 만들고 판매하는 내용.",
+   "teaching_techniques": [
+    "장편 코스"
+   ],
+   "strengths": "조회 314만.",
+   "problems": "'Build & Sell' 마케팅 성격 가능성. 본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 314만"
+  },
+  {
+   "title": "Claude Code Full Course: Zero to Pro in One Hour",
+   "url": "https://www.youtube.com/watch?v=q4NP2_ROvPU",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "Eric Tech",
+   "published": "2026-08",
+   "duration": "1:21:17",
+   "depth": "skim",
+   "topics": [
+    "Claude Code"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "풀코스"
+   ],
+   "strengths": "1시간대 완결형.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 5.8만"
+  },
+  {
+   "title": "Claude Code Hooks, Explained Simply.",
+   "url": "https://www.youtube.com/watch?v=AP7c9YTcaw8",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Agentic Lab",
+   "published": "2026-09",
+   "duration": "8:32",
+   "depth": "skim",
+   "topics": [
+    "훅"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "쉬운 설명"
+   ],
+   "strengths": "훅 개념 단독 설명.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 3.8만"
+  },
+  {
+   "title": "Hooks in Claude Code",
+   "url": "https://www.youtube.com/watch?v=IkaPHiMDazM",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Claude (Anthropic)",
+   "published": "2026-05",
+   "duration": "3:22",
+   "depth": "skim",
+   "topics": [
+    "훅"
+   ],
+   "structure": "제목 기준 공식 짧은 설명.",
+   "teaching_techniques": [
+    "공식 설명"
+   ],
+   "strengths": "공식.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 42만"
+  },
+  {
+   "title": "MCP in Claude Code",
+   "url": "https://www.youtube.com/watch?v=kkBFmwkDzdo",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Claude (Anthropic)",
+   "published": "2026-06",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "MCP",
+    "Claude Code"
+   ],
+   "structure": "제목 기준 공식 영상.",
+   "teaching_techniques": [
+    "공식 설명"
+   ],
+   "strengths": "공식, 조회 43만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 43만"
+  },
+  {
+   "title": "What is MCP? Integrate AI Agents with Databases & APIs",
+   "url": "https://www.youtube.com/watch?v=eur8dUO9mvE",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "IBM Technology",
+   "published": "2025",
+   "duration": "3:46",
+   "depth": "skim",
+   "topics": [
+    "MCP",
+    "API"
+   ],
+   "structure": "제목 기준 3분대 개념 설명.",
+   "teaching_techniques": [
+    "화이트보드식 설명(추정)"
+   ],
+   "strengths": "조회 85만의 짧은 개념 영상.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 85만"
+  },
+  {
+   "title": "MCP Servers Explained in 5 Minutes (for beginners)",
+   "url": "https://www.youtube.com/watch?v=tTw1z10yMCI",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "corbin",
+   "published": "2025",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "MCP 서버"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "5분 요약"
+   ],
+   "strengths": "조회 25만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 25만"
+  },
+  {
+   "title": "MCP Explained Simply — What It Is and Why It Exists",
+   "url": "https://www.youtube.com/watch?v=oblaHqULUHk",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "TechWorld with Nana",
+   "published": "2026-09",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "MCP"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "쉬운 설명"
+   ],
+   "strengths": "최근 영상, 조회 66만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 66만"
+  },
+  {
+   "title": "MCP Crash Course: Everything You Need to Know",
+   "url": "https://www.youtube.com/watch?v=PjYcrCEzV6M",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Traversy Media",
+   "published": "2026-11",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "MCP"
+   ],
+   "structure": "제목 기준 크래시 코스.",
+   "teaching_techniques": [
+    "코스"
+   ],
+   "strengths": "최신(2주 전).",
+   "problems": "개발자 대상 가능성. 본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 6.4만"
+  },
+  {
+   "title": "Model Context Protocol (MCP) Explained for Beginners: AI Flight Booking Demo!",
+   "url": "https://www.youtube.com/watch?v=E2DEHOEbzks",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "KodeKloud",
+   "published": "2025",
+   "duration": "24:10",
+   "depth": "skim",
+   "topics": [
+    "MCP",
+    "데모"
+   ],
+   "structure": "제목 기준: 항공권 예약 데모.",
+   "teaching_techniques": [
+    "시나리오 데모"
+   ],
+   "strengths": "조회 139만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 139만"
+  },
+  {
+   "title": "n8n Tutorial – Zero to Hero Course",
+   "url": "https://www.youtube.com/watch?v=UIf-SlmMays",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "freeCodeCamp.org",
+   "published": "2026-01",
+   "duration": "3:35:08",
+   "depth": "skim",
+   "topics": [
+    "n8n",
+    "AI 에이전트",
+    "RAG",
+    "호스팅"
+   ],
+   "structure": "웹 검색 요약 기준: 이메일 에이전트, 리서치 워크플로, Pinecone 기반 고객지원 RAG, 클라우드/Docker/Ollama 호스팅.",
+   "teaching_techniques": [
+    "프로젝트 3개 빌드"
+   ],
+   "strengths": "무료 장편, 조회 136만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 136만"
+  },
+  {
+   "title": "n8n Tutorial for Beginners in 2026: How to Build AI Agents",
+   "url": "https://www.youtube.com/watch?v=xl7Y49yLPDs",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Youri van Hofwegen",
+   "published": "2026-11",
+   "duration": "17:32",
+   "depth": "skim",
+   "topics": [
+    "n8n",
+    "AI 에이전트"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "튜토리얼"
+   ],
+   "strengths": "최신.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 6.8만"
+  },
+  {
+   "title": "n8n AI Agent Tutorial for Beginners 2026 - Step by Step",
+   "url": "https://www.youtube.com/watch?v=PfdnYe2690E",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Metics Media",
+   "published": "2025",
+   "duration": "23:34",
+   "depth": "skim",
+   "topics": [
+    "n8n",
+    "AI 에이전트"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "단계별"
+   ],
+   "strengths": "조회 14만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 14만"
+  },
+  {
+   "title": "I'll never use n8n the same......",
+   "url": "https://www.youtube.com/watch?v=s96JeuuwLzc",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "NetworkChuck",
+   "published": "2026-01",
+   "duration": "17:25",
+   "depth": "skim",
+   "topics": [
+    "n8n",
+    "자동화"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "스토리텔링형"
+   ],
+   "strengths": "조회 72만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 72만"
+  },
+  {
+   "title": "How to Connect the NEW n8n MCP to Claude in 2 Minutes!",
+   "url": "https://www.youtube.com/watch?v=oXahetdOf4E",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Duncan Rogoff",
+   "published": "2025",
+   "duration": "6:15",
+   "depth": "skim",
+   "topics": [
+    "n8n MCP",
+    "Claude"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "빠른 설정 시연"
+   ],
+   "strengths": "n8n+MCP 결합 주제.",
+   "problems": "본문 미확인. 설정 방식은 이후 변경됐을 가능성.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 6.3만"
+  },
+  {
+   "title": "Make.com Automation Tutorial for Beginners",
+   "url": "https://www.youtube.com/watch?v=JSA2oezQWOU",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Kevin Stratvert",
+   "published": "2024",
+   "duration": "24:46",
+   "depth": "skim",
+   "topics": [
+    "Make.com"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "단계별"
+   ],
+   "strengths": "조회 102만.",
+   "problems": "2년 전 영상이라 Make UI 변경 가능.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 102만"
+  },
+  {
+   "title": "Make.com Tutorial for Beginners 2026 (Full Guide)",
+   "url": "https://www.youtube.com/watch?v=CLutx-rqGgc",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Metics Media",
+   "published": "2026-02",
+   "duration": "45:23",
+   "depth": "skim",
+   "topics": [
+    "Make.com"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "풀가이드"
+   ],
+   "strengths": "2026 버전.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 20만"
+  },
+  {
+   "title": "Getting Started with AI Automation: Your easy start with Make",
+   "url": "https://www.youtube.com/watch?v=XguXU3NjnpE",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Make",
+   "published": "2025",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "Make",
+    "AI 자동화"
+   ],
+   "structure": "제목 기준 공식 영상.",
+   "teaching_techniques": [
+    "공식 입문"
+   ],
+   "strengths": "공식.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 9.8만"
+  },
+  {
+   "title": "Automate Your Life in 4 hours – Agent and Automation Zapier Tutorial",
+   "url": "https://www.youtube.com/watch?v=-leIp449qXA",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "freeCodeCamp.org (Coding with Estefania)",
+   "published": "2026-05",
+   "duration": "4:00:57",
+   "depth": "skim",
+   "topics": [
+    "Zapier",
+    "에이전트"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "장편 코스"
+   ],
+   "strengths": "무료 장편.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 10만"
+  },
+  {
+   "title": "Zapier AI Tutorial for Beginners: Automation Made Simple",
+   "url": "https://www.youtube.com/watch?v=JtdUgJGI_Oo",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Kevin Stratvert",
+   "published": "2025",
+   "duration": "19:43",
+   "depth": "skim",
+   "topics": [
+    "Zapier AI"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "시연"
+   ],
+   "strengths": "조회 78만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 78만"
+  },
+  {
+   "title": "From Zero to Your First AI Agent in 25 Minutes (No Coding)",
+   "url": "https://www.youtube.com/watch?v=EH5jx5qPabU",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Futurepedia",
+   "published": "2025",
+   "duration": "25:58",
+   "depth": "skim",
+   "topics": [
+    "노코드 에이전트"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "따라하기"
+   ],
+   "strengths": "조회 473만.",
+   "problems": "본문 미확인. 2025 도구 기준.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 473만"
+  },
+  {
+   "title": "The AI Agent Tutorial That Should've Been Your First (no code)",
+   "url": "https://www.youtube.com/watch?v=GchXMRwuWxE",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Jeff Su",
+   "published": "2025",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "노코드 에이전트"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "입문 튜토리얼"
+   ],
+   "strengths": "조회 44만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 44만"
+  },
+  {
+   "title": "AI Agents For Beginners – OpenClaw Case Study",
+   "url": "https://www.youtube.com/watch?v=AZDSpS5v57w",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "freeCodeCamp.org",
+   "published": "2026-08",
+   "duration": "3:05:58",
+   "depth": "skim",
+   "topics": [
+    "AI 에이전트"
+   ],
+   "structure": "제목 기준 사례 연구.",
+   "teaching_techniques": [
+    "케이스 스터디"
+   ],
+   "strengths": "조회 27만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 27만"
+  },
+  {
+   "title": "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag",
+   "url": "https://www.youtube.com/watch?v=CEvIs9y1uog",
+   "type": "video",
+   "lang": "en",
+   "level": "전문가",
+   "creator": "AI Engineer (Anthropic)",
+   "published": "2025-12",
+   "duration": "16:22",
+   "depth": "skim",
+   "topics": [
+    "스킬",
+    "에이전트"
+   ],
+   "structure": "제목 기준: 에이전트보다 스킬.",
+   "teaching_techniques": [
+    "컨퍼런스 발표"
+   ],
+   "strengths": "조회 162만, 스킬 중심 패러다임.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 162만"
+  },
+  {
+   "title": "Claude Skills Explained in 23 Minutes",
+   "url": "https://www.youtube.com/watch?v=vEvytl7wrGM",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Shaw Talebi",
+   "published": "2025-12",
+   "duration": "23:00",
+   "depth": "skim",
+   "topics": [
+    "스킬"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "설명"
+   ],
+   "strengths": "조회 17만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 17만"
+  },
+  {
+   "title": "The Ultimate Beginner's Guide to Vibe Coding",
+   "url": "https://www.youtube.com/watch?v=-VuZmoc-Sq8",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Metics Media",
+   "published": "2026-05",
+   "duration": "33:33",
+   "depth": "skim",
+   "topics": [
+    "바이브 코딩"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "따라하기"
+   ],
+   "strengths": "조회 78만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 78만"
+  },
+  {
+   "title": "Cursor Vibe Coding Tutorial - For COMPLETE Beginners",
+   "url": "https://www.youtube.com/watch?v=8AWEPx5cHWQ",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Tech With Tim",
+   "published": "2025",
+   "duration": "1:05:53",
+   "depth": "skim",
+   "topics": [
+    "Cursor",
+    "바이브 코딩"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "따라하기"
+   ],
+   "strengths": "조회 43만.",
+   "problems": "본문 미확인. Cursor UI 변경 가능.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 43만"
+  },
+  {
+   "title": "Vibe Coding for Beginners (Full Course)",
+   "url": "https://www.youtube.com/watch?v=BpOsHF5Oj_I",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Riley Brown",
+   "published": "2026-06",
+   "duration": "55:25",
+   "depth": "skim",
+   "topics": [
+    "바이브 코딩"
+   ],
+   "structure": "제목 기준(제목에 '2027' 표기, 시점 확인 필요).",
+   "teaching_techniques": [
+    "풀코스"
+   ],
+   "strengths": "조회 17만.",
+   "problems": "제목의 연도 표기가 비정상.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 17만"
+  },
+  {
+   "title": "How to Vibe Code in 2026 (Full Beginners Tutorial)",
+   "url": "https://www.youtube.com/watch?v=syrDx15PHCs",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Tech With Lucy",
+   "published": "2026-03",
+   "duration": "9:10",
+   "depth": "skim",
+   "topics": [
+    "바이브 코딩"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "짧은 입문"
+   ],
+   "strengths": "9분 요약.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 19만"
+  },
+  {
+   "title": "Vibe Coding Has A Security Problem (And How To Fix It)",
+   "url": "https://www.youtube.com/watch?v=tK4NQtzfZbM",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Chris Raroque",
+   "published": "2026-04",
+   "duration": "16:15",
+   "depth": "skim",
+   "topics": [
+    "바이브 코딩 보안"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "문제와 해결"
+   ],
+   "strengths": "보안 주제는 비개발자 과정에서 빠지기 쉬워 가치 큼. 조회 24만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 24만"
+  },
+  {
+   "title": "Stop Using These AI App Builders Until You Watch This",
+   "url": "https://www.youtube.com/watch?v=mL45m_W4_44",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Adrian Twarog",
+   "published": "2026-06",
+   "duration": "21:48",
+   "depth": "skim",
+   "topics": [
+    "AI 앱 빌더 위험"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "경고형"
+   ],
+   "strengths": "위험 인식.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 8.3천"
+  },
+  {
+   "title": "Automate Everything with Zapier AI Agents",
+   "url": "https://www.youtube.com/watch?v=avQMU1yJkyY",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Kevin Stratvert",
+   "published": "2025",
+   "duration": "12:29",
+   "depth": "skim",
+   "topics": [
+    "Zapier Agents"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "시연"
+   ],
+   "strengths": "조회 8.3만.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 8.3만"
+  },
+  {
+   "title": "Build Your First AI Agent in 20 Minutes (No Coding)",
+   "url": "https://www.youtube.com/watch?v=rCkYVxOX-dI",
+   "type": "video",
+   "lang": "en",
+   "level": "초급",
+   "creator": "Metics Media",
+   "published": "2026-11",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "노코드 에이전트"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "따라하기"
+   ],
+   "strengths": "조회 108만, 최근 업로드.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 108만"
+  },
+  {
+   "title": "Getting started with Codex",
+   "url": "https://www.youtube.com/watch?v=px7XlbYgk7I",
+   "type": "video",
+   "lang": "en",
+   "level": "중급",
+   "creator": "OpenAI",
+   "published": "2026-02",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "Codex"
+   ],
+   "structure": "제목 기준 공식 영상.",
+   "teaching_techniques": [
+    "공식 소개"
+   ],
+   "strengths": "공식.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 31만"
+  },
+  {
+   "title": "Learn 99% of Codex in One Video",
+   "url": "https://www.youtube.com/watch?v=oBvuhcdSsuw",
+   "type": "video",
+   "lang": "en",
+   "level": "고급",
+   "creator": "Tech With Tim",
+   "published": "2026-11",
+   "duration": "",
+   "depth": "skim",
+   "topics": [
+    "Codex"
+   ],
+   "structure": "제목 기준.",
+   "teaching_techniques": [
+    "종합"
+   ],
+   "strengths": "최신.",
+   "problems": "본문 미확인.",
+   "keyframes": "",
+   "views_or_popularity": "조회 약 9.5만"
+  }
+ ],
+ "insights": [
+  "상위 영상은 개념 설명보다 먼저 60초 안에 라이브 데모를 보여준다. 댓글에서도 블록 다이어그램만 나열하는 MCP 영상에 대한 피로감이 확인된다.",
+  "워크플로 vs 에이전트는 '결정하는 주체가 사람이냐 AI냐'로 정리하는 설명이 가장 잘 먹힌다(Jeff Su). Anthropic 엔지니어도 '결정 트리를 그릴 수 있으면 워크플로로 만들어라'고 같은 결론을 낸다. 고급 과정의 첫 개념으로 적합.",
+  "비개발자용 MCP 설명의 정석은 '앱스토어/USB-C/LLM용 API' 비유 + 원격 서버(URL만 넣기)와 로컬 서버(터미널, JSON 편집 필요)의 구분이다. 비개발자는 원격(커넥터)부터 시작하도록 안내해야 한다.",
+  "MCP 영상의 요금제/지원 현황 정보가 가장 빨리 낡는다. 2025-06 영상은 '원격 MCP는 Max 플랜 필요, ChatGPT 미지원'이라고 했으나 현재는 사실이 달라졌다. 가격, 플랜, 지원 여부는 강의에 박제하지 말고 '확인 날짜'와 함께 표기해야 한다.",
+  "MCP 보안(도구 바꿔치기, 프롬프트 인젝션, 신뢰할 수 없는 서버)은 좋은 강사는 반드시 같이 가르치지만, 많은 입문 영상은 생략한다. 프롬핏은 '연결 전 체크리스트'를 필수 레슨으로 두면 차별화된다.",
+  "Claude Code/Codex 입문 영상의 공통 순서는 설치 → 프로젝트=폴더 개념 → 질문부터(코드 읽기/설명) → 계획 요청 → 작은 변경 → Git/되돌리기 → 스킬/서브에이전트/훅 순이다. Anthropic은 '처음엔 편집 말고 Q&A부터'를 공식 권장한다.",
+  "비개발자가 가장 많이 막히는 지점은 터미널, Node.js 설치, JSON 설정, Git 용어다. 데스크톱 앱(Codex 앱, Claude 데스크톱)부터 시작하는 영상이 진입장벽을 낮춘다. 프롬핏은 CLI보다 앱 UI 기준으로 먼저 가르치는 것을 검토할 만하다.",
+  "바이브 코딩 영상의 핵심 기술은 '코드 이전에 PRD(무엇을 만들지 글로 정의)'이다(Tina Huang의 사고 4단계 → PRD 대응). 프롬프트 한 줄이 아니라 요구사항 문서를 쓰는 훈련이 고급 과정에 어울린다.",
+  "AI가 자기 결과를 검증할 수단(테스트, 스크린샷, 체크리스트)을 주면 스스로 반복 개선한다는 원리는 Claude Code 공식 강연의 핵심이다. 비개발자 과제에도 '완료 기준과 확인 방법을 같이 적어라'로 변환 가능하다.",
+  "n8n/Make/Zapier 영상은 거의 모두 트리거 → 액션 → 조건 분기 → 데이터 매핑 → AI 노드 → 에이전트(도구 연결) 순서다. n8n 공식 강사는 'AI 빌더에 맡기기 전에 기초 개념(아이템 배열, 표현식)을 직접 익혀라'고 조언한다.",
+  "자동화 도구는 UI와 버전이 매주 바뀌어 영상의 화면이 금방 낡는다. 따라서 강의는 특정 버튼 위치가 아니라 개념(트리거, 아이템, 자격증명, 테스트 데이터 고정)과 점검 기준 중심으로 쓰고, 도구별 실습은 별도 갱신 가능한 모듈로 분리하는 편이 좋다.",
+  "스킬/CLAUDE.md/MCP/서브에이전트의 역할 구분은 공식 3분 영상이 가장 명쾌하다: CLAUDE.md=프로젝트 정보, 스킬=휴대용 전문지식(필요할 때만 로드), MCP=데이터 연결, 서브에이전트=역할 분리된 별도 컨텍스트. 고급 레벨 개념 지도로 그대로 쓸 만하다.",
+  "장편 코스(4~6시간)는 조회수가 높지만(최대 300만 이상) 홍보(커뮤니티, 에이전시 판매)가 섞여 있다. 학습 효율은 10~40분 단위로 쪼갠 모듈과 중간 평가 질문을 가진 영상(Tina Huang)이 더 좋다.",
+  "Anthropic 엔지니어 발표는 '에이전트보다 스킬(재사용 가능한 절차 패키지)'로 이동하는 흐름을 보여준다. 비개발자 과정도 '에이전트를 만든다'보다 '내 업무 절차를 스킬/지침으로 문서화한다'를 목표로 두는 편이 안정적이다.",
+  "한계: 이번 조사에서 8개 영상은 트랜스크립트를 정독했으나, 프레임 샘플링은 YouTube 플레이어 시크가 불안정해 Anthropic 영상 3컷만 성공했다. 나머지 약 30개는 제목/설명/조회수 중심의 skim이라 세부 정확성은 검증되지 않았다."
+ ]
+}

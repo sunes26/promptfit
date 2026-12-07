@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { CourseCompleteView } from "@/components/learn/CourseCompleteView";
+import { buildCourseProgressInput, coreOutline, toLessonRef } from "@/components/learn/course-input";
+import { lessonCount } from "@/components/learn/course-stats";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { getCourse, getCourses, getLessons } from "@/lib/content";
+import { getCourse, getLessons, getVisibleCourses } from "@/lib/content";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 interface PageProps {
@@ -24,7 +26,7 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 export function generateStaticParams(): { course: string }[] {
-  const open = getCourses().filter((c) => c.status === "open");
+  const open = getVisibleCourses().filter((c) => c.status === "open");
   return open.map((c) => ({ course: c.slug }));
 }
 
@@ -48,12 +50,7 @@ export default async function CourseCompletePage({ params }: PageProps) {
   const course = getCourse(slug);
   if (!course || course.status !== "open") notFound();
 
-  const lessons = getLessons(course.slug).map((l) => ({
-    id: l.id,
-    slug: l.slug,
-    title: l.title,
-    order: l.order,
-  }));
+  const lessons = getLessons(course.slug).map(toLessonRef);
   const nextMeta = course.next ? getCourse(course.next) : undefined;
   const next = nextMeta
     ? {
@@ -63,7 +60,7 @@ export default async function CourseCompletePage({ params }: PageProps) {
         summary: nextMeta.summary,
         open: nextMeta.status === "open",
         level: nextMeta.level,
-        lessonCount: nextMeta.outline.length,
+        lessonCount: lessonCount(nextMeta),
       }
     : undefined;
 
@@ -78,15 +75,13 @@ export default async function CourseCompletePage({ params }: PageProps) {
       />
       <div className="mt-8 md:mt-12">
         <CourseCompleteView
-          input={{
-            courseId: course.slug,
-            courseSlug: course.slug,
-            courseTitle: course.title,
-            total: course.outline.length,
-            orders: course.outline.map((o) => o.order),
-            lessons,
-          }}
-          outline={course.outline.map((o) => ({ order: o.order, title: o.title, quizCount: o.quizCount }))}
+          input={buildCourseProgressInput(course, lessons)}
+          outline={coreOutline(course).map((o) => ({
+            order: o.order,
+            title: o.title,
+            quizCount: o.quizCount,
+            ...(o.code !== undefined ? { code: o.code } : {}),
+          }))}
           next={next}
         />
       </div>

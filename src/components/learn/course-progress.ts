@@ -1,4 +1,4 @@
-import { lessonStatus } from "@/lib/progress/selectors";
+import { effectiveStatus } from "@/lib/progress/selectors";
 import type { LessonRef, ProgressState, TabId } from "@/lib/progress/types";
 
 export type { LessonRef };
@@ -8,11 +8,13 @@ export interface CourseProgressInput {
   courseId: string;
   courseSlug: string;
   courseTitle: string;
-  /** 코스 전체 강의 수(공개 전 강의 포함) */
+  /** 수료 기준 강의 수(코어 강의만, 공개 전 강의 포함). 선택 트랙은 들어가지 않는다. */
   total: number;
-  /** 로드맵의 모든 강의 순서 */
+  /** 로드맵의 코어 강의 순서 */
   orders: readonly number[];
-  /** 공개된 강의, 순서대로 */
+  /** 로드맵의 선택 트랙 강의 순서(없으면 선택 트랙이 없는 코스) */
+  optionalOrders?: readonly number[];
+  /** 공개된 강의(코어와 선택 모두), 순서대로. 선택 강의는 track이 "optional"이다. */
   lessons: readonly LessonRef[];
 }
 
@@ -24,12 +26,18 @@ export interface ResumeTarget {
 }
 
 export interface CourseView {
+  /** 끝낸 코어 강의 수 */
   done: number;
+  /** 수료 기준 강의 수 */
   total: number;
   complete: boolean;
   hasProgress: boolean;
   resume?: ResumeTarget;
   steps: Readonly<Record<number, StepState>>;
+  /** 끝낸 선택 트랙 강의 수(수료에는 들어가지 않는다) */
+  optionalDone: number;
+  /** 공개된 선택 트랙 강의 수 */
+  optionalTotal: number;
 }
 
 export const TAB_LABEL: Readonly<Record<TabId, string>> = {
@@ -37,11 +45,15 @@ export const TAB_LABEL: Readonly<Record<TabId, string>> = {
   example: "예시",
   practice: "따라 하기",
   quiz: "확인 퀴즈",
+  today: "오늘 할 일",
+  check: "확인 3분",
 };
 
 export function lessonHref(courseSlug: string, lesson: LessonRef, tab?: TabId): string {
   return `/courses/${courseSlug}/${lesson.slug}${tab ? `#${tab}` : ""}`;
 }
+
+export const isOptionalLesson = (l: Pick<LessonRef, "track">): boolean => l.track === "optional";
 
 function buildSteps(
   input: CourseProgressInput,
@@ -52,36 +64,66 @@ function buildSteps(
   const entries = input.orders.map((order): [number, StepState] => {
     const lesson = input.lessons.find((l) => l.order === order);
     if (!lesson) return [order, "soon"];
-    if (lessonStatus(state, lesson.id) === "done") return [order, "done"];
+    if (effectiveStatus(state, lesson) === "done") return [order, "done"];
     if (order === currentOrder) return [order, "current"];
     const prev = input.orders[input.orders.indexOf(order) - 1];
     if (currentOrder !== undefined && prev === currentOrder && published.has(order)) return [order, "hint"];
     return [order, "todo"];
   });
-  return Object.fromEntries(entries);
+  // 선택 트랙은 순서 없이 언제든 들을 수 있어 "현재"·"힌트" 없이 완료/시작 전/곧 공개만 가진다.
+  const optional = (input.optionalOrders ?? []).map((order): [number, StepState] => {
+    const lesson = input.lessons.find((l) => l.order === order);
+    if (!lesson) return [order, "soon"];
+    return [order, effectiveStatus(state, lesson) === "done" ? "done" : "todo"];
+  });
+  return Object.fromEntries([...entries, ...optional]);
 }
 
 export function deriveCourseView(state: ProgressState, input: CourseProgressInput): CourseView {
-  const done = input.lessons.filter((l) => lessonStatus(state, l.id) === "done").length;
+  const core = input.lessons.filter((l) => !isOptionalLesson(l));
+  const optional = input.lessons.filter(isOptionalLesson);
+  const done = core.filter((l) => effectiveStatus(state, l) === "done").length;
+  const optionalDone = optional.filter((l) => effectiveStatus(state, l) === "done").length;
   const complete = input.total > 0 && done >= input.total;
-  const next = input.lessons.find((l) => lessonStatus(state, l.id) !== "done");
+  const next = core.find((l) => effectiveStatus(state, l) !== "done");
   const last = state.lastPosition[input.courseId];
   const lastLesson = last ? input.lessons.find((l) => l.id === last.lessonId) : undefined;
   const resume: ResumeTarget | undefined =
-    lastLesson && lessonStatus(state, lastLesson.id) !== "done"
+    lastLesson && effectiveStatus(state, lastLesson) !== "done"
       ? { lesson: lastLesson, tab: last?.tab }
       : next
         ? { lesson: next }
         : undefined;
-  const started = input.lessons.some((l) => lessonStatus(state, l.id) !== "todo");
+  const started = input.lessons.some((l) => effectiveStatus(state, l) !== "todo");
   return {
     done,
     total: input.total,
     complete,
-    hasProgress: done > 0 || started || Boolean(last),
+    hasProgress: done > 0 || optionalDone > 0 || started || Boolean(last),
     resume,
     steps: buildSteps(input, state, next?.order),
+    optionalDone,
+    optionalTotal: optional.length,
   };
+}
+
+export interface CourseRevision {
+  /** 아직 끝내지 않은 코어 강의, 순서대로 */
+  remaining: readonly LessonRef[];
+  done: number;
+  total: number;
+}
+
+/**
+ * 개편 안내 대상: 이미 수료 배지를 받았는데(배지는 유지) 새 기준으로는 아직 덜 끝낸 코스.
+ * 배지·진도는 건드리지 않고 남은 강의만 알려 준다. 해당 없으면 null.
+ */
+export function deriveCourseRevision(state: ProgressState, input: CourseProgressInput): CourseRevision | null {
+  if (!state.badges[input.courseId]) return null;
+  const view = deriveCourseView(state, input);
+  if (view.complete) return null;
+  const remaining = input.lessons.filter((l) => !isOptionalLesson(l) && effectiveStatus(state, l) !== "done");
+  return { remaining, done: view.done, total: view.total };
 }
 
 /** 통과한 퀴즈가 있는 강의 수 */

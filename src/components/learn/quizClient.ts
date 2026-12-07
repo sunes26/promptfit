@@ -1,14 +1,15 @@
+import type { QuizGradeResult } from "@/lib/content/quiz-types";
 import { reportError } from "@/lib/monitoring";
 
-export interface QuizQuestionResult {
-  questionId: string;
-  correct: boolean;
-  correctOptionId: string;
-  explanation: string;
-}
+export type { ChoiceGradeResult, OpenGradeResult } from "@/lib/content/quiz-types";
+export { isOpenResult } from "@/lib/content/quiz-types";
+
+/** 문항 하나의 채점 결과. 객관식(type 없음) 또는 서술·수정형(type: "open"). */
+export type QuizQuestionResult = QuizGradeResult;
 
 export interface QuizGradeData {
   results: QuizQuestionResult[];
+  /** 객관식 전부 정답 + 서술·수정형 전부 확인 */
   allCorrect: boolean;
 }
 
