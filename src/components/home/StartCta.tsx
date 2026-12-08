@@ -23,7 +23,7 @@ export function StartCta({ href }: { href: string }) {
           <div className="relative md:max-w-[50%]">
             <h2
               id="cta-title"
-              className="text-[28px] font-bold leading-[1.28] tracking-[-0.03em] md:text-h1 md:text-text-inverse"
+              className="text-[1.75rem] font-bold leading-[1.28] tracking-[-0.03em] md:text-h1 md:text-text-inverse"
             >
               첫 질문,
               <br />

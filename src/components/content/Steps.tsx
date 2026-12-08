@@ -23,7 +23,7 @@ export function Step({ title, children }: StepProps) {
       <div className="min-w-0 flex-1">
         <p className="m-0 text-body font-semibold text-text-primary">{title}</p>
         {children ? (
-          <div className="mt-1 text-body-sm text-text-secondary [&_p]:m-0 [&_p]:text-body-sm [&_p]:text-text-secondary [&_p+p]:mt-2">
+          <div className="mt-1 text-body-sm text-text-primary [&_p]:m-0 [&_p]:text-body-sm [&_p]:text-text-primary [&_p+p]:mt-2">
             {children}
           </div>
         ) : null}

@@ -28,4 +28,12 @@ describe("Term", () => {
   it("없는 용어 id는 던진다", () => {
     expect(() => render(<Term id="nope">x</Term>)).toThrow(/없는 용어 id/);
   });
+
+  it("버튼은 줄 높이를 바꾸지 않고 44px 높이의 눌림 영역(::before)을 가진다", () => {
+    const { container } = render(<Term id="token">글자 조각</Term>);
+    const cls = (container.querySelector('[data-term="token"]') as HTMLElement).className;
+    expect(cls).toContain("relative");
+    expect(cls).toContain("before:absolute");
+    expect(cls).toContain("before:h-[44px]");
+  });
 });

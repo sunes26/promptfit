@@ -35,7 +35,7 @@ function StepRow({ group, item, index }: { group: GuideGroupId; item: GuideStepI
           {padOrder(index)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-body font-bold leading-[1.3] text-text-primary group-hover:text-accent-strong md:text-[19px] md:leading-[1.2]">
+          <span className="block text-body font-bold leading-[1.3] text-text-primary group-hover:text-accent-strong md:text-[1.1875rem] md:leading-[1.2]">
             {item.title}
           </span>
           <span className="mt-1.5 line-clamp-2 text-caption text-text-secondary md:line-clamp-1 md:text-body-sm">

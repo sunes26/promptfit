@@ -48,7 +48,7 @@ const components: MDXComponents = {
   h2: (props) => (
     <h2
       {...props}
-      className="mb-4 mt-12 scroll-mt-24 text-h3 font-bold text-text-primary first:mt-0 md:mb-[22px] md:text-[24px] md:leading-[1.3]"
+      className="mb-4 mt-12 scroll-mt-24 text-h3 font-bold text-text-primary first:mt-0 md:mb-[22px] md:text-[1.5rem] md:leading-[1.3]"
     />
   ),
   h3: (props) => <h3 {...props} className="mb-3 mt-9 scroll-mt-24 text-h4 font-bold text-text-primary" />,
@@ -88,7 +88,12 @@ const components: MDXComponents = {
     />
   ),
   table: (props) => (
-    <div className="my-6 overflow-x-auto rounded-card border border-border-default bg-bg-card">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="표"
+      className="my-6 overflow-x-auto rounded-card border border-border-default bg-bg-card focus-visible:outline-2 focus-visible:outline-accent"
+    >
       <table {...props} className="w-full border-collapse text-body-sm" />
     </div>
   ),
@@ -96,13 +101,13 @@ const components: MDXComponents = {
   th: (props) => (
     <th
       {...props}
-      className="border-b border-r border-border-default px-4 py-3 text-left font-bold last:border-r-0"
+      className="border-b border-r border-border-default px-3 py-3 text-left [overflow-wrap:normal] md:px-4 font-bold last:border-r-0"
     />
   ),
   td: (props) => (
     <td
       {...props}
-      className="border-b border-r border-border-default px-4 py-3 align-top last:border-r-0 [tr:last-child_&]:border-b-0"
+      className="border-b border-r border-border-default px-3 py-3 align-top [overflow-wrap:normal] md:px-4 last:border-r-0 [tr:last-child_&]:border-b-0"
     />
   ),
   img: MdxImage,

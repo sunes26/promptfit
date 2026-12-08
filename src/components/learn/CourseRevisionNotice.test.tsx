@@ -75,6 +75,6 @@ describe("RoadmapStatus 선택 모듈", () => {
 
   it("선택 강의는 앞 강의가 안 끝나도 '이전 강의를 먼저' 안내를 받지 않는다", () => {
     render(<RoadmapStatus course={{ title: "초급 코스", outline }} input={input} />);
-    expect(screen.getAllByText("이전 강의를 먼저 완료하세요")).toHaveLength(1);
+    expect(screen.getAllByText("앞 강의를 먼저 하면 좋아요")).toHaveLength(1);
   });
 });

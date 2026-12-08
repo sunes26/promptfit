@@ -19,7 +19,7 @@ export function TextNoteMedia({ media, size, className }: { media: TextMedia; si
           <span aria-hidden="true">{TEXT_QUOTE_MARK} </span>
           {media.label}
         </p>
-        <p className={`font-medium leading-[1.55] text-text-primary ${hero ? "text-base" : "text-[13px]"}`}>{media.note}</p>
+        <p className={`font-medium leading-[1.55] text-text-primary ${hero ? "text-base" : "text-[0.8125rem]"}`}>{media.note}</p>
       </div>
     </MediaFrame>
   );

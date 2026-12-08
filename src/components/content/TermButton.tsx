@@ -32,7 +32,7 @@ export function TermButton({ id, plain, term, body, children }: TermButtonProps)
         aria-expanded={open}
         aria-label={`${plain}, ${term} 뜻 보기`}
         onClick={() => setOpen(true)}
-        className="cursor-help border-0 border-b-2 border-dotted border-accent bg-transparent p-0 text-inherit [font:inherit] hover:bg-accent-weak focus-visible:outline-2 focus-visible:outline-accent"
+        className="relative cursor-help border-0 border-b-2 border-dotted border-accent bg-transparent p-0 text-inherit [font:inherit] hover:bg-accent-weak focus-visible:outline-2 focus-visible:outline-accent before:absolute before:inset-x-0 before:top-1/2 before:h-[44px] before:-translate-y-1/2 before:content-['']"
       >
         {children}
       </button>

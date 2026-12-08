@@ -48,8 +48,8 @@ const TYPE_SCALE: readonly { label: string; cls: string; sample: string }[] = [
   { label: "H2 / 32 Bold", cls: "text-h2 font-bold", sample: "이런 상황에서 바로 쓰는 프롬프트" },
   { label: "H3 / 21 Bold", cls: "text-h3 font-bold", sample: "빈칸만 채우면 되는 프롬프트 4개" },
   { label: "Body / 16", cls: "text-body", sample: "복사해서 바로 쓰는 템플릿이에요. 빈칸에 내 상황을 적으면 완성돼요." },
-  { label: "Caption / 13", cls: "text-caption text-text-secondary", sample: "템플릿 · 사무직 · 2분" },
-  { label: "Label / 12", cls: "text-label text-text-secondary", sample: "레슨 3 · 5분" },
+  { label: "Caption / 14", cls: "text-caption text-text-secondary", sample: "템플릿 · 사무직 · 2분" },
+  { label: "Label / 14", cls: "text-label text-text-secondary", sample: "레슨 3 · 5분" },
 ];
 
 const QUIZ_STATES: readonly { state: QuizOptionState; label: string }[] = [

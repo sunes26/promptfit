@@ -33,7 +33,7 @@ describe("RoadmapStatus", () => {
       "href",
       "/courses/beginner/s1",
     );
-    expect(screen.getAllByText("이전 강의를 먼저 완료하세요")).toHaveLength(1);
+    expect(screen.getAllByText("앞 강의를 먼저 하면 좋아요")).toHaveLength(1);
     expect(screen.getByRole("link", { name: /^3강 보기/ })).toHaveAttribute(
       "href",
       "/courses/beginner/s3",
@@ -48,7 +48,7 @@ describe("RoadmapStatus", () => {
     expect(screen.getByText("완료")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^1강 다시 보기/ })).toHaveAttribute("href", "/courses/beginner/s1");
     expect(screen.getByRole("link", { name: /^2강 이어서 듣기/ })).toBeInTheDocument();
-    expect(screen.getAllByText("이전 강의를 먼저 완료하세요")).toHaveLength(1);
+    expect(screen.getAllByText("앞 강의를 먼저 하면 좋아요")).toHaveLength(1);
     expect(screen.getByRole("listitem", { current: "step" })).toHaveTextContent("2강");
   });
 });

@@ -27,6 +27,21 @@ const LABEL: Record<TabId, string> = {
 
 const V2_LABEL: Partial<Record<TabId, string>> = { practice: "해 보기" };
 
+/**
+ * 모바일 막대(MobileBottomBar의 @container 안)가 좁으면 짧은 글만 보인다. 막대 밖(PC 아래 줄)에는
+ * 컨테이너가 없어 긴 글이 그대로 보인다. 읽는 이름은 aria-label이 긴 글로 고정한다.
+ */
+function NavText({ long, short }: { long: string; short: string }) {
+  return (
+    <>
+      <span className="@max-[28rem]:hidden">{long}</span>
+      <span aria-hidden="true" className="hidden @max-[28rem]:inline">
+        {short}
+      </span>
+    </>
+  );
+}
+
 function isTabIn(order: readonly TabId[], value: string | null): value is TabId {
   return value !== null && (order as readonly string[]).includes(value);
 }
@@ -113,18 +128,27 @@ export function LessonView({
     <Button
       variant="secondary"
       onClick={() => goTo(prev)}
+      aria-label={`${labelOf(prev)} 탭으로`}
       leadingIcon={<ChevronLeft aria-hidden="true" size={18} />}
     >
-      {`${labelOf(prev)} 탭으로`}
+      <NavText long={`${labelOf(prev)} 탭으로`} short={labelOf(prev)} />
     </Button>
   ) : null;
   const nextButton = next ? (
-    <Button onClick={() => goTo(next)} trailingIcon={<ChevronRight aria-hidden="true" size={18} />}>
-      {`다음 탭: ${labelOf(next)}`}
+    <Button
+      onClick={() => goTo(next)}
+      aria-label={`다음 탭: ${labelOf(next)}`}
+      trailingIcon={<ChevronRight aria-hidden="true" size={18} />}
+    >
+      <NavText long={`다음 탭: ${labelOf(next)}`} short="다음" />
     </Button>
   ) : nextLesson ? (
-    <Button href={nextLesson.href} trailingIcon={<ChevronRight aria-hidden="true" size={18} />}>
-      다음 강으로
+    <Button
+      href={nextLesson.href}
+      aria-label="다음 강으로"
+      trailingIcon={<ChevronRight aria-hidden="true" size={18} />}
+    >
+      <NavText long="다음 강으로" short="다음 강" />
     </Button>
   ) : null;
 
@@ -166,7 +190,7 @@ export function LessonView({
       {active === "quiz" && nextLesson ? (
         <p className="mt-8 text-body-sm text-text-secondary">
           다음 강:{" "}
-          <Link href={nextLesson.href} className="link">
+          <Link href={nextLesson.href} className="link inline-flex min-h-11 items-center">
             {nextLesson.title}
           </Link>
         </p>

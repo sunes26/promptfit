@@ -63,4 +63,12 @@ describe("LessonTabs", () => {
     fireEvent.click(tabs[2]);
     expect(screen.getByRole("tabpanel")).toHaveTextContent("실습 내용");
   });
+
+  it("글자가 크면(칸 폭 16rem 이하) 탭이 2x2 격자로 접히고 모두 보인다", () => {
+    render(<Harness />);
+    const list = screen.getByRole("tablist");
+    expect(list.className).toContain("grid-cols-4");
+    expect(list.className).toContain("@max-[16rem]:grid-cols-2");
+    expect(list.parentElement?.className).toContain("@container");
+  });
 });

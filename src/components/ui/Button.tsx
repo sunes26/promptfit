@@ -45,8 +45,8 @@ const VARIANT: Record<ButtonVariant, string> = {
   teal: "border border-transparent bg-teal-strong text-text-inverse hover:bg-teal-strong/90",
 };
 
-/** 꺼진 버튼은 흐리게 하지 않고 Line 바탕 + 옅은 글자로 그린다(키트 Disabled). */
-const DISABLED = "pointer-events-none border-transparent bg-bg-surface-2 text-text-disabled";
+/** 꺼진 버튼은 Line 바탕으로 눌리지 않아 보이게 하되 글자는 Gray(대비 5:1)로 읽히게 한다. */
+const DISABLED = "pointer-events-none border-transparent bg-bg-surface-2 text-text-secondary";
 
 const SIZE: Record<ButtonSize, string> = {
   md: "min-h-11 px-5 text-body-sm",

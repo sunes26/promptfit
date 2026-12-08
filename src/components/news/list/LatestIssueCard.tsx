@@ -22,7 +22,7 @@ function Cover({ week, summary }: { week: NewsWeek; summary: string | undefined 
         <span className="inline-block rounded-full border border-white/50 px-2.5 py-0.5 text-label font-semibold">
           대표 소식
         </span>
-        <p className="mt-3 text-[28px] font-extrabold leading-[1.25] tracking-[-0.03em]">
+        <p className="mt-3 text-[1.75rem] font-extrabold leading-[1.25] tracking-[-0.03em]">
           {week.shortLabel} AI뉴스
         </p>
         {summary ? <p className="mt-2 line-clamp-3 text-body-sm text-white/90">{summary}</p> : null}

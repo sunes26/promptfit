@@ -50,7 +50,7 @@ export default function GuidesPage() {
       <header className="mt-2 grid gap-5 md:mt-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end lg:gap-10">
         <div>
           <p className="text-caption font-bold leading-none text-teal-strong">가이드</p>
-          <h1 className="mt-2 text-[26px] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:mt-3 md:text-h1">
+          <h1 className="mt-2 text-[1.625rem] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:mt-3 md:text-h1">
             AI 도구, 처음 쓰는 법부터
           </h1>
           <p className="mt-3 max-w-[700px] text-body-sm text-text-secondary md:text-body">{DESCRIPTION}</p>
@@ -76,7 +76,7 @@ export default function GuidesPage() {
       <section aria-labelledby="guide-all-heading" className="mt-10 md:mt-12">
         <h2
           id="guide-all-heading"
-          className="mb-4 text-[18px] font-bold tracking-[-0.02em] text-text-primary md:mb-[18px] md:text-[24px]"
+          className="mb-4 text-[1.125rem] font-bold tracking-[-0.02em] text-text-primary md:mb-[18px] md:text-[1.5rem]"
         >
           모든 가이드
         </h2>

@@ -60,7 +60,7 @@ quiz:
 
 <More>
 <Concept>
-**AI가 아는 시점에는 끝이 있어요.** AI는 어느 날짜까지 쌓인 글로 배워요. 이 끝나는 시점을 <Term id="knowledge-cutoff">AI가 아는 시점의 끝</Term>(지식 컷오프)이라고 해요. 그 뒤에 생긴 일은 몰라요. 지난달 신문만 읽은 사람에게 오늘 뉴스를 묻는 것과 같아요.
+**AI가 아는 시점에는 끝이 있어요.** AI는 어느 날짜까지 쌓인 글로 배워요. 그 마지막 날짜를 <Term id="knowledge-cutoff">AI가 배운 글의 마지막 날짜</Term>(지식 컷오프)라고 해요. 그 뒤에 생긴 일은 몰라요. 지난달 신문만 읽은 사람에게 오늘 뉴스를 묻는 것과 같아요.
 
 **검색을 하면 달라져요.** AI가 인터넷에서 글을 찾아 읽고 답해요. 그러면 최신 정보도 맞는 경우가 많아져요. 검색한 흔적은 이런 모습이에요.
 
@@ -69,9 +69,9 @@ quiz:
 
 {/* FACT-NEEDED(남음: 검색했다는 표시가 도구별로 어떻게 보이는지 — 사람이 직접 확인. 확인 전에는 일반 표현만 씀) */}
 
-**검색 안 켜도 알아서 검색할 때가 있어요.** ChatGPT 기준으로 <Fact id="chatgpt.web-search.free" /> 질문마다 다르니 매번 흔적을 봐요.
+**검색을 안 켜도 AI가 알아서 검색할 때가 있어요.** 그래서 켰는지보다 답에 검색 흔적이 있는지를 매번 봐요. ChatGPT 기준으로 <Fact id="chatgpt.web-search.free" />
 
-**검색했어도 틀릴 수 있어요.** 찾아온 글이 틀리거나 오래됐을 수 있고, 검색 결과에는 광고나 후원받은 글이 섞일 수도 있어요. 가려내는 법은 [틀린 답 가려내기](/courses/beginner/hallucination-fact-check) 강의에서 배워요.
+**검색했어도 틀릴 수 있어요.** 찾아온 글이 틀리거나 오래됐을 수 있고, 검색 결과에는 광고나 돈을 받고 올린 글(후원받은 글)이 섞일 수도 있어요. 가려내는 법은 [틀린 답 가려내기](/courses/beginner/hallucination-fact-check) 강의에서 배워요.
 
 **더 오래 조사해 주는 기능도 있어요.** 이건 나중에 중급에서 배워요. 지금은 몰라도 돼요.
 </Concept>
@@ -103,7 +103,9 @@ quiz:
 <Practice>
 <StuckLink />
 
-1. 쓰는 AI를 열어 새 대화를 시작해요. 아래에서 내 도구 탭을 열어 검색을 부탁하는 방법을 봐요. 화면 이름은 바뀔 수 있어요. 이름을 찾아 쓰세요.
+5단계, 약 11분이에요.
+
+1. 쓰는 AI를 열어 새 대화를 시작해요. 아래에서 내 도구 탭 하나만 열어 검색을 부탁하는 방법을 봐요. 화면 이름은 바뀔 수 있어요.
 
 <ToolTabs>
   <ToolTab tool="chatgpt" verified="2026-12-07">
@@ -113,12 +115,18 @@ quiz:
     <Figure src="/img/courses/beginner/check-latest-info/chatgpt-search-sources.webp" alt="ChatGPT가 날씨를 검색해 답한 화면의 아래쪽. 날씨 정보 출처라는 제목 아래 기상청 날씨누리와 신문사 이름, 눌러 볼 수 있는 링크가 줄지어 있다" width={666} height={550} caption="검색해서 답하면 이렇게 답 아래에 출처 이름과 링크가 붙어요. 링크를 눌러 날짜와 내용을 직접 확인해요. (2026년 12월 PC 화면, 화면은 바뀔 수 있어요)" />
   </ToolTab>
   <ToolTab tool="claude" verified="2026-12-07">
-    Claude 기준: <Fact id="claude.web-search.free" /> 켜는 길: <Fact id="claude.menu.web-search" /> 안 보이면 질문에 "인터넷에서 검색해서 알려 줘"라고 써도 돼요.
+    꼭 검색하게 하려면 질문에 "인터넷에서 검색해서 알려 줘"라고 쓰면 돼요.
+
+    <Fact id="claude.web-search.free" />
+
+    켜는 곳은 화면마다 달라요. Claude는 이렇게 해요.
+
+    <Fact id="claude.menu.web-search" />
 
     <Figure src="/img/courses/beginner/check-latest-info/claude-search-sources.webp" alt="Claude가 서울 날씨를 검색해 답한 화면. 웹 검색 완료 표시가 위에 있고, 답 아래쪽에 출처라는 제목과 웨더뉴스, 기상청 단기예보 통보문이라는 출처가 날짜와 함께 적혀 있다" width={768} height={925} caption="검색해서 답하면 위에 웹 검색 표시가 뜨고 답 아래에 출처와 날짜가 붙어요. 출처의 날짜가 오늘과 가까운지 직접 확인해요. (2026년 12월 PC 화면, 화면은 바뀔 수 있어요)" />
   </ToolTab>
   <ToolTab tool="gemini" verified="2026-12-07">
-    검색을 직접 켜는 길: <Fact id="gemini.menu.web-search" /> 이 이름은 유료 계정 화면에서 본 거예요. 무료 계정에서는 다를 수 있어요. 안 보이면 질문에 "인터넷에서 검색해서 알려 줘"라고 써요.
+    검색을 직접 켜는 길: <Fact id="gemini.menu.web-search" /> 이 이름은 유료 계정 화면 기준이에요. 무료 계정은 + 버튼 안에서 검색과 비슷한 이름의 항목을 찾아봐요. 안 보이면 질문에 "인터넷에서 검색해서 알려 줘"라고 써요.
 
     <Figure src="/img/courses/beginner/check-latest-info/gemini-google-search-chip.webp" alt="Gemini 입력창에 Google 검색 칩이 켜진 화면. 입력창 아래쪽 Google 검색 표시가 빨간 테두리로 표시되어 있다" width={865} height={166} caption="+ 버튼 메뉴에서 Google 검색을 고르면 입력창에 이렇게 표시가 붙어요. 검색해서 답하게 하는 자리예요. (2026년 12월 PC 화면, 화면은 바뀔 수 있어요)" />
 
@@ -151,7 +159,7 @@ quiz:
 <Variant who="work">
 **직장 버전.** 아래 두 질문 중 하나를 골라요.
 
-- 오늘 원·달러 환율을 알려 줘.
+- 오늘 원·달러 환율(1달러가 우리 돈 몇 원인지)을 알려 줘.
 - 우리 업계(예: 물류, 유통, 제조 중 내 일)의 최근 소식 한 가지를 알려 줘.
 
 두 번째 질문은 답이 어디서 왔는지 출처를 꼭 보세요. 숫자나 날짜가 나오면 한 군데를 눈여겨봐요.
@@ -167,7 +175,7 @@ quiz:
 </Variant>
 
 <Callout type="warning">
-검색 답에는 광고나 후원받은 글이 섞일 수 있어요. 검색했다는 표시가 있어도 맞다고 단정하지 않아요. 상품·병원·금융 같은 추천은 특히 한 번 더 확인해요. 화면에 나오는 광고는 ChatGPT 기준으로 이래요. <Fact id="chatgpt.ads" />
+검색 답에는 광고나 돈을 받고 올린 글이 섞일 수 있어요. 검색했다는 표시가 있어도 맞다고 단정하지 않아요. 상품·병원·금융 같은 추천은 특히 한 번 더 확인해요. 화면에 나오는 광고는 ChatGPT 기준으로 이래요. <Fact id="chatgpt.ads" />
 </Callout>
 
 <Stuck>

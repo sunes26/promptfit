@@ -64,7 +64,7 @@ export function NavLinksView({
               {item.badge ? (
                 <span
                   aria-hidden="true"
-                  className="ml-1.5 inline-flex items-center rounded-full bg-accent-badge px-1.5 py-[3px] text-[10px] font-bold leading-none tracking-[0.02em] text-accent"
+                  className="ml-1.5 inline-flex items-center rounded-full bg-accent-badge px-1.5 py-[3px] text-label font-bold leading-none tracking-[0.02em] text-accent"
                 >
                   {item.badge}
                 </span>

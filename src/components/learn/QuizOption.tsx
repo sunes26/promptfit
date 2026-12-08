@@ -77,8 +77,8 @@ export function QuizOption({
     >
       <RadioMark state={state} />
       <span className="flex-1">{label}</span>
-      {state === "correct" ? <span className="text-label font-bold text-teal-strong">정답</span> : null}
-      {state === "wrong" ? <span className="text-label font-bold text-error-strong">오답</span> : null}
+      {state === "correct" ? <span className="text-[0.9375rem] font-bold text-teal-strong">정답</span> : null}
+      {state === "wrong" ? <span className="text-[0.9375rem] font-bold text-error-strong">오답</span> : null}
     </button>
   );
 }

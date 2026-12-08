@@ -42,7 +42,7 @@ function CourseRow({ course, state, thumb }: CourseRowProps) {
           <Image src={thumb.image.src} alt="" fill sizes="84px" className="object-cover" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-2 md:gap-2.5">
-          <span className="text-body-sm font-bold text-text-primary md:text-[17px] md:leading-tight">
+          <span className="text-body-sm font-bold text-text-primary md:text-[1.0625rem] md:leading-tight">
             {course.title}
           </span>
           <ProgressBar

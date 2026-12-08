@@ -56,3 +56,13 @@ describe("Checkbox density", () => {
     expect(label.className).not.toContain("gap-3");
   });
 });
+
+describe("Checkbox 누르는 영역", () => {
+  it("input 자체가 44px(size-11)라 보이는 상자(24px)보다 넓게 눌린다", () => {
+    render(<Checkbox label="넓은 영역" />);
+    const input = screen.getByRole("checkbox");
+    expect(input.className).toContain("size-11");
+    expect(input.className).toContain("appearance-none");
+  });
+});
+

@@ -90,8 +90,8 @@ export function Footer() {
       <Container className="py-8 md:py-11">
         <div className="flex flex-col gap-8 md:flex-row md:gap-[60px]">
           <div className="min-w-0 flex-1">
-            <Logo showMark={false} compact />
-            <p className="mt-3 text-label leading-[1.7] text-text-secondary">
+            <Logo showMark={false} />
+            <p className="mt-1 text-label leading-[1.7] text-text-secondary">
               처음 쓰는 사람을 위한 무료 프롬프트 학습 서비스.
               {isEnabled("ADS") ? (
                 <>
@@ -100,7 +100,7 @@ export function Footer() {
                 </>
               ) : null}
             </p>
-            <p className="mt-3 text-[11px] leading-[1.6] text-text-secondary">
+            <p className="mt-3 text-caption text-text-secondary">
               © 2026 PromptFit. All rights reserved.
               <br />
               도구 이름과 로고는 각 회사의 상표이며, 프롬핏은 공식 파트너가 아닙니다.

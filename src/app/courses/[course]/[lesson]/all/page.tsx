@@ -7,6 +7,7 @@ import { LessonProgressStrip } from "@/components/learn/LessonProgressStrip";
 import { v2PageComponents } from "@/components/learn/LessonSectionsV2";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { LessonToc } from "@/components/learn/LessonToc";
+import { PrerequisiteNote } from "@/components/learn/PrerequisiteNote";
 import { QuizPanel } from "@/components/learn/QuizPanel";
 import { loadMdx } from "@/lib/content/mdx";
 import { articleJsonLd, breadcrumbJsonLd, JsonLd, lessonLearningInput } from "@/lib/seo/jsonld";
@@ -61,6 +62,7 @@ export default async function LessonAllPage({ params }: PageProps) {
   const { course, lesson } = r;
   const Body = await loadMdx(lesson.rel.replace(/\.mdx$/, ""));
   const v2 = lesson.layout === "v2";
+  const coreRefs = r.lessons.filter((l) => l.track !== "optional").map(toLessonRef);
   const crumbs = lessonCrumbs(r, { name: "한 페이지로 보기", path: `${r.path}/all` });
 
   return (
@@ -84,6 +86,7 @@ export default async function LessonAllPage({ params }: PageProps) {
         <LessonSidebar variant="aside" course={course} lessons={r.lessons} currentSlug={lesson.slug} />
         <article className="min-w-0">
           <div className="max-w-[760px]">
+            <PrerequisiteNote courseSlug={course.slug} coreLessons={coreRefs} currentId={lesson.id} />
             <LessonHeader
               title={lesson.title}
               description={lesson.description}

@@ -26,7 +26,7 @@ export function Badge({ variant = "neutral", children, className }: BadgeProps) 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-[11px] py-1.5 text-[11px] font-bold leading-none",
+        "inline-flex items-center whitespace-nowrap rounded-full px-[11px] py-1.5 text-label font-bold leading-none",
         VARIANT[variant],
         className,
       )}

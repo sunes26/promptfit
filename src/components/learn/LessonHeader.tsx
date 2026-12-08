@@ -70,7 +70,7 @@ export function LessonHeader({
         </div>
       ) : null}
       <h1 className="text-h2 font-bold text-text-primary md:text-h1">{title}</h1>
-      <p className="text-caption text-text-tertiary">
+      <p className="text-body-sm text-text-meta">
         {meta} · <time dateTime={lastVerified}>마지막 확인 {lastVerified.replaceAll("-", ".")}</time>
       </p>
       <p className="max-w-[640px] text-body-lg text-text-primary">{description}</p>

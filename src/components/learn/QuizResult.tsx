@@ -58,7 +58,7 @@ export function QuizResult({
               className="flex flex-col gap-4 rounded-panel border border-border-default bg-bg-card p-5 shadow-card"
             >
               <div>
-                <p className="text-label font-bold text-accent-strong">
+                <p className="text-[0.9375rem] font-bold text-accent-strong">
                   문제 {index + 1}
                   {q.type !== "open" && q.reviewOf ? " · 복습" : ""}
                 </p>
@@ -84,8 +84,8 @@ export function QuizResult({
                 <p
                   className={
                     r.correct
-                      ? "text-label font-semibold text-text-primary"
-                      : "text-label font-semibold text-error-strong"
+                      ? "text-[0.9375rem] font-semibold text-text-primary"
+                      : "text-[0.9375rem] font-semibold text-error-strong"
                   }
                 >
                   {r.correct ? "해설" : "왜 틀렸나요"}
@@ -139,7 +139,7 @@ export function QuizResult({
         </div>
       </div>
 
-      <p className="text-caption text-text-secondary">
+      <p className="text-[0.9375rem] text-text-secondary">
         진도는 이 브라우저에 저장돼요. 로그인 기능이 열리면 다른 기기에서도 이어 볼 수 있어요.
       </p>
     </div>

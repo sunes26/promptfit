@@ -10,20 +10,20 @@ export function NewsDetailHeader({ week, item }: NewsDetailHeaderProps) {
   return (
     <header className="flex flex-col items-start gap-3.5 md:gap-5">
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
-        <span className="rounded-full bg-accent px-2.5 py-1 text-[11.5px] font-bold leading-[1.4] text-text-inverse md:bg-accent-weak md:px-3 md:py-[5px] md:text-label md:tracking-[0.04em] md:text-accent-strong">
+        <span className="rounded-full bg-accent px-2.5 py-1 text-[0.7188rem] font-bold leading-[1.4] text-text-inverse md:bg-accent-weak md:px-3 md:py-[5px] md:text-label md:tracking-[0.04em] md:text-accent-strong">
           ISSUE #{formatIssueNumber(item.id)}
         </span>
-        <span className="text-[12px] font-medium text-text-secondary md:text-[13.5px]">
+        <span className="text-[0.75rem] font-medium text-text-secondary md:text-[0.8438rem]">
           {week.label} · {item.readTime}
         </span>
       </div>
-      <h1 className="text-[26px] font-bold leading-[1.3] tracking-[-0.02em] md:tracking-[-0.03em] text-text-primary md:text-[34px]">
+      <h1 className="text-[1.625rem] font-bold leading-[1.3] tracking-[-0.02em] md:tracking-[-0.03em] text-text-primary md:text-[2.125rem]">
         {item.title}
       </h1>
       <p className="text-body-sm leading-[1.6] text-text-secondary md:text-body-lg md:leading-[1.55]">
         {item.subtitle}
       </p>
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] font-medium text-text-secondary md:text-[13.5px]">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.7812rem] font-medium text-text-secondary md:text-[0.8438rem]">
         <span>
           출처: {item.source} · 발행일 {formatPublishedDate(week.publishedAt)}
         </span>

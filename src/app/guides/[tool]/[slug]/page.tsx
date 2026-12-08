@@ -150,7 +150,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <Badge variant="new" className="mt-3 md:mt-4">
             {groupLabel}
           </Badge>
-          <h1 className="mt-4 text-[28px] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:mt-[22px] md:text-h1 md:leading-[1.28]">
+          <h1 className="mt-4 text-[1.75rem] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:mt-[22px] md:text-h1 md:leading-[1.28]">
             {guide.title}
           </h1>
           <div className="mt-4 md:mt-[22px]">

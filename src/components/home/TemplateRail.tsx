@@ -67,11 +67,11 @@ function RailCard({ item }: { item: RailItem }) {
       <div className="flex items-center gap-3">
         <Avatar item={item} />
         <div className="min-w-0">
-          <h3 className="text-[17px] font-bold leading-[1.2] text-text-primary">{item.title}</h3>
+          <h3 className="text-[1.0625rem] font-bold leading-[1.2] text-text-primary">{item.title}</h3>
           <p className="mt-1 text-label text-text-tertiary">{item.meta}</p>
         </div>
       </div>
-      <p className="mt-3.5 line-clamp-3 flex-1 text-[14px] leading-[1.75] text-text-secondary">{item.text}</p>
+      <p className="mt-3.5 line-clamp-3 flex-1 text-[0.875rem] leading-[1.75] text-text-secondary">{item.text}</p>
       <p className="mt-3.5 flex gap-2 border-t border-border-default pt-3.5 text-label">
         <span className="font-bold text-teal-strong">프롬핏</span>
         <span className="text-text-tertiary">{item.foot}</span>
@@ -122,10 +122,10 @@ export function TemplateRail({ templates, lessons }: Props) {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="rail-title" className="text-[26px] font-bold leading-[1.3] tracking-[-0.03em] md:text-h2">
+            <h2 id="rail-title" className="text-[1.625rem] font-bold leading-[1.3] tracking-[-0.03em] md:text-h2">
               상황별 템플릿 모음
             </h2>
-            <p className="mt-2 text-[14px] text-text-secondary">내 일에 맞는 템플릿을 골라 보세요</p>
+            <p className="mt-2 text-[0.875rem] text-text-secondary">내 일에 맞는 템플릿을 골라 보세요</p>
           </div>
           <div role="group" aria-label="보기" className="flex gap-1">
             {TABS.map((t) => (
