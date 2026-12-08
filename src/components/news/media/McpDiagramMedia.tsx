@@ -53,7 +53,7 @@ export function McpDiagramMedia({ media, size, className }: { media: McpMedia; s
             key={key}
             aria-hidden="true"
             className={`absolute flex items-center justify-center whitespace-nowrap rounded-[10px] font-bold ${
-              hero ? "h-[40px] w-[78px] text-[13px] sm:w-[88px] sm:text-sm" : "h-[34px] w-[67px] text-xs"
+              hero ? "h-[40px] w-[78px] text-[0.8125rem] sm:w-[88px] sm:text-sm" : "h-[34px] w-[67px] text-xs"
             } ${isHub ? "bg-teal-strong text-white" : "border border-solid bg-white text-text-primary"}`}
             style={{
               left: pct(MCP_CENTERS[key].x, width),

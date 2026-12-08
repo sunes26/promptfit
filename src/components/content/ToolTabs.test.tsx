@@ -14,7 +14,12 @@ function Sample() {
       <ToolTab tool="claude" verified="2026-12-06">
         Claude 방법
       </ToolTab>
-      <ToolTab tool="gemini" verified="2026-12-05" paid="required" freeAlt="무료 계정으로 같은 질문을 해 보세요">
+      <ToolTab
+        tool="gemini"
+        verified="2026-12-05"
+        paid="required"
+        freeAlt="무료 계정으로 같은 질문을 해 보세요"
+      >
         Gemini 방법
       </ToolTab>
     </ToolTabs>
@@ -95,12 +100,12 @@ describe("ToolTabs", () => {
     expect(panel).toHaveAttribute("aria-labelledby", tabs[0].id);
   });
 
-  it("shows per-tab verified date and the name-may-change notice", () => {
+  it("does not show per-tab verified dates", () => {
     render(<Sample />);
     const panels = screen.getAllByRole("tabpanel", { hidden: true });
-    expect(panels[0]).toHaveTextContent("2026-12-07");
-    expect(panels[1]).toHaveTextContent("2026-12-06");
-    expect(panels[0]).toHaveTextContent("화면 이름은 바뀔 수 있어요. 이름을 찾아 쓰세요.");
+    expect(panels[0]).not.toHaveTextContent("확인일");
+    expect(panels[0]).not.toHaveTextContent("2026-12-07");
+    expect(panels[1]).not.toHaveTextContent("2026-12-06");
   });
 
   it("shows the paid badge with verified date and the free alternative", () => {
@@ -108,7 +113,7 @@ describe("ToolTabs", () => {
     render(<Sample />);
     const panel = screen.getByRole("tabpanel");
     expect(panel).toHaveTextContent("유료 필요");
-    expect(panel).toHaveTextContent("확인일 2026-12-05");
+    expect(panel).not.toHaveTextContent("확인일");
     expect(panel).toHaveTextContent("무료 대체 있음");
     expect(panel).toHaveTextContent("무료 계정으로 같은 질문을 해 보세요");
     expect(screen.getAllByText(/유료 필요/)).toHaveLength(1);
@@ -147,10 +152,9 @@ describe("ToolTabs", () => {
       </>,
     );
     fireEvent.click(screen.getAllByRole("tab", { name: "Claude" })[0]);
-    expect(screen.getAllByRole("tab", { name: "Claude" }).map((t) => t.getAttribute("aria-selected"))).toEqual([
-      "true",
-      "true",
-    ]);
+    expect(
+      screen.getAllByRole("tab", { name: "Claude" }).map((t) => t.getAttribute("aria-selected")),
+    ).toEqual(["true", "true"]);
   });
 });
 

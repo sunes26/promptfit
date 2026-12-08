@@ -27,6 +27,7 @@ import {
   EMPTY_DRAFT,
   type OpenDraft,
   type OpenDrafts,
+  isAnswered,
 } from "./quiz-rules";
 
 /** 화면에 넘기는 문항. 객관식은 규격 v1처럼 type 없이도 쓸 수 있다. */
@@ -87,8 +88,10 @@ export function QuizPanel({ lessonId, questions, grading, mirrorNote }: QuizPane
   const hydrated = useHydrated();
   const progress = useProgress();
   const answered = allAnswered(questions, answers, drafts);
+  const remaining = questions.filter((q) => !isAnswered(q, answers, drafts)).length;
   const openIds = questions.flatMap((q) => (q.type === "open" ? [q.id] : []));
   const hasOpen = openIds.length > 0;
+  const submitHintId = `${lessonId}-submit-hint`;
   const showMirror = mirrorNote ?? (hasOpen || questions.some((q) => q.type !== "open" && Boolean(q.reviewOf)));
 
   // 이미 통과한 퀴즈는 저장된 답으로 채점 화면을 다시 보여 준다(결과는 서버에서 다시 받는다).
@@ -283,9 +286,9 @@ export function QuizPanel({ lessonId, questions, grading, mirrorNote }: QuizPane
             >
               <span className="text-accent-strong">Q{index + 1}.</span> {q.question}
               {q.type === "open" ? (
-                <span className="ml-2 align-middle text-label font-bold text-text-secondary">생각해 보기</span>
+                <span className="ml-2 align-middle text-[0.9375rem] font-bold text-text-secondary">생각해 보기</span>
               ) : q.reviewOf ? (
-                <span className="ml-2 align-middle text-label font-bold text-text-secondary">복습</span>
+                <span className="ml-2 align-middle text-[0.9375rem] font-bold text-text-secondary">복습</span>
               ) : null}
             </h3>
             {q.type === "open" ? (
@@ -315,11 +318,19 @@ export function QuizPanel({ lessonId, questions, grading, mirrorNote }: QuizPane
                 type="submit"
                 size="lg"
                 disabled={!answered || phase === "grading"}
+                aria-describedby={answered ? undefined : submitHintId}
                 className="w-full md:w-auto"
               >
                 {phase === "grading" ? "채점하는 중" : hasOpen ? "채점하고 모범답안 보기" : "채점하기"}
               </Button>
             </div>
+            {answered ? null : (
+              <p id={submitHintId} className="text-body-sm text-text-secondary">
+                {hasOpen
+                  ? `아직 답하지 않은 문제가 ${remaining}개 있어요. 객관식은 보기를 고르고, 생각해 보기는 '내 답 확인하기'를 눌러 주세요.`
+                  : `아직 답하지 않은 문제가 ${remaining}개 있어요. 보기를 모두 골라야 채점할 수 있어요.`}
+              </p>
+            )}
             {error ? (
               <p role="alert" className="text-body-sm text-error-strong">
                 {error} 채점하기를 다시 눌러 주세요.

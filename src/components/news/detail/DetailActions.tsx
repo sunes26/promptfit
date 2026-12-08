@@ -16,7 +16,7 @@ const COPY_LABEL: Record<CopyStatus, string> = {
 };
 
 const BUTTON_BASE =
-  "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-button border px-3 md:px-[18px] text-[14px] font-bold leading-none transition-colors";
+  "inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-button border px-3 md:px-[18px] text-[0.875rem] font-bold leading-none transition-colors";
 
 interface DetailActionsProps {
   title: string;

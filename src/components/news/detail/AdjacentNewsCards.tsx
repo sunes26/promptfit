@@ -26,7 +26,7 @@ function AdjacentCard({ weekSlug, item, label, className }: AdjacentCardProps) {
       )}
     >
       <span className="text-label font-bold leading-[1.4] text-text-secondary">{label}</span>
-      <span className="line-clamp-3 text-[14.5px] font-bold leading-[1.5] text-text-primary md:leading-[1.45]">
+      <span className="line-clamp-3 text-[0.9062rem] font-bold leading-[1.5] text-text-primary md:leading-[1.45]">
         <span className="text-accent md:text-text-primary">#{formatIssueNumber(item.id)}</span> {item.title}
       </span>
     </Link>

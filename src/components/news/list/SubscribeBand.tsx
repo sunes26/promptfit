@@ -12,7 +12,7 @@ export function SubscribeBand() {
           <p className="inline-block rounded-full border border-accent-border bg-white px-3 py-1 text-label font-semibold text-accent-strong">
             매주 월요일 오전 8시 발송
           </p>
-          <h2 className="mt-4 text-[26px] font-extrabold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-h2">
+          <h2 className="mt-4 text-[1.625rem] font-extrabold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-h2">
             다음 주 AI 최신소식도 메일함으로 받아보세요
           </h2>
           <p className="mt-3 text-body-sm text-text-secondary">

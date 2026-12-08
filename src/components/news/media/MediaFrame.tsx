@@ -43,7 +43,7 @@ export function MediaPill({ size, className, children }: TextProps) {
   return (
     <span
       className={`absolute left-[14px] top-[14px] whitespace-nowrap rounded-full bg-white px-[10px] py-[4px] font-bold leading-[1.2] ${
-        size === "hero" ? "text-xs" : "text-[11px]"
+        size === "hero" ? "text-xs" : "text-[0.6875rem]"
       }${className ? ` ${className}` : ""}`}
     >
       {children}
@@ -56,7 +56,7 @@ export function MediaBadge({ size, className, children }: TextProps) {
   return (
     <span
       className={`absolute right-3 top-[18px] whitespace-nowrap font-bold leading-[1.2] tracking-[0.08em] ${
-        size === "hero" ? "text-[11px]" : "text-[10px]"
+        size === "hero" ? "text-[0.6875rem]" : "text-[0.625rem]"
       }${className ? ` ${className}` : ""}`}
     >
       {children}

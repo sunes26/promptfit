@@ -39,22 +39,16 @@ export interface ToolTabsProps {
 }
 
 function PanelHead({ spec }: { spec: ToolTabSpec }) {
+  if (!spec.paid) return null;
   return (
-    <div className="mb-4 space-y-3">
-      {spec.paid ? (
-        <div
-          role="note"
-          className="rounded-card bg-warning-weak px-5 py-4 text-body-sm font-medium leading-[1.6] text-text-primary"
-        >
-          <p className="m-0 text-body font-bold text-warning-strong">
-            유료 필요 <span className="text-body-sm font-medium">(확인일 {spec.verified}, 무료 대체 있음)</span>
-          </p>
-          <p className="m-0 mt-1">무료로 하려면: {spec.freeAlt}</p>
-        </div>
-      ) : null}
-      <p className="m-0 text-caption text-text-secondary">
-        {TOOL_LABEL[spec.tool]} 화면 확인일 {spec.verified} · 화면 이름은 바뀔 수 있어요. 이름을 찾아 쓰세요.
+    <div
+      role="note"
+      className="mb-4 rounded-card bg-warning-weak px-5 py-4 text-body-sm font-medium leading-[1.6] text-text-primary"
+    >
+      <p className="m-0 text-body font-bold text-warning-strong">
+        유료 필요 <span className="text-body-sm font-medium">(무료 대체 있음)</span>
       </p>
+      <p className="m-0 mt-1">무료로 하려면: {spec.freeAlt}</p>
     </div>
   );
 }
@@ -88,7 +82,8 @@ export function ToolTabs({ children, ariaLabel = "도구 선택" }: ToolTabsProp
           aria-label="안내"
           className="mb-4 rounded-card bg-accent-weak px-5 py-4 text-body-sm font-medium leading-[1.6] text-text-primary"
         >
-          원리는 같아요. 화면 이름만 달라요. 지금 쓰는 도구는 그대로 쓰시고, 아래에서 가장 비슷한 것을 참고하세요.
+          원리는 같아요. 화면 이름만 달라요. 지금 쓰는 도구는 그대로 쓰시고, 아래에서 가장 비슷한 것을
+          참고하세요.
         </aside>
       ) : null}
       <LessonTabs

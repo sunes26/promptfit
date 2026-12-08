@@ -41,22 +41,22 @@ function PromptCard({ prompt }: { prompt: LibraryPrompt }) {
           className="object-cover"
         />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[110px] bg-gradient-to-b from-transparent to-black/50" />
-        <span className="absolute left-4 top-4 rounded-full bg-bg-card px-[11px] py-1.5 text-[11px] font-bold leading-none text-text-primary">
+        <span className="absolute left-4 top-4 rounded-full bg-bg-card px-[11px] py-1.5 text-[0.6875rem] font-bold leading-none text-text-primary">
           템플릿
         </span>
         {prompt.blankCount > 0 ? (
-          <span className="absolute bottom-4 right-4 rounded-full bg-black/55 px-[11px] py-1.5 text-[11px] font-bold leading-none text-text-inverse">
+          <span className="absolute bottom-4 right-4 rounded-full bg-black/55 px-[11px] py-1.5 text-[0.6875rem] font-bold leading-none text-text-inverse">
             빈칸 {prompt.blankCount}개
           </span>
         ) : null}
       </span>
       <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2">
-        <h3 className="text-[19px] font-bold leading-[1.2] text-text-primary group-hover:text-accent-strong">
+        <h3 className="text-[1.1875rem] font-bold leading-[1.2] text-text-primary group-hover:text-accent-strong">
           {prompt.title}
         </h3>
         <span className="text-label text-text-tertiary">{prompt.category}</span>
       </div>
-      <p className="mt-2 text-[14px] leading-[1.65] text-text-secondary">{prompt.description}</p>
+      <p className="mt-2 text-[0.875rem] leading-[1.65] text-text-secondary">{prompt.description}</p>
     </Link>
   );
 }
@@ -75,8 +75,8 @@ export function PromptLibrary({ prompts }: Props) {
       <Container>
         <div className="flex items-center gap-4">
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] font-bold leading-none text-teal-strong">프롬프트 라이브러리</p>
-            <h2 id="library-title" className="mt-2 text-[26px] font-bold leading-[1.3] tracking-[-0.03em] md:text-h2">
+            <p className="text-[0.875rem] font-bold leading-none text-teal-strong">프롬프트 라이브러리</p>
+            <h2 id="library-title" className="mt-2 text-[1.625rem] font-bold leading-[1.3] tracking-[-0.03em] md:text-h2">
               이런 상황에서 바로 쓰는 프롬프트
             </h2>
           </div>

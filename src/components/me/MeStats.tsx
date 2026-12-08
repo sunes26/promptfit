@@ -13,7 +13,7 @@ interface StatTileProps {
 function StatTile({ value, label }: StatTileProps) {
   return (
     <li className="flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-card border border-border-default bg-bg-card px-3 py-3.5 text-center md:min-w-28 md:flex-none md:px-6 md:py-[18px]">
-      <p className="text-[22px] font-black leading-none text-accent md:text-[28px]">{value}</p>
+      <p className="text-[1.375rem] font-black leading-none text-accent md:text-[1.75rem]">{value}</p>
       <p className="text-label text-text-secondary">{label}</p>
     </li>
   );

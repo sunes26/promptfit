@@ -27,7 +27,7 @@ function ToolCard({ id, maker, count }: { id: ToolLogoId; maker: string; count: 
         <ToolLogo tool={id} className="size-6" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[17px] font-bold leading-tight text-text-primary">{GUIDE_GROUP_LABEL[id]}</span>
+        <span className="block text-[1.0625rem] font-bold leading-tight text-text-primary">{GUIDE_GROUP_LABEL[id]}</span>
         <span className="mt-1 block text-label text-text-secondary">
           {maker}
           {count > 0 ? ` · 가이드 ${count}편` : null}
@@ -50,7 +50,7 @@ export function ToolStrip({ guideCounts = {} }: ToolStripProps) {
       <Container className="flex flex-col gap-5 py-10 md:py-12 lg:flex-row lg:items-center lg:gap-12">
         <div className="lg:w-[260px] lg:shrink-0">
           <p className="text-label font-bold text-accent">함께 쓰는 AI</p>
-          <h2 id="tool-strip-title" className="mt-1.5 text-[21px] font-bold leading-snug text-text-primary">
+          <h2 id="tool-strip-title" className="mt-1.5 text-[1.3125rem] font-bold leading-snug text-text-primary">
             쓰는 도구부터 골라 보세요
           </h2>
           <p className="mt-1.5 text-caption text-text-secondary">화면과 기능이 도구마다 달라요.</p>

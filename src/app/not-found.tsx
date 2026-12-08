@@ -42,7 +42,7 @@ export default function NotFound() {
         className="size-[180px] rounded-[24px] object-cover md:size-[280px]"
       />
       <p className="mt-5 text-body-sm font-black leading-none text-accent-strong">404</p>
-      <h1 className="mt-5 text-[24px] font-bold leading-[1.3] tracking-[-0.03em] md:text-h1">찾는 페이지가 없어요</h1>
+      <h1 className="mt-5 text-[1.5rem] font-bold leading-[1.3] tracking-[-0.03em] md:text-h1">찾는 페이지가 없어요</h1>
       <p className="mt-4 text-body-sm leading-[1.7] text-text-secondary md:mt-5 md:text-body">
         주소가 바뀌었거나 사라졌을 수 있어요.
         <br className="hidden md:block" /> 아래에서 필요한 곳으로 이동해 보세요.

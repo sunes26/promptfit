@@ -73,7 +73,7 @@ function CourseCard({ course, href }: { course: CourseFacts; href: string }) {
         <span className="hidden md:block">
           <Badge variant="new">NEW</Badge>
         </span>
-        <h3 className="text-h4 font-bold md:mt-3.5 md:text-[34px] md:leading-[1.28] md:tracking-[-0.03em] md:text-text-inverse lg:text-[28px] xl:text-[34px]">
+        <h3 className="text-h4 font-bold md:mt-3.5 md:text-[2.125rem] md:leading-[1.28] md:tracking-[-0.03em] md:text-text-inverse lg:text-[1.75rem] xl:text-[2.125rem]">
           <span className="hidden md:inline">처음 쓰는 AI</span>
           <br className="hidden md:block" />
           초급 코스 {course.lessons}강이 열렸어요

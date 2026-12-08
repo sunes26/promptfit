@@ -99,7 +99,7 @@ export default async function GuideGroupPage({ params }: GroupPageProps) {
       <Breadcrumb items={[{ label: "홈", href: "/" }, { label: "AI 도구 가이드", href: "/guides" }, { label }]} />
       <header className="mt-2 grid items-center gap-6 pb-8 md:mt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,380px)] md:gap-10 md:pb-10">
         <div className="min-w-0">
-          <h1 className="text-[28px] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-h1">
+          <h1 className="text-[1.75rem] font-bold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-h1">
             {label} 가이드
           </h1>
           <p className="mt-3 max-w-[560px] text-body-sm text-text-secondary md:mt-3.5 md:text-body">{describe(group)}</p>

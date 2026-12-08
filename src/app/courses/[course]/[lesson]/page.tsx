@@ -10,6 +10,7 @@ import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { SafetyGateBanner } from "@/components/learn/SafetyGateBanner";
 import { safetyGateCards } from "@/components/learn/safety-gate";
 import { LessonView } from "@/components/learn/LessonView";
+import { PrerequisiteNote } from "@/components/learn/PrerequisiteNote";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { loadMdx } from "@/lib/content/mdx";
 import { articleJsonLd, breadcrumbJsonLd, JsonLd, lessonLearningInput } from "@/lib/seo/jsonld";
@@ -49,6 +50,7 @@ export default async function LessonPage({ params }: PageProps) {
   const crumbs = lessonCrumbs(r);
   const v2 = lesson.layout === "v2";
   const coreLessons = r.lessons.filter((l) => l.track !== "optional");
+  const coreRefs = coreLessons.map(toLessonRef);
   const gateCards = safetyGateCards(r.lessons, lesson).map(toLessonRef);
 
   return (
@@ -73,6 +75,7 @@ export default async function LessonPage({ params }: PageProps) {
         <article className="min-w-0">
           <div className="max-w-[760px]">
             {gateCards.length > 0 ? <SafetyGateBanner courseSlug={course.slug} cards={gateCards} /> : null}
+            <PrerequisiteNote courseSlug={course.slug} coreLessons={coreRefs} currentId={lesson.id} />
             <LessonHeader
               title={lesson.title}
               description={lesson.description}

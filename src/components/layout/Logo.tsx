@@ -29,7 +29,7 @@ export function Logo({ className, showMark = true, compact = false }: LogoProps)
           <BrandMark className="size-[72%] text-text-inverse" />
         </span>
       ) : null}
-      <span className="text-[19px] font-black leading-none tracking-[-0.03em] text-text-primary md:text-[22px]">
+      <span className="text-[1.1875rem] font-black leading-none tracking-[-0.03em] text-text-primary md:text-[1.375rem]">
         {SITE.name}
       </span>
       <span className="sr-only"> 홈</span>

@@ -22,7 +22,7 @@ export function Hero({ firstLessonHref, badge }: Props) {
           </p>
           <h1
             id="home-title"
-            className="mt-[18px] text-[32px] font-bold leading-[1.25] tracking-[-0.03em] md:text-[44px] xl:text-display xl:leading-[1.15]"
+            className="mt-[18px] text-[2rem] font-bold leading-[1.25] tracking-[-0.03em] md:text-[2.75rem] xl:text-display xl:leading-[1.15]"
           >
             AI에게 말 거는 법,
             <br />
@@ -54,7 +54,7 @@ export function Hero({ firstLessonHref, badge }: Props) {
             />
           </div>
           <div className="absolute -left-[150px] top-10 hidden rounded-[16px] bg-bg-card px-[18px] py-3.5 shadow-[0_8px_24px_rgb(0_0_0/0.12)] lg:block">
-            <p className="text-[14px] font-bold leading-[1.2]">처음이세요?</p>
+            <p className="text-[0.875rem] font-bold leading-[1.2]">처음이세요?</p>
             <p className="mt-1 text-label leading-[1.2] text-text-secondary">빈칸 하나부터 시작해요</p>
           </div>
         </div>

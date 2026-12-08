@@ -24,7 +24,7 @@ export function QuizOpenInput({ question, draft, onChange }: QuizOpenInputProps)
         말로 해도 돼요. 키보드의 마이크 버튼을 누르고 말하면 글자로 바뀌어요. 쓰지 않고 말이나 머릿속으로만 답해도 괜찮아요.
       </p>
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${uid}-text`} className="text-label font-semibold text-text-primary">
+        <label htmlFor={`${uid}-text`} className="text-[0.9375rem] font-semibold text-text-primary">
           내 답 (적지 않아도 돼요. 저장하지 않아요)
         </label>
         <textarea
@@ -39,7 +39,7 @@ export function QuizOpenInput({ question, draft, onChange }: QuizOpenInputProps)
       </div>
       {question.choices.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <p className="text-label font-semibold text-text-primary">보기에서 골라도 돼요</p>
+          <p className="text-[0.9375rem] font-semibold text-text-primary">보기에서 골라도 돼요</p>
           <QuizOptionGroup label={`${question.question} 보기`}>
             {question.choices.map((c) => (
               <QuizOption
@@ -65,7 +65,7 @@ export function QuizOpenInput({ question, draft, onChange }: QuizOpenInputProps)
             확인했어요. 아래 채점 버튼을 누르면 모범답안을 볼 수 있어요.
           </p>
         ) : (
-          <p className="text-caption text-text-secondary">답을 정했으면 눌러 주세요. 말로만 답했어도 돼요.</p>
+          <p className="text-[0.9375rem] text-text-secondary">답을 정했으면 눌러 주세요. 말로만 답했어도 돼요.</p>
         )}
       </div>
     </div>

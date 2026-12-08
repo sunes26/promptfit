@@ -21,7 +21,7 @@ export interface ToolOpenLinkProps {
 }
 
 const SIZE: Record<NonNullable<ToolOpenLinkProps["size"]>, string> = {
-  chip: "min-h-9 gap-1.5 rounded-full pl-2.5 pr-2 text-body-sm text-text-primary",
+  chip: "min-h-11 gap-1.5 rounded-full pl-2.5 pr-2 text-body-sm text-text-primary",
   button: "min-h-11 gap-1.5 rounded-control px-4 text-body-sm text-text-primary",
   // 보이는 크기는 28px 그대로 두고, 위아래 8px씩 투명한 ::before로 누르는 영역을 44px까지 넓힌다.
   // 카드 한 줄에 세 개가 들어가도록 ↗ 없이 좁게 둔다(새 창 안내는 aria-label·title에 있다).

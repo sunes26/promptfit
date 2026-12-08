@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronRight, Lock } from "lucide-react";
+import { Check, ChevronRight, Info } from "lucide-react";
 import Link from "next/link";
 import clsx from "clsx";
 import type { CourseMeta } from "@/lib/content/schema";
@@ -13,7 +13,7 @@ export interface RoadmapStatusProps {
   input: CourseProgressInput;
 }
 
-const HINT = "이전 강의를 먼저 완료하세요";
+const HINT = "앞 강의를 먼저 하면 좋아요";
 
 type Outline = CourseMeta["outline"][number];
 
@@ -67,7 +67,7 @@ function RowBody({ item, step, hasProgress }: RowBodyProps) {
         </span>
         {step === "hint" ? (
           <span className="inline-flex items-center gap-1 text-label text-text-tertiary">
-            <Lock aria-hidden="true" strokeWidth={1.75} className="size-3.5" />
+            <Info aria-hidden="true" strokeWidth={1.75} className="size-3.5" />
             {HINT}
           </span>
         ) : null}
@@ -81,7 +81,7 @@ function RowBody({ item, step, hasProgress }: RowBodyProps) {
 
 /**
  * 코스 상세의 강의 목록(시안 31:176). 줄 전체가 강의 링크이고, 진도에 따라 완료·진행 중 표시가 붙는다.
- * 잠금은 눈에 보이는 안내일 뿐 공개된 강의는 모두 눌러 읽을 수 있다.
+ * 앞 강 안내는 권장일 뿐 잠금이 아니다. 공개된 강의는 모두 눌러 읽을 수 있다.
  */
 export function RoadmapStatus({ course, input }: RoadmapStatusProps) {
   const view = useCourseProgress(input);

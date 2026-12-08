@@ -100,7 +100,7 @@ test("(b) 완료 뒤: 이어서 듣기 띠와 로드맵 1강 완료", async ({ p
   await expect(first.getByText("완료", { exact: true })).toBeVisible();
   await expect(first.getByRole("link", { name: "1강 다시 보기" })).toBeVisible();
   await expect(roadmap.getByRole("link", { name: "2강 이어서 듣기" })).toBeVisible();
-  await expect(roadmap.getByText("이전 강의를 먼저 완료하세요")).toHaveCount(1);
+  await expect(roadmap.getByText("앞 강의를 먼저 하면 좋아요")).toHaveCount(1);
 
   // 다시 들어오면 통과한 채점 화면을 보여 준다.
   await page.goto(`${LESSON}#quiz`);

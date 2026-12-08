@@ -16,14 +16,14 @@ export function VideoMedia({ media, size, className }: { media: VideoMediaData; 
     >
       <span
         className={`absolute left-[14px] top-[14px] flex items-center gap-[6px] whitespace-nowrap rounded-full bg-black/40 px-[10px] py-[4px] font-bold leading-[1.2] tracking-[0.06em] text-white ${
-          hero ? "text-[11px]" : "text-[10px]"
+          hero ? "text-[0.6875rem]" : "text-[0.625rem]"
         }`}
       >
         <span aria-hidden="true" className="size-[6px] rounded-full" style={{ backgroundColor: VIDEO_CONSTANTS.dot }} />
         {VIDEO_CONSTANTS.badge}
       </span>
       {media.duration ? (
-        <span className={`absolute right-3 top-[18px] font-bold leading-[1.2] text-white ${hero ? "text-xs" : "text-[11px]"}`}>
+        <span className={`absolute right-3 top-[18px] font-bold leading-[1.2] text-white ${hero ? "text-xs" : "text-[0.6875rem]"}`}>
           {media.duration}
         </span>
       ) : null}

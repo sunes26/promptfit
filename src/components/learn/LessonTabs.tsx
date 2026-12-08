@@ -62,8 +62,13 @@ export function LessonTabs({
   }
 
   return (
-    <div>
-      <div role="tablist" aria-label={ariaLabel} className="flex border-b border-border-default md:gap-2">
+    <div className="@container">
+      {/* 칸 폭이 16rem 아래(글자 150%쯤)면 2x2로 접는다. rem 기준이라 글자가 커질 때만 바뀐다. */}
+      <div
+        role="tablist"
+        aria-label={ariaLabel}
+        className="grid grid-cols-4 border-b border-border-default @max-[16rem]:grid-cols-2 md:flex md:flex-wrap md:gap-2"
+      >
         {tabs.map((tab, index) => {
           const active = tab.id === activeId;
           return (

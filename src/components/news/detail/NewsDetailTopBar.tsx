@@ -18,7 +18,7 @@ export function NewsDetailTopBar({ week, itemId }: NewsDetailTopBarProps) {
       <Container className="flex flex-col items-start gap-1 py-4 md:flex-row md:items-center md:justify-between md:gap-3 md:py-5 max-md:[&_nav_a]:min-h-8">
         <Link
           href={weekPath}
-          className="inline-flex min-h-11 items-center gap-1 rounded-button bg-bg-surface px-3 text-[13px] md:px-4 md:text-[13.5px] font-bold text-text-primary transition-colors hover:bg-bg-surface-2"
+          className="inline-flex min-h-11 items-center gap-1 rounded-button bg-bg-surface px-3 text-[0.8125rem] md:px-4 md:text-[0.8438rem] font-bold text-text-primary transition-colors hover:bg-bg-surface-2"
         >
           <span aria-hidden="true">‹</span>
           {week.shortLabel} 전체소식으로

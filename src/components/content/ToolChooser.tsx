@@ -91,14 +91,14 @@ export function ToolChooser({ recommended, children }: ToolChooserProps) {
   return (
     <fieldset className="my-6 min-w-0 border-0 p-0">
       <legend className="mb-3 text-h3 font-bold text-text-primary">처음엔 하나만 고르세요</legend>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr))]">
         {TAB_TOOLS.map((id) => (
           <Option key={id} name={name} value={id} checked={tool === id} onSelect={select}>
-            <span className="flex items-center gap-3">
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <ToolLogo tool={id} className="size-7" />
-              <span className="text-body font-bold text-text-primary">{TOOL_LABEL[id]}</span>
+              <span className="whitespace-nowrap text-body font-bold text-text-primary [overflow-wrap:normal]">{TOOL_LABEL[id]}</span>
               {recommended === id ? (
-                <span className="ml-auto rounded-full bg-accent-badge px-2.5 py-1 text-label font-bold text-accent-strong">
+                <span className="ml-auto whitespace-nowrap rounded-full bg-accent-badge px-2.5 py-1 text-label font-bold text-accent-strong">
                   추천
                 </span>
               ) : null}

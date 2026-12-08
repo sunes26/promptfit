@@ -35,4 +35,15 @@ describe("Header", () => {
     expect(logo!.textContent?.trim().startsWith("프롬핏")).toBe(true);
     expect(screen.getByRole("link", { name: /^프롬핏/ })).toBe(logo);
   });
+
+  it("데스크톱 메뉴 전환은 화면 폭(xl)이 아니라 머리줄 폭(rem 컨테이너 쿼리)으로 정한다", () => {
+    const { container } = render(<Header />);
+    const header = container.querySelector("header")!;
+    expect(header.className).toContain("@container");
+    const nav = screen.getByRole("navigation", { name: "주 메뉴" });
+    expect(nav.className).toContain("@min-[78rem]:flex");
+    expect(nav.className).not.toMatch(/(^|\s)xl:/);
+    const mobileSearch = screen.getByRole("link", { name: "검색" });
+    expect(mobileSearch.parentElement!.className).toContain("@min-[78rem]:hidden");
+  });
 });

@@ -20,7 +20,7 @@ const STYLE: Record<CalloutType, { box: string; label: string; text: string }> =
 export function Callout({ type = "info", children }: CalloutProps) {
   const style = STYLE[type];
   return (
-    <aside className={cn("my-6 flex gap-3.5 rounded-card px-6 py-5", style.box)} aria-label={style.text}>
+    <aside className={cn("my-6 flex flex-col gap-1.5 rounded-card px-6 py-5 md:flex-row md:gap-3.5", style.box)} aria-label={style.text}>
       <span aria-hidden="true" className={cn("shrink-0 text-caption font-black leading-[1.5] md:pt-px", style.label)}>
         {style.text}
       </span>

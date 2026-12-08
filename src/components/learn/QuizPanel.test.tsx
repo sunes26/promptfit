@@ -77,6 +77,27 @@ describe("QuizPanel 규격 v1(classic) 회귀", () => {
   });
 });
 
+describe("QuizPanel 채점 버튼이 꺼진 이유", () => {
+  it("꺼져 있는 동안 남은 문제 수와 할 일을 알려 주고 aria-describedby로 잇는다", () => {
+    render(<QuizPanel lessonId="l1" questions={classic} grading={grading} />);
+    const submit = screen.getByRole("button", { name: "채점하기" });
+    expect(submit).toBeDisabled();
+    const hint = screen.getByText("아직 답하지 않은 문제가 2개 있어요. 보기를 모두 골라야 채점할 수 있어요.");
+    expect(submit).toHaveAttribute("aria-describedby", hint.id);
+    fireEvent.click(screen.getAllByRole("radio", { name: "가" })[0]);
+    expect(screen.getByText(/답하지 않은 문제가 1개/)).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("radio", { name: "다" })[0]);
+    expect(submit).toBeEnabled();
+    expect(submit).not.toHaveAttribute("aria-describedby");
+    expect(screen.queryByText(/답하지 않은 문제/)).toBeNull();
+  });
+
+  it("서술형이 있으면 '내 답 확인하기'를 안내한다", () => {
+    render(<QuizPanel lessonId="l1" questions={v2} grading={grading} />);
+    expect(screen.getByText(/답하지 않은 문제가 3개 있어요.*'내 답 확인하기'를 눌러 주세요/)).toBeInTheDocument();
+  });
+});
+
 describe("QuizPanel 규격 v2: 서술·수정형", () => {
   it("거울 안내와 복습 꼬리표를 보여 주고, 서술형을 확인해야 채점 버튼이 열린다", () => {
     render(<QuizPanel lessonId="l1" questions={v2} grading={grading} />);

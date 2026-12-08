@@ -11,7 +11,7 @@ export function NewsListHero() {
         <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
         {PILL}
       </p>
-      <h1 className="mt-4 text-[32px] font-extrabold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-[44px]">
+      <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.3] tracking-[-0.03em] text-text-primary md:text-[2.75rem]">
         이번 주 꼭 알아야 할
         <br />
         AI 최신소식

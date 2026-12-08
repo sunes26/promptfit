@@ -47,7 +47,7 @@ export function MobileTabBar() {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-11 flex-col items-center justify-center gap-1 rounded-button text-[11px] leading-none",
+                    "flex h-11 flex-col items-center justify-center gap-1 rounded-button text-[0.6875rem] leading-none",
                     active ? "font-bold text-accent" : "font-medium text-text-tertiary hover:text-text-primary",
                   )}
                 >

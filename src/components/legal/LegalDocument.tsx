@@ -97,7 +97,7 @@ export function LegalDocument({ document, numbering = "none" }: LegalDocumentPro
           <div className="mt-8 space-y-8">
             {document.sections.map((section, index) => (
               <section key={section.id} aria-labelledby={section.id}>
-                <h2 id={section.id} className="text-h3 font-bold leading-[1.3] md:text-[22px]">
+                <h2 id={section.id} className="text-h3 font-bold leading-[1.3] md:text-[1.375rem]">
                   {toc[index]?.label ?? section.title}
                 </h2>
                 {section.blocks.map((block, blockIndex) => (

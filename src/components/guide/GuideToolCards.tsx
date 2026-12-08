@@ -48,7 +48,7 @@ function ToolCard({ id, count, first }: GuideToolCardData & { first: boolean }) 
           />
         </div>
         <div className="flex min-h-[110px] flex-col justify-center gap-1.5 px-4 py-4 md:gap-2 md:px-6 md:py-[22px]">
-          <h3 className="text-[19px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[24px]">
+          <h3 className="text-[1.1875rem] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary md:text-[1.5rem]">
             {label}
           </h3>
           <p className="text-label text-text-secondary md:text-caption">가이드 {count}개</p>

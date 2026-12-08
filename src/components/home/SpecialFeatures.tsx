@@ -44,7 +44,7 @@ export function SpecialFeatures() {
     <section aria-labelledby="feature-title" className="py-16 md:py-[88px]">
       <Container className="flex flex-col items-center text-center">
         <p className="text-body-sm font-bold leading-none text-teal-strong">프롬핏의 학습 방식</p>
-        <h2 id="feature-title" className="mt-6 text-[26px] font-bold leading-[1.4] tracking-[-0.03em] md:mt-11 md:text-h2">
+        <h2 id="feature-title" className="mt-6 text-[1.625rem] font-bold leading-[1.4] tracking-[-0.03em] md:mt-11 md:text-h2">
           프롬핏은 처음 쓰는 사람의 눈높이로
           <br />
           프롬프트 학습을 만들어요
@@ -53,7 +53,7 @@ export function SpecialFeatures() {
           {FEATURES.map((f, i) => (
             <li key={f.title} className="flex w-full max-w-[200px] flex-col items-center gap-3">
               <StripIcon index={i} />
-              <h3 className="text-[17px] font-bold leading-[1.2]">{f.title}</h3>
+              <h3 className="text-[1.0625rem] font-bold leading-[1.2]">{f.title}</h3>
               <p className="text-caption leading-[1.65] text-text-secondary">
                 {f.lines[0]}
                 <br />

@@ -28,8 +28,8 @@ const term = (over: Partial<Record<string, string>> = {}) => ({
 });
 
 describe("용어 사전 데이터", () => {
-  it("design §4-1의 15개 용어로 시작한다", () => {
-    expect(terms).toHaveLength(15);
+  it("design §4-1의 15개 용어로 시작해 그 뒤로 늘어난다", () => {
+    expect(terms.length).toBeGreaterThanOrEqual(15);
     for (const id of ["prompt", "hallucination", "token", "context-window", "api-key", "p95", "hook"]) {
       expect(getGlossaryTerm(id)).toBeDefined();
     }
@@ -60,7 +60,10 @@ describe("용어 사전 데이터", () => {
 
 describe("용어 사전 스키마", () => {
   it("id·쉬운 말·전문 용어가 겹치면 거부한다", () => {
-    const dup = { lastVerified: "2026-12-07", terms: [term(), term({ plain: "다른 말", term: "다른 용어" })] };
+    const dup = {
+      lastVerified: "2026-12-07",
+      terms: [term(), term({ plain: "다른 말", term: "다른 용어" })],
+    };
     expect(glossaryFileSchema.safeParse(dup).success).toBe(false);
     const dupPlain = { lastVerified: "2026-12-07", terms: [term(), term({ id: "t2", term: "다른 용어" })] };
     expect(glossaryFileSchema.safeParse(dupPlain).success).toBe(false);
@@ -81,8 +84,8 @@ describe("용어 사전 스키마", () => {
 describe("본문 <Term> 참조 검사", () => {
   const body = [
     '처음 <Term id="token">글자 조각</Term>을 말하고 <Term id="prompt" />도 써요.',
-    "`<Term id=\"hook\">` 는 코드 예시라 세지 않아요.",
-    "```mdx\n<Term id=\"p95\">x</Term>\n```",
+    '`<Term id="hook">` 는 코드 예시라 세지 않아요.',
+    '```mdx\n<Term id="p95">x</Term>\n```',
   ].join("\n");
 
   it("등장 순서대로 id를 뽑고 코드 안 예시는 세지 않는다", () => {
@@ -102,21 +105,29 @@ describe("본문 <Term> 참조 검사", () => {
 
   it("firstLesson의 코스가 없으면 문제로 돌려준다(strict면 강의도 확인, 옛 id도 인정)", () => {
     const opts = { lessons: [{ id: "beginner-11", legacyIds: ["beginner-03"] }], courseSlugs: ["beginner"] };
-    expect(findGlossaryRefProblems([{ id: "a", firstLesson: "ghost-01" }], opts)[0]?.reason).toBe("unknown-course");
-    expect(findGlossaryRefProblems([{ id: "a", firstLesson: "beginner-99" }], opts)).toEqual([]);
-    expect(findGlossaryRefProblems([{ id: "a", firstLesson: "beginner-99" }], { ...opts, strict: true })[0]?.reason).toBe(
-      "unknown-lesson",
+    expect(findGlossaryRefProblems([{ id: "a", firstLesson: "ghost-01" }], opts)[0]?.reason).toBe(
+      "unknown-course",
     );
-    expect(findGlossaryRefProblems([{ id: "a", firstLesson: "beginner-03" }], { ...opts, strict: true })).toEqual([]);
+    expect(findGlossaryRefProblems([{ id: "a", firstLesson: "beginner-99" }], opts)).toEqual([]);
+    expect(
+      findGlossaryRefProblems([{ id: "a", firstLesson: "beginner-99" }], { ...opts, strict: true })[0]
+        ?.reason,
+    ).toBe("unknown-lesson");
+    expect(
+      findGlossaryRefProblems([{ id: "a", firstLesson: "beginner-03" }], { ...opts, strict: true }),
+    ).toEqual([]);
   });
 });
 
 describe("모든 원고의 <Term> 사용", () => {
-  it.each(lessons.map((l) => [l.rel, l] as const))("강의 %s: 없는 용어·중복 감싸기·검사 불가 태그가 없다", (_rel, l) => {
-    expect(findUncheckableTermTags(l.body)).toEqual([]);
-    expect(findUnknownTermRefs(extractTermRefs(l.body), terms)).toEqual([]);
-    expect(findRepeatedTermRefs(l.body)).toEqual([]);
-  });
+  it.each(lessons.map((l) => [l.rel, l] as const))(
+    "강의 %s: 없는 용어·중복 감싸기·검사 불가 태그가 없다",
+    (_rel, l) => {
+      expect(findUncheckableTermTags(l.body)).toEqual([]);
+      expect(findUnknownTermRefs(extractTermRefs(l.body), terms)).toEqual([]);
+      expect(findRepeatedTermRefs(l.body)).toEqual([]);
+    },
+  );
 });
 
 describe("색인", () => {
