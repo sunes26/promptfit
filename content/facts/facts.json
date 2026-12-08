@@ -857,17 +857,17 @@
       "id": "claude.privacy.training-off-path",
       "kind": "menu",
       "label": "Claude 학습 끄는 위치",
-      "value": "왼쪽 아래 이름 → 설정 → 개인정보 보호 → 'AI 모델 개선 지원'을 끄세요.",
+      "value": "설정 → 개인정보보호 → 환경설정의 'AI 모델 개선 돕기' 스위치를 끄세요.",
       "tools": [
         "claude"
       ],
       "sourceUrls": [
         "https://privacy.claude.com/ko/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings"
       ],
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-08",
       "confidence": "M",
       "owner": "haeseong",
-      "note": "한국어 공식 도움말 기준. 앱 안 설정 화면은 도구 정책상 열지 못해 실제 한국어 문구는 미확인(영문 'Help improve our AI models')."
+      "note": "2026-12-08 오너가 찍은 PC 설정 화면에서 한국어 문구 'AI 모델 개선 돕기' 확인. 기본값은 화면만으로는 알 수 없음."
     },
     {
       "id": "claude.privacy.training-off-effect",
@@ -1667,7 +1667,7 @@
       "id": "claude.menu.usage",
       "kind": "menu",
       "label": "Claude 사용량 보는 위치",
-      "value": "왼쪽 아래 내 이름(프로필)을 눌러 열리는 메뉴에서 '사용량'을 열어요. 도움말에 따르면 지금까지 쓴 양과 다음 초기화까지 남은 시간이 보여요.",
+      "value": "설정 → '사용량'에서 '플랜 사용 한도'를 봐요. 지금 세션(Current session)이 얼마나 찼는지와 재설정까지 남은 시간, 주간 한도가 막대로 보여요.",
       "tools": [
         "claude"
       ],
@@ -1676,17 +1676,17 @@
         "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans",
         "https://claude.ai/new"
       ],
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-08",
       "confidence": "M",
       "owner": "haeseong",
-      "note": "2026-12-07 유료(Claude Ultra) 계정 PC 웹 화면에서 본 값. 오너 결정: 무료 화면도 기능은 비슷하다고 보고 사용. 프로필 메뉴의 '사용량' 항목 존재는 직접 확인, 화면 속 내용은 열지 않아 도움말 기준",
+      "note": "2026-12-08 오너가 찍은 PC 설정 > 사용량 화면 기준(유료 계정). 항목 이름 일부는 영어(Current session, All models)로 보임.",
       "observedPlan": "paid"
     },
     {
       "id": "claude.menu.billing",
       "kind": "menu",
       "label": "Claude 결제·청구서 보는 위치",
-      "value": "설정의 'Billing'에서 청구서(Invoices)와 구독 상태를 볼 수 있어요. 결제가 없는 무료 계정은 이 항목이 없거나 비어 있을 수 있어요.",
+      "value": "설정의 '결제'에서 구독 상태와 청구서를 볼 수 있어요. 결제가 없는 무료 계정은 이 항목이 비어 있을 수 있어요.",
       "tools": [
         "claude"
       ],
@@ -1694,10 +1694,10 @@
         "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
         "https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription"
       ],
-      "verifiedAt": "2026-12-07",
+      "verifiedAt": "2026-12-08",
       "confidence": "M",
       "owner": "haeseong",
-      "note": "영문 도움말 기준. 무료 계정에서 Billing이 보이는지는 도움말에 없음."
+      "note": "설정 왼쪽 목록에 '결제' 항목이 있는 것은 2026-12-08 오너 화면으로 확인. 화면 속 내용은 영문 도움말 기준."
     },
     {
       "id": "claude.cancel.path",
