@@ -15,10 +15,11 @@ export interface LegalSection {
 }
 
 export interface LegalDocumentData {
+  /** 문서 맨 위에 보이는 버전·시행일 표기 */
+  readonly version: string;
   readonly title: string;
   readonly intro: string;
   readonly sections: readonly LegalSection[];
 }
 
-/** 두 문서가 함께 쓰는 버전 표기. */
-export const LEGAL_VERSION = "v1 · 2026-10-25";
+
