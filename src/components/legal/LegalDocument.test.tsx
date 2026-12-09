@@ -26,4 +26,13 @@ describe("법적 문서의 문의 이메일", () => {
   it("개정 이력 버전·시행일은 그대로(v2)", () => {
     expect(PRIVACY.version).toBe("v2 · 시행 2026-12-16 (공고 2026-12-09)");
   });
+
+  it("보관 기간 표에 운영자 권한 변경 이력이 있고 자동 파기가 현행화되어 있다", () => {
+    const { container } = render(<LegalDocument document={PRIVACY} />);
+    const text = container.querySelector("#retention")?.parentElement?.textContent ?? "";
+    expect(text).toContain("운영자 권한 변경 이력");
+    expect(text).toContain("매일 1회 자동으로 파기");
+    expect(text).not.toContain("준비 중");
+    expect(container.querySelector("#history")?.parentElement?.textContent).toContain("보관 항목 보완");
+  });
 });
