@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { allowMemoryInbox } from "@/lib/inbox-storage-mode";
 import {
   CONTACT_BODY_MAX,
   CONTACT_BODY_MIN,
@@ -63,7 +64,7 @@ export async function saveContactMessage(
     if (error) throw error;
     return;
   }
-  if (process.env.NODE_ENV === "production") {
+  if (!allowMemoryInbox()) {
     throw new Error("contact_messages: service client unavailable");
   }
   store = [
