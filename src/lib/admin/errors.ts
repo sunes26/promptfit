@@ -12,6 +12,7 @@ export const ADMIN_MESSAGES = {
   reason: "처리 사유를 2자 이상 500자 이하로 적어 주세요.",
   unavailable: "지금은 처리할 수 없어요. 잠시 뒤에 다시 시도해 주세요.",
   authorDeleted: "작성자가 직접 삭제한 글·댓글은 복구할 수 없어요.",
+  contentPurged: "보관 기간이 지나 내용을 지운 글·댓글은 복구할 수 없어요.",
   failed: "처리하지 못했어요. 잠시 뒤에 다시 시도해 주세요.",
 } as const;
 
@@ -25,6 +26,7 @@ export function mapRpcError(error: RpcErrorLike): AdminActionResult {
   if (error.code === "42501" || message.includes("forbidden")) return fail(ADMIN_MESSAGES.forbidden);
   if (error.code === "P0002" || message.includes("not_found")) return fail(ADMIN_MESSAGES.notFound);
   if (message.includes("author_deleted")) return fail(ADMIN_MESSAGES.authorDeleted);
+  if (message.includes("content_purged")) return fail(ADMIN_MESSAGES.contentPurged);
   if (message.includes("invalid_reason")) return fail(ADMIN_MESSAGES.reason);
   if (error.code === "22023" || message.includes("invalid_")) return fail(ADMIN_MESSAGES.invalid);
   return fail(ADMIN_MESSAGES.failed);
