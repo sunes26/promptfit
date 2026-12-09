@@ -1,4 +1,4 @@
-import type { LegalDocumentData } from "./types";
+import { LEGAL_CONTACT_EMAIL, type LegalDocumentData } from "./types";
 
 export const TERMS: LegalDocumentData = {
   title: "이용약관",
@@ -150,7 +150,7 @@ export const TERMS: LegalDocumentData = {
           type: "p",
           text: "약관을 바꾸면 시행 7일 전에 사이트에 알리고, 이용자에게 불리한 변경은 30일 전에 알립니다. 문서 맨 위의 버전과 날짜로 최신본인지 확인할 수 있습니다.",
         },
-        { type: "p", text: "문의 메일은 운영 도메인 확정 후 기재" },
+        { type: "contact", label: "문의 이메일:", email: LEGAL_CONTACT_EMAIL },
       ],
     },
     {

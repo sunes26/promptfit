@@ -1,4 +1,4 @@
-import type { LegalDocumentData } from "./types";
+import { LEGAL_CONTACT_EMAIL, type LegalDocumentData } from "./types";
 
 export const PRIVACY: LegalDocumentData = {
   title: "개인정보처리방침",
@@ -269,7 +269,7 @@ export const PRIVACY: LegalDocumentData = {
           type: "p",
           text: "개인정보에 관한 문의, 열람·정정·삭제 요청은 사이트의 문의하기(/contact) 페이지에서 '개인정보' 종류를 골라 보내 주세요.",
         },
-        { type: "p", text: "개인정보 전용 이메일은 확정 후 이곳에 알립니다." },
+        { type: "contact", label: "개인정보 문의 이메일:", email: LEGAL_CONTACT_EMAIL },
       ],
     },
     {
