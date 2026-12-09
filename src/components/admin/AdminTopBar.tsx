@@ -9,6 +9,7 @@ const LABELS: readonly (readonly [string, string])[] = [
   ["/admin/inbox/error-reports", "오류 제보"],
   ["/admin/inbox/course-requests", "강의 요청"],
   ["/admin/inbox/contact", "문의"],
+  ["/admin/audit-log", "감사 로그"],
 ];
 
 /** 현재 경로에 맞는 화면 이름. 모르는 경로는 '관리자'. */
