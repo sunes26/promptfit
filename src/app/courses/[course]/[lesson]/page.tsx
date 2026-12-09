@@ -3,18 +3,28 @@ import { Container } from "@/components/layout/Container";
 import { toLessonRef } from "@/components/learn/course-input";
 import { LessonProvider } from "@/components/learn/LessonContext";
 import { LessonHeader } from "@/components/learn/LessonHeader";
+import { LessonNotices } from "@/components/learn/LessonNotices";
 import { LessonProgressStrip } from "@/components/learn/LessonProgressStrip";
 import { panelComponents } from "@/components/learn/LessonSections";
 import { panelComponentsV2 } from "@/components/learn/LessonSectionsV2";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { SafetyGateBanner } from "@/components/learn/SafetyGateBanner";
 import { safetyGateCards } from "@/components/learn/safety-gate";
+import { LessonVideo } from "@/components/learn/LessonVideo";
 import { LessonView } from "@/components/learn/LessonView";
 import { PrerequisiteNote } from "@/components/learn/PrerequisiteNote";
 import { AdSlot } from "@/components/ui/AdSlot";
 import { loadMdx } from "@/lib/content/mdx";
+import { lessonVideoId } from "@/lib/video/lesson-videos";
 import { articleJsonLd, breadcrumbJsonLd, JsonLd, lessonLearningInput } from "@/lib/seo/jsonld";
-import { allLessonParams, lessonCrumbs, lessonKeywords, lessonMetadata, resolveLesson, type LessonParams } from "./_data";
+import {
+  allLessonParams,
+  lessonCrumbs,
+  lessonKeywords,
+  lessonMetadata,
+  resolveLesson,
+  type LessonParams,
+} from "./_data";
 
 interface PageProps {
   params: Promise<LessonParams>;
@@ -49,6 +59,8 @@ export default async function LessonPage({ params }: PageProps) {
   const Body = await loadMdx(lesson.rel.replace(/\.mdx$/, ""));
   const crumbs = lessonCrumbs(r);
   const v2 = lesson.layout === "v2";
+  const videoId = lessonVideoId(course.slug, lesson.slug, lesson.videoId);
+  const video = videoId ? <LessonVideo videoId={videoId} title={lesson.title} /> : null;
   const coreLessons = r.lessons.filter((l) => l.track !== "optional");
   const coreRefs = coreLessons.map(toLessonRef);
   const gateCards = safetyGateCards(r.lessons, lesson).map(toLessonRef);
@@ -74,8 +86,10 @@ export default async function LessonPage({ params }: PageProps) {
         <LessonSidebar variant="aside" course={course} lessons={r.lessons} currentSlug={lesson.slug} />
         <article className="min-w-0">
           <div className="max-w-[760px]">
-            {gateCards.length > 0 ? <SafetyGateBanner courseSlug={course.slug} cards={gateCards} /> : null}
-            <PrerequisiteNote courseSlug={course.slug} coreLessons={coreRefs} currentId={lesson.id} />
+            <LessonNotices>
+              {gateCards.length > 0 ? <SafetyGateBanner courseSlug={course.slug} cards={gateCards} /> : null}
+              <PrerequisiteNote courseSlug={course.slug} coreLessons={coreRefs} currentId={lesson.id} />
+            </LessonNotices>
             <LessonHeader
               title={lesson.title}
               description={lesson.description}
@@ -124,6 +138,7 @@ export default async function LessonPage({ params }: PageProps) {
                       ? {
                           today: (
                             <>
+                              {video}
                               <Body components={panelComponentsV2("today")} />
                               <AdSlot size="leaderboard" />
                             </>
@@ -134,6 +149,7 @@ export default async function LessonPage({ params }: PageProps) {
                       : {
                           concept: (
                             <>
+                              {video}
                               <Body components={panelComponents("concept")} />
                               <AdSlot size="leaderboard" />
                             </>
