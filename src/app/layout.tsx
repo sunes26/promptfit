@@ -9,6 +9,7 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
@@ -61,14 +62,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <ToastProvider>
           <SkipLink />
-          <Header />
+          <SiteChrome>
+            <Header />
+          </SiteChrome>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
-          <Footer />
-          <Suspense fallback={null}>
-            <MobileTabBar />
-          </Suspense>
+          <SiteChrome>
+            <Footer />
+            <Suspense fallback={null}>
+              <MobileTabBar />
+            </Suspense>
+          </SiteChrome>
         </ToastProvider>
         <GoogleAnalytics />
       </body>
