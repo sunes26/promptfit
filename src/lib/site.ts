@@ -1,5 +1,3 @@
-import { isEnabled } from "@/lib/flags";
-
 export interface SiteUrlEnv {
   readonly NEXT_PUBLIC_SITE_URL?: string;
   readonly VERCEL_ENV?: string;
@@ -56,8 +54,8 @@ export const NAV = [
   { href: "/connectors", label: "커넥터" },
   { href: "/mcp", label: "MCP" },
   { href: "/skills", label: "스킬" },
+  { href: "/board", label: "게시판" },
   { href: "/news", label: "최신 소식", badge: NEW_BADGE_LABEL },
-  { href: "/community", label: "커뮤니티" },
 ] as const;
 
 export interface SiteNavItem {
@@ -67,7 +65,7 @@ export interface SiteNavItem {
   readonly badge?: string;
 }
 
-/** 기능 스위치를 반영한 주 메뉴. 커뮤니티는 COMMUNITY 스위치가 켜졌을 때만 보인다. */
+/** 주 메뉴. */
 export function getNav(): readonly SiteNavItem[] {
-  return NAV.filter((item) => item.href !== "/community" || isEnabled("COMMUNITY"));
+  return NAV;
 }

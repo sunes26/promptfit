@@ -39,7 +39,7 @@ export function NavLinksView({
   const descriptionId = useId();
 
   return (
-    <ul className={cn("flex", vertical ? "flex-col py-2" : "items-center gap-1 min-[1400px]:gap-2 2xl:gap-5", className)}>
+    <ul className={cn("flex", vertical ? "flex-col py-2" : "items-center gap-0 min-[1400px]:gap-2 2xl:gap-5", className)}>
       {items.map((item) => {
         const active = isActivePath(pathname, item.href);
         return (
@@ -52,7 +52,7 @@ export function NavLinksView({
               aria-describedby={item.badge ? `${descriptionId}-${item.href}` : undefined}
               className={cn(
                 "relative flex min-h-11 items-center whitespace-nowrap text-body-sm leading-none transition-colors",
-                vertical ? "px-5 py-3" : "h-full px-2 min-[1400px]:px-3",
+                vertical ? "px-5 py-3" : "h-full px-1 min-[1400px]:px-3",
                 active ? "font-bold text-accent-strong" : "font-medium text-text-primary hover:text-accent",
                 active &&
                   (vertical

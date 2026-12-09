@@ -18,7 +18,7 @@ export function Header() {
   const nav = getNav();
   return (
     <header className="@container sticky top-0 z-30 border-b border-border-default bg-bg-page/95 backdrop-blur supports-[backdrop-filter]:bg-bg-page/85">
-      <Container className="relative flex h-16 items-center gap-6 md:h-[76px]">
+      <Container className="relative flex h-16 items-center gap-4 md:h-[76px] min-[1400px]:gap-6">
         <Logo className="shrink-0" />
 
         <nav aria-label="주 메뉴" className="hidden flex-1 justify-center @min-[78rem]:flex">

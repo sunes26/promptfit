@@ -36,6 +36,38 @@ describe("readSupabaseEnv", () => {
     expect(readSupabaseEnv()).toBeNull();
   });
 
+  it.each(["http://127.0.0.1:54321", "https://a.co"])("accepts url %j", (url) => {
+    vi.stubEnv(URL_VAR, url);
+    vi.stubEnv(KEY_VAR, VALID_KEY);
+    expect(readSupabaseEnv()).toEqual({ url, publishableKey: VALID_KEY });
+  });
+
+  it.each(["https://", "https:// bad host", "http://localhost:54321", "ftp://abc.supabase.co"])("rejects url %j", (url) => {
+    vi.stubEnv(URL_VAR, url);
+    vi.stubEnv(KEY_VAR, VALID_KEY);
+    expect(readSupabaseEnv()).toBeNull();
+  });
+
+  it("key length boundary is 20", () => {
+    vi.stubEnv(URL_VAR, VALID_URL);
+    vi.stubEnv(KEY_VAR, "a".repeat(19));
+    expect(readSupabaseEnv()).toBeNull();
+    vi.stubEnv(KEY_VAR, "a".repeat(20));
+    expect(readSupabaseEnv()).not.toBeNull();
+  });
+
+  it("returns null when only one variable is set", () => {
+    vi.stubEnv(URL_VAR, VALID_URL);
+    vi.stubEnv(KEY_VAR, undefined);
+    expect(readSupabaseEnv()).toBeNull();
+  });
+
+  it("requireSupabaseEnv returns the values when valid", () => {
+    vi.stubEnv(URL_VAR, VALID_URL);
+    vi.stubEnv(KEY_VAR, VALID_KEY);
+    expect(requireSupabaseEnv()).toEqual({ url: VALID_URL, publishableKey: VALID_KEY });
+  });
+
   it("requireSupabaseEnv throws a helpful error when missing", () => {
     vi.stubEnv(URL_VAR, undefined);
     vi.stubEnv(KEY_VAR, undefined);

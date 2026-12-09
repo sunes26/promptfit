@@ -3,7 +3,6 @@ import { isEnabled, type Flag } from "@/lib/flags";
 
 const FLAGS: ReadonlyArray<readonly [Flag, string]> = [
   ["KAKAO_LOGIN", "NEXT_PUBLIC_FLAG_KAKAO_LOGIN"],
-  ["COMMUNITY", "NEXT_PUBLIC_FLAG_COMMUNITY"],
   ["ADS", "NEXT_PUBLIC_FLAG_ADS"],
   ["VIDEO", "NEXT_PUBLIC_FLAG_VIDEO"],
 ];
@@ -33,7 +32,6 @@ describe("isEnabled", () => {
     vi.stubEnv("NEXT_PUBLIC_FLAG_VIDEO", "1");
     expect(isEnabled("VIDEO")).toBe(true);
     expect(isEnabled("ADS")).toBe(false);
-    expect(isEnabled("COMMUNITY")).toBe(false);
     expect(isEnabled("KAKAO_LOGIN")).toBe(false);
   });
 });

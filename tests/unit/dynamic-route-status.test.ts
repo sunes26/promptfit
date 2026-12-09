@@ -14,11 +14,21 @@ function dynamicPages(dir: string): string[] {
   });
 }
 
-const PAGES = dynamicPages(APP_DIR).map((file) => ({
+/**
+ * 로그인 쿠키·DB를 읽어 요청마다 그리는 동적 페이지. ensureStatic은 "완전 정적" 경로 전용이라 쓸 수 없다.
+ * 페이지 안의 notFound()는 셸이 먼저 200으로 나간 뒤라 상태 코드를 못 바꾸므로, src/proxy.ts가 렌더 전에 404를 낸다
+ * (아래 마지막 검사가 Proxy가 이 경로를 맡고 있는지 확인한다).
+ */
+const PROXY_GUARDED: Record<string, string> = { "board/[id]/page.tsx": "/board/:path*" };
+
+const ALL_PAGES = dynamicPages(APP_DIR).map((file) => ({
   dir: dirname(file),
   route: relative(APP_DIR, file).split(sep).join("/"),
   source: readFileSync(file, "utf8"),
 }));
+
+const PAGES = ALL_PAGES;
+const STATIC_PAGES = ALL_PAGES.filter((p) => !(p.route in PROXY_GUARDED));
 
 describe("동적 페이지의 첫 요청 상태 코드", () => {
   // 목록을 손으로 적어 두면 새 동적 페이지가 검사에서 빠진다. 파일 시스템에서 찾은 것이 곧 검사 대상이다.
@@ -31,11 +41,11 @@ describe("동적 페이지의 첫 요청 상태 코드", () => {
 
   // 부분 미리 가져오기가 켜져 있으면 목록에 없는 주소는 껍데기를 먼저 200으로 보낸다.
   // ensureStatic = "navigation"이면 완성된 결과(notFound 포함)를 기다렸다가 보내서 첫 요청도 404가 된다.
-  it.each(PAGES)("$route는 목록에 없는 주소도 완성된 결과를 기다려 보낸다", ({ source }) => {
+  it.each(STATIC_PAGES)("$route는 목록에 없는 주소도 완성된 결과를 기다려 보낸다", ({ source }) => {
     expect(source).toMatch(/^export const ensureStatic = "navigation";$/m);
   });
 
-  it.each(PAGES)("$route는 미리 만들 주소를 generateStaticParams로 알려 준다", ({ source }) => {
+  it.each(STATIC_PAGES)("$route는 미리 만들 주소를 generateStaticParams로 알려 준다", ({ source }) => {
     expect(source).toMatch(/export function generateStaticParams\(/);
   });
 
@@ -65,4 +75,11 @@ describe("동적 페이지의 첫 요청 상태 코드", () => {
       expect(body).toMatch(/notFound\(\)|resolveLesson\(/);
     },
   );
+
+  it.each(Object.entries(PROXY_GUARDED))("%s는 src/proxy.ts가 404를 맡는다", (_route, matcher) => {
+    const proxy = readFileSync(join(process.cwd(), "src", "proxy.ts"), "utf8");
+    expect(proxy).toMatch(/matcher: \[[^\]]*\]/);
+    expect(proxy).toContain(`"${matcher}"`);
+    expect(proxy).toMatch(/NextResponse\.rewrite\(/);
+  });
 });
