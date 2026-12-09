@@ -6,6 +6,8 @@ import { ChevronDown } from "lucide-react";
 
 interface UserMenuProps {
   nickname: string;
+  /** 운영자일 때만 "관리자 페이지"를 그린다(CSS 숨김이 아니라 조건부 렌더). */
+  isStaff?: boolean;
   onLogout?: () => void;
 }
 
@@ -15,7 +17,7 @@ const MENU_ITEMS = [
   { href: "/me/settings", label: "설정" },
 ] as const;
 
-export function UserMenu({ nickname, onLogout }: UserMenuProps) {
+export function UserMenu({ nickname, isStaff = false, onLogout }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -70,6 +72,17 @@ export function UserMenu({ nickname, onLogout }: UserMenuProps) {
             </Link>
           </li>
         ))}
+        {isStaff ? (
+          <li className="mt-1 border-t border-border-default pt-1">
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-control px-3 text-body-sm text-text-primary hover:bg-bg-surface"
+            >
+              관리자 페이지
+            </Link>
+          </li>
+        ) : null}
         {onLogout ? (
           <li>
             <button
@@ -78,7 +91,7 @@ export function UserMenu({ nickname, onLogout }: UserMenuProps) {
                 setOpen(false);
                 onLogout();
               }}
-              className="flex min-h-11 w-full items-center px-4 text-left text-body-sm text-text-primary hover:bg-bg-surface"
+              className="flex min-h-11 w-full items-center rounded-control px-3 text-left text-body-sm text-text-primary hover:bg-bg-surface"
             >
               로그아웃
             </button>

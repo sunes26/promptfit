@@ -56,9 +56,15 @@ export function NotificationsCard({ userId }: { userId: string }) {
   const prefs = load.status === "ready" ? load.prefs : DEFAULT_PREFS;
   return (
     <section aria-labelledby="settings-notifications" className="rounded-card border border-border-default bg-bg-card p-5 md:p-6">
-      <h2 id="settings-notifications" className="mb-2 text-h3 font-bold text-text-primary">
-        알림
-      </h2>
+      <div className="mb-2 flex items-center gap-2">
+        <h2 id="settings-notifications" className="text-h3 font-bold text-text-primary">
+          알림
+        </h2>
+        <span className="rounded-full bg-accent-weak px-2 py-0.5 text-caption font-bold text-accent-strong">발송 준비 중</span>
+      </div>
+      <p className="mb-1 text-body-sm text-text-secondary">
+        받을 알림을 미리 골라 두세요. 발송이 시작되면 이 설정대로 보내 드려요.
+      </p>
       {load.status === "unavailable" ? (
         <p className="py-3 text-body-sm text-text-secondary">알림 설정은 곧 열려요. 조금만 기다려 주세요.</p>
       ) : (

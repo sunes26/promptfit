@@ -8,6 +8,7 @@ import { MobileMenu } from "./MobileMenu";
 import { NavLinks, NavLinksView } from "./NavLinks";
 import { SearchShortcut } from "./SearchShortcut";
 import { AuthStatus } from "./AuthStatus";
+import { AuthSessionProvider } from "./AuthSession";
 
 /**
  * 4안 머리줄(데스크톱 31:4 높이 76 / 모바일 35:5 높이 64). 로그인 상태는 AuthStatus가 브라우저에서 확인한다.
@@ -19,6 +20,7 @@ export function Header() {
   return (
     <header className="@container sticky top-0 z-30 border-b border-border-default bg-bg-page/95 backdrop-blur supports-[backdrop-filter]:bg-bg-page/85">
       <Container className="relative flex h-16 items-center gap-4 md:h-[76px] min-[1400px]:gap-6">
+        <AuthSessionProvider>
         <Logo className="shrink-0" />
 
         <nav aria-label="주 메뉴" className="hidden flex-1 justify-center @min-[78rem]:flex">
@@ -52,6 +54,7 @@ export function Header() {
           </IntentPrefetchLink>
           <MobileMenu items={nav} />
         </div>
+        </AuthSessionProvider>
       </Container>
     </header>
   );
