@@ -17,6 +17,16 @@ const itemSchema = z.object({
   note: z.string().optional(),
   tier: z.number().int().min(1).max(3).optional(),
   language: z.string().optional(),
+  company: z.string().min(1).optional(),
+  /** 에디터 중요 표시: 이미지가 없어도 후보 목록에 남는다 */
+  important: z.boolean().optional(),
+  importantReason: z.string().min(1).optional(),
+  /** 에디터가 찾아 넣은 이미지(https만) */
+  imageUrl: z
+    .url()
+    .refine((u) => u.toLowerCase().startsWith("https://"), "https만 허용")
+    .optional(),
+  imageSource: z.string().min(1).optional(),
 });
 const fileSchema = z.union([z.array(z.unknown()), z.object({ items: z.array(z.unknown()) })]);
 
@@ -71,6 +81,11 @@ export function createManualCollector(dir: string = DEFAULT_MANUAL_DIR): Collect
             collectedAt: now.toISOString(),
             metrics: {},
             language: m.language ?? detectLanguage(`${m.title} ${m.summary ?? ""}`, "und"),
+            company: m.company ?? null,
+            ...(m.important !== undefined ? { important: m.important } : {}),
+            ...(m.importantReason ? { importantReason: m.importantReason } : {}),
+            ...(m.imageUrl ? { imageUrl: m.imageUrl } : {}),
+            ...(m.imageSource ? { imageSource: m.imageSource } : {}),
           });
           if (built.ok) candidates.push(built.candidate);
           else warnings.push(`manual ${file}[${i}] 건너뜀: ${built.reason}`);

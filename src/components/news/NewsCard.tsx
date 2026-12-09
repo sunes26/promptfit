@@ -12,9 +12,11 @@ export interface NewsCardProps {
   onToggleBookmark: (id: number) => void;
   /** 켜면 미디어·부제를 숨기고 불릿 3줄 요약만 보여 준다. */
   summaryOnly?: boolean;
+  /** 첫 화면에 보이는 카드면 true: 미디어 이미지를 eager + high로 불러 LCP를 앞당긴다. */
+  priority?: boolean;
 }
 
-export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summaryOnly = false }: NewsCardProps) {
+export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summaryOnly = false, priority = false }: NewsCardProps) {
   const issue = formatIssueNumber(item.id);
   return (
     <article
@@ -28,7 +30,7 @@ export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summary
           <NewsBookmarkButton pressed={bookmarked} title={item.title} onToggle={() => onToggleBookmark(item.id)} />
         </span>
       </header>
-      {summaryOnly ? null : <NewsMediaView media={item.media} size="card" className="mt-3" />}
+      {summaryOnly ? null : <NewsMediaView media={item.media} size="card" className="mt-3" priority={priority} />}
       <h3 className="mt-4 line-clamp-3 text-h4 font-bold text-text-primary">{item.title}</h3>
       {summaryOnly ? null : <p className="mt-2 line-clamp-3 text-body-sm text-text-secondary">{item.subtitle}</p>}
       <hr className="my-4 border-border-default" />

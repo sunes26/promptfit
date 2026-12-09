@@ -12,7 +12,7 @@ export interface NewsCardGridProps {
 export function NewsCardGrid({ weekSlug, items, bookmarkedIds, onToggleBookmark, summaryOnly }: NewsCardGridProps) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-      {items.map((item) => (
+      {items.map((item, index) => (
         <NewsCard
           key={item.id}
           weekSlug={weekSlug}
@@ -20,6 +20,7 @@ export function NewsCardGrid({ weekSlug, items, bookmarkedIds, onToggleBookmark,
           bookmarked={bookmarkedIds.has(item.id)}
           onToggleBookmark={onToggleBookmark}
           summaryOnly={summaryOnly}
+          priority={index === 0}
         />
       ))}
     </div>

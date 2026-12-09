@@ -1,4 +1,5 @@
 // 완전 중복 제거와 규칙 필터(비용 0 단계). 입력을 바꾸지 않고 새 배열을 돌려준다.
+import { withEditorFields } from "./editor-fields";
 import { normalizeUrl, urlHash } from "./url";
 import type { Candidate, Period, SourceKind } from "./types";
 
@@ -40,9 +41,13 @@ function metricsMagnitude(c: Candidate): number {
   return Object.values(c.metrics).reduce<number>((sum, v) => sum + (v ?? 0), 0);
 }
 
+/**
+ * 커뮤니티 글은 같은 URL의 공식 글과 합치지 않고 따로 둔다.
+ * 묶기 단계(cluster.ts)가 교차 언급·반응으로 합산해야 하기 때문이다.
+ */
 function dedupeKey(c: Candidate): string {
   const normalized = normalizeUrl(c.url) ?? c.url;
-  return urlHash(normalized);
+  return `${c.kind === "community" ? "community:" : ""}${urlHash(normalized)}`;
 }
 
 /** 두 후보 중 남길 쪽: metrics가 큰 쪽, 같으면 tier가 낮은(더 신뢰하는) 쪽, 그래도 같으면 먼저 온 쪽 */
@@ -60,7 +65,12 @@ export function dedupeExact(cands: readonly Candidate[]): Candidate[] {
   for (const c of cands) {
     const key = dedupeKey(c);
     const prev = byKey.get(key);
-    byKey.set(key, prev ? preferred(prev, c) : c);
+    if (!prev) {
+      byKey.set(key, c);
+      continue;
+    }
+    const winner = preferred(prev, c);
+    byKey.set(key, withEditorFields(winner, [prev, c]));
   }
   return [...byKey.values()];
 }

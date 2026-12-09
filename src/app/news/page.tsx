@@ -5,11 +5,12 @@ import { NewsNoticeBar } from "@/components/news/list/NewsNoticeBar";
 import { SubscribeBand } from "@/components/news/list/SubscribeBand";
 import { Container } from "@/components/layout/Container";
 import { NEWS_BASE_PATH, getLatestWeek } from "@/lib/news";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const TITLE = "AI 최신소식";
 const DESCRIPTION =
-  "매주 월요일 발행하는 주간 AI 트렌드 뉴스레터. 해당 주간의 핵심 AI 뉴스 8~10개를 카드 브리핑으로 한눈에 읽어보세요.";
+  "매주 월요일 발행하는 주간 AI 트렌드 뉴스레터. 한 주의 핵심 AI 뉴스 10개 이상을 카드 브리핑으로 한눈에 읽어보세요.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,6 +23,12 @@ export default function NewsListPage() {
   const latest = getLatestWeek();
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "홈", path: "/" },
+          { name: TITLE, path: NEWS_BASE_PATH },
+        ])}
+      />
       <NewsListHero />
       <NewsNoticeBar week={latest} />
       <Container as="section" className="pt-12 md:pt-14">

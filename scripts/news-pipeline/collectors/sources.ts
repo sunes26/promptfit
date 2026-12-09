@@ -11,6 +11,7 @@ export const sourceSchema = z.object({
   kind: z.enum(SOURCE_KINDS),
   language: z.string().min(1).default("en"),
   enabled: z.boolean(),
+  company: z.string().min(1).optional(),
   note: z.string().optional(),
 });
 export type Source = z.infer<typeof sourceSchema>;

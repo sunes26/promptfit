@@ -23,8 +23,9 @@ export function WeekControls({ count, summaryOnly, onSummaryOnlyChange, view, on
     <div className="flex flex-wrap items-center justify-between gap-3 py-5">
       <h2 className="flex w-full items-center gap-2 text-body-sm md:w-auto font-bold text-text-primary">
         수록된 소식
-        <span aria-label={`${count}개`} className="rounded-full bg-accent px-2 text-label font-bold text-text-inverse">
+        <span className="rounded-full bg-accent px-2 text-label font-bold text-text-inverse">
           {count}
+          <span className="sr-only">개</span>
         </span>
       </h2>
       <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-start">

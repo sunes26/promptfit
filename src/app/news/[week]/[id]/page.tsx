@@ -14,10 +14,11 @@ import {
   getAllWeeks,
   getNewsItem,
   getWeek,
+  NEWS_BASE_PATH,
   newsItemPath,
   newsWeekPath,
 } from "@/lib/news";
-import { JsonLd, articleJsonLd } from "@/lib/seo/jsonld";
+import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 interface PageProps {
@@ -70,14 +71,23 @@ export default async function NewsDetailPage({ params }: PageProps) {
   return (
     <>
       <JsonLd
-        data={articleJsonLd({
-          title: item.title,
-          description: item.subtitle,
-          path,
-          dateModified: week.publishedAt,
-          datePublished: week.publishedAt,
-          section: "최신 소식",
-        })}
+        data={[
+          articleJsonLd({
+            title: item.title,
+            description: item.subtitle,
+            path,
+            dateModified: week.publishedAt,
+            datePublished: week.publishedAt,
+            section: "최신 소식",
+            basedOn: { url: item.sourceUrl, publisher: item.source },
+          }),
+          breadcrumbJsonLd([
+            { name: "홈", path: "/" },
+            { name: "AI 최신소식", path: NEWS_BASE_PATH },
+            { name: week.shortLabel, path: newsWeekPath(week.slug) },
+            { name: item.title, path },
+          ]),
+        ]}
       />
       <NewsDetailTopBar week={week} itemId={item.id} />
       <Container as="article" className="pb-12 pt-6 md:pb-16 md:pt-11">

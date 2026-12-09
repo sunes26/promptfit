@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/layout/Container";
-import { NEWS_BASE_PATH, formatPeriod, formatPublishedDateWithWeekday } from "@/lib/news";
+import { NEWS_BASE_PATH, formatPublishedDate, formatPublishedDateWithWeekday } from "@/lib/news";
 import type { NewsWeek } from "@/lib/news/schema";
 
 export function WeekHeader({ week }: { week: NewsWeek }) {
@@ -24,10 +24,13 @@ export function WeekHeader({ week }: { week: NewsWeek }) {
         <p className="text-body-lg text-text-secondary">{week.title}</p>
         <div className="flex shrink-0 flex-col gap-1 text-caption text-text-secondary md:items-end">
           <p>
-            발행일: {formatPublishedDateWithWeekday(week.publishedAt)} · 총 {week.items.length}개 소식 · 완독 예상{" "}
+            발행일: <time dateTime={week.publishedAt}>{formatPublishedDateWithWeekday(week.publishedAt)}</time> · 총 {week.items.length}개 소식 · 완독 예상{" "}
             {week.readMinutes}분
           </p>
-          <p>수집 기간: {formatPeriod(week.period)}</p>
+          <p>
+            수집 기간: <time dateTime={week.period.start}>{formatPublishedDate(week.period.start)}</time> ~{" "}
+            <time dateTime={week.period.end}>{formatPublishedDate(week.period.end)}</time>
+          </p>
         </div>
       </div>
     </Container>

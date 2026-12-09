@@ -25,7 +25,7 @@ export function NewsDetailHeader({ week, item }: NewsDetailHeaderProps) {
       </p>
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.7812rem] font-medium text-text-secondary md:text-[0.8438rem]">
         <span>
-          출처: {item.source} · 발행일 {formatPublishedDate(week.publishedAt)}
+          출처: {item.source} · 발행일 <time dateTime={week.publishedAt}>{formatPublishedDate(week.publishedAt)}</time>
         </span>
         <a
           href={item.sourceUrl}

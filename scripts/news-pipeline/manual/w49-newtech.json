@@ -1,0 +1,167 @@
+[
+  {
+    "url": "https://allenai.org/blog/molmo3",
+    "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+    "summary": "Ai2 released Molmo 3 (4B and 8B), an open vision-language model with open weights, training data (11 new datasets, 11 evaluation benchmarks), training code and a demo on the Ai2 Playground. Molmo 3 8B scores 83.0 on Depth-Eval versus 62.0 for Gemini 4 Argon, and 66.6 on 3D MVP-Eval versus 12.3 for GPT-6 Astra (the best closed model).",
+    "author": "Ai2",
+    "publishedAt": "2026-12-03T00:00:00+09:00",
+    "company": "Ai2 (Allen Institute for AI)",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술. 이미지 속 거리·깊이·3D 위치를 읽고 짚어주는 오픈 비전 모델. 확인: 2026-12-03 게시; 가중치·데이터·코드 공개; Ai2 Playground 데모. 불확실: 페이지에 라이선스 미기재."
+  },
+  {
+    "url": "https://allenai.org/blog/molmoweb2",
+    "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+    "summary": "Ai2 released MolmoWeb 2, a family of open visual web agents (4B to 27B, built on Qwen3.5) with weights, the MolmoWebMix 2 data (about 34,000 browsing trajectories), training code and a demo at molmoweb.allen.ai. The 27B model reaches 75.3% on Online-Mind2Web versus 65.8% for Claude Opus 4.6 under the GPT-6 Luna judge.",
+    "author": "Ai2",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "Ai2 (Allen Institute for AI)",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술/도구. 화면을 보고 웹을 직접 조작하는 오픈 에이전트, 데모 사이트 있음. 확인: 2026-12-02 게시; Odysseys 27B 46.0% (Claude Opus 4.6 44.5% 보고); 4B Online-Mind2Web 60.3%. 불확실: 라이선스 미기재, 세 번째 크기 이름 미기재, 비교 수치는 Ai2 자체 보고."
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "summary": "Google DeepMind released CellGemma, an open model built on the Gemma 4 E4B architecture that predicts how human cells respond to candidate treatments, under Apache 2.0 with weights on Hugging Face (google/cellgemma-e4b). Demos run on Hugging Face Spaces, Google Colab and Google AI Studio; it beats the population average on all 32 benchmark evaluations.",
+    "author": "Google DeepMind",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Google DeepMind",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술(바이오). 확인: 2026-12-01 게시; Apache 2.0; 564 million cell states 학습; 단일 워크스테이션 GPU; 약 20,000개 유전자·15,000개 약물 가상 스크린; 갑상선암 세포 실험 사례. 불확실: 연구용이라 일반 독자의 직접 활용은 제한적."
+  },
+  {
+    "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+    "title": "Introducing Chronos-3: Steering forecasts with natural language",
+    "summary": "Amazon released Chronos-3, an open-weights time-series forecasting model in five sizes (Tiny to Large) under Apache 2.0, with weights on Hugging Face (amazon/chronos-3-base). It accepts natural-language context to steer forecasts, cutting forecast error by about 30% on average on fev-text.",
+    "author": "Amazon Science",
+    "publishedAt": "2026-12-04T00:00:00+09:00",
+    "company": "Amazon",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술/도구. 매출·수요 예측에 '이번 주 공휴일 있음' 같은 글 설명을 덧붙여 정확도를 높임. 확인: 2026-12-04 게시; Apache 2.0; Large가 fev-bench, GIFT-Eval, TIME 1위; 오차 감소 예시 53%(부활절 월요일), 79%(신규 매장), 92%(클라우드 이전). 불확실: 수치는 Amazon 자체 보고."
+  },
+  {
+    "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+    "title": "microsoft/Sico-GUI-9B",
+    "summary": "Microsoft released the Sico-GUI family (0.8B, 2B, 4B, 9B), multimodal GUI agents for Android that read phone screenshots and output actions such as tap, type, scroll and navigate, under the MIT license. Sico-GUI-9B reaches 61.5% task success on AndroidWorld (116 tasks) versus 45.4% for its Qwen3.5-9B base.",
+    "author": "Microsoft",
+    "publishedAt": "2026-12-04T00:00:00+09:00",
+    "company": "Microsoft",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술/온디바이스. 폰 화면을 보고 앱을 대신 조작하는 작은 오픈 모델. 확인: 2026-12-04 공개; MIT(기반 모델 라이선스도 적용); 훈련 8 x NVIDIA H20, 4.5일. 불확실: 다른 크기 페이지는 열어보지 않음."
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+    "summary": "Google introduced Gemini 4 Live (voice conversation) and Gemini 4 Live Translate; Live Translate rolls out in the Google Translate app on Android and iOS worldwide, works with any headphones, and supports more than 70 languages. Time to first audio is 0.39 seconds, and translation wait time dropped from over three seconds to under two.",
+    "author": "Google",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "Google",
+    "tier": 1,
+    "language": "en",
+    "note": "도구. 확인: 2026-12-02 게시; Gemini 앱·Search Live·Google Translate 앱에 적용, Google Meet 음성 번역은 일부 구독자 대상; 안경형 기기는 미국·한국에서 먼저 출시; 한국 억양 음성 추가. 불확실: 무료/유료 여부와 한국에서의 실제 제공 시점은 글에 명시 없음."
+  },
+  {
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "summary": "Ai2 released DR Tulu 2 (DR-Tulu2-4B), a 4B-parameter open deep research agent, with weights, training infrastructure, simulated environments and the DR-Anything framework. Training in simulated search cost $17.52 versus $4,548 on the live web, and the agent beats Tongyi DeepResearch by 9.7 points on average across ten benchmarks.",
+    "author": "Ai2",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Ai2 (Allen Institute for AI)",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술. 4B 소형 모델로 자료조사 에이전트를 만들고 검색 비용을 크게 낮춘 방법. 확인: 2026-12-01 게시; 9/10 벤치마크 오픈 SOTA; 128,000 토큰, 최대 150회 도구 호출. 불확실: 라이선스·데모 미기재."
+  },
+  {
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "title": "Introducing Amazon Ergo: A fast, cost-effective open-weights model",
+    "summary": "Amazon released Ergo, a fully open-weights mixture-of-experts model for software engineering and agent work (1.1 trillion total parameters, 55 billion active, 1 million token context), under the Amazon Ergo Open-Weights License that allows commercial use. It scores 74.2% on DeepSWE and is available on Amazon Bedrock and Hugging Face (Amazon-FMR/Ergo).",
+    "author": "Amazon Frontier Model Research",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Amazon",
+    "tier": 1,
+    "language": "en",
+    "note": "도구(개발자 중심). 확인: 2026-12-01 공개; 텍스트 전용; 라이선스는 HF 카드 기준(회사 페이지엔 미기재); Kimi K3.1 Pro 대비 50% 빠르고 비용 약 10% 낮다고 주장. 불확실: 벤치마크는 Amazon 자체 보고, 비개발자 관련성 낮음."
+  },
+  {
+    "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "title": "Introducing Mistral Multimodal Embed (aka Clipstral)",
+    "summary": "Mistral AI released Mistral Multimodal Embed (Clipstral), a 1.24B-parameter open-weight model under Apache 2.0 that embeds images, videos and multilingual text into one shared space, with weights and inference code on Hugging Face. Image retrieval mean R@1 is 80.2%, and it runs on a single NVIDIA H100 or H200 GPU.",
+    "author": "Mistral AI",
+    "publishedAt": "2026-11-30T00:00:00+09:00",
+    "company": "Mistral AI",
+    "tier": 1,
+    "language": "en",
+    "note": "도구. 사진·영상·글을 한 공간에서 검색하는 오픈 임베딩. 확인: 2026-11-30 게시(기간 첫날 이후 포함); 37개 벤치마크, 14개 오픈 인코더와 비교; 36개 언어 검색 59.7 R@1. 불확실: 임베딩이라 일반 독자 체감은 간접적."
+  },
+  {
+    "url": "https://www.kakaocorp.com/page/detail/12215",
+    "title": "카카오, 자체 개발 오디오 인코더 2종 오픈소스 공개…한국어 음성 인식 성능 강화",
+    "summary": "카카오가 자체 개발한 오디오 인코더 Kanana-2-audio-encoder 2종(Medium Plus 약 6억, Tiny 약 1억2000만 파라미터)을 Hugging Face에 오픈소스로 공개했다. 80ms 청크 기준 한국어 음성 인식 문자 오류율(CER)은 Medium Plus 6.52%, Tiny 7.69%이며 카나나 오픈 라이선스로 조건부 상업 이용이 가능하다.",
+    "author": "바이라인네트워크 (성아인)",
+    "publishedAt": "2026-12-04T18:57:00+09:00",
+    "company": "카카오",
+    "tier": 2,
+    "language": "ko",
+    "note": "신기술(국내). 확인: 2026-12-04 보도; 옴니 모델 Kanana-o의 음성 이해 부분, 연내 오픈소스 예정; 비교 모델 NVIDIA Nemotron-3.5 대비 CER 약 68% 낮음; 10분 오디오에서 인코더 처리 시간 47.5% 감소. 불확실: 2차 보도(언론), HF 직접 링크는 기사에 없음 — 1차 출처 추가 확인 권장. 출처를 카카오 보도자료로 교체."
+  },
+  {
+    "url": "https://infix.io/news/infix-v1-launch",
+    "title": "From Tens of Millions to One Million: InfiX-V1 Redefines Frontier Model Training",
+    "summary": "InfiX announced InfiX-V1, its first open-source large language model, a mixture-of-experts model with 209B total and 14B active parameters, with a technical report and weights linked. The company says training compute cost was around US$1 million, and reports 92.00 on SWE-bench Verified for the post-trained preview.",
+    "author": "InfiX",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "InfiX",
+    "tier": 1,
+    "language": "en",
+    "note": "신기술. 확인: 2026-12-01 게시; 약 100만 달러 학습비 주장; 데이터·코드는 12월 초 순차 공개 예정이라 밝힘. 불확실: 라이선스 미기재, 모든 수치는 회사 자체 보고(검증 안 됨), 가중치 호스팅 위치를 페이지가 명시하지 않음 — 보수적으로 다룰 것."
+  },
+  {
+    "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746",
+    "title": "MAI-Transcribe-2.5: #1 on multilingual accuracy and speed, at $0.10 per hour of audio",
+    "summary": "Microsoft released MAI-Transcribe-2.5 in public preview through Azure Speech in Microsoft Foundry, OpenRouter and Vercel, priced at $0.10 per hour of audio across 65 languages. It transcribes an hour of audio in under 6 seconds with a 4.5% average word error rate on FLEURS (64 languages).",
+    "author": "Microsoft",
+    "publishedAt": "2026-12-03T00:00:00+09:00",
+    "company": "Microsoft",
+    "tier": 1,
+    "language": "en",
+    "note": "도구. 회의·녹음 받아쓰기 실무용. 확인: 2026-12-03 게시; 최대 10,000개 키워드 편향 지정; 화자 구분 오류율 이전 버전 대비 66% 감소 주장. 불확실: 유료 API(오픈 아님), 한국어 성능은 별도 확인 필요."
+  },
+  {
+    "url": "https://fish.audio/blog/fish-audio-s3-pro/",
+    "title": "Fish Audio S3 Pro: Text-to-Speech That Gets Every Word Right",
+    "summary": "Fish Audio launched S3 Pro, a text-to-speech model for voice agents that reads names, numbers, dates and addresses correctly, available in the Fish Audio app and API (68 languages). A free s3-pro-free option serves the same model at no cost through December 31, 2026; pricing is $15.00 per million UTF-8 bytes.",
+    "author": "Fish Audio",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "Fish Audio",
+    "tier": 1,
+    "language": "en",
+    "note": "도구. 확인: 2026-12-02 게시; 발음 정확도 95.8%(ElevenLabs v4 91.7%) 자체 인용; 지연 약 40~60ms. 불확실: 오픈 가중치 아님, 벤치마크 수치는 회사 인용, 무료는 12월 31일까지."
+  },
+  {
+    "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+    "title": "Granite Docling V2: compact vision-language models for document conversion",
+    "summary": "IBM Docling team released Granite Docling V2 (2B accuracy-focused, 500M speed-focused, Apache 2.0) that converts document pages with tables, equations and reading order into Markdown/HTML/JSON.",
+    "author": "IBM",
+    "publishedAt": "2026-11-30T00:00:00+09:00",
+    "company": "IBM",
+    "tier": 1,
+    "language": "en",
+    "note": "도구. 문서 변환 오픈 모델. 확인: 11-30 게시, Apache 2.0."
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
+    "title": "Holiday trends and tips: prompts for gifts, travel and cooking",
+    "summary": "Google shared the most common holiday questions in the Gemini app and example prompts for gift ideas, trip planning and ingredient substitutions.",
+    "author": "Google",
+    "publishedAt": "2026-12-03T00:00:00+09:00",
+    "company": "Google",
+    "tier": 1,
+    "language": "en",
+    "note": "팁. 연말 프롬프트 예시. 확인: 12-03 게시."
+  }
+]

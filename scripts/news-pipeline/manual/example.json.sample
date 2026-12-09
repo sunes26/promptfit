@@ -8,7 +8,11 @@
       "publishedAt": "2026-12-02T09:00:00+09:00",
       "note": "선택. 에디터 메모(선정 이유 등)",
       "tier": 1,
-      "language": "ko"
+      "language": "ko",
+      "important": false,
+      "importantReason": "선택. important가 true일 때 왜 중요한가",
+      "imageUrl": "https://example.com/선택-에디터가-찾은-이미지.png",
+      "imageSource": "선택. 이미지 출처 한 줄(예: 회사 보도자료 페이지)"
     }
   ]
 }
