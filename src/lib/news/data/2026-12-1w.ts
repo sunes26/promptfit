@@ -1,6 +1,6 @@
 // 2026-W49(11/28~12/04) 새 수집·선정 규칙(설계안 v2)으로 처음부터 다시 만든 주차.
 // 선정 기록: scripts/news-pipeline/out/v2/2026-W49.selection.md (git 무시 폴더). 에디터 검수 전 초안 — 발행 전 원문 대조 필요.
-// 이미지는 모두 원문에서 가져온 것(licenseStatus=unverified, 발행 전 라이선스 확인 필요)이고 직접 그린 그림·텍스트 카드는 없다. 원문에 쓸 만한 이미지가 없던 Anthropic 에세이·코그니션 소식은 새 규칙(이미지 필수)에 따라 뺐다.
+// 이미지는 모두 원문에서 가져온 것이고 직접 그린 그림·텍스트 카드는 없다. 각 이미지에 출처(credit·creditUrl)를 표기했고, 사용자가 2026-12-09에 출처 표기로 충분하다고 확인했다. 원문에 쓸 만한 이미지가 없던 Anthropic 에세이·코그니션 소식은 새 규칙(이미지 필수)에 따라 뺐다.
 import { newsWeekSchema, type NewsWeek } from "../schema";
 import { deepFreeze } from "./freeze";
 
