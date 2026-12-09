@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
   COURSE_REQUEST_MAX,
   COURSE_REQUEST_MESSAGES,
@@ -43,14 +44,27 @@ export interface StoredCourseRequest {
 }
 
 /*
- * 임시 저장소: 서버 메모리. 인스턴스가 바뀌면 사라진다.
- * TODO(P3): Supabase `course_requests` 테이블 insert로 교체한다. 호출부는 그대로 둔다.
+ * 저장: Supabase `course_requests` 테이블(service_role로 insert, 0013_inboxes.sql).
+ * 서비스 키가 없는 개발·테스트 환경에서만 서버 메모리에 임시로 쌓는다. 운영에서 키가 없으면 실패로 돌린다.
  */
 let store: readonly StoredCourseRequest[] = [];
 
 export async function saveCourseRequest(
   req: Pick<CourseRequestInput, "text" | "tools" | "source">,
 ): Promise<void> {
+  const client = createSupabaseAdminClient();
+  if (client) {
+    const { error } = await client.from("course_requests").insert({
+      text: req.text,
+      tools: [...req.tools],
+      source: req.source,
+    });
+    if (error) throw error;
+    return;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("course_requests: service client unavailable");
+  }
   const entry: StoredCourseRequest = {
     text: req.text,
     tools: [...req.tools],

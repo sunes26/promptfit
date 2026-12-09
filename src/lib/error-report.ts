@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
   ERROR_REPORT_CATEGORY_VALUES,
   ERROR_REPORT_MAX,
@@ -62,14 +63,29 @@ export interface StoredErrorReport {
 const MAX_STORED = 500;
 
 /*
- * 임시 저장소: 서버 메모리. 인스턴스가 바뀌면 사라진다.
- * TODO(P3): Supabase `error_reports` 테이블 insert로 교체한다. 호출부는 그대로 둔다.
+ * 저장: Supabase `error_reports` 테이블(service_role로 insert, 0013_inboxes.sql).
+ * 서비스 키가 없는 개발·테스트 환경에서만 서버 메모리에 임시로 쌓는다. 운영에서 키가 없으면 실패로 돌려
+ * 제보가 조용히 사라지지 않게 한다(라우트가 고정 문구로 500을 낸다).
  */
 let store: readonly StoredErrorReport[] = [];
 
 export async function saveErrorReport(
   report: Pick<ErrorReportInput, "path" | "lastVerified" | "category" | "text">,
 ): Promise<void> {
+  const client = createSupabaseAdminClient();
+  if (client) {
+    const { error } = await client.from("error_reports").insert({
+      path: report.path,
+      last_verified: report.lastVerified,
+      category: report.category,
+      text: report.text,
+    });
+    if (error) throw error;
+    return;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("error_reports: service client unavailable");
+  }
   const entry: StoredErrorReport = {
     path: report.path,
     lastVerified: report.lastVerified,
