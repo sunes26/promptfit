@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { AdminContext } from "@/lib/admin/guard";
 import type { SidebarCounts } from "@/lib/admin/queries";
+import { AdminLogoutButton } from "./AdminLogoutButton";
 import { AdminNav, type AdminNavGroup } from "./AdminNav";
+import { AdminTopBar } from "./AdminTopBar";
 
 /** 사이드바 메뉴. 이번 단계(A~D)에서 만든 화면만 연다. */
 export function buildNavGroups(counts: SidebarCounts): readonly AdminNavGroup[] {
@@ -29,28 +31,30 @@ interface AdminShellProps {
   children: ReactNode;
 }
 
-/** 관리자 공통 틀: 왼쪽 어두운 사이드바 + 상단 바 + 본문. 데스크톱 우선(1024px 이상에서 사이드바 고정). */
+/** 관리자 공통 틀: 왼쪽 어두운 사이드바 + 상단 바 + 본문. 사이트 헤더·푸터는 SiteChrome이 가린다. 1024px 이상에서 사이드바가 화면 높이만큼 따라온다. */
 export function AdminShell({ ctx, counts, children }: AdminShellProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-bg-surface lg:flex-row">
-      <aside className="flex shrink-0 flex-col gap-6 bg-bg-inverse p-4 lg:sticky lg:top-0 lg:h-dvh lg:w-[248px] lg:overflow-y-auto">
-        <Link href="/admin" className="flex items-center gap-2 px-2 pt-1 text-text-inverse">
-          <span className="grid size-7 place-items-center rounded-control bg-accent text-body-sm font-black">P</span>
-          <span className="text-body font-bold">프롬핏</span>
-          <span className="rounded-full bg-accent px-2 py-0.5 text-label font-bold">ADMIN</span>
-        </Link>
-        <AdminNav groups={buildNavGroups(counts)} />
-        <div className="mt-auto rounded-control border border-text-inverse/20 px-3 py-2.5 text-text-inverse">
-          <p className="text-body-sm font-bold">{ctx.nickname}</p>
-          <p className="text-caption text-text-inverse/70">{ROLE_LABEL[ctx.role]}</p>
+      <aside className="shrink-0 bg-bg-inverse lg:w-[248px]">
+        <div className="flex flex-col gap-6 p-4 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
+          <Link href="/admin" className="flex items-center gap-2 px-2 pt-1 text-text-inverse">
+            <span className="grid size-7 place-items-center rounded-control bg-accent text-body-sm font-black">P</span>
+            <span className="text-body font-bold">프롬핏</span>
+            <span className="rounded-full bg-accent px-2 py-0.5 text-label font-bold">ADMIN</span>
+          </Link>
+          <AdminNav groups={buildNavGroups(counts)} />
+          <div className="mt-auto flex flex-col gap-0.5 rounded-control border border-text-inverse/20 px-3 py-2.5 text-text-inverse">
+            <p className="text-body-sm font-bold">{ctx.nickname}</p>
+            <p className="flex items-center gap-1.5 text-caption text-text-inverse/70">
+              <span>{ROLE_LABEL[ctx.role]}</span>
+              <span aria-hidden="true">·</span>
+              <AdminLogoutButton />
+            </p>
+          </div>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-16 items-center justify-end gap-4 border-b border-border-default bg-bg-card px-8">
-          <Link href="/" className="text-body-sm font-medium text-text-secondary hover:text-text-primary">
-            사이트 보기 ↗
-          </Link>
-        </header>
+        <AdminTopBar nickname={ctx.nickname} />
         <main className="flex flex-col gap-6 p-8">{children}</main>
       </div>
     </div>
