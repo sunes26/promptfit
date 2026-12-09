@@ -20,6 +20,7 @@ export function buildNavGroups(counts: SidebarCounts, role: AdminContext["role"]
         { href: "/admin/inbox/contact", label: "문의", count: counts.contact },
       ],
     },
+    { title: "회원", items: [{ href: "/admin/members", label: "회원 관리" }] },
   ];
   // 감사 로그는 관리자만 읽을 수 있다(DB 규칙과 같다).
   if (role === "admin") groups.push({ title: "설정", items: [{ href: "/admin/audit-log", label: "감사 로그" }] });

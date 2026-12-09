@@ -33,6 +33,22 @@ export const resolveReportSchema = z.object({
   note: reasonSchema,
 });
 
+const userIdSchema = z.string({ error: ADMIN_MESSAGES.invalid }).uuid(ADMIN_MESSAGES.invalid);
+
+export const applySanctionSchema = z
+  .object({
+    userId: userIdSchema,
+    kind: z.enum(["warn", "write_ban"], { error: ADMIN_MESSAGES.invalid }),
+    days: z.coerce.number().int().optional(),
+    reason: reasonSchema,
+  })
+  .refine((v) => v.kind === "warn" || [1, 3, 7, 30].includes(v.days ?? 0), {
+    message: ADMIN_MESSAGES.invalid,
+    path: ["days"],
+  });
+
+export const liftBanSchema = z.object({ userId: userIdSchema, reason: reasonSchema });
+
 const NOTE_MAX = 500;
 
 /** 수신함 상태: 종류마다 허용값이 다르다. DB가 한 번 더 막는다. */
