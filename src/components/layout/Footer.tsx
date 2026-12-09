@@ -1,5 +1,6 @@
 import { cn } from "@/components/ui/cn";
 import { isEnabled } from "@/lib/flags";
+import { SITE } from "@/lib/site";
 import { Container } from "./Container";
 import { IntentPrefetchLink } from "./IntentPrefetchLink";
 import { Logo } from "./Logo";
@@ -8,8 +9,6 @@ import { shouldDeferPrefetch } from "./prefetch";
 interface FooterColumn {
   title: string;
   links: readonly FooterLink[];
-  /** 기능 스위치가 꺼져 있으면 열 전체를 숨긴다 */
-  community?: boolean;
 }
 
 interface FooterLink {
@@ -30,6 +29,7 @@ const COLUMNS: readonly FooterColumn[] = [
       { href: "/connectors", label: "커넥터" },
       { href: "/mcp", label: "MCP" },
       { href: "/skills", label: "스킬" },
+      { href: "/board", label: "게시판" },
       { href: "/news", label: "최신 소식" },
     ],
   },
@@ -38,15 +38,6 @@ const COLUMNS: readonly FooterColumn[] = [
     links: [
       { href: "/prompts", label: "프롬프트 템플릿" },
       { href: "/search", label: "검색", deferPrefetch: true },
-    ],
-  },
-  {
-    title: "커뮤니티",
-    community: true,
-    links: [
-      { href: "/community", label: "자유게시판" },
-      { href: "/community/prompts", label: "프롬프트 공유" },
-      { href: "/community/popular", label: "인기글" },
     ],
   },
   {
@@ -84,7 +75,6 @@ function FooterNavColumn({ column }: { column: FooterColumn }) {
 }
 
 export function Footer() {
-  const columns = COLUMNS.filter((col) => !col.community || isEnabled("COMMUNITY"));
   return (
     <footer className="bg-bg-surface">
       <Container className="py-8 md:py-11">
@@ -101,13 +91,13 @@ export function Footer() {
               ) : null}
             </p>
             <p className="mt-3 text-caption text-text-secondary">
-              © 2026 PromptFit. All rights reserved.
+              © 2026 {SITE.nameEn}. All rights reserved.
               <br />
               도구 이름과 로고는 각 회사의 상표이며, 프롬핏은 공식 파트너가 아닙니다.
             </p>
           </div>
           <nav aria-label="푸터 메뉴" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 md:flex md:gap-[60px]">
-            {columns.map((col) => (
+            {COLUMNS.map((col) => (
               <FooterNavColumn key={col.title} column={col} />
             ))}
           </nav>

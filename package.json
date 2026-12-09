@@ -19,7 +19,8 @@
     "check:font": "node scripts/font-subset-check.mjs",
     "icons:build": "node scripts/build-brand-icons.mjs",
     "facts:report": "node scripts/facts-report.mjs",
-    "news:collect": "tsx scripts/news-pipeline/cli.ts"
+    "news:collect": "tsx scripts/news-pipeline/cli.ts",
+    "board:seed-sql": "tsx scripts/board/generate-seed-sql.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
