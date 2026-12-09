@@ -35,6 +35,14 @@ const validationSchema = z.object({
   body: bodySchema,
 });
 
+const editSchema = validationSchema.pick({ title: true, body: true });
+
+/** 글 수정 폼의 값. 분류는 바꿀 수 없어서 제목·내용만 있다. */
+export interface EditFormValues {
+  readonly title: string;
+  readonly body: string;
+}
+
 export type WriteFieldErrors = Partial<Record<WriteField, string>>;
 
 export type WriteValidationResult =
@@ -46,17 +54,31 @@ const CATEGORY_ERROR = "분류를 선택해 주세요.";
 /** 필드 표시 순서. 첫 에러 필드로 포커스를 옮길 때 쓴다. */
 export const WRITE_FIELD_ORDER: readonly WriteField[] = ["category", "title", "body"];
 
-export function validateWrite(values: WriteFormValues): WriteValidationResult {
-  const parsed = validationSchema.safeParse(values);
-  if (parsed.success) return { ok: true, data: parsed.data };
-
+function collectErrors(issues: readonly { path: readonly PropertyKey[]; message: string }[]): WriteFieldErrors {
   const errors: WriteFieldErrors = {};
-  for (const issue of parsed.error.issues) {
+  for (const issue of issues) {
     const field = issue.path[0] as WriteField | undefined;
     if (!field || errors[field]) continue;
     errors[field] = field === "category" ? CATEGORY_ERROR : issue.message;
   }
-  return { ok: false, errors };
+  return errors;
+}
+
+export function validateWrite(values: WriteFormValues): WriteValidationResult {
+  const parsed = validationSchema.safeParse(values);
+  if (parsed.success) return { ok: true, data: parsed.data };
+  return { ok: false, errors: collectErrors(parsed.error.issues) };
+}
+
+export type EditValidationResult =
+  | { readonly ok: true; readonly data: EditFormValues }
+  | { readonly ok: false; readonly errors: WriteFieldErrors };
+
+/** 수정 입력 검사. 글쓰기와 같은 제목·내용 규칙을 쓴다(분류는 검사하지 않는다). */
+export function validateEdit(values: EditFormValues): EditValidationResult {
+  const parsed = editSchema.safeParse(values);
+  if (parsed.success) return { ok: true, data: parsed.data };
+  return { ok: false, errors: collectErrors(parsed.error.issues) };
 }
 
 export function firstErrorField(errors: WriteFieldErrors): WriteField | undefined {

@@ -10,10 +10,21 @@ interface CommentItemProps {
   /** 지금 보는 사람이 로그인했는지, 이 댓글을 이미 추천했는지 */
   loggedIn?: boolean;
   liked?: boolean;
+  /** 댓글이 달린 글 id(답글 입력이 같은 글에 단다) */
+  postId: number;
+  /** 내 댓글이면 삭제를 보인다 */
+  isMine?: boolean;
 }
 
 /** 댓글 한 건. 글쓴이 본인 댓글에는 '글쓴이' 태그. 안쪽 <li>가 이 요소를 감싼다. */
-export function CommentItem({ comment, isReply = false, loggedIn = false, liked = false }: CommentItemProps) {
+export function CommentItem({
+  comment,
+  isReply = false,
+  loggedIn = false,
+  liked = false,
+  postId,
+  isMine = false,
+}: CommentItemProps) {
   const { date, time } = splitCommentDate(comment.postedAt);
   return (
     <div
@@ -44,7 +55,15 @@ export function CommentItem({ comment, isReply = false, loggedIn = false, liked 
           <p key={index}>{paragraph}</p>
         ))}
       </div>
-      <CommentActions commentId={comment.id} likes={comment.likes} loggedIn={loggedIn} liked={liked} />
+      <CommentActions
+        commentId={comment.id}
+        postId={postId}
+        likes={comment.likes}
+        loggedIn={loggedIn}
+        liked={liked}
+        isMine={isMine}
+        canReply={!isReply}
+      />
     </div>
   );
 }

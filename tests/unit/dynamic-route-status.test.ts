@@ -19,7 +19,10 @@ function dynamicPages(dir: string): string[] {
  * 페이지 안의 notFound()는 셸이 먼저 200으로 나간 뒤라 상태 코드를 못 바꾸므로, src/proxy.ts가 렌더 전에 404를 낸다
  * (아래 마지막 검사가 Proxy가 이 경로를 맡고 있는지 확인한다).
  */
-const PROXY_GUARDED: Record<string, string> = { "board/[id]/page.tsx": "/board/:path*" };
+const PROXY_GUARDED: Record<string, string> = {
+  "board/[id]/page.tsx": "/board/:path*",
+  "board/[id]/edit/page.tsx": "/board/:path*",
+};
 
 const ALL_PAGES = dynamicPages(APP_DIR).map((file) => ({
   dir: dirname(file),

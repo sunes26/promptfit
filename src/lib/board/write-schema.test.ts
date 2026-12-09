@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstErrorField, validateWrite, type WriteFormValues } from "./write-schema";
+import { firstErrorField, validateEdit, validateWrite, type WriteFormValues } from "./write-schema";
 
 const VALID: WriteFormValues = {
   category: "question",
@@ -47,6 +47,21 @@ describe("validateWrite", () => {
     if (!result.ok) {
       expect(Object.keys(result.errors).sort()).toEqual(["body", "category", "title"]);
       expect(firstErrorField(result.errors)).toBe("category");
+    }
+  });
+});
+
+describe("validateEdit", () => {
+  it("accepts a valid title and body and trims them", () => {
+    const result = validateEdit({ title: "  고친 제목  ", body: "내용은 열 글자를 넘겨요 충분히" });
+    expect(result).toEqual({ ok: true, data: { title: "고친 제목", body: "내용은 열 글자를 넘겨요 충분히" } });
+  });
+
+  it("reports the same title/body errors as writing, and never asks for a category", () => {
+    const result = validateEdit({ title: "a", body: "짧음" });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(Object.keys(result.errors).sort()).toEqual(["body", "title"]);
     }
   });
 });

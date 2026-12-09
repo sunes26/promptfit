@@ -10,6 +10,7 @@ import { PostBody } from "./PostBody";
 import { PostBreadcrumb } from "./PostBreadcrumb";
 import { PostHeader } from "./PostHeader";
 import { RelatedPosts } from "./RelatedPosts";
+import { isMine } from "./is-mine";
 import { ViewTracker } from "./ViewTracker";
 
 interface PostDetailProps {
@@ -35,8 +36,19 @@ export function PostDetail({ post, prev, next, related, viewer = ANONYMOUS_VIEWE
           <PostBreadcrumb category={post.category} />
           <PostHeader post={post} />
           <PostBody post={post} />
-          <PostActions postId={post.id} likes={post.likes} title={post.title} viewer={viewer} />
-          <CommentList comments={post.comments} commentCount={post.commentCount} viewer={viewer} />
+          <PostActions
+            postId={post.id}
+            likes={post.likes}
+            title={post.title}
+            viewer={viewer}
+            isOwner={isMine(viewer, post.authorId)}
+          />
+          <CommentList
+            postId={post.id}
+            comments={post.comments}
+            commentCount={post.commentCount}
+            viewer={viewer}
+          />
           <div className="hidden md:block">
             <CommentForm postId={post.id} loggedIn={viewer.loggedIn} />
           </div>

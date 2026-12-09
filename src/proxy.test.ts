@@ -51,6 +51,19 @@ describe("proxy", () => {
     expect(refresh).toHaveBeenCalledOnce();
   });
 
+  it("수정 화면도 없는 글이면 404로 다시 쓴다", async () => {
+    exists.mockResolvedValue(false);
+    const res = await proxy(req("/board/999999/edit"));
+    expect(res.headers.get("x-middleware-rewrite")).toContain("/_board-post-not-found");
+    expect(exists).toHaveBeenCalledWith("999999", expect.anything());
+  });
+
+  it("그 밖의 깊은 경로는 존재 확인을 하지 않는다", async () => {
+    await proxy(req("/board/12/other"));
+    await proxy(req("/board/12/edit/x"));
+    expect(exists).not.toHaveBeenCalled();
+  });
+
   it("목록·작성 화면은 존재 확인 없이 세션만 갱신한다", async () => {
     await proxy(req("/board"));
     await proxy(req("/board/write"));

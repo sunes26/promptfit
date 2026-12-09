@@ -14,6 +14,8 @@ vi.mock("@/app/board/actions", () => ({
   togglePostScrapAction: vi.fn(),
   toggleCommentLikeAction: vi.fn(),
   createCommentAction: vi.fn(),
+  deleteCommentAction: vi.fn(),
+  deletePostAction: vi.fn(),
   reportAction: vi.fn(),
   recordViewAction: vi.fn().mockResolvedValue(undefined),
 }));
@@ -108,7 +110,7 @@ describe("CommentList", () => {
   ];
 
   it("shows the count heading and a list structure with nested replies", () => {
-    render(<CommentList comments={comments} commentCount={3} />);
+    render(<CommentList postId={7} comments={comments} commentCount={3} />);
     expect(screen.getByRole("heading", { name: "댓글 3" })).toBeInTheDocument();
     const rootItems = screen
       .getAllByRole("listitem")
@@ -120,19 +122,19 @@ describe("CommentList", () => {
   });
 
   it("tags the post author", () => {
-    render(<CommentList comments={comments} commentCount={3} />);
+    render(<CommentList postId={7} comments={comments} commentCount={3} />);
     expect(screen.getAllByText("글쓴이")).toHaveLength(1);
     const reply = screen.getByText("대댓글 본문").closest("li");
     expect(within(reply as HTMLElement).getByText("글쓴이")).toBeInTheDocument();
   });
 
   it("shows an empty message when there are no comments", () => {
-    render(<CommentList comments={[]} commentCount={0} />);
+    render(<CommentList postId={7} comments={[]} commentCount={0} />);
     expect(screen.getByText(/아직 댓글이 없어요/)).toBeInTheDocument();
   });
 
   it("is honest when the count is larger than the bodies we have", () => {
-    render(<CommentList comments={comments} commentCount={14} />);
+    render(<CommentList postId={7} comments={comments} commentCount={14} />);
     expect(screen.getByRole("heading", { name: "댓글 14" })).toBeInTheDocument();
     expect(screen.getByText("댓글 11개는 아직 표시되지 않아요.")).toBeInTheDocument();
   });
@@ -209,5 +211,47 @@ describe("PostDetail", () => {
     expect(screen.queryByRole("button", { name: "댓글 등록" })).not.toBeInTheDocument();
     expect(screen.getByText(/댓글은 로그인하면 남길 수 있어요/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "추천 8" })).toHaveAttribute("aria-pressed", "false");
+  });
+});
+
+describe("수정됨 표시", () => {
+  it("고친 글에만 '수정됨'이 보인다", () => {
+    const { rerender } = render(<PostHeader post={makePost()} />);
+    expect(screen.queryByText("수정됨")).toBeNull();
+    rerender(<PostHeader post={makePost({ editedAt: "2026-12-09T12:05" })} />);
+    expect(screen.getByText("수정됨")).toHaveAttribute("title", "2026.12.09 12:05에 수정");
+  });
+});
+
+describe("삭제된 부모 댓글 자리표시", () => {
+  it("부모가 없는 대댓글은 '삭제된 댓글입니다' 아래에 그대로 남고 답글 버튼은 없다", () => {
+    const comments = [makeComment({ id: 5, replyTo: 99, body: ["남은 대댓글"] })];
+    render(<CommentList postId={7} comments={comments} commentCount={1} />);
+    const root = screen.getAllByRole("listitem")[0];
+    expect(within(root).getByText("삭제된 댓글입니다.")).toBeInTheDocument();
+    expect(within(root).getByText("남은 대댓글")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "답글" })).toBeNull();
+  });
+});
+
+describe("내 글·내 댓글 버튼", () => {
+  const viewer = { loggedIn: true, userId: "me", postLiked: false, postScrapped: false, likedCommentIds: [] };
+
+  it("내 글이면 수정·삭제가 있고 남의 글이면 없다", () => {
+    const { rerender } = render(
+      <PostDetail post={makePost({ authorId: "me" })} related={[]} viewer={viewer} />,
+    );
+    expect(screen.getByRole("link", { name: "수정" })).toBeInTheDocument();
+    rerender(<PostDetail post={makePost({ authorId: "other" })} related={[]} viewer={viewer} />);
+    expect(screen.queryByRole("link", { name: "수정" })).toBeNull();
+  });
+
+  it("내 댓글에만 삭제가 있다", () => {
+    const post = makePost({
+      comments: [makeComment({ id: 1, authorId: "me" }), makeComment({ id: 2, authorId: "other" })],
+      commentCount: 2,
+    });
+    render(<CommentList postId={7} comments={post.comments} commentCount={2} viewer={viewer} />);
+    expect(screen.getAllByRole("button", { name: "삭제" })).toHaveLength(1);
   });
 });
