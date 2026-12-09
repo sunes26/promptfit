@@ -33,6 +33,8 @@ export const boardCommentSchema = z.object({
   likes: z.number().int().min(0).default(0),
   /** 대댓글이면 부모 댓글 id. 한 단계만 허용 */
   replyTo: z.number().int().positive().optional(),
+  /** 작성자 계정 id. 화면에는 보이지 않고 '내 댓글' 판정에만 쓴다(시드는 없음) */
+  authorId: z.string().min(1).optional(),
 });
 export type BoardComment = z.infer<typeof boardCommentSchema>;
 
@@ -42,6 +44,10 @@ export const boardPostSchema = z.object({
   title: z.string().min(1).max(120),
   author: z.string().min(1),
   postedAt: isoDateTime,
+  /** 작성자가 제목·본문을 고친 시각(KST 표기). 한 번도 안 고쳤으면 없음 */
+  editedAt: isoDateTime.optional(),
+  /** 작성자 계정 id. 화면에는 보이지 않고 '내 글' 판정에만 쓴다(시드는 없음) */
+  authorId: z.string().min(1).optional(),
   views: z.number().int().min(0),
   likes: z.number().int().min(0),
   /** 목록에 보이는 댓글 수. 시드에 댓글 본문이 없어도 이 숫자는 유지한다(상세는 comments 길이와 일치시킬 것) */

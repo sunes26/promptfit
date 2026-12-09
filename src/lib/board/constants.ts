@@ -13,3 +13,7 @@ export const UNANSWERED_MAX_COMMENTS = 3;
 export function boardPostPath(id: number): string {
   return `${BOARD_BASE_PATH}/${id}`;
 }
+
+export function boardEditPath(id: number): string {
+  return `${BOARD_BASE_PATH}/${id}/edit`;
+}

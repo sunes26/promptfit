@@ -35,6 +35,7 @@ export interface Database {
           category: string;
           comment_count: number;
           created_at: string;
+          edited_at: string | null;
           id: number;
           likes_count: number;
           pinned: boolean;

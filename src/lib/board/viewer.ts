@@ -4,6 +4,8 @@
  */
 export interface ViewerState {
   readonly loggedIn: boolean;
+  /** 로그인한 사람의 계정 id. '내 글·내 댓글' 판정에만 쓰고 클라이언트 컴포넌트에는 넘기지 않는다. */
+  readonly userId?: string;
   readonly postLiked: boolean;
   readonly postScrapped: boolean;
   readonly likedCommentIds: readonly number[];

@@ -15,7 +15,7 @@ import type {
   ToggleScrapResult,
 } from "@/lib/board/action-types";
 import { BOARD_BASE_PATH, boardPostPath } from "@/lib/board/constants";
-import { validateWrite, type WriteFormValues } from "@/lib/board/write-schema";
+import { validateEdit, validateWrite, type WriteFormValues } from "@/lib/board/write-schema";
 
 const VIEW_COOKIE_PREFIX = "bv_";
 const VIEW_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24;
@@ -59,6 +59,44 @@ export async function createPostAction(input: unknown): Promise<ActionFailure> {
   if (!Number.isSafeInteger(postId) || postId <= 0) return failure("failed");
 
   revalidatePath(BOARD_BASE_PATH);
+  // redirect()는 예외를 던져 이동하므로 try 밖에서 부른다.
+  redirect(boardPostPath(postId));
+}
+
+/**
+ * 내 글 수정(제목·내용만. 분류는 바꿀 수 없다). 작성자 확인은 RLS(본인·visible)와 author_id 조건이 맞물려 하고,
+ * '수정됨' 시각(edited_at)은 DB 트리거가 넣는다. 성공하면 글 상세로 redirect 하므로 실패했을 때만 값이 돌아온다.
+ */
+export async function updatePostAction(input: unknown): Promise<ActionFailure> {
+  const record = typeof input === "object" && input !== null ? (input as Record<string, unknown>) : {};
+  const parsedId = parseInput(targetIdSchema, record.postId);
+  if (!parsedId.ok) return parsedId;
+  const validated = validateEdit({ title: asText(record.title), body: asText(record.body) });
+  if (!validated.ok) return failure("invalid", "입력을 확인해 주세요.", validated.errors);
+  const session = await resolveActionContext();
+  if (!session.ok) return session;
+
+  const postId = parsedId.data;
+  try {
+    const { data, error } = await session.ctx.supabase
+      .from("board_posts")
+      .update({ title: validated.data.title, body: validated.data.body })
+      .eq("id", postId)
+      .eq("author_id", session.ctx.userId)
+      .select("id");
+    if (error) {
+      reportError(error, { where: "board/updatePost" });
+      return mapDbError(error, "post");
+    }
+    if (!Array.isArray(data) || data.length === 0) {
+      return failure("failed", "수정할 수 있는 글이 아니에요. 삭제됐거나 내 글이 아닐 수 있어요.");
+    }
+  } catch (error) {
+    reportError(error, { where: "board/updatePost" });
+    return failure("failed");
+  }
+  revalidatePath(BOARD_BASE_PATH);
+  revalidatePath(boardPostPath(postId));
   // redirect()는 예외를 던져 이동하므로 try 밖에서 부른다.
   redirect(boardPostPath(postId));
 }

@@ -29,6 +29,7 @@ const postRow = (id: number, over: Partial<PostRowWithAuthor> = {}): PostRowWith
   status: "visible",
   created_at: "2026-12-09T00:41:00+00:00",
   updated_at: "2026-12-09T00:41:00+00:00",
+  edited_at: null,
   author: { nickname: "하늘" },
   ...over,
 });
@@ -308,6 +309,7 @@ describe("getViewerState", () => {
     );
     expect(await repo.getViewerState(5)).toEqual({
       loggedIn: true,
+      userId: "me",
       postLiked: true,
       postScrapped: false,
       likedCommentIds: [11, 12],
@@ -320,6 +322,7 @@ describe("getViewerState", () => {
     const { repo } = setup(() => ({ error: { message: "x" } }), { user: { id: "me" } });
     expect(await repo.getViewerState(5)).toEqual({
       loggedIn: true,
+      userId: "me",
       postLiked: false,
       postScrapped: false,
       likedCommentIds: [],
