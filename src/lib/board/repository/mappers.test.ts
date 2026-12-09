@@ -23,6 +23,7 @@ const postRow = (over: Partial<PostRowWithAuthor> = {}): PostRowWithAuthor => ({
   status: "visible",
   created_at: "2026-12-09T00:41:00.123456+00:00",
   updated_at: "2026-12-09T00:41:00+00:00",
+  edited_at: null,
   author: { nickname: "하늘" },
   ...over,
 });
@@ -134,6 +135,7 @@ describe("mapPostRow", () => {
         postedAt: "2026-12-09T10:00",
         body: ["저도 그랬어요"],
         likes: 3,
+        authorId: "user-b",
       },
       {
         id: 12,
@@ -143,8 +145,18 @@ describe("mapPostRow", () => {
         body: ["저도 그랬어요"],
         likes: 3,
         replyTo: 11,
+        authorId: "user-a",
       },
     ]);
+  });
+
+  it("edited_at이 있으면 KST 분 단위 editedAt으로, 없으면 비운다", () => {
+    expect(mapPostRow(postRow())?.editedAt).toBeUndefined();
+    expect(mapPostRow(postRow({ edited_at: "2026-12-09T03:05:30+00:00" }))?.editedAt).toBe("2026-12-09T12:05");
+  });
+
+  it("작성자 id를 글에 싣는다('내 글' 판정용)", () => {
+    expect(mapPostRow(postRow())?.authorId).toBe("user-a");
   });
 });
 

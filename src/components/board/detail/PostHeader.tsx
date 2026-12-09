@@ -29,6 +29,9 @@ export function PostHeader({ post }: PostHeaderProps) {
         <li className="flex gap-2 md:gap-3.5">
           {SEPARATOR}
           <time dateTime={post.postedAt}>{formatBoardDateTime(post.postedAt)}</time>
+          {post.editedAt ? (
+            <span title={`${formatBoardDateTime(post.editedAt)}에 수정`}>수정됨</span>
+          ) : null}
         </li>
         <li className="flex gap-2 md:gap-3.5">
           {SEPARATOR}

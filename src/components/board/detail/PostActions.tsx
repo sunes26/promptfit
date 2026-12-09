@@ -8,6 +8,7 @@ import type { ViewerState } from "@/lib/board/viewer";
 import { ACTION_ACTIVE, ACTION_BUTTON, ACTION_IDLE } from "./action-styles";
 import { LoginLink } from "./LoginLink";
 import type { Notice } from "./notice";
+import { PostOwnerActions } from "./PostOwnerActions";
 import { ReportButton } from "./ReportButton";
 import { useOptimisticToggle } from "./useOptimisticToggle";
 
@@ -17,6 +18,8 @@ interface PostActionsProps {
   likes: number;
   title: string;
   viewer: Pick<ViewerState, "loggedIn" | "postLiked" | "postScrapped">;
+  /** 내가 쓴 글이면 수정·삭제를 보인다(서버가 viewer.userId와 작성자를 비교해 넘긴다). */
+  isOwner?: boolean;
 }
 
 /**
@@ -24,7 +27,7 @@ interface PostActionsProps {
  * 추천·스크랩은 먼저 화면을 바꾸고 서버에 저장한 뒤, 실패하면 되돌리고 이유를 알려 준다.
  * 로그인하지 않았으면 누를 때 로그인 안내를 보인다. 공유는 기기 공유창 → 안 되면 주소 복사.
  */
-export function PostActions({ postId, likes, title, viewer }: PostActionsProps) {
+export function PostActions({ postId, likes, title, viewer, isOwner = false }: PostActionsProps) {
   const [notice, setNotice] = useState<Notice | null>(null);
   const like = useOptimisticToggle({
     initial: viewer.postLiked,
@@ -101,7 +104,12 @@ export function PostActions({ postId, likes, title, viewer }: PostActionsProps) 
           </>
         ) : null}
       </p>
-      <div className="mt-3 flex flex-wrap justify-end gap-x-3 gap-y-2">
+      <div className="mt-3 flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
+        {isOwner ? (
+          <div className="mr-auto">
+            <PostOwnerActions postId={postId} />
+          </div>
+        ) : null}
         <ReportButton targetType="post" targetId={postId} loggedIn={viewer.loggedIn} />
       </div>
     </div>

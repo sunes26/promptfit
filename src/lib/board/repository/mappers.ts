@@ -56,6 +56,7 @@ function toComment(row: CommentRowWithAuthor, postAuthorId: string): BoardCommen
       body: splitParagraphs(row.body),
       likes: row.likes_count,
       replyTo: row.parent_id ?? undefined,
+      authorId: row.author_id,
     });
     return parsed.success ? parsed.data : undefined;
   } catch {
@@ -83,6 +84,8 @@ export function mapPostRow(
       title: row.title,
       author: authorName(row.author),
       postedAt: toKstMinute(row.created_at),
+      editedAt: row.edited_at ? toKstMinute(row.edited_at) : undefined,
+      authorId: row.author_id,
       views: row.views,
       likes: row.likes_count,
       commentCount: row.comment_count,
