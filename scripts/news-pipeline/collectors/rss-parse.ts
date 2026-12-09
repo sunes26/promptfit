@@ -121,6 +121,7 @@ export function parseFeed(xml: string, source: Source, period: Period, collected
       collectedAt,
       metrics: {},
       language: source.language,
+      company: source.company ?? null,
     });
     if (built.ok) candidates.push(built.candidate);
     else warnings.push(`${source.name}[${i}] 건너뜀: ${built.reason}`);

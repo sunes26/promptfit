@@ -58,6 +58,33 @@ describe("manualCollector", () => {
     expect(r.warnings).toHaveLength(3);
   });
 
+  it("important·importantReason·imageUrl·imageSource를 후보에 실어 준다(없으면 키도 없다)", async () => {
+    const dir = dirWith({
+      "a.json": JSON.stringify([
+        { url: "https://x.test/a", title: "A", important: true, importantReason: "정책 변화", imageUrl: "https://img.test/a.png", imageSource: "회사 보도자료 페이지" },
+        { url: "https://x.test/b", title: "B" },
+      ]),
+    });
+    const r = await createManualCollector(dir).collect(PERIOD_W49, deps());
+    expect(r.candidates[0]).toMatchObject({ important: true, importantReason: "정책 변화", imageUrl: "https://img.test/a.png", imageSource: "회사 보도자료 페이지" });
+    expect(Object.keys(r.candidates[1])).not.toEqual(expect.arrayContaining(["important", "imageUrl", "imageSource", "importantReason"]));
+    r.candidates.forEach((c) => expect(candidateSchema.safeParse(c).success).toBe(true));
+  });
+
+  it("https가 아닌 imageUrl이나 타입이 틀린 important는 해당 항목만 건너뛰고 경고", async () => {
+    const dir = dirWith({
+      "a.json": JSON.stringify([
+        { url: "https://x.test/a", title: "http 이미지", imageUrl: "http://img.test/a.png" },
+        { url: "https://x.test/b", title: "문자 important", important: "yes" },
+        { url: "https://x.test/c", title: "ok", important: false },
+      ]),
+    });
+    const r = await createManualCollector(dir).collect(PERIOD_W49, deps());
+    expect(r.candidates.map((c) => c.title)).toEqual(["ok"]);
+    expect(r.warnings).toHaveLength(2);
+    expect(r.warnings[0]).toMatch(/imageUrl/);
+  });
+
   it("기본 manual 폴더(.sample만 존재)에서도 throw하지 않는다", async () => {
     const r = await manualCollector.collect(PERIOD_W49, deps());
     expect(r.collector).toBe("manual");

@@ -16,9 +16,11 @@ export function SubscribeBand() {
             다음 주 AI 최신소식도 메일함으로 받아보세요
           </h2>
           <p className="mt-3 text-body-sm text-text-secondary">
-            복잡한 논문과 해외 빅테크 발표를 8~10개의 깔끔한 카드 브리핑으로 정리해 보내드려요. 현재{" "}
-            <strong className="font-bold text-text-primary">{SUBSCRIBER_COUNT.toLocaleString("en-US")}명</strong>의
-            실무자가 함께 읽고 있어요.
+            복잡한 논문과 해외 빅테크 발표를 10개 이상의 깔끔한 카드 브리핑으로 정리해 보내드려요. 현재{" "}
+            <strong className="font-bold text-text-primary">
+              {SUBSCRIBER_COUNT.toLocaleString("en-US")}명
+            </strong>
+            의 실무자가 함께 읽고 있어요.
           </p>
         </div>
         <SubscribeForm />

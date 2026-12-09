@@ -1,19 +1,19 @@
 {
   "version": 1,
   "sources": [
-    { "name": "Anthropic News", "url": "https://www.anthropic.com/news/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 공식 RSS 없음(/news/rss.xml, /rss.xml, /engineering/rss.xml 모두 404, 페이지 HTML에 link rel=alternate 없음). 비공식 미러는 쓰지 않음. 공식 피드가 생기면 URL 교체 후 활성화. 당분간 manual 수집기로 보완." },
-    { "name": "Anthropic Engineering", "url": "https://www.anthropic.com/engineering/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 404(리다이렉트 후 research/rss.xml도 404). 공식 피드 없음." },
-    { "name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0, 최신 항목 2026-12-05." },
-    { "name": "Google DeepMind Blog", "url": "https://deepmind.google/blog/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0(gzip 응답이라 HttpClient가 압축 해제 필요)." },
-    { "name": "Google AI Blog (The Keyword)", "url": "https://blog.google/technology/ai/rss/", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0, 최신 2026-12-03. 최종 URL은 /innovation-and-ai/technology/ai/rss/ 로 리다이렉트." },
-    { "name": "Google Research Blog", "url": "https://research.google/blog/rss/", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0." },
-    { "name": "Meta AI Blog", "url": "https://ai.meta.com/blog/rss/", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 200이지만 HTML 응답(피드 없음, link rel=alternate 없음). 스크래핑 우회 안 함." },
-    { "name": "Meta Engineering Blog", "url": "https://engineering.fb.com/feed/", "tier": 2, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0. AI 외 주제도 섞여 있어 tier 2." },
-    { "name": "Microsoft Research Blog", "url": "https://www.microsoft.com/en-us/research/feed/", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0." },
-    { "name": "Microsoft AI Blog", "url": "https://blogs.microsoft.com/ai/feed/", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 410 Gone. 피드 폐지." },
-    { "name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0(수백 건 포함, 기간 필터로 거름)." },
-    { "name": "NVIDIA Technical Blog", "url": "https://developer.nvidia.com/blog/feed", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, Atom, 최신 2026-12-04." },
-    { "name": "NVIDIA Blog (Deep Learning)", "url": "https://blogs.nvidia.com/blog/category/deep-learning/feed/", "tier": 2, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 200 RSS이나 최신 글이 2026-10-15 이전으로 사실상 정체. 제외." },
-    { "name": "AWS Machine Learning Blog", "url": "https://aws.amazon.com/blogs/machine-learning/feed/", "tier": 2, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0. 활용 사례 위주라 tier 2." }
+    { "name": "Anthropic News", "company": "Anthropic", "url": "https://www.anthropic.com/news/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 공식 RSS 없음(/news/rss.xml, /rss.xml, /engineering/rss.xml 모두 404, 페이지 HTML에 link rel=alternate 없음). 비공식 미러는 쓰지 않음. 공식 피드가 생기면 URL 교체 후 활성화. 당분간 manual 수집기로 보완." },
+    { "name": "Anthropic Engineering", "company": "Anthropic", "url": "https://www.anthropic.com/engineering/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 404(리다이렉트 후 research/rss.xml도 404). 공식 피드 없음." },
+    { "name": "OpenAI News", "company": "OpenAI", "url": "https://openai.com/news/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0, 최신 항목 2026-12-05." },
+    { "name": "Google DeepMind Blog", "company": "Google", "url": "https://deepmind.google/blog/rss.xml", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0(gzip 응답이라 HttpClient가 압축 해제 필요)." },
+    { "name": "Google AI Blog (The Keyword)", "company": "Google", "url": "https://blog.google/technology/ai/rss/", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0, 최신 2026-12-03. 최종 URL은 /innovation-and-ai/technology/ai/rss/ 로 리다이렉트." },
+    { "name": "Google Research Blog", "company": "Google", "url": "https://research.google/blog/rss/", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0." },
+    { "name": "Meta AI Blog", "company": "Meta", "url": "https://ai.meta.com/blog/rss/", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 200이지만 HTML 응답(피드 없음, link rel=alternate 없음). 스크래핑 우회 안 함." },
+    { "name": "Meta Engineering Blog", "company": "Meta", "url": "https://engineering.fb.com/feed/", "tier": 2, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0. AI 외 주제도 섞여 있어 tier 2." },
+    { "name": "Microsoft Research Blog", "company": "Microsoft", "url": "https://www.microsoft.com/en-us/research/feed/", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0." },
+    { "name": "Microsoft AI Blog", "company": "Microsoft", "url": "https://blogs.microsoft.com/ai/feed/", "tier": 1, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 410 Gone. 피드 폐지." },
+    { "name": "Hugging Face Blog", "company": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0(수백 건 포함, 기간 필터로 거름)." },
+    { "name": "NVIDIA Technical Blog", "company": "NVIDIA", "url": "https://developer.nvidia.com/blog/feed", "tier": 1, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, Atom, 최신 2026-12-04." },
+    { "name": "NVIDIA Blog (Deep Learning)", "company": "NVIDIA", "url": "https://blogs.nvidia.com/blog/category/deep-learning/feed/", "tier": 2, "kind": "official", "language": "en", "enabled": false, "note": "2026-12-07 확인: 200 RSS이나 최신 글이 2026-10-15 이전으로 사실상 정체. 제외." },
+    { "name": "AWS Machine Learning Blog", "company": "Amazon", "url": "https://aws.amazon.com/blogs/machine-learning/feed/", "tier": 2, "kind": "official", "language": "en", "enabled": true, "note": "2026-12-07 확인: 200, RSS 2.0. 활용 사례 위주라 tier 2." }
   ]
 }

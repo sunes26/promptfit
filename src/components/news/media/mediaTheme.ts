@@ -89,6 +89,8 @@ export function describeMedia(media: NewsMedia): string {
       return media.duration ? `비디오 데모, 길이 ${media.duration}` : "비디오 데모";
     case "text":
       return `${media.label}: ${media.note}`;
+    case "image":
+      return `${media.alt} (출처: ${media.credit})`;
   }
 }
 

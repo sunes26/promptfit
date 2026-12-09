@@ -1,9 +1,9 @@
 {
   "version": 1,
   "channels": [
-    { "name": "Google DeepMind", "channelId": "UCP7jMXSY2xbc3KCAE0MHQ-A", "tier": 1, "enabled": true, "note": "2026-12-07 확인: 공개 youtube.com/feeds/videos.xml?channel_id= 응답 제목이 Google DeepMind (API 키 불필요)." },
-    { "name": "Anthropic", "channelId": "UCrDwWp7EBBv4NwvScIpBDOA", "tier": 1, "enabled": true, "note": "2026-12-07 확인: 공개 채널 피드 제목 Anthropic." },
-    { "name": "OpenAI", "channelId": "UCXZCJLdBC09xxGZ6gcdrc6A", "tier": 1, "enabled": true, "note": "2026-12-07 확인: 공개 채널 피드 제목 OpenAI." },
-    { "name": "Hugging Face", "channelId": "UCHlNU7kIZhRgSbhHvFoy72w", "tier": 2, "enabled": true, "note": "2026-12-07 확인: 공개 채널 피드 제목 Hugging Face." }
+    { "name": "Google DeepMind", "company": "Google", "channelId": "UCP7jMXSY2xbc3KCAE0MHQ-A", "tier": 1, "enabled": true, "note": "2026-12-07 확인: 공개 youtube.com/feeds/videos.xml?channel_id= 응답 제목이 Google DeepMind (API 키 불필요)." },
+    { "name": "Anthropic", "company": "Anthropic", "channelId": "UCrDwWp7EBBv4NwvScIpBDOA", "tier": 1, "enabled": true, "note": "2026-12-07 확인: 공개 채널 피드 제목 Anthropic." },
+    { "name": "OpenAI", "company": "OpenAI", "channelId": "UCXZCJLdBC09xxGZ6gcdrc6A", "tier": 1, "enabled": true, "note": "2026-12-07 확인: 공개 채널 피드 제목 OpenAI." },
+    { "name": "Hugging Face", "company": "Hugging Face", "channelId": "UCHlNU7kIZhRgSbhHvFoy72w", "tier": 2, "enabled": true, "note": "2026-12-07 확인: 공개 채널 피드 제목 Hugging Face." }
   ]
 }

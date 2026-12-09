@@ -14,6 +14,7 @@ const channelSchema = z.object({
   channelId: z.string().regex(/^UC[\w-]{10,}$/),
   tier: z.number().int().min(1).max(3),
   enabled: z.boolean(),
+  company: z.string().min(1).optional(),
   note: z.string().optional(),
 });
 type Channel = z.infer<typeof channelSchema>;
@@ -137,6 +138,7 @@ export function createYoutubeCollector(channelsPath: string = DEFAULT_CHANNELS_P
             ...(s.comments !== undefined ? { comments: s.comments } : {}),
           },
           language: detectLanguage(`${f.title} ${f.desc}`, "en"),
+          company: f.channel.company ?? null,
         });
         if (built.ok) {
           seen.add(f.videoId);

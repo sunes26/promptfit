@@ -1,0 +1,136 @@
+[
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "title": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+    "summary": "Google introduced Gemini 4 Live and Gemini 4 Live Translate. Gemini 4 Live cuts initial latency to 0.39 seconds (more than 3x faster than Gemini 3.8 Live) and scores 79.6% on Tau Voice v2 versus 65.1% for Gemini 3.8 Live. Live Translate covers more than 70 languages and cuts start time from over three seconds to under two; it is available in Google Translate (Android and iOS worldwide), Google Meet (eligible subscribers) and the Gemini Live API.",
+    "author": "Google",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "Google",
+    "tier": 1,
+    "language": "en",
+    "note": "음성 대화·실시간 통역 모델 신규 공개. 확인: 지연 0.39초, 70개 이상 언어, 2,000개 이상 프리셋 음성(개발자), Translate 앱 전 세계 제공, 지능형 안경은 한국·미국 우선. 가격/무료 여부는 글에 없음. API 변경 기록(aistudio.google.com/docs/changelog)에도 Dec 2 항목으로 확인."
+  },
+  {
+    "url": "https://claude.com/changelog/claude-comes-to-apple-watch",
+    "title": "Claude is now available on Apple Watch",
+    "summary": "Claude for Apple Watch lets users talk with Claude by voice from the wrist, start a new voice conversation or approve actions. It is available on Free, Pro, Max, Ultra, Team and Enterprise plans.",
+    "author": "Anthropic",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Anthropic",
+    "tier": 1,
+    "language": "en",
+    "note": "Claude 앱이 애플워치로 확장, 무료 플랜 포함. 확인: 음성 대화 시작, 작업 승인 가능, 엔터프라이즈는 기본 꺼짐(소유자가 켬), HIPAA 설정 조직은 사용 불가. 한국 제공 여부는 페이지에 명시 없음(지역 미기재)."
+  },
+  {
+    "url": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+    "title": "Claude Design has moved into Claude",
+    "summary": "Claude Design now lives inside Claude as an artifact type on every plan. The standalone claude.ai/design site closes on December 14, 2026; project owners can use Move to Claude or download a ZIP, and chats and comments are not carried over.",
+    "author": "Anthropic",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Anthropic",
+    "tier": 1,
+    "language": "en",
+    "note": "Claude Design이 별도 사이트에서 Claude 본체로 통합, 모든 플랜. 확인: 12월 14일 기존 사이트 종료, 이동은 되돌릴 수 없고 원본은 읽기 전용, 채팅·댓글은 이동 안 됨. 독자 행동 필요(기한 있음)."
+  },
+  {
+    "url": "https://claude.com/changelog/claude-science-moving-into-claude",
+    "title": "Access to Claude Science is moving into Claude",
+    "summary": "Claude Science (beta) is rolling out inside Claude on the web and desktop app via a Claude Science plugin, and the standalone app will stop providing access. It rolls out first to Pro, Max and Ultra, with Team and Enterprise later; standalone use continues until December 16, 2026 (January 8, 2027 on Enterprise).",
+    "author": "Anthropic",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "Anthropic",
+    "tier": 1,
+    "language": "en",
+    "note": "연구용 Claude Science가 Claude 안으로 통합(베타). 확인: 플러그인 추가 필요, 채팅·프로젝트는 자동 이전 안 됨, 12/16(엔터프라이즈 1/8)까지 기존 앱 사용. Claude Science가 무엇을 하는지는 이 페이지에 설명 없음(불확실)."
+  },
+  {
+    "url": "https://claude.com/changelog/claude-via-aws-ai-factories",
+    "title": "Claude via AWS AI Factories is now available",
+    "summary": "Enterprises in approved geographies can now run Claude in their own data center through AWS AI Factories. AWS builds and operates a dedicated deployment served through Amazon Bedrock, and inference runs entirely on the customer's infrastructure so inputs and outputs stay on premises.",
+    "author": "Anthropic",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "Anthropic",
+    "tier": 1,
+    "language": "en",
+    "note": "Claude를 고객 자체 데이터센터에서 운영 가능. 확인: 고객이 공간·전력·냉각 제공, 승인된 지역 한정(지역 미공개), Anthropic 계정팀 문의. 일반 실무자보다 기업용이라 우선순위 낮음. 같은 날 OpenAI도 AWS AI Factories 온프레미스 제공 발표(openai.com/index/openai-aws-reinvent-2026/, 12/1)."
+  },
+  {
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+    "title": "Bringing dots to more people in ChatGPT",
+    "summary": "OpenAI expanded dots, proactive assistants in ChatGPT, to Plus, Pro, Business Standard and Business Premium worldwide, including the EEA, UK and Switzerland, and turned them on by default for Enterprise. A dot can complete purchases through ChatGPT Wallet (US Plus and Pro, user approves each purchase) and, with approval, fill logins from a personal 1Password vault or ChatGPT Password Manager.",
+    "author": "OpenAI",
+    "publishedAt": "2026-12-02T00:00:00+09:00",
+    "company": "OpenAI",
+    "tier": 1,
+    "language": "en",
+    "note": "대화 사이에도 일하는 능동형 비서 dots가 Plus까지 확대. 확인: Wallet은 미국 Plus/Pro 한정, 카드 정보는 dot과 가맹점에 비공개, Enterprise 무료 체험 2027-01-13까지(1/14 과금). ChatGPT 릴리스 노트에는 Activity 보기 신설도 기재. 한국 제공 여부는 확인 못함('전 세계'로만 기재). dots 최초 공개는 이전이라 이번 주 신규는 확대·Wallet·1Password."
+  },
+  {
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "title": "ChatGPT release notes: Tax Checkup in ChatGPT (December 3, 2026)",
+    "summary": "ChatGPT added Tax Checkup, which helps users gather and organize tax information, estimates what they may owe or receive back, and explores applicable tax breaks. It is rolling out in Chat to eligible Free, Go, Plus and Pro users in the U.S., can be started without tax documents or a linked bank account, and does not file returns or make payments.",
+    "author": "OpenAI",
+    "publishedAt": "2026-12-03T00:00:00+09:00",
+    "company": "OpenAI",
+    "tier": 1,
+    "language": "en",
+    "note": "ChatGPT 신기능, 무료 포함이나 미국 한정. 확인: 신고·납부는 하지 않음, 세무 전문가 확인 권고. 한국 독자에겐 직접 이용 불가라 참고용. 릴리스 노트는 한 페이지에 날짜별 항목이라 URL이 개별 앵커가 아님. 같은 주 항목: Edit plugins directly in ChatGPT(12/3), Composer predictions out of beta for Pro(12/4)."
+  },
+  {
+    "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+    "title": "Meet Muse Charm, the First Device Made Just for Your Muse",
+    "summary": "Meta announced Muse Charm, a pocket-sized device for talking to the Muse personal AI agent, priced at $299. It has a 2-inch OLED screen, fingerprint-sensor button, 5G, Wi-Fi and Bluetooth, up to 24 hours of battery life, and includes 12 months of Verizon 5G service; the first run is limited and US-only for ages 18+.",
+    "author": "Meta",
+    "publishedAt": "2026-12-03T00:00:00+09:00",
+    "company": "Meta",
+    "tier": 1,
+    "language": "en",
+    "note": "AI 에이전트 전용 하드웨어 첫 공개. 확인: 299달러, 미국 한정, 카메라(5MP/9MP)는 요청·터치 시에만 촬영, Meta Lab 매장 판매, 케이스 번들은 내년 초. 한국 출시 정보 없음.",
+    "important": true,
+    "importantReason": "메타 첫 전용 기기(299달러). 원문 이미지는 영상뿐이라 공식 영상 한 장면 캡처가 필요"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "summary": "Google DeepMind released CellGemma, an open foundation model under Apache 2.0 built on Gemma 4 E4B that predicts how human cells respond to drugs, cytokines and genetic perturbations, trained on more than 564 million cell states. It beat the population average on all 32 benchmark evaluations and runs on a single workstation GPU; weights are on Hugging Face, Colab and Google AI Studio.",
+    "author": "Google DeepMind",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Google",
+    "tier": 1,
+    "language": "en",
+    "note": "신약·암 연구용 오픈 모델(자동 수집 미포착). 확인: Apache 2.0, 약 50% 더 많은 실제 생물학적 신호(단순 평균 대비), 실험실에서 CAR T 세포 반응 유도 약물 후보 검증. 일반 실무자와 거리 있으나 '새 오픈 모델' 가치. 실험은 세포주 단계로 임상 아님."
+  },
+  {
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity",
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "summary": "Google DeepMind added Scientific Literature customizations to Antigravity: Dataset Curator extracts data from PDFs, figures and supplements with links to the source, Citation Checker verifies references and whether cited works support claims, and Paper Finder retrieves open-access papers. On 12 benchmarks (1,036 papers) Gemini 4 Carbon reached 0.65 mean F1 at about $1.05 per paper.",
+    "author": "Google DeepMind",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Google",
+    "tier": 1,
+    "language": "en",
+    "note": "논문·인용 검증 에이전트 스킬. 확인: Science Shelf 마켓플레이스에서 플러그인 설치, 인용 존재 확인 정밀도 90.2%/재현율 70.1%(17편 표본), 유료 논문은 접근 대신 사용자에게 알림. 표본이 작아 성능 수치 일반화는 주의."
+  },
+  {
+    "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "title": "Introducing Mistral Multimodal Embed",
+    "summary": "Mistral released Mistral Multimodal Embed (Clipstral), an open-weight 1.24B-parameter model under Apache 2.0 that places images, videos and multilingual text in one embedding space. It scores 80.2% mean R@1 on image retrieval, supports 36 languages in multilingual retrieval and runs on a single NVIDIA H100 or H200 GPU.",
+    "author": "Mistral AI",
+    "publishedAt": "2026-11-30T00:00:00+09:00",
+    "company": "Mistral",
+    "tier": 1,
+    "language": "en",
+    "note": "이미지·영상·텍스트 통합 검색용 오픈 임베딩 모델. 확인: Apache 2.0, 가중치 Hugging Face 공개. 개발자·검색 시스템 구축자 대상으로 비개발자 독자에겐 간접적. 기간 첫날(11/30)이라 경계선이나 기간 안."
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/technology/families/ask-family-link-parental-controls",
+    "title": "Ask Family Link makes managing parental controls easier",
+    "summary": "Google launched Ask Family Link, a Gemini-powered chat assistant in the Family Link app that helps parents review kids' screen time, change device settings (for example, locking a phone for dinner) and get recommendations. It starts in the U.S. in English only, and Google says children's screen time data and parental control settings are not used to train generative AI models.",
+    "author": "Google",
+    "publishedAt": "2026-12-01T00:00:00+09:00",
+    "company": "Google",
+    "tier": 1,
+    "language": "en",
+    "note": "자연어로 자녀 기기 제어하는 Gemini 비서. 확인: 미국·영어만 우선, 부모가 대화 기록 보기·삭제 가능. 한국 출시 계획은 '추후 확대'로만 기재. 일반 실무자 관련성 낮음."
+  }
+]

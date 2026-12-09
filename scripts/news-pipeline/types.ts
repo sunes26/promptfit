@@ -39,6 +39,18 @@ export const candidateSchema = z.object({
     likes: z.number().optional(),
   }),
   language: z.string(), // "en" | "ko" | "und"
+  /** 소스 설정(sources.json 등)에서 온 회사·기관명. 없으면 분류 단계에서 제목·URL로 추정한다. */
+  company: z.string().min(1).nullable().optional(),
+  /** 수동 제출 전용: 에디터가 "중요"로 표시한 소식. 이미지가 없어도 후보 목록에 남는다. */
+  important: z.boolean().optional(),
+  importantReason: z.string().min(1).optional(),
+  /** 수동 제출 전용: 에디터가 찾아 넣은 이미지(https만). 페이지 파싱보다 우선한다. */
+  imageUrl: z
+    .url()
+    .refine((u) => u.toLowerCase().startsWith("https://"), "https만 허용")
+    .optional(),
+  /** 수동 제출 전용: 이미지 출처 한 줄(예: "회사 보도자료 페이지") */
+  imageSource: z.string().min(1).optional(),
 });
 export type Candidate = z.infer<typeof candidateSchema>;
 

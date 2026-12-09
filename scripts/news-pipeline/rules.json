@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "note": "설계안 5장의 룰 패턴. 정규식 문자열이며 대소문자를 무시한다(modelKey만 예외). 한글 패턴에는 \\b를 쓰지 않는다. 모든 값은 초안이니 4주 운영 뒤 보정한다.",
+  "modelKey": {
+    "pattern": "(?<![A-Za-z0-9])([A-Z][A-Za-z]+)[ -]?v?(\\d{1,2}(?:\\.\\d{1,2})?)(?![A-Za-z0-9])",
+    "stopNames": ["part", "chapter", "top", "day", "week", "step", "lesson", "issue", "episode", "volume", "vol", "month", "year", "version", "level", "phase", "ai", "the", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "q", "no", "page", "figure", "table", "section", "tip", "rule", "way"]
+  },
+  "categories": [
+    { "category": "case", "promoTypes": ["customer-story"], "patterns": ["\\bcase stud(?:y|ies)\\b", "\\bcustomer stor", "사례"] },
+    { "category": "tip", "patterns": ["\\bhow to\\b", "\\bguide\\b", "\\btutorial\\b", "\\btips?\\b", "\\bbest practices?\\b", "\\bcookbook\\b", "\\bprompting\\b", "\\bprompt (?:guide|tips|examples)\\b", "\\bcourse\\b", "가이드", "팁", "방법", "튜토리얼", "강의"] },
+    { "category": "industry", "patterns": ["\\bacquir(?:e|es|ed|ing|isition)\\b", "\\bfunding\\b", "\\braises?\\b", "\\bvaluation\\b", "\\bearnings\\b", "\\brevenue\\b", "\\bipo\\b", "\\binvest(?:s|ment|ors?)?\\b", "\\bappoints?\\b", "\\bceo\\b", "인수", "투자", "실적", "매출", "상장"] },
+    { "category": "new-tech", "modelKey": true, "patterns": ["\\bopen[- ]weights?\\b", "\\bnew model\\b", "\\bfoundation model\\b", "\\brobots?\\b", "\\bchips?\\b", "\\bworld model\\b", "신모델", "새 모델", "로봇", "반도체"] },
+    { "category": "society", "patterns": ["\\bregulat", "\\bAI Act\\b", "\\blaws?\\b", "\\blegislat", "\\bsafety\\b", "\\bsecurity\\b", "\\bprivacy\\b", "\\beducation\\b", "\\bstudents?\\b", "\\bjobs?\\b", "\\blabor\\b", "\\bworkforce\\b", "\\bcopyright\\b", "\\bethic", "\\bsociety\\b", "\\bgovernment\\b", "규제", "교육", "일자리", "안전", "보안", "저작권", "정책", "법안", "윤리"] },
+    { "category": "tool", "kinds": ["code"], "patterns": ["^show hn", "\\bopen-?source\\b", "\\blibrary\\b", "\\bframework\\b", "\\bsdk\\b", "\\bcli\\b", "\\btoolkit\\b", "오픈소스", "라이브러리", "프레임워크"] },
+    { "category": "product", "patterns": ["\\bapi\\b", "\\bnow available\\b", "\\brolling out\\b", "\\bfeatures?\\b", "\\bpricing\\b", "\\blimits?\\b", "\\bapp\\b", "\\bplans?\\b", "\\blaunch", "\\bintroducing\\b", "\\bgemini\\b", "\\bchatgpt\\b", "\\bclaude\\b", "\\bcopilot\\b", "출시", "기능", "업데이트", "요금"] }
+  ],
+  "promo": {
+    "customer-story": { "fields": ["url", "title"], "patterns": ["/customer-stories/", "/customers/", "/case-stud", "\\bcompletes?\\b.*\\bwith\\b", "\\bhow\\s+\\S+(?:\\s+\\S+)?\\s+(?:uses?|is using|used|built|cuts?|saves?|scales?|powers?)\\b"] },
+    "event": { "fields": ["title"], "patterns": ["\\bjoin us\\b", "\\bregister (?:now|today|for)\\b", "\\bwebinar\\b", "\\bwe(?:'|’)?re hiring\\b", "\\bnow hiring\\b", "\\bcareers?\\b", "채용", "웨비나", "참가 신청"] },
+    "partnership": { "fields": ["title"], "patterns": ["\\bpartners? with\\b", "\\bpartnership\\b", "\\bstrategic collaboration\\b", "제휴", "파트너십"] },
+    "recap": { "fields": ["title"], "patterns": ["\\bthe latest\\b.*\\bwe announced\\b", "\\broundup\\b", "\\brecap\\b", "\\bthis month in\\b", "\\bmonthly\\b.*\\bnews\\b", "총정리", "한눈에 보는"] }
+  },
+  "opinion": {
+    "exemptTitle": ["^show hn"],
+    "exemptUrl": ["github\\.com/", "huggingface\\.co/", "arxiv\\.org/"]
+  },
+  "depth": {
+    "developer-low-level": ["\\bkernels?\\b", "\\bcuda\\b", "\\bsimt\\b", "\\bcompilers?\\b", "\\bdrivers?\\b", "\\bptx\\b", "\\bnccl\\b", "\\bgpu cluster", "\\btraining pipelines?\\b", "컴파일러", "드라이버", "커널"],
+    "research": ["\\barxiv\\b", "\\bpaper\\b", "\\bwe (?:propose|introduce|present)\\b", "논문"],
+    "practitioner": ["\\bhow to\\b", "\\bguide\\b", "\\btutorial\\b", "\\bstep[- ]by[- ]step\\b", "\\bprompts?\\b", "가이드", "튜토리얼", "프롬프트"]
+  },
+  "companies": [
+    { "name": "OpenAI", "patterns": ["\\bopenai\\b", "\\bchatgpt\\b", "\\bgpt-?\\d", "\\bsora\\b", "\\bcodex\\b"] },
+    { "name": "Google", "patterns": ["\\bgoogle\\b", "\\bdeepmind\\b", "\\bgemini\\b", "\\bgemma\\b", "\\bmedgemma\\b", "\\bnotebooklm\\b", "\\bveo\\b", "\\bimagen\\b"] },
+    { "name": "Anthropic", "patterns": ["\\banthropic\\b", "\\bclaude\\b"] },
+    { "name": "Meta", "patterns": ["\\bmeta ai\\b", "\\bllama\\b", "\\bfacebook\\b", "(?:^|[/.])meta\\.com"] },
+    { "name": "Microsoft", "patterns": ["\\bmicrosoft\\b", "\\bcopilot\\b", "\\bazure\\b", "\\bphi-?\\d"] },
+    { "name": "NVIDIA", "patterns": ["\\bnvidia\\b", "\\bcuda\\b"] },
+    { "name": "Hugging Face", "patterns": ["\\bhugging ?face\\b", "huggingface\\.co"] },
+    { "name": "Alibaba", "patterns": ["\\bqwen\\b", "\\balibaba\\b"] },
+    { "name": "DeepSeek", "patterns": ["\\bdeepseek\\b"] },
+    { "name": "Mistral", "patterns": ["\\bmistral\\b"] },
+    { "name": "xAI", "patterns": ["\\bxai\\b", "\\bgrok\\b"] },
+    { "name": "Amazon", "patterns": ["\\bamazon\\b", "\\baws\\b", "\\bbedrock\\b"] },
+    { "name": "Apple", "patterns": ["\\bapple\\b", "\\bsiri\\b"] },
+    { "name": "Perplexity", "patterns": ["\\bperplexity\\b"] },
+    { "name": "Samsung", "patterns": ["\\bsamsung\\b", "삼성"] },
+    { "name": "Naver", "patterns": ["\\bnaver\\b", "네이버", "하이퍼클로바"] },
+    { "name": "Kakao", "patterns": ["\\bkakao\\b", "카카오"] }
+  ],
+  "korea": ["\\bkorea(?:n)?\\b", "\\bseoul\\b", "한국", "국내", "삼성", "네이버", "카카오", "\\bnaver\\b", "\\bkakao\\b", "\\bsamsung\\b", "업스테이지", "\\bupstage\\b", "\\bkt\\b", "\\blg (?:ai|electronics|cns)\\b", "엘지", "\\bsk telecom\\b", "\\bsk hynix\\b"],
+  "novelty": {
+    "N1": { "weight": 0.35, "fields": ["title"], "patterns": ["\\bintroducing\\b", "\\bannounc(?:e|es|ed|ing)\\b", "\\blaunch(?:es|ed|ing)?\\b", "\\breleas(?:e|es|ed|ing)\\b", "\\bunveil(?:s|ed|ing)?\\b", "\\bnow available\\b", "\\bgenerally available\\b", "\\bpublic preview\\b", "\\bbeta\\b", "\\bopen-?sourc", "^welcome\\s+(?!to\\b)\\S+", "공개", "출시", "발표", "선보", "정식"] },
+    "N2": { "weight": 0.25, "fields": ["title"], "modelKey": true, "patterns": ["\\bv\\d+\\.\\d+(?:\\.\\d+)?\\b", "신규 모델", "새 모델", "새로운 모델"] },
+    "N3": { "weight": 0.15, "fields": ["title"], "patterns": ["\\bfirst\\b", "\\bnew\\b", "\\bnovel\\b", "state-of-the-art", "cutting-edge", "\\bsota\\b", "최초", "처음", "신규"] },
+    "N4": { "weight": 0.15, "fields": ["title", "summary", "url"], "patterns": ["huggingface\\.co/(?!blog\\b|docs\\b|papers\\b|spaces\\b|collections\\b)[\\w.-]+/[\\w.-]+", "github\\.com/[\\w.-]+/[\\w.-]+", "arxiv\\.org/", "\\bmodel card\\b", "\\bdemo\\b", "\\bplayground\\b", "\\b(?:api|sdk) (?:docs?|documentation|reference)\\b", "모델 카드", "데모", "저장소"] },
+    "N5": { "weight": 0.3 },
+    "decay": { "factor": 0.3, "promoTypes": ["recap", "customer-story", "opinion"], "titlePatterns": ["\\bhow we\\b", "\\b\\d+ (?:ways|tips|lessons|things)\\b", "\\btips\\b", "\\blessons\\b", "year in review", "총정리", "돌아보기", "회고"] }
+  },
+  "innovation": {
+    "I1": { "weight": 0.3, "fields": ["title", "summary"], "patterns": ["\\b\\d+(?:\\.\\d+)?\\s?(?:x|×)(?![a-z0-9])", "\\b\\d+(?:\\.\\d+)?배", "\\b\\d+(?:\\.\\d+)?\\s?%", "\\b\\d+(?:\\.\\d+)?\\s?[kmb]?\\s?(?:tokens?)\\b", "\\bcontext (?:window|length)\\b", "\\bbenchmarks?\\b", "벤치마크", "\\$\\d", "\\b(?:cheaper|faster|higher limits?)\\b", "토큰"] },
+    "I2": { "weight": 0.2, "fields": ["title", "summary"], "patterns": ["\\bopen[- ]weights?\\b", "\\bopen-?source\\b", "\\bopen (?:models?)\\b", "\\bapache[- ]?2", "\\bmit license\\b", "\\bfree\\b", "무료", "오픈소스", "오픈 웨이트", "한국.{0,12}출시", "\\bavailable in korea\\b"] },
+    "I3": { "weight": 0.2, "fields": ["title", "summary"], "requires": "N3", "patterns": ["\\bon-device\\b", "\\breal-time\\b", "\\bagents?\\b", "\\brobots?\\b", "\\bworld model\\b", "\\bbrain-computer\\b", "\\b(?:3d|video|image) generation\\b", "온디바이스", "실시간", "에이전트", "로봇", "월드 모델"] },
+    "I4": { "weight": 0.3, "minIndependentSources": 2, "minHnPoints": 300, "minStarsDelta": 1000 }
+  },
+  "relevance": {
+    "base": 0.3,
+    "fields": ["title", "summary"],
+    "general": { "weight": 0.4, "patterns": ["\\bchatgpt\\b", "\\b(?:claude|gemini) app\\b", "\\bworkspace\\b", "\\bfree\\b", "\\beveryone\\b", "\\bfor (?:all|everyone)\\b", "\\bkorea(?:n)?\\b", "무료", "누구나", "한국"] },
+    "work": { "weight": 0.3, "patterns": ["\\b(?:docs?|documents?|emails?|gmail|meetings?|spreadsheets?|sheets|slides|presentations?|search|calendar)\\b", "문서", "메일", "회의", "스프레드시트", "프레젠테이션", "검색", "업무"] },
+    "howto": { "weight": 0.3, "patterns": ["\\bprompts?\\b", "\\bhow to\\b", "\\bsettings?\\b", "\\bguide\\b", "\\btutorial\\b", "\\bstep[- ]by[- ]step\\b", "프롬프트", "설정", "가이드", "방법"] },
+    "policy": { "weight": 0.3, "patterns": ["\\bpricing\\b", "\\bprice\\b", "\\blimits?\\b", "\\bquotas?\\b", "\\bplans?\\b", "\\bpolicy\\b", "요금", "한도", "정책", "구독"] }
+  }
+}

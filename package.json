@@ -20,6 +20,7 @@
     "icons:build": "node scripts/build-brand-icons.mjs",
     "facts:report": "node scripts/facts-report.mjs",
     "news:collect": "tsx scripts/news-pipeline/cli.ts",
+    "news:media": "tsx scripts/news-pipeline/media/cli.ts",
     "board:seed-sql": "tsx scripts/board/generate-seed-sql.ts"
   },
   "dependencies": {

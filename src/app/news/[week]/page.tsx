@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WeekFeed } from "@/components/news/week/WeekFeed";
 import { WeekHeader } from "@/components/news/week/WeekHeader";
-import { getAllWeeks, getWeek, newsWeekPath } from "@/lib/news";
+import { NEWS_BASE_PATH, getAllWeeks, getWeek, newsItemPath, newsWeekPath } from "@/lib/news";
+import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 interface WeekPageProps {
@@ -45,6 +46,16 @@ export default async function NewsWeekPage({ params }: WeekPageProps) {
   if (!week) notFound();
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "홈", path: "/" },
+            { name: "AI 최신소식", path: NEWS_BASE_PATH },
+            { name: week.shortLabel, path: newsWeekPath(week.slug) },
+          ]),
+          itemListJsonLd(week.items.map((i) => ({ name: i.title, path: newsItemPath(week.slug, i.id) }))),
+        ]}
+      />
       <WeekHeader week={week} />
       <WeekFeed weekSlug={week.slug} items={week.items} />
     </>

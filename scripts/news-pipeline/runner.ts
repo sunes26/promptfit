@@ -1,8 +1,10 @@
-// 수집기 격리 실행과 보고서 생성(중복 제거 -> 필터 -> 순위).
+// 수집기 격리 실행과 보고서 생성(중복 제거 -> 필터 -> 묶기·분류·점수 -> 후보 목록).
 import { z } from "zod";
 import { candidateSchema } from "./types";
 import { dedupeExact, DEFAULT_FILTER_OPTIONS, ruleFilter, type FilterOptions } from "./normalize";
-import { rankCandidates } from "./score";
+import { analyzeCandidates, reportEntrySchema } from "./analyze";
+import { imageProbeSchema, type ImageProbe, type ProbeFn } from "./media/probe-rules";
+import { buildShortlistWithImages, DEFAULT_PER_CATEGORY, eligibleEntries, MIN_SCORE, type ShortlistResult } from "./shortlist";
 import type { Candidate, Collector, CollectorDeps, CollectorResult, Period } from "./types";
 
 const DEFAULT_TIMEOUT_MS = 60_000;
@@ -73,13 +75,8 @@ export async function runCollectors(
   return { results, all: results.flatMap((r) => r.candidates) };
 }
 
-const scoreSchema = z.object({
-  engagement: z.number(),
-  recency: z.number(),
-  sourceTier: z.number(),
-  total: z.number(),
-  rationale: z.string(),
-});
+export const NO_MANUAL_WARNING =
+  "수동 제출이 0건입니다. 주간 확인 목록(설계안 3.1: Anthropic·Meta AI, 제품 릴리스 노트, 국내 발표 등)을 확인해 manual/에 제출하세요.";
 
 export const weeklyReportSchema = z.object({
   weekKey: z.string().regex(/^\d{4}-W\d{2}$/),
@@ -94,13 +91,42 @@ export const weeklyReportSchema = z.object({
     }),
   ),
   dropped: z.record(z.string(), z.number().int().nonnegative()),
+  warnings: z.array(z.string()),
   totals: z.object({
     collected: z.number().int(),
     afterDedupe: z.number().int(),
     kept: z.number().int(),
-    top: z.number().int(),
+    /** 묶음 대표만 센 후보 수(candidates 길이) */
+    candidates: z.number().int(),
+    /** 묶음에 접힌 후보 수 */
+    folded: z.number().int(),
+    shortlist: z.number().int(),
+    manual: z.number().int(),
   }),
-  top: z.array(z.object({ rank: z.number().int().positive(), candidate: candidateSchema, score: scoreSchema })),
+  minScore: z.number(),
+  perCategory: z.number().int().positive(),
+  candidates: z.array(reportEntrySchema),
+  shortlist: z.array(
+    reportEntrySchema.extend({
+      group: z.string(),
+      imageProbe: imageProbeSchema.optional(),
+      needsImageSearch: z.boolean().optional(),
+    }),
+  ),
+  /** 이미지 필터 상태: on(실제 탐지), dry-run(탐지 생략), off(--no-image-filter 또는 옛 보고서) */
+  imageFilter: z.enum(["on", "dry-run", "off"]).default("off"),
+  /** 원문 이미지가 없어(또는 못 열어) 후보 목록에서 제외한 후보 */
+  excludedForImage: z
+    .array(
+      z.object({
+        rank: z.number().int().positive(),
+        title: z.string(),
+        url: z.string(),
+        reason: z.enum(["no-image", "image-probe-error"]),
+        detail: z.string().optional(),
+      }),
+    )
+    .default([]),
 });
 export type WeeklyReport = z.infer<typeof weeklyReportSchema>;
 
@@ -108,15 +134,57 @@ export interface BuildReportInput {
   readonly period: Period;
   readonly output: RunOutput;
   readonly now: Date;
-  readonly topN: number;
+  /** 후보 목록의 카테고리별 상한(기본 8) */
+  readonly perCategory?: number;
   readonly filter?: FilterOptions;
+  /** 직전 발행본 URL 목록(--prev) */
+  readonly previousUrls?: readonly string[];
 }
 
-export function buildReport(input: BuildReportInput): WeeklyReport {
-  const { period, output, now, topN } = input;
+export const IMAGE_SEARCH_HINT =
+  "에디터가 chrome-mcp 등으로 원문 관련 이미지를 찾아 manual JSON의 imageUrl(과 imageSource)에 적어야 함";
+
+export interface ImageProbeStage {
+  /** live: 실제 탐지, dry-run: 네트워크 없는 결정적 탐지 */
+  readonly mode: "live" | "dry-run";
+  readonly run: ProbeFn;
+}
+
+export interface BuildReportWithImagesInput extends BuildReportInput {
+  /** 없으면 이미지 필터를 적용하지 않는다(--no-image-filter) */
+  readonly imageProbe?: ImageProbeStage;
+}
+
+type Analysis = ReturnType<typeof analyze>;
+
+function analyze(input: BuildReportInput) {
+  const { period, output, now } = input;
   const deduped = dedupeExact(output.all);
   const { kept, dropped } = ruleFilter(deduped, period, input.filter ?? DEFAULT_FILTER_OPTIONS);
-  const ranked = rankCandidates(kept, period, topN, now);
+  const { entries, folded } = analyzeCandidates(kept, period, { now, previousUrls: input.previousUrls });
+  return { deduped, kept, dropped, entries, folded };
+}
+
+export const VIDEO_ONLY_HINT = "에디터가 영상 한 장면을 캡처해 imageUrl로 쓰거나 다른 이미지를 찾으세요";
+
+function imageWarnings(result: ShortlistResult): string[] {
+  const important = result.rows
+    .filter((r) => r.needsImageSearch && r.imageProbe?.status !== "video-only")
+    .map((r) => `중요 표시 소식에 이미지가 없습니다(#${r.rank} ${r.candidate.title}): ${IMAGE_SEARCH_HINT}`);
+  const videoOnly = result.rows.filter((r) => r.imageProbe?.status === "video-only").length;
+  return [...important, ...(videoOnly > 0 ? [`영상만 있음 ${videoOnly}건: ${VIDEO_ONLY_HINT}`] : [])];
+}
+
+function assemble(
+  input: BuildReportInput,
+  a: Analysis,
+  probes: ReadonlyMap<string, ImageProbe> | undefined,
+  mode: "on" | "dry-run" | "off",
+): WeeklyReport {
+  const { period, output, now } = input;
+  const perCategory = input.perCategory ?? DEFAULT_PER_CATEGORY;
+  const result = buildShortlistWithImages(a.entries, { perCategory, minScore: MIN_SCORE, probes });
+  const manual = output.all.filter((c) => c.kind === "manual").length;
   return weeklyReportSchema.parse({
     weekKey: period.weekKey,
     period: { start: period.start.toISOString(), end: period.end.toISOString() },
@@ -127,13 +195,36 @@ export function buildReport(input: BuildReportInput): WeeklyReport {
       ...(r.skipped ? { skipped: r.skipped } : {}),
       warnings: [...r.warnings],
     })),
-    dropped: { ...dropped, duplicate: output.all.length - deduped.length },
+    dropped: { ...a.dropped, duplicate: output.all.length - a.deduped.length },
+    warnings: [...(manual === 0 ? [NO_MANUAL_WARNING] : []), ...imageWarnings(result)],
     totals: {
       collected: output.all.length,
-      afterDedupe: deduped.length,
-      kept: kept.length,
-      top: ranked.length,
+      afterDedupe: a.deduped.length,
+      kept: a.kept.length,
+      candidates: a.entries.length,
+      folded: a.folded,
+      shortlist: result.rows.length,
+      manual,
     },
-    top: ranked.map((r, i) => ({ rank: i + 1, candidate: r.candidate, score: r.score })),
+    minScore: MIN_SCORE,
+    perCategory,
+    candidates: a.entries,
+    shortlist: result.rows,
+    imageFilter: mode,
+    excludedForImage: result.excludedForImage,
   });
+}
+
+/** 네트워크 없는 보고서(이미지 필터 없음). */
+export function buildReport(input: BuildReportInput): WeeklyReport {
+  return assemble(input, analyze(input), undefined, "off");
+}
+
+/** 후보 목록 입력 후보의 원문 이미지를 탐지한 뒤 하드 필터를 적용한 보고서. */
+export async function buildReportWithImages(input: BuildReportWithImagesInput): Promise<WeeklyReport> {
+  const a = analyze(input);
+  if (!input.imageProbe) return assemble(input, a, undefined, "off");
+  const targets = eligibleEntries(a.entries, MIN_SCORE).map((e) => e.candidate);
+  const probes = await input.imageProbe.run(targets);
+  return assemble(input, a, probes, input.imageProbe.mode === "live" ? "on" : "dry-run");
 }

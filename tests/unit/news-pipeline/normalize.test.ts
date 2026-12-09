@@ -24,6 +24,11 @@ describe("dedupeExact", () => {
     const y = cand({ title: "y" });
     expect(dedupeExact([x, y])[0]?.title).toBe("x");
   });
+  it("커뮤니티 글은 같은 URL의 공식 글과 합치지 않는다(묶기 단계에서 합산)", () => {
+    const official = cand({ url: "https://e.com/p", title: "official" });
+    const post = cand({ url: "https://e.com/p", kind: "community", tier: 3, metrics: { points: 100 }, title: "hn" });
+    expect(dedupeExact([official, post]).map((c) => c.title)).toEqual(["official", "hn"]);
+  });
   it("입력 배열과 후보를 바꾸지 않는다", () => {
     const input = Object.freeze([cand({ title: "a" }), cand({ title: "b" })]);
     const copy = JSON.stringify(input);

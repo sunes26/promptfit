@@ -14,7 +14,7 @@ import {
   newsWeekPath,
   parseNewsId,
 } from "@/lib/news";
-import { newsWeekSchema } from "@/lib/news/schema";
+import { newsItemSchema, newsWeekSchema } from "@/lib/news/schema";
 
 const SLUG = "2026-12-1w";
 
@@ -25,9 +25,13 @@ describe("news 데이터", () => {
     expect(newsWeekSchema.safeParse(week).success).toBe(true);
   });
 
-  it("소식은 9건이고 id는 1~9로 유일하다", () => {
-    expect(week.items).toHaveLength(9);
-    expect(week.items.map((item) => item.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  it("소식은 1건 이상이고 id는 1부터 연속이며 유일하다", () => {
+    expect(week.items.length).toBeGreaterThanOrEqual(1);
+    expect(week.items.map((item) => item.id)).toEqual(week.items.map((_, index) => index + 1));
+  });
+
+  it("description의 건수는 항목 수에서 만들어진다", () => {
+    expect(week.description).toContain(`${week.items.length}가지`);
   });
 
   it("featuredItemId와 headlineItemIds가 실존한다", () => {
@@ -66,6 +70,20 @@ describe("news 데이터", () => {
     }
   });
 
+  it("새 선택 필드(category·isNewTech·company·selectionReason)가 없어도 있어도 파싱된다", () => {
+    const base = week.items[0];
+    expect(newsItemSchema.safeParse(base).success).toBe(true);
+    const extended = newsItemSchema.safeParse({
+      ...base,
+      category: "new-tech",
+      isNewTech: true,
+      company: "Google",
+      selectionReason: "[신기술] 사유",
+    });
+    expect(extended.success).toBe(true);
+    expect(newsItemSchema.safeParse({ ...base, category: "unknown" }).success).toBe(false);
+  });
+
   it("deep freeze 되어 있다", () => {
     expect(Object.isFrozen(week)).toBe(true);
     expect(Object.isFrozen(week.items)).toBe(true);
@@ -92,8 +110,9 @@ describe("조회 함수", () => {
 
   it("getNewsItem: 있는 id/없는 id/없는 주차", () => {
     expect(getNewsItem(SLUG, 1)?.id).toBe(1);
-    expect(getNewsItem(SLUG, 9)?.id).toBe(9);
-    expect(getNewsItem(SLUG, 10)).toBeUndefined();
+    const lastId = getLatestWeek().items.length;
+    expect(getNewsItem(SLUG, lastId)?.id).toBe(lastId);
+    expect(getNewsItem(SLUG, lastId + 1)).toBeUndefined();
     expect(getNewsItem(SLUG, 0)).toBeUndefined();
     expect(getNewsItem("nope", 1)).toBeUndefined();
   });
@@ -110,8 +129,9 @@ describe("조회 함수", () => {
     const first = getAdjacentItems(week, 1);
     expect(first.prev).toBeUndefined();
     expect(first.next?.id).toBe(2);
-    const last = getAdjacentItems(week, 9);
-    expect(last.prev?.id).toBe(8);
+    const lastId = week.items[week.items.length - 1].id;
+    const last = getAdjacentItems(week, lastId);
+    expect(last.prev?.id).toBe(lastId - 1);
     expect(last.next).toBeUndefined();
   });
 
