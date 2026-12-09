@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { io } from "next/cache";
 import { notFound } from "next/navigation";
 import { reportError } from "@/lib/monitoring";
 import { readSupabaseEnv } from "@/lib/supabase/env";
@@ -63,6 +64,8 @@ export async function resolveAdminContext(
 async function resolve(required: AdminRole): Promise<AdminContext | null> {
   if (!readSupabaseEnv()) return null;
   try {
+    // 쿠키 읽기와 세션 확인(Date.now 사용)이 프리렌더에 들어가지 않도록 요청 시점까지 기다린다.
+    await io();
     return await resolveAdminContext(await createSupabaseServerClient(), required);
   } catch (error) {
     reportError(error, { where: "admin/guard" });
