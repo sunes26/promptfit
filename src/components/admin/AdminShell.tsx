@@ -7,8 +7,8 @@ import { AdminNav, type AdminNavGroup } from "./AdminNav";
 import { AdminTopBar } from "./AdminTopBar";
 
 /** 사이드바 메뉴. 이번 단계(A~D)에서 만든 화면만 연다. */
-export function buildNavGroups(counts: SidebarCounts): readonly AdminNavGroup[] {
-  return [
+export function buildNavGroups(counts: SidebarCounts, role: AdminContext["role"] = "moderator"): readonly AdminNavGroup[] {
+  const groups: AdminNavGroup[] = [
     { title: "개요", items: [{ href: "/admin", label: "대시보드" }] },
     {
       title: "처리함",
@@ -21,6 +21,9 @@ export function buildNavGroups(counts: SidebarCounts): readonly AdminNavGroup[] 
       ],
     },
   ];
+  // 감사 로그는 관리자만 읽을 수 있다(DB 규칙과 같다).
+  if (role === "admin") groups.push({ title: "설정", items: [{ href: "/admin/audit-log", label: "감사 로그" }] });
+  return groups;
 }
 
 const ROLE_LABEL = { admin: "관리자", moderator: "운영진" } as const;
@@ -42,7 +45,7 @@ export function AdminShell({ ctx, counts, children }: AdminShellProps) {
             <span className="text-body font-bold">프롬핏</span>
             <span className="rounded-full bg-accent px-2 py-0.5 text-label font-bold">ADMIN</span>
           </Link>
-          <AdminNav groups={buildNavGroups(counts)} />
+          <AdminNav groups={buildNavGroups(counts, ctx.role)} />
           <div className="mt-auto flex flex-col gap-0.5 rounded-control border border-text-inverse/20 px-3 py-2.5 text-text-inverse">
             <p className="text-body-sm font-bold">{ctx.nickname}</p>
             <p className="flex items-center gap-1.5 text-caption text-text-inverse/70">
