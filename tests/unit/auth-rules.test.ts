@@ -3,6 +3,7 @@ import {
   authErrorMessage,
   isValidNickname,
   isValidPassword,
+  nextFromSearch,
   safeNextPath,
   validateSignup,
   type SignupInput,
@@ -41,7 +42,12 @@ describe("auth rules", () => {
   });
 
   it("flags mismatch and missing required consents", () => {
-    const errors = validateSignup({ ...ok, passwordConfirm: sample("abcd", "12345"), terms: false, over14: false });
+    const errors = validateSignup({
+      ...ok,
+      passwordConfirm: sample("abcd", "12345"),
+      terms: false,
+      over14: false,
+    });
     expect(errors.passwordConfirm).toMatch(/위 칸과 달라요/);
     expect(errors.terms).toBeDefined();
     expect(errors.over14).toBeDefined();
@@ -52,6 +58,7 @@ describe("auth rules", () => {
     expect(authErrorMessage("Invalid login credentials")).toMatch(/맞지 않아요/);
     expect(authErrorMessage("Unsupported provider: provider is not enabled")).toMatch(/준비 중/);
     expect(authErrorMessage("User already registered")).toMatch(/이미 가입한/);
+    expect(authErrorMessage('Email address "a@example.com" is invalid')).toMatch(/가입할 수 없어요/);
     expect(authErrorMessage("something odd")).toMatch(/잠시 뒤에/);
   });
 
@@ -60,5 +67,41 @@ describe("auth rules", () => {
     expect(safeNextPath("https://evil.example")).toBe("/");
     expect(safeNextPath("//evil.example")).toBe("/");
     expect(safeNextPath(null)).toBe("/");
+  });
+
+  it("rejects return paths that browsers read as another site", () => {
+    for (const bad of [
+      "/\t/evil.example",
+      "/\n/evil.example",
+      "/\r/evil.example",
+      "/\t\t/evil.example",
+      "/\\evil.example",
+      "/\\/evil.example",
+      "/me\u0000",
+      "/me\u001f/x",
+      "/me\u007f",
+      "//evil.example/path",
+      "///evil.example",
+    ]) {
+      expect(safeNextPath(bad), JSON.stringify(bad)).toBe("/");
+    }
+  });
+
+  it("keeps ordinary in-site paths, including query and hash", () => {
+    expect(safeNextPath("/board/write?x=1#top")).toBe("/board/write?x=1#top");
+    expect(safeNextPath("/courses/beginner/intro")).toBe("/courses/beginner/intro");
+    expect(safeNextPath("/search?q=%EC%95%88%EB%85%95")).toBe("/search?q=%EC%95%88%EB%85%95");
+  });
+
+  it("reads the return path from a query string and falls back to the home page", () => {
+    expect(nextFromSearch("?next=/board/write")).toBe("/board/write");
+    expect(nextFromSearch("?next=%2Fboard%2F7")).toBe("/board/7");
+    expect(nextFromSearch("?next=https://evil.example")).toBe("/");
+    expect(nextFromSearch("?next=//evil.example")).toBe("/");
+    expect(nextFromSearch("?other=1")).toBe("/");
+    expect(nextFromSearch("")).toBe("/");
+    expect(nextFromSearch("?next=/%09/evil.example")).toBe("/");
+    expect(nextFromSearch("?next=/%0a/evil.example")).toBe("/");
+    expect(nextFromSearch("?next=/%5Cevil.example")).toBe("/");
   });
 });

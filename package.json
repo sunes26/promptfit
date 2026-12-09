@@ -16,6 +16,7 @@
     "content:validate": "vitest run tests/unit/content.test.ts",
     "img:webp": "node scripts/to-webp.mjs",
     "font:subset": "node scripts/build-font-subset.mjs",
+    "check:font": "node scripts/font-subset-check.mjs",
     "icons:build": "node scripts/build-brand-icons.mjs",
     "facts:report": "node scripts/facts-report.mjs",
     "news:collect": "tsx scripts/news-pipeline/cli.ts"

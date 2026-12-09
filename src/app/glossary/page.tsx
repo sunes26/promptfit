@@ -5,7 +5,7 @@ import { lessonLabel } from "@/components/learn/lesson-label";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { getCourse, getLessons } from "@/lib/content";
 import { getGlossaryTerms, getGlossaryVerifiedAt } from "@/lib/content/glossary";
-import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
+import { absoluteUrl, breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const TITLE = "AI 용어 풀이";
@@ -59,6 +59,7 @@ export default function GlossaryPage() {
               name: t.term,
               alternateName: t.plain,
               description: t.body,
+              url: absoluteUrl(`/glossary#${t.id}`),
             })),
           },
         ]}

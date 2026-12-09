@@ -11,8 +11,16 @@ export function jsonLdString(data: object): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+/**
+ * 운영 주체(Organization)의 고정 식별자. 홈의 Organization·WebSite·Article·Course·카탈로그가
+ * 모두 이 @id로 같은 엔티티를 가리킨다.
+ * sameAs(공식 채널)는 저장소 안에서 운영 채널 주소를 확인할 수 없어 넣지 않았다. 확인되면 organizationJsonLd에만 추가한다.
+ */
+export const ORGANIZATION_ID = `${SITE.url.replace(/\/$/, "")}/#organization`;
+
 const publisher = {
   "@type": "Organization",
+  "@id": ORGANIZATION_ID,
   name: SITE.name,
   alternateName: SITE.nameEn,
   url: SITE.url,
@@ -23,6 +31,19 @@ const articlePublisher = {
   ...publisher,
   logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
 } as const;
+
+/** 다른 JSON-LD가 운영 주체를 가리킬 때 쓰는 최소 참조(@id + 이름·주소). */
+export function organizationRef(): typeof publisher {
+  return publisher;
+}
+
+/** 홈에 한 번 싣는 Organization 전체 정의. */
+export function organizationJsonLd(): object {
+  return {
+    "@context": "https://schema.org",
+    ...articlePublisher,
+  };
+}
 
 export function websiteJsonLd(): object {
   return {
@@ -96,6 +117,8 @@ export interface ArticleInput {
   keywords?: string[];
   /** 있으면 Article이면서 LearningResource로 표시하고 걸리는 시간을 담는다(v2 강의). */
   learning?: LessonLearning;
+  /** 이 글이 바탕으로 삼은 원문(뉴스 출처). 있으면 isBasedOn으로 담는다. */
+  basedOn?: { url: string; publisher?: string };
 }
 
 export function articleJsonLd(a: ArticleInput): object {
@@ -119,6 +142,15 @@ export function articleJsonLd(a: ArticleInput): object {
       ? {
           timeRequired: isoDuration(a.learning.minutes),
           learningResourceType: resourceType(a.learning),
+        }
+      : {}),
+    ...(a.basedOn
+      ? {
+          isBasedOn: {
+            "@type": "CreativeWork",
+            url: a.basedOn.url,
+            ...(a.basedOn.publisher ? { publisher: { "@type": "Organization", name: a.basedOn.publisher } } : {}),
+          },
         }
       : {}),
   };

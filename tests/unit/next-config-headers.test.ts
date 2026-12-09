@@ -37,3 +37,51 @@ describe("next.config headers(): search index", () => {
     expect(rule?.headers).toEqual([{ key: "X-Robots-Tag", value: "noindex" }]);
   });
 });
+
+describe("next.config headers(): HSTS", () => {
+  it("sends one-year HSTS without includeSubDomains or preload", async () => {
+    const rule = (await rules()).find((r) => r.source === "/:path*");
+    const hsts = rule?.headers.find((h) => h.key === "Strict-Transport-Security");
+    expect(hsts?.value).toBe("max-age=31536000");
+  });
+});
+
+describe("next.config headers(): CSP report-only", () => {
+  async function rootHeaders() {
+    const rule = (await rules()).find((r) => r.source === "/:path*");
+    return rule?.headers ?? [];
+  }
+  async function csp() {
+    return (await rootHeaders()).find((h) => h.key === "Content-Security-Policy-Report-Only")?.value ?? "";
+  }
+
+  it("sends only the report-only header, never an enforcing one", async () => {
+    const keys = (await rootHeaders()).map((h) => h.key);
+    expect(keys).toContain("Content-Security-Policy-Report-Only");
+    expect(keys).not.toContain("Content-Security-Policy");
+  });
+
+  it("keeps existing security headers", async () => {
+    const keys = (await rootHeaders()).map((h) => h.key);
+    for (const k of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy", "Strict-Transport-Security"]) {
+      expect(keys).toContain(k);
+    }
+  });
+
+  it("has no external reporting endpoint", async () => {
+    const v = await csp();
+    expect(v).not.toMatch(/report-uri|report-to/);
+  });
+
+  it("includes the key directives the code needs", async () => {
+    const v = await csp();
+    expect(v).toContain("default-src 'self'");
+    expect(v).toContain("object-src 'none'");
+    expect(v).toContain("base-uri 'self'");
+    expect(v).toContain("form-action 'self'");
+    expect(v).toContain("frame-ancestors 'self'");
+    expect(v).toContain("https://*.supabase.co");
+    expect(v).toContain("https://www.googletagmanager.com");
+    expect(v).toContain("https://www.youtube-nocookie.com");
+  });
+});

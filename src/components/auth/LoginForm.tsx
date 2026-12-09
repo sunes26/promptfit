@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { authErrorMessage, isValidEmail } from "@/lib/auth/rules";
+import { authErrorMessage, isValidEmail, nextFromSearch } from "@/lib/auth/rules";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { AuthNotReady, OAuthButtons, OrEmail } from "./OAuthButtons";
 import { PasswordInput } from "./PasswordInput";
+
+const ERROR_ID = "login-error";
 
 /** 로그인: 카카오·구글, 또는 이메일+비밀번호 */
 export function LoginForm() {
@@ -34,7 +36,8 @@ export function LoginForm() {
         setError(authErrorMessage(e.message));
         return;
       }
-      router.push("/");
+      // 글쓰기 같은 곳에서 넘어왔으면 그 자리로 돌려보낸다(사이트 안 경로만).
+      router.push(nextFromSearch(window.location.search));
       router.refresh();
     } catch (e) {
       setError(authErrorMessage(e instanceof Error ? e.message : null));
@@ -43,15 +46,18 @@ export function LoginForm() {
     }
   };
 
+  // 오류가 있으면 두 입력칸 모두 오류 문구와 연결한다(오류 문구는 폼 아래 한 곳).
+  const errorLink = error ? { "aria-invalid": true as const, "aria-describedby": ERROR_ID } : {};
+
   return (
     <>
       <AuthNotReady />
       <OAuthButtons verb="계속하기" onError={setError} />
       <OrEmail />
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <Input label="이메일" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!ready} />
-        <PasswordInput label="비밀번호" autoComplete="current-password" placeholder="비밀번호 입력" value={password} onChange={(e) => setPassword(e.target.value)} disabled={!ready} />
-        <p role="alert" className="min-h-5 text-caption text-pen-red">
+        <Input label="이메일" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!ready} {...errorLink} />
+        <PasswordInput label="비밀번호" autoComplete="current-password" placeholder="비밀번호 입력" value={password} onChange={(e) => setPassword(e.target.value)} disabled={!ready} {...errorLink} />
+        <p id={ERROR_ID} role="alert" className="min-h-5 text-caption text-pen-red">
           {error ?? ""}
         </p>
         <Button type="submit" size="lg" disabled={!ready || busy}>

@@ -31,7 +31,8 @@
   --color-text-tertiary: #656e82;
   /* 레슨 메타 줄처럼 작지만 꼭 읽어야 하는 글자(흰 바탕 대비 8.4:1) */
   --color-text-meta: #444d61;
-  --color-text-placeholder: #8a93a6;
+  /* placeholder·Select 안내 글자도 1.4.3 대상: 흰 바탕 5.1:1, 검색 바탕(#f2f5fa) 4.7:1 */
+  --color-text-placeholder: #656e82;
   --color-text-disabled: #9aa3b5;
   --color-text-inverse: #ffffff;
 
@@ -165,6 +166,22 @@
     }
     html:has([data-mobile-bar="sticky"]) {
       scroll-padding-bottom: calc(73px + 16px + env(safe-area-inset-bottom));
+    }
+    /* 강의 안내 띠(LessonNotices)가 떠 있는 동안: 띠 쌓임 높이(--lesson-notices-h, LessonNotices가 실제로 잼)만큼 더 둔다.
+       scroll-padding은 초점이 띠 밑에 숨지 않게, body 여백은 푸터 끝이 띠 위로 올라올 수 있게 한다. */
+    html:has([data-lesson-notices] [role="note"]) {
+      scroll-padding-bottom: calc(var(--mobile-bar-h, calc(65px + env(safe-area-inset-bottom))) + 12px + var(--lesson-notices-h, 0px) + 16px);
+    }
+    body:has([data-lesson-notices] [role="note"]) {
+      padding-bottom: calc(var(--mobile-bar-h, calc(65px + env(safe-area-inset-bottom))) + 12px + var(--lesson-notices-h, 0px));
+    }
+  }
+  @media (width >= 48rem) {
+    html:has([data-lesson-notices] [role="note"]) {
+      scroll-padding-bottom: calc(24px + var(--lesson-notices-h, 0px) + 16px);
+    }
+    body:has([data-lesson-notices] [role="note"]) {
+      padding-bottom: calc(24px + var(--lesson-notices-h, 0px));
     }
   }
   ::selection {

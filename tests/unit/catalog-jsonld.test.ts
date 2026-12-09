@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getMcpItem, getSkillItem } from "@/lib/catalog";
 import { softwareSourceCodeJsonLd } from "@/lib/catalog/jsonld";
 import type { CatalogCardData } from "@/lib/catalog/view";
+import { ORGANIZATION_ID } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/site";
 
 const PATH = "/skills/humanizer";
@@ -34,7 +35,7 @@ describe("softwareSourceCodeJsonLd", () => {
       license: "MIT",
       dateModified: item.details!.updated,
       author: { "@type": "Organization", name: "blader", url: "https://github.com/blader" },
-      publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+      publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE.name, alternateName: SITE.nameEn, url: SITE.url },
       isAccessibleForFree: true,
       inLanguage: "ko",
     });

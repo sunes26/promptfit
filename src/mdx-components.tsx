@@ -84,7 +84,9 @@ const components: MDXComponents = {
   pre: (props) => (
     <pre
       {...props}
-      className="my-6 overflow-x-auto rounded-card border border-border-default bg-bg-surface p-4 text-body-sm"
+      // 가로로 스크롤되는 코드 블록을 키보드로도 읽을 수 있게 초점을 받는다(표 래퍼와 같은 방식).
+      tabIndex={0}
+      className="my-6 overflow-x-auto rounded-card border border-border-default bg-bg-surface p-4 text-body-sm focus-visible:outline-2 focus-visible:outline-accent"
     />
   ),
   table: (props) => (
