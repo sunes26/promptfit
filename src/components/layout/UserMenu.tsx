@@ -9,17 +9,25 @@ interface UserMenuProps {
   onLogout?: () => void;
 }
 
-const MENU_ITEMS = [{ href: "/me", label: "내 학습 기록" }] as const;
+const MENU_ITEMS = [
+  { href: "/me", label: "내 학습 기록" },
+  { href: "/me/activity", label: "내 활동" },
+  { href: "/me/settings", label: "설정" },
+] as const;
 
 export function UserMenu({ nickname, onLogout }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      // 메뉴 안(링크·로그아웃)에 초점이 있었다면 hidden이 되며 초점이 사라지므로 열기 버튼으로 돌려놓는다.
+      if (rootRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+      setOpen(false);
     }
     function onPointer(event: PointerEvent) {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
@@ -35,6 +43,7 @@ export function UserMenu({ nickname, onLogout }: UserMenuProps) {
   return (
     <div ref={rootRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
