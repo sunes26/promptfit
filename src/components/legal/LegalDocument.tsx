@@ -6,6 +6,16 @@ function Block({ block }: { readonly block: LegalBlock }) {
   if (block.type === "p") {
     return <p className="mt-4 text-body leading-[1.85] text-text-primary">{block.text}</p>;
   }
+  if (block.type === "contact") {
+    return (
+      <p className="mt-4 text-body leading-[1.85] text-text-primary">
+        {block.label}{" "}
+        <a href={`mailto:${block.email}`} className="link font-semibold">
+          {block.email}
+        </a>
+      </p>
+    );
+  }
   if (block.type === "ul") {
     return (
       <ul className="mt-4 list-disc space-y-1 pl-6 text-body leading-[1.85] text-text-primary">
