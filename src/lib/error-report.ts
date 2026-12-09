@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { allowMemoryInbox } from "@/lib/inbox-storage-mode";
 import {
   ERROR_REPORT_CATEGORY_VALUES,
   ERROR_REPORT_MAX,
@@ -83,7 +84,7 @@ export async function saveErrorReport(
     if (error) throw error;
     return;
   }
-  if (process.env.NODE_ENV === "production") {
+  if (!allowMemoryInbox()) {
     throw new Error("error_reports: service client unavailable");
   }
   const entry: StoredErrorReport = {

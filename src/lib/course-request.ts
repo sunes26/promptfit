@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { allowMemoryInbox } from "@/lib/inbox-storage-mode";
 import {
   COURSE_REQUEST_MAX,
   COURSE_REQUEST_MESSAGES,
@@ -62,7 +63,7 @@ export async function saveCourseRequest(
     if (error) throw error;
     return;
   }
-  if (process.env.NODE_ENV === "production") {
+  if (!allowMemoryInbox()) {
     throw new Error("course_requests: service client unavailable");
   }
   const entry: StoredCourseRequest = {
