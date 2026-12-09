@@ -8,12 +8,14 @@ interface RowActionsProps {
   readonly status: ContentStatus;
   /** 글만. 댓글이면 undefined. */
   readonly pinned?: boolean;
+  /** 작성자가 직접 삭제한 건. 운영자는 복구할 수 없다. */
+  readonly authorDeleted?: boolean;
 }
 
 const NOUN = { post: "글", comment: "댓글" } as const;
 
 /** 한 행의 동작 모음. 모두 사유를 받는 확인 대화상자를 거친다. */
-export function RowActions({ targetType, id, status, pinned }: RowActionsProps) {
+export function RowActions({ targetType, id, status, pinned, authorDeleted = false }: RowActionsProps) {
   const noun = NOUN[targetType];
   const base = { targetType, id };
   return (
@@ -37,6 +39,8 @@ export function RowActions({ targetType, id, status, pinned }: RowActionsProps) 
             payload={{ ...base, status: "deleted" }}
           />
         </>
+      ) : authorDeleted ? (
+        <span className="rounded-full bg-bg-surface px-2.5 py-1 text-caption font-medium text-text-secondary">작성자 삭제</span>
       ) : (
         <ReasonActionButton
           label="복구"

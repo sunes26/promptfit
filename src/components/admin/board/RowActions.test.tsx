@@ -24,4 +24,9 @@ describe("RowActions", () => {
     render(<RowActions targetType="comment" id={2} status="deleted" />);
     expect(names()).toEqual(["복구"]);
   });
+  it("작성자가 삭제한 글: 복구 대신 표시만", () => {
+    render(<RowActions targetType="post" id={3} status="deleted" pinned={false} authorDeleted />);
+    expect(screen.queryByRole("button", { name: "복구" })).not.toBeInTheDocument();
+    expect(screen.getByText("작성자 삭제")).toBeInTheDocument();
+  });
 });

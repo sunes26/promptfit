@@ -28,6 +28,8 @@ export interface ReportTargetRow {
   readonly postId: number | null;
   readonly authorNickname: string | null;
   readonly autoHidden: boolean;
+  /** 작성자가 직접 삭제한 건(운영자가 복구할 수 없다). */
+  readonly authorDeleted: boolean;
 }
 
 export interface Paged<T> {
@@ -48,6 +50,7 @@ export interface ReportDetail {
     readonly body: string;
     readonly promptBlock: string | null;
     readonly createdAt: string;
+    readonly authorDeleted: boolean;
   };
   readonly author: {
     readonly nickname: string;
@@ -77,6 +80,7 @@ export interface PostRow {
   readonly commentCount: number;
   readonly openReportCount: number;
   readonly createdAt: string;
+  readonly authorDeleted: boolean;
 }
 
 export interface CommentRow {
@@ -88,6 +92,7 @@ export interface CommentRow {
   readonly likesCount: number;
   readonly openReportCount: number;
   readonly createdAt: string;
+  readonly authorDeleted: boolean;
 }
 
 type Row = Record<string, unknown>;
@@ -151,6 +156,7 @@ export async function listReportTargets(
       postId: r.post_id === null || r.post_id === undefined ? null : num(r.post_id),
       authorNickname: strOrNull(r.author_nickname),
       autoHidden: bool(r.auto_hidden),
+      authorDeleted: bool(r.author_deleted),
     })),
     totalOf(rows),
     page,
@@ -179,6 +185,7 @@ export async function getReportDetail(
       body: str(d.target.body),
       promptBlock: strOrNull(d.target.prompt_block),
       createdAt: str(d.target.created_at),
+      authorDeleted: bool(d.target.author_deleted),
     },
     author: {
       nickname: str(d.author.nickname),
@@ -229,6 +236,7 @@ export async function listPosts(supabase: SupabaseClient, f: PostFilters): Promi
       commentCount: num(r.comment_count),
       openReportCount: num(r.open_report_count),
       createdAt: str(r.created_at),
+      authorDeleted: bool(r.author_deleted),
     })),
     totalOf(rows),
     f.page,
@@ -262,6 +270,7 @@ export async function listComments(supabase: SupabaseClient, f: CommentFilters):
       likesCount: num(r.likes_count),
       openReportCount: num(r.open_report_count),
       createdAt: str(r.created_at),
+      authorDeleted: bool(r.author_deleted),
     })),
     totalOf(rows),
     f.page,

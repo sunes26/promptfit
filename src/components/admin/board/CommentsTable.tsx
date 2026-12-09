@@ -43,7 +43,7 @@ export function CommentsTable({ rows, nowMs }: { rows: readonly CommentRow[]; no
               </Td>
               <Td className="whitespace-nowrap">{formatAgo(row.createdAt, nowMs)}</Td>
               <Td>
-                <RowActions targetType="comment" id={row.id} status={row.status} />
+                <RowActions targetType="comment" id={row.id} status={row.status} authorDeleted={row.authorDeleted} />
               </Td>
             </tr>
           ))

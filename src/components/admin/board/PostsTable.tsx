@@ -46,7 +46,7 @@ export function PostsTable({ rows, nowMs }: { rows: readonly PostRow[]; nowMs: n
               </Td>
               <Td className="whitespace-nowrap">{formatAgo(row.createdAt, nowMs)}</Td>
               <Td>
-                <RowActions targetType="post" id={row.id} status={row.status} pinned={row.pinned} />
+                <RowActions targetType="post" id={row.id} status={row.status} pinned={row.pinned} authorDeleted={row.authorDeleted} />
               </Td>
             </tr>
           ))

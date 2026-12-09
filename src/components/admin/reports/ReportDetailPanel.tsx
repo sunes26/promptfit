@@ -55,7 +55,7 @@ export function ReportDetailPanel({ detail, autoHidden, nowMs }: ReportDetailPan
         </ul>
       </div>
 
-      <ReportActions targetType={target.type} id={target.id} status={target.status} autoHidden={autoHidden} />
+      <ReportActions targetType={target.type} id={target.id} status={target.status} autoHidden={autoHidden} authorDeleted={target.authorDeleted} />
     </section>
   );
 }
