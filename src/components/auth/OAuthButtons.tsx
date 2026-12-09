@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { authErrorMessage } from "@/lib/auth/rules";
+import { authErrorMessage, nextFromSearch } from "@/lib/auth/rules";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -11,6 +11,41 @@ const PROVIDERS: readonly { id: Provider; mark: string; name: string }[] = [
   { id: "kakao", mark: "K", name: "카카오" },
   { id: "google", mark: "G", name: "구글" },
 ];
+
+type ProviderSettings = Partial<Record<Provider, boolean>>;
+
+let settingsCache: { id: string; promise: Promise<ProviderSettings | null> } | null = null;
+
+/** 테스트에서 캐시를 비운다. */
+export function resetProviderSettingsCache(): void {
+  settingsCache = null;
+}
+
+/**
+ * Supabase 공개 설정은 페이지당 한 번만 요청한다(StrictMode 이중 실행·여러 버튼 묶음이 같은 요청을 나눠 쓴다).
+ * 실패한 요청은 캐시에 남기지 않아 다음에 열 때 다시 시도한다.
+ */
+function loadProviderSettings(url: string, key: string): Promise<ProviderSettings | null> {
+  const id = `${url}|${key}`;
+  if (settingsCache?.id === id) return settingsCache.promise;
+  const promise = fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`settings ${r.status}`))))
+    .then((d: { external?: Record<string, boolean> } | null): ProviderSettings | null =>
+      d?.external ? { kakao: d.external.kakao === true, google: d.external.google === true } : null,
+    )
+    .catch(() => {
+      if (settingsCache?.promise === promise) settingsCache = null;
+      return null;
+    });
+  settingsCache = { id, promise };
+  return promise;
+}
+
+/** 로그인 뒤 돌아갈 곳. 기본(홈)은 예전 주소 그대로 `/`, 그 밖의 경로만 인코딩해 허용 목록과 어긋나지 않게 한다. */
+function callbackNext(): string {
+  const next = nextFromSearch(window.location.search);
+  return next === "/" ? "/" : encodeURIComponent(next);
+}
 
 /** 카카오·구글 로그인 버튼. 누르면 그 서비스 로그인 화면으로 갔다가 /auth/callback으로 돌아온다. */
 export function OAuthButtons({
@@ -30,14 +65,13 @@ export function OAuthButtons({
   // 켜 둔 로그인 방법만 누를 수 있게: Supabase 공개 설정을 읽는다(실패하면 모두 눌러 볼 수 있게 둔다).
   useEffect(() => {
     if (!url) return;
-    const ctrl = new AbortController();
-    fetch(`${url}/auth/v1/settings`, { headers: { apikey: key }, signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { external?: Record<string, boolean> } | null) => {
-        if (d?.external) setEnabled({ kakao: d.external.kakao === true, google: d.external.google === true });
-      })
-      .catch(() => undefined);
-    return () => ctrl.abort();
+    let active = true;
+    loadProviderSettings(url, key).then((d) => {
+      if (active && d) setEnabled(d);
+    });
+    return () => {
+      active = false;
+    };
   }, [url, key]);
 
   const start = async (provider: Provider): Promise<void> => {
@@ -46,7 +80,7 @@ export function OAuthButtons({
       const supabase = createSupabaseBrowserClient();
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: `${window.location.origin}/auth/callback?next=/` },
+        options: { redirectTo: `${window.location.origin}/auth/callback?next=${callbackNext()}` },
       });
       if (error) onError(authErrorMessage(error.message));
     } catch (e) {

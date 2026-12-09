@@ -69,22 +69,35 @@ function InputSection() {
   return (
     <Section id="inputs" title="입력">
       <div className="grid gap-6 md:grid-cols-2">
-        <Input label="이메일" type="email" placeholder="name@example.com" hint="로그인과 소식 안내에만 써요." required />
+        <Input
+          label="이메일"
+          type="email"
+          placeholder="name@example.com"
+          hint="로그인과 소식 안내에만 써요."
+          required
+        />
         <Input label="닉네임" defaultValue="프롬프터" error="2자 이상 12자 이하로 적어 주세요." />
         <Input label="검색어" variant="search" placeholder="가이드, 프롬프트 검색" />
         <Input label="탈퇴한 계정" disabled defaultValue="사용할 수 없어요" />
-        <Select label="난이도" defaultValue="beginner" hint="언제든 바꿀 수 있어요.">
-          <option value="beginner">초급</option>
-          <option value="intermediate">중급</option>
-          <option value="advanced">고급</option>
-        </Select>
-        <Select label="사용하는 도구" error="도구를 하나 골라 주세요." defaultValue="">
-          <option value="" disabled>
-            선택해 주세요
-          </option>
-          <option value="chatgpt">ChatGPT</option>
-          <option value="claude">Claude</option>
-        </Select>
+        <Select
+          label="난이도"
+          defaultValue="beginner"
+          hint="언제든 바꿀 수 있어요."
+          options={[
+            { value: "beginner", label: "초급" },
+            { value: "intermediate", label: "중급" },
+            { value: "advanced", label: "고급" },
+          ]}
+        />
+        <Select
+          label="사용하는 도구"
+          error="도구를 하나 골라 주세요."
+          placeholder="선택해 주세요"
+          options={[
+            { value: "chatgpt", label: "ChatGPT" },
+            { value: "claude", label: "Claude" },
+          ]}
+        />
       </div>
       <Textarea label="문의 내용" placeholder="막힌 부분을 적어 주세요." hint="길게 쓰면 칸이 늘어나요." />
       <Demo title="검색창">
@@ -108,7 +121,13 @@ function LearnSection() {
     <Section id="learn" title="학습">
       <Demo title="로드맵">
         <ol className="max-w-prose">
-          <RoadmapStep order={1} title="프롬프트 첫걸음" goal="질문을 구체적으로 쓰는 법" meta="12분 · 퀴즈 3문항" status="done" />
+          <RoadmapStep
+            order={1}
+            title="프롬프트 첫걸음"
+            goal="질문을 구체적으로 쓰는 법"
+            meta="12분 · 퀴즈 3문항"
+            status="done"
+          />
           <RoadmapStep
             order={2}
             title="역할 부여하기"
@@ -118,7 +137,14 @@ function LearnSection() {
             action={<Button>이어서 보기</Button>}
           />
           <RoadmapStep order={3} title="결과 다듬기" goal="답을 단계별로 고치기" meta="14분" status="todo" />
-          <RoadmapStep order={4} title="나만의 템플릿" goal="자주 쓰는 질문 저장하기" meta="10분" status="locked" isLast />
+          <RoadmapStep
+            order={4}
+            title="나만의 템플릿"
+            goal="자주 쓰는 질문 저장하기"
+            meta="10분"
+            status="locked"
+            isLast
+          />
         </ol>
       </Demo>
       <Demo title="강의 탭">
@@ -185,7 +211,9 @@ export default function DevUiPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Card>
             <h3 className="text-h4 font-semibold">처음 시작하는 프롬프트</h3>
-            <p className="mt-2 text-body-sm text-text-secondary">질문 한 줄을 세 줄로 바꾸는 법부터 익혀요.</p>
+            <p className="mt-2 text-body-sm text-text-secondary">
+              질문 한 줄을 세 줄로 바꾸는 법부터 익혀요.
+            </p>
           </Card>
           <Card href="/courses">
             <h3 className="text-h4 font-semibold">링크 카드</h3>

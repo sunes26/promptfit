@@ -15,6 +15,7 @@ import {
 } from "./schema";
 import type { PublicQuizQuestion } from "./quiz-types";
 import { GUIDE_GROUPS, isGuideGroup, type GuideGroupId } from "./guide-groups";
+import { memoizeInProduction } from "./memo";
 
 export type { CourseMeta, GuideMeta, LessonMeta, PromptMeta, Tool } from "./schema";
 export type { GuideGroupId } from "./guide-groups";
@@ -52,7 +53,7 @@ function stripQuiz(meta: LessonMeta): Omit<LessonMeta, "quiz"> & { quiz: PublicQ
  * content/courses/<코스>/course.json 을 모두 읽는다(숨김 코스 포함, COURSE_ORDER 순).
  * 사이트에 보이는 곳에서는 getVisibleCourses()/getCourse()를 쓴다. 이 함수는 검증·도구용이다.
  */
-export function getAllCourses(): CourseMeta[] {
+export const getAllCourses: () => CourseMeta[] = memoizeInProduction(() => {
   const courses = listCourseFiles().map((rel) => {
     const course = readJson(rel, courseSchema);
     const folder = rel.split("/")[1];
@@ -64,7 +65,7 @@ export function getAllCourses(): CourseMeta[] {
   const ids = courses.map((c) => c.id);
   if (new Set(ids).size !== ids.length) throw new Error(`코스 id가 겹쳐요: ${ids.join(", ")}`);
   return sortCourses(courses);
-}
+});
 
 /** 목록·사이트맵·llms·검색·다음 코스 링크에 나와도 되는 코스(숨김 제외). */
 export function getVisibleCourses(): CourseMeta[] {
@@ -78,9 +79,8 @@ export function getCourse(slug: string): CourseMeta | undefined {
 
 /* ---------- 강의 ---------- */
 
-function allLessonFiles() {
-  return listMdx("courses").map((rel) => readContent(rel, lessonSchema));
-}
+// 강의 MDX 54개를 호출마다 다시 파싱하면 정적 생성 때 O(페이지 수 × 파일 수)가 된다(운영에서만 한 번 파싱).
+const allLessonFiles = memoizeInProduction(() => listMdx("courses").map((rel) => readContent(rel, lessonSchema)));
 
 /**
  * 숨김 코스의 강의와 다른 강의에 합쳐진 강의(mergedInto)는 어디에도 나오지 않는다(검색·사이트맵·llms가 이 함수를 거친다).
@@ -117,8 +117,8 @@ function groupOf(rel: string, tools: readonly string[]): GuideGroupId {
   return folder;
 }
 
-export function getGuides(group?: GuideGroupId): GuideEntry[] {
-  return listMdx("guides")
+const allGuides = memoizeInProduction((): GuideEntry[] =>
+  listMdx("guides")
     .map((rel) => readContent(rel, guideSchema))
     .filter((f) => isPublished(f.meta.status))
     .map((f) => ({
@@ -127,8 +127,11 @@ export function getGuides(group?: GuideGroupId): GuideEntry[] {
       group: groupOf(f.rel, f.meta.tools),
       headings: extractHeadings(f.body),
     }))
-    .filter((g) => !group || g.group === group)
-    .sort((a, b) => (a.lastVerified < b.lastVerified ? 1 : -1));
+    .sort((a, b) => (a.lastVerified < b.lastVerified ? 1 : -1)),
+);
+
+export function getGuides(group?: GuideGroupId): GuideEntry[] {
+  return allGuides().filter((g) => !group || g.group === group);
 }
 
 export function getGuide(group: string, slug: string): GuideEntry | undefined {
@@ -139,13 +142,13 @@ export function getGuide(group: string, slug: string): GuideEntry | undefined {
 
 export type PromptEntry = PromptMeta & { rel: string };
 
-export function getPrompts(): PromptEntry[] {
-  return listMdx("prompts")
+export const getPrompts: () => PromptEntry[] = memoizeInProduction(() =>
+  listMdx("prompts")
     .map((rel) => readContent(rel, promptSchema))
     .filter((f) => isPublished(f.meta.status))
     .map((f) => ({ ...f.meta, rel: f.rel }))
-    .sort((a, b) => a.title.localeCompare(b.title, "ko"));
-}
+    .sort((a, b) => a.title.localeCompare(b.title, "ko")),
+);
 
 export function getPrompt(slug: string): PromptEntry | undefined {
   return getPrompts().find((p) => p.slug === slug);

@@ -45,6 +45,26 @@ describe("articleJsonLd", () => {
   });
 });
 
+describe("articleJsonLd basedOn", () => {
+  const input = { title: "t", description: "d", path: "/news/w/1", dateModified: "2026-12-01" };
+
+  it("adds isBasedOn with the source URL and publisher", () => {
+    expect(articleJsonLd({ ...input, basedOn: { url: "https://example.com/a", publisher: "Example" } })).toMatchObject({
+      isBasedOn: {
+        "@type": "CreativeWork",
+        url: "https://example.com/a",
+        publisher: { "@type": "Organization", name: "Example" },
+      },
+    });
+  });
+
+  it("omits publisher when unknown and omits isBasedOn when not given", () => {
+    const withUrl = articleJsonLd({ ...input, basedOn: { url: "https://example.com/a" } }) as { isBasedOn: object };
+    expect(withUrl.isBasedOn).not.toHaveProperty("publisher");
+    expect(articleJsonLd(input)).not.toHaveProperty("isBasedOn");
+  });
+});
+
 describe("courseJsonLd", () => {
   const input = {
     title: "코스",

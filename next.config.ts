@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { buildMergedRedirects } from "./src/lib/content/merged-redirects";
+import { buildCspReportOnly } from "./src/lib/security/csp";
 
 /** 파일명에 해시가 없는 정적 파일: 하루 캐시, 그 뒤 일주일은 낡은 걸 먼저 보여 주며 갱신(immutable 아님) */
 const STATIC_FILE_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
@@ -60,6 +61,13 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          // 1년. includeSubDomains·preload는 운영 도메인과 하위 도메인 정책이 확정된 뒤에 검토한다.
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          // 강제(Content-Security-Policy)가 아니라 보고 전용. 위반은 브라우저 콘솔에서만 본다.
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: buildCspReportOnly(process.env.NODE_ENV === "production"),
+          },
         ],
       },
       cacheRule("/img/:path*", STATIC_FILE_CACHE),
@@ -73,6 +81,14 @@ const nextConfig: NextConfig = {
       {
         source: "/search-index.json",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      // 관리자 화면은 검색 결과에 올라오면 안 된다(robots.txt + 메타 noindex + 이 헤더).
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
       },
       cacheRule("/sitemap.xml", DISCOVERY_FILE_CACHE),
       cacheRule("/robots.txt", DISCOVERY_FILE_CACHE),

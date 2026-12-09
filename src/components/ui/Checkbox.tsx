@@ -32,7 +32,7 @@ export function Checkbox({ label, density = "default", className, ...rest }: Che
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none size-6 rounded-md border-[1.5px] border-border-strong bg-bg-card transition-colors peer-checked:border-accent peer-checked:bg-accent peer-hover:border-text-tertiary peer-checked:peer-hover:border-accent-strong peer-checked:peer-hover:bg-accent-strong peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:border-border-default peer-disabled:bg-bg-surface"
+          className="pointer-events-none size-6 rounded-md border-[1.5px] border-border-input bg-bg-card transition-colors peer-checked:border-accent peer-checked:bg-accent peer-hover:border-text-tertiary peer-checked:peer-hover:border-accent-strong peer-checked:peer-hover:bg-accent-strong peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:border-border-default peer-disabled:bg-bg-surface"
         />
         <Check
           size={18}

@@ -1,3 +1,4 @@
+import { organizationRef } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/site";
 import { licenseKind, type CatalogCardData } from "./view";
 
@@ -40,7 +41,7 @@ export function softwareSourceCodeJsonLd(item: CatalogCardData, path: string): o
     ...(owner
       ? { author: { "@type": "Organization", name: owner, url: `https://github.com/${owner}` } }
       : {}),
-    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: organizationRef(),
     isAccessibleForFree: true,
     inLanguage: "ko",
   };

@@ -13,6 +13,7 @@ import { coreOutline } from "@/components/learn/course-input";
 import { lessonLabel } from "@/components/learn/lesson-label";
 import type { BreadcrumbEntry } from "@/lib/seo/jsonld";
 import { lessonKeywords as buildLessonKeywords } from "@/lib/seo/lesson-keywords";
+import { isCourseIndexable } from "@/lib/seo/indexable";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 export interface LessonParams {
@@ -30,14 +31,19 @@ export interface ResolvedLesson {
 }
 
 /** 같은 트랙(코어는 코어끼리, 선택은 선택끼리)에서 order가 바로 다음인 공개 강의. 트랙 끝이면 없다. */
-export function nextInTrack(lessons: readonly PublicLesson[], lesson: PublicLesson): PublicLesson | undefined {
+export function nextInTrack(
+  lessons: readonly PublicLesson[],
+  lesson: PublicLesson,
+): PublicLesson | undefined {
   return lessons
     .filter((l) => l.track === lesson.track && l.order > lesson.order)
     .sort((a, b) => a.order - b.order)[0];
 }
 
 export function allLessonParams(): LessonParams[] {
-  return getVisibleCourses().flatMap((c) => getLessons(c.slug).map((l) => ({ course: c.slug, lesson: l.slug })));
+  return getVisibleCourses().flatMap((c) =>
+    getLessons(c.slug).map((l) => ({ course: c.slug, lesson: l.slug })),
+  );
 }
 
 export function resolveLesson(courseSlug: string, lessonSlug: string): ResolvedLesson {
@@ -53,7 +59,11 @@ export function resolveLesson(courseSlug: string, lessonSlug: string): ResolvedL
     total: coreOutline(course).length,
     path: `/courses/${course.slug}/${lesson.slug}`,
     next: following
-      ? { href: `/courses/${course.slug}/${following.slug}`, title: following.title, label: lessonLabel(following) }
+      ? {
+          href: `/courses/${course.slug}/${following.slug}`,
+          title: following.title,
+          label: lessonLabel(following),
+        }
       : undefined,
   };
 }
@@ -79,6 +89,8 @@ export function lessonMetadata(r: ResolvedLesson, titleSuffix = ""): Metadata {
     title: `${lesson.title}${titleSuffix}`,
     description: lesson.description,
     alternates: { canonical: r.path },
+    // 코스 페이지·사이트맵과 같은 기준: 열린 코스의 강의만 색인한다.
+    robots: isCourseIndexable(r.course) ? undefined : { index: false, follow: true },
     ...pageOpenGraph({
       path: r.path,
       title: lesson.title,

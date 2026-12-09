@@ -22,6 +22,8 @@ export function Input({
   className,
   fieldClassName,
   type,
+  "aria-describedby": extraDescribedBy,
+  "aria-invalid": extraInvalid,
   ...rest
 }: InputProps) {
   const isSearch = variant === "search";
@@ -40,6 +42,9 @@ export function Input({
           <input
             {...rest}
             {...control}
+            // 폼 전체 오류처럼 Field 밖의 안내문도 이어 붙일 수 있게 Field가 만든 값과 합친다.
+            aria-describedby={[control["aria-describedby"], extraDescribedBy].filter(Boolean).join(" ") || undefined}
+            aria-invalid={control["aria-invalid"] ?? extraInvalid}
             type={type ?? (isSearch ? "search" : "text")}
             required={required}
             className={clsx(

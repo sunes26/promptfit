@@ -4,6 +4,7 @@ import { coreMinutes, formatStudyTime, lessonCount } from "@/components/learn/co
 import { lessonLabel } from "@/components/learn/lesson-label";
 import { getMcpItems, getSkillItems } from "@/lib/catalog";
 import { getCourse, getLessons } from "@/lib/content";
+import { getAllWeeks, newsWeekPath } from "@/lib/news";
 import { absoluteUrl } from "@/lib/seo/jsonld";
 
 // 운영 빌드처럼 approved 강의만 본다(초안 강의는 어디에도 나오면 안 된다).
@@ -29,7 +30,15 @@ describe("llms.txt", () => {
     const body = await bodyPromise;
     expect(body.startsWith("# 프롬핏 (Promptfit)\n\n> ")).toBe(true);
     const h2 = body.split("\n").filter((l) => l.startsWith("## "));
-    expect(h2).toEqual(["## 코스", "## 가이드", "## 템플릿", "## 최신 소식", "## 목록 페이지", "## 스킬", "## MCP 서버"]);
+    expect(h2).toEqual([
+      "## 코스",
+      "## 가이드",
+      "## 템플릿",
+      "## 최신 소식",
+      "## 목록 페이지",
+      "## 사이트 정보",
+      "## Optional",
+    ]);
   });
 
   it("코스 묶음에는 열린 초·중·고급이 있고 숨김 전문가 코스·초안 강의는 없다", async () => {
@@ -58,26 +67,56 @@ describe("llms.txt", () => {
     const body = await bodyPromise;
     expect(body).not.toContain("/courses/expert");
     const lessonSlugs = new Set(getLessons().map((l) => l.slug));
-    for (const m of body.matchAll(/\/courses\/beginner\/([a-z0-9-]+)\)/g)) expect(lessonSlugs.has(m[1])).toBe(true);
+    for (const m of body.matchAll(/\/courses\/beginner\/([a-z0-9-]+)\)/g))
+      expect(lessonSlugs.has(m[1])).toBe(true);
   });
 
-  it("스킬 전체를 설명과 함께 항목 주소로 나열한다", async () => {
-    const section = sectionOf(await bodyPromise, "스킬");
+  it("스킬 전체를 설명과 함께 항목 주소로 Optional에 나열한다", async () => {
+    const body = await bodyPromise;
+    const section = sectionOf(body, "Optional");
     const items = getSkillItems();
     expect(items.length).toBeGreaterThan(0);
     for (const i of items) {
       expect(section).toContain(`- [${i.name}](${absoluteUrl(`/skills/${i.slug}`)}): ${i.description}`);
     }
-    expect(section.split("\n").filter((l) => l.startsWith("- ")).length).toBe(items.length);
+    expect(sectionOf(body, "코스")).not.toContain("/skills/");
   });
 
-  it("MCP 서버 전체를 설명과 함께 항목 주소로 나열한다", async () => {
-    const section = sectionOf(await bodyPromise, "MCP 서버");
-    const items = getMcpItems();
-    for (const i of items) {
+  it("MCP 서버 전체를 설명과 함께 항목 주소로 Optional에 나열한다", async () => {
+    const section = sectionOf(await bodyPromise, "Optional");
+    for (const i of getMcpItems()) {
       expect(section).toContain(`- [${i.name}](${absoluteUrl(`/mcp/${i.slug}`)}): ${i.description}`);
     }
-    expect(section.split("\n").filter((l) => l.startsWith("- ")).length).toBe(items.length);
+  });
+
+  it("Optional은 맨 끝 H2이고 목록 줄로만 이뤄진다", async () => {
+    const body = await bodyPromise;
+    const h2 = body.split("\n").filter((l) => l.startsWith("## "));
+    expect(h2.at(-1)).toBe("## Optional");
+    const lines = sectionOf(body, "Optional")
+      .split("\n")
+      .filter((l) => l.trim() !== "");
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) expect(l.startsWith("- [")).toBe(true);
+  });
+
+  it("진단·문의·개인정보·약관 페이지를 안내하고 게시판은 넣지 않는다", async () => {
+    const body = await bodyPromise;
+    expect(sectionOf(body, "목록 페이지")).toContain(`](${absoluteUrl("/courses/diagnostic")})`);
+    const info = sectionOf(body, "사이트 정보");
+    for (const p of ["/contact", "/privacy", "/terms"]) expect(info).toContain(`](${absoluteUrl(p)})`);
+    expect(body).not.toContain("/board");
+  });
+
+  it("최신 소식 본문은 최근 4주차까지만 풀고 나머지는 Optional로 내린다", async () => {
+    const body = await bodyPromise;
+    const news = sectionOf(body, "최신 소식");
+    const optional = sectionOf(body, "Optional");
+    getAllWeeks().forEach((w, idx) => {
+      const url = `](${absoluteUrl(newsWeekPath(w.slug))})`;
+      expect(idx < 4 ? news : optional).toContain(url);
+      expect(idx < 4 ? optional : news).not.toContain(url);
+    });
   });
 
   it("목록 페이지 4곳을 안내한다", async () => {

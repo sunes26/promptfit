@@ -129,14 +129,24 @@ export function SignupForm() {
           {consents.map((c) => (
             <div key={c.key}>
               <div className="flex items-center justify-between gap-3">
-                <Checkbox label={c.label} checked={form[c.key]} onChange={(e) => set(c.key, e.target.checked)} />
+                <Checkbox
+                  label={c.label}
+                  checked={form[c.key]}
+                  onChange={(e) => set(c.key, e.target.checked)}
+                  aria-invalid={errors[c.key] ? true : undefined}
+                  aria-describedby={errors[c.key] ? `signup-${c.key}-error` : undefined}
+                />
                 {c.link ? (
-                  <Link href={c.link.href} target="_blank" className="shrink-0 text-caption text-accent underline underline-offset-4">
+                  <Link href={c.link.href} target="_blank" rel="noopener noreferrer" className="shrink-0 text-caption text-accent underline underline-offset-4">
                     {c.link.text}
                   </Link>
                 ) : null}
               </div>
-              {errors[c.key] ? <p className="mb-1 text-caption text-pen-red">{errors[c.key]}</p> : null}
+              {errors[c.key] ? (
+                <p id={`signup-${c.key}-error`} role="alert" className="mb-1 text-caption text-pen-red">
+                  {errors[c.key]}
+                </p>
+              ) : null}
             </div>
           ))}
           <Checkbox label="마케팅 정보 수신 (선택)" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />

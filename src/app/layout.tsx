@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 // 글꼴 둘째 줄: 아래 사이트 전용 글꼴에 없는 글자(검색창에 직접 친 글자 등)만 글자 조각(unicode-range)으로 받는다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import { siteVerification } from "@/lib/seo/verification";
 import { SITE } from "@/lib/site";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
@@ -41,6 +42,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
+  verification: siteVerification({
+    NEXT_PUBLIC_NAVER_SITE_VERIFICATION: process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION,
+    NEXT_PUBLIC_BING_SITE_VERIFICATION: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION,
+  }),
 };
 
 export const viewport: Viewport = {

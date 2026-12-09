@@ -33,7 +33,7 @@ export function SafetyGateBanner({ courseSlug, cards }: SafetyGateBannerProps) {
       role="note"
       aria-label="안전 카드 안내"
       data-safety-gate
-      className="mb-6 flex flex-col gap-3 rounded-card bg-warning-weak px-5 py-4 text-body-sm leading-[1.6] text-text-primary sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-3 rounded-card bg-warning-weak px-5 py-4 text-body-sm leading-[1.6] text-text-primary sm:flex-row sm:items-center shadow-popover sm:justify-between"
     >
       <div className="flex items-start gap-3">
         <ShieldCheck aria-hidden="true" size={22} className="mt-0.5 shrink-0 text-warning-strong" />
@@ -44,12 +44,16 @@ export function SafetyGateBanner({ courseSlug, cards }: SafetyGateBannerProps) {
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        <Link href={lessonHref(courseSlug, first)} className="link inline-flex min-h-11 items-center font-bold">
+        <Link
+          href={lessonHref(courseSlug, first)}
+          className="link inline-flex min-h-11 items-center font-bold"
+        >
           안전 카드 보러 가기
         </Link>
         <button
           type="button"
           onClick={() => setDismissed(true)}
+          aria-label="안전 카드 안내 닫기"
           className="inline-flex min-h-11 items-center rounded-button px-3 text-text-secondary hover:bg-bg-surface"
         >
           닫기

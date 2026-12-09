@@ -38,7 +38,7 @@ function RadioMark({ state }: { state: QuizOptionState }) {
       aria-hidden="true"
       className={clsx(
         "relative inline-block size-5 shrink-0 rounded-full border-[1.5px] bg-bg-card",
-        state === "selected" ? "border-accent" : "border-border-strong",
+        state === "selected" ? "border-accent" : "border-border-input",
       )}
     >
       {state === "selected" ? <span className="absolute inset-[3px] rounded-full bg-accent" /> : null}
