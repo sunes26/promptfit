@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 // 글꼴 둘째 줄: 아래 사이트 전용 글꼴에 없는 글자(검색창에 직접 친 글자 등)만 글자 조각(unicode-range)으로 받는다.
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { siteVerification } from "@/lib/seo/verification";
@@ -55,7 +55,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// LayoutProps<"/"> 도우미는 next typegen 이후에만 존재 → 새 checkout 의 `tsc` 가 깨지지 않게 명시 타입 사용.
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko" className={`${pretendardSubset.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
