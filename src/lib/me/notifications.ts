@@ -14,19 +14,19 @@ export const NOTIFICATION_ITEMS: ReadonlyArray<{
     key: "news",
     column: "notify_news",
     title: "뉴스 브리핑 메일",
-    description: "매주 월요일, 새 AI 소식을 정리해서 보내 드려요.",
+    description: "매주 월요일, 새 AI 소식을 정리해서 보낼 예정이에요.",
   },
   {
     key: "content",
     column: "notify_content",
     title: "새 코스·가이드 알림",
-    description: "새 강의나 가이드가 올라오면 알려 드려요.",
+    description: "새 강의나 가이드가 올라오면 알릴 예정이에요.",
   },
   {
     key: "comment",
     column: "notify_comment",
     title: "내 글에 댓글이 달리면",
-    description: "내가 쓴 글에 새 댓글이 달리면 알려 드려요.",
+    description: "내가 쓴 글에 새 댓글이 달리면 알릴 예정이에요.",
   },
 ];
 
