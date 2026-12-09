@@ -22,7 +22,7 @@ import {
   type PromptEntry,
 } from "@/lib/content";
 import { guidePath } from "@/lib/content/guide-groups";
-import { JsonLd, absoluteUrl, websiteJsonLd } from "@/lib/seo/jsonld";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 import { SITE } from "@/lib/site";
 
@@ -34,17 +34,6 @@ export const metadata: Metadata = {
 };
 
 const COURSE = "beginner";
-
-function organizationJsonLd(): object {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE.name,
-    alternateName: SITE.nameEn,
-    url: SITE.url,
-    logo: absoluteUrl("/icon.svg"),
-  };
-}
 
 function toolGuideCounts(guides: readonly GuideEntry[]): ToolGuideCounts {
   const count = (group: GuideEntry["group"]): number => guides.filter((g) => g.group === group).length;
@@ -127,7 +116,6 @@ export default function HomePage() {
           title: p.title,
           description: p.description,
           category: p.category,
-          blankCount: p.variables.length,
         }))}
       />
       <TemplateRail templates={templateItems(prompts)} lessons={lessonItems} />

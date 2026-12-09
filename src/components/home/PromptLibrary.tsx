@@ -13,7 +13,6 @@ export interface LibraryPrompt {
   title: string;
   description: string;
   category: string;
-  blankCount: number;
 }
 
 interface Props {
@@ -40,15 +39,6 @@ function PromptCard({ prompt }: { prompt: LibraryPrompt }) {
           loading="lazy"
           className="object-cover"
         />
-        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[110px] bg-gradient-to-b from-transparent to-black/50" />
-        <span className="absolute left-4 top-4 rounded-full bg-bg-card px-[11px] py-1.5 text-[0.6875rem] font-bold leading-none text-text-primary">
-          템플릿
-        </span>
-        {prompt.blankCount > 0 ? (
-          <span className="absolute bottom-4 right-4 rounded-full bg-black/55 px-[11px] py-1.5 text-[0.6875rem] font-bold leading-none text-text-inverse">
-            빈칸 {prompt.blankCount}개
-          </span>
-        ) : null}
       </span>
       <div className="mt-3.5 flex flex-wrap items-baseline gap-x-2">
         <h3 className="text-[1.1875rem] font-bold leading-[1.2] text-text-primary group-hover:text-accent-strong">

@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { PromptLibrary, type LibraryPrompt } from "./PromptLibrary";
 
 const prompts: readonly LibraryPrompt[] = [
-  { slug: "apology-email", title: "업무 사과 메일", description: "사과 메일을 써요", category: "메일", blankCount: 3 },
-  { slug: "excel-formula", title: "엑셀 수식 만들기", description: "수식을 만들어요", category: "엑셀·데이터", blankCount: 2 },
-  { slug: "meeting-minutes", title: "회의록 정리", description: "회의록을 정리해요", category: "업무", blankCount: 2 },
-  { slug: "report-one-page", title: "보고서 1쪽 요약", description: "보고서를 요약해요", category: "업무", blankCount: 1 },
+  { slug: "apology-email", title: "업무 사과 메일", description: "사과 메일을 써요", category: "메일" },
+  { slug: "excel-formula", title: "엑셀 수식 만들기", description: "수식을 만들어요", category: "엑셀·데이터" },
+  { slug: "meeting-minutes", title: "회의록 정리", description: "회의록을 정리해요", category: "업무" },
+  { slug: "report-one-page", title: "보고서 1쪽 요약", description: "보고서를 요약해요", category: "업무" },
 ];
 
 function titles(): string[] {
@@ -30,11 +30,12 @@ describe("PromptLibrary", () => {
     expect(titles()).toEqual(["회의록 정리", "보고서 1쪽 요약"]);
   });
 
-  it("카드는 템플릿 상세로 가고 빈칸 개수를 보여 준다", () => {
+  it("카드는 템플릿 상세로 가고 템플릿·빈칸 배지는 없다", () => {
     render(<PromptLibrary prompts={prompts} />);
     const link = screen.getByRole("link", { name: /업무 사과 메일/ });
     expect(link).toHaveAttribute("href", "/prompts/apology-email");
-    expect(within(link).getByText("빈칸 3개")).toBeInTheDocument();
+    expect(within(link).queryByText(/빈칸/)).not.toBeInTheDocument();
+    expect(within(link).queryByText("템플릿")).not.toBeInTheDocument();
   });
 
   it("전체 보기 링크가 있다", () => {
