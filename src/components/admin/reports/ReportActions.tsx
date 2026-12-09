@@ -33,6 +33,17 @@ export function ReportActions({ targetType, id, status, autoHidden, authorDelete
             payload={{ ...base, status: "hidden" }}
           />
         ) : null}
+        {status === "hidden" ? (
+          <ReasonActionButton
+            label="숨김 유지 후 해결"
+            variant="primary"
+            title={`${kind}을 숨긴 채로 신고를 해결할까요?`}
+            description={`${kind}은 계속 숨겨지고, 열린 신고가 처리됨으로 바뀌어요.`}
+            action={resolveReportAction}
+            payload={{ ...base, resolution: "resolved" }}
+            reasonKey="note"
+          />
+        ) : null}
         {status !== "deleted" ? (
           <ReasonActionButton
             label="삭제 후 해결"

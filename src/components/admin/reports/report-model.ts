@@ -9,8 +9,14 @@ export const REASON_LABEL: Readonly<Record<string, string>> = {
   other: "기타",
 };
 
-export type ReportView = "open" | "closed";
-export const REPORT_VIEWS: readonly ReportView[] = ["open", "closed"];
+export type ReportView = "open" | "auto" | "resolved" | "dismissed";
+export const REPORT_VIEWS: readonly ReportView[] = ["open", "auto", "resolved", "dismissed"];
+
+/** 검색어: 앞뒤 공백 제거, 100자 제한. */
+export const MAX_REPORT_QUERY = 100;
+export function parseReportQuery(value: string | undefined): string {
+  return (value ?? "").trim().slice(0, MAX_REPORT_QUERY);
+}
 
 export interface ReportTargetRef {
   readonly type: ReportTargetType;

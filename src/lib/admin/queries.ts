@@ -130,11 +130,13 @@ export async function getSidebarCounts(supabase: SupabaseClient): Promise<Sideba
 
 export async function listReportTargets(
   supabase: SupabaseClient,
-  view: "open" | "closed",
+  view: "open" | "auto" | "resolved" | "dismissed",
+  query: string,
   page: number,
 ): Promise<Paged<ReportTargetRow>> {
   const { data, error } = await supabase.rpc("admin_list_report_targets", {
     p_view: view,
+    p_query: query,
     p_limit: PAGE_SIZE,
     p_offset: (page - 1) * PAGE_SIZE,
   });
@@ -161,6 +163,71 @@ export async function listReportTargets(
     totalOf(rows),
     page,
   );
+}
+
+export interface ReportTabCounts {
+  readonly open: number;
+  readonly auto: number;
+  readonly resolved: number;
+  readonly dismissed: number;
+}
+
+export async function getReportTabCounts(supabase: SupabaseClient): Promise<ReportTabCounts> {
+  const { data, error } = await supabase.rpc("admin_report_tab_counts");
+  if (error) reportError(error, { where: "admin/reportTabCounts" });
+  const d = !error && typeof data === "object" && data !== null ? (data as Row) : {};
+  return { open: num(d.open), auto: num(d.auto), resolved: num(d.resolved), dismissed: num(d.dismissed) };
+}
+
+export interface DashboardStats {
+  readonly reportsToday: number;
+  readonly contactOverdue: number;
+  readonly errorsToday: number;
+  readonly signupsToday: number;
+  readonly signupsYesterday: number;
+  readonly postsToday: number;
+  readonly commentsToday: number;
+  readonly reportedCommentsOpen: number;
+  readonly activeBans: number;
+  readonly bansEnding7d: number;
+}
+
+export async function getDashboardStats(supabase: SupabaseClient): Promise<DashboardStats> {
+  const { data, error } = await supabase.rpc("admin_dashboard_stats");
+  if (error) throw error;
+  const d = typeof data === "object" && data !== null ? (data as Row) : {};
+  return {
+    reportsToday: num(d.reports_today),
+    contactOverdue: num(d.contact_overdue),
+    errorsToday: num(d.errors_today),
+    signupsToday: num(d.signups_today),
+    signupsYesterday: num(d.signups_yesterday),
+    postsToday: num(d.posts_today),
+    commentsToday: num(d.comments_today),
+    reportedCommentsOpen: num(d.reported_comments_open),
+    activeBans: num(d.active_bans),
+    bansEnding7d: num(d.bans_ending_7d),
+  };
+}
+
+export interface RecentAction {
+  readonly createdAt: string;
+  readonly action: string;
+  readonly targetType: string;
+  readonly targetId: string;
+  readonly automatic: boolean;
+}
+
+export async function getRecentActions(supabase: SupabaseClient, limit: number): Promise<readonly RecentAction[]> {
+  const { data, error } = await supabase.rpc("admin_recent_actions", { p_limit: limit });
+  if (error) throw error;
+  return asRows(data).map((r) => ({
+    createdAt: str(r.created_at),
+    action: str(r.action),
+    targetType: str(r.target_type),
+    targetId: str(r.target_id),
+    automatic: bool(r.automatic),
+  }));
 }
 
 export async function getReportDetail(
@@ -331,6 +398,8 @@ export async function listInbox(
   kind: InboxKind,
   status: string | null,
   page: number,
+  search = "",
+  exactPath = "",
 ): Promise<Paged<InboxRow>> {
   let query = supabase
     .from(INBOX_TABLE[kind])
@@ -338,7 +407,65 @@ export async function listInbox(
     .order("created_at", { ascending: false })
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
   if (status) query = query.eq("status", status);
+  // search는 parseInboxQuery로 필터 문법 문자를 이미 뺀 값만 받는다.
+  if (exactPath && kind === "error_report") query = query.eq("path", exactPath);
+  if (search && kind === "error_report") query = query.or(`path.ilike.%${search}%,text.ilike.%${search}%`);
+  if (search && kind === "course_request") query = query.ilike("text", `%${search}%`);
   const { data, error, count } = await query;
   if (error) throw error;
   return toPaged(asRows(data).map((r) => toInboxRow(kind, r)), count ?? 0, page);
+}
+
+export interface InboxSummary {
+  readonly counts: Readonly<Record<string, number>>;
+  readonly tools: readonly { readonly tool: string; readonly n: number }[];
+  readonly doneThisMonth: number;
+}
+
+export async function getInboxSummary(supabase: SupabaseClient, kind: InboxKind): Promise<InboxSummary> {
+  const { data, error } = await supabase.rpc("admin_inbox_summary", { p_kind: kind });
+  if (error) throw error;
+  const d = typeof data === "object" && data !== null ? (data as Row) : {};
+  const rawCounts = typeof d.counts === "object" && d.counts !== null ? (d.counts as Row) : {};
+  const counts: Record<string, number> = {};
+  for (const [key, value] of Object.entries(rawCounts)) counts[key] = num(value);
+  const tools = Array.isArray(d.tools) ? (d.tools as Row[]).map((t) => ({ tool: str(t.tool), n: num(t.n) })) : [];
+  return { counts, tools, doneThisMonth: num(d.done_this_month) };
+}
+
+export interface ErrorReportGroup {
+  readonly path: string;
+  readonly reportCount: number;
+  readonly openCount: number;
+  readonly topCategory: string;
+  readonly lastVerified: string;
+  readonly latestAt: string;
+}
+
+export async function listErrorReportGroups(
+  supabase: SupabaseClient,
+  status: string | null,
+  search: string,
+  page: number,
+): Promise<Paged<ErrorReportGroup>> {
+  const { data, error } = await supabase.rpc("admin_error_report_groups", {
+    p_status: status,
+    p_query: search,
+    p_limit: PAGE_SIZE,
+    p_offset: (page - 1) * PAGE_SIZE,
+  });
+  if (error) throw error;
+  const rows = asRows(data);
+  return toPaged(
+    rows.map((r) => ({
+      path: str(r.path),
+      reportCount: num(r.report_count),
+      openCount: num(r.open_count),
+      topCategory: str(r.top_category),
+      lastVerified: str(r.last_verified),
+      latestAt: str(r.latest_at),
+    })),
+    totalOf(rows),
+    page,
+  );
 }

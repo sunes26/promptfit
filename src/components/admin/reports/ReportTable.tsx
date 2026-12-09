@@ -24,17 +24,19 @@ interface ReportTableProps {
   readonly page: number;
   readonly selectedKey: string | null;
   readonly nowMs: number;
+  readonly query: string;
 }
 
-function hrefFor(view: ReportView, page: number, row: ReportTargetRow): string {
+function hrefFor(view: ReportView, query: string, page: number, row: ReportTargetRow): string {
   return buildHref("/admin/reports", {
     view: view === "open" ? undefined : view,
+    q: query || undefined,
     page: page > 1 ? page : undefined,
     target: targetKey({ type: row.targetType, id: row.targetId }),
   });
 }
 
-export function ReportTable({ rows, view, page, selectedKey, nowMs }: ReportTableProps) {
+export function ReportTable({ rows, view, page, selectedKey, nowMs, query }: ReportTableProps) {
   return (
     <TableCard caption="신고된 글과 댓글 목록">
       <thead>
@@ -48,7 +50,7 @@ export function ReportTable({ rows, view, page, selectedKey, nowMs }: ReportTabl
       </thead>
       <tbody>
         {rows.length === 0 ? (
-          <EmptyRow colSpan={5}>처리할 신고가 없어요</EmptyRow>
+          <EmptyRow colSpan={5}>{query ? "검색 결과가 없어요" : "처리할 신고가 없어요"}</EmptyRow>
         ) : (
           rows.map((row) => {
             const key = targetKey({ type: row.targetType, id: row.targetId });
@@ -57,7 +59,7 @@ export function ReportTable({ rows, view, page, selectedKey, nowMs }: ReportTabl
             return (
               <tr key={key} aria-current={key === selectedKey ? "true" : undefined} className={key === selectedKey ? "bg-bg-surface" : undefined}>
                 <Td className="max-w-[280px]">
-                  <TitleCell title={targetSummary(row)} sub={targetSub(row)} href={hrefFor(view, page, row)} />
+                  <TitleCell title={targetSummary(row)} sub={targetSub(row)} href={hrefFor(view, query, page, row)} />
                 </Td>
                 <Td>
                   <StatusBadge tone={reason === "privacy" ? "danger" : "neutral"}>{reasonLabel(reason)}</StatusBadge>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boardHref, parseTarget, reasonLabel, rowReason, rowStatus, targetSub, targetSummary } from "./report-model";
+import { REPORT_VIEWS, boardHref, parseReportQuery, parseTarget, reasonLabel, rowReason, rowStatus, targetSub, targetSummary } from "./report-model";
 
 describe("report-model", () => {
   it("parseTarget accepts valid refs only", () => {
@@ -37,5 +37,12 @@ describe("report-model", () => {
   it("boardHref", () => {
     expect(boardHref(5)).toBe("/board/5");
     expect(boardHref(null)).toBeNull();
+  });
+
+  it("탭은 4가지, 검색어는 잘라서 쓴다", () => {
+    expect(REPORT_VIEWS).toEqual(["open", "auto", "resolved", "dismissed"]);
+    expect(parseReportQuery("  광고  ")).toBe("광고");
+    expect(parseReportQuery(undefined)).toBe("");
+    expect(parseReportQuery("x".repeat(300))).toHaveLength(100);
   });
 });
