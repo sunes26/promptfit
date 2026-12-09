@@ -21,4 +21,4 @@ export interface LegalDocumentData {
 }
 
 /** 두 문서가 함께 쓰는 버전 표기. */
-export const LEGAL_VERSION = "v1 · 2026-10-25";
+export const LEGAL_VERSION = "v2 · 시행 2026-12-16 (공고 2026-12-09)";
