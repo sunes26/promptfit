@@ -1,5 +1,4 @@
 import type { LegalBlock, LegalDocumentData } from "@/content-legal/types";
-import { LEGAL_VERSION } from "@/content-legal/types";
 import { Container } from "@/components/layout/Container";
 import { LegalToc } from "./LegalToc";
 
@@ -77,7 +76,7 @@ export function LegalDocument({ document, numbering = "none" }: LegalDocumentPro
         <article className="min-w-0 max-w-prose flex-1">
           <header>
             <h1 className="text-h2 font-bold md:text-h1">{document.title}</h1>
-            <p className="mt-4 text-caption text-text-tertiary">{LEGAL_VERSION}</p>
+            <p className="mt-4 text-caption text-text-tertiary">{document.version}</p>
             <p className="mt-5 text-body leading-[1.85] text-text-secondary">{document.intro}</p>
           </header>
 
