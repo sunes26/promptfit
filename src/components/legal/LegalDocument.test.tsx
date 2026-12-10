@@ -23,8 +23,8 @@ describe("법적 문서의 문의 이메일", () => {
     expect(JSON.stringify(PRIVACY) + JSON.stringify(TERMS)).not.toMatch(/확정 후/);
   });
 
-  it("개정 이력 버전·시행일은 그대로(v2)", () => {
-    expect(PRIVACY.version).toBe("v2 · 시행 2026-12-16 (공고 2026-12-09)");
+  it("버전·시행일은 공고 7일 뒤(v2, 2026-12-17)", () => {
+    expect(PRIVACY.version).toBe("v2 · 시행 2026-12-17 (공고 2026-12-10)");
   });
 
   it("보관 기간 표에 운영자 권한 변경 이력이 있고 자동 파기가 현행화되어 있다", () => {
@@ -34,5 +34,18 @@ describe("법적 문서의 문의 이메일", () => {
     expect(text).toContain("매일 1회 자동으로 파기");
     expect(text).not.toContain("준비 중");
     expect(container.querySelector("#history")?.parentElement?.textContent).toContain("보관 항목 보완");
+  });
+
+  it("보호책임자·국외 이전 내역·권익침해 구제방법 절이 있다", () => {
+    const { container } = render(<LegalDocument document={PRIVACY} />);
+    const text = (id: string) => container.querySelector(`#${id}`)?.parentElement?.textContent ?? "";
+    expect(text("officer")).toContain("개인정보 보호책임자");
+    expect(text("officer")).toContain(LEGAL_CONTACT_EMAIL);
+    for (const k of ["이전 국가", "이전 일시와 방법", "받는 자의 연락처", "보유·이용 기간", "거부 방법과 결과"]) {
+      expect(text("processors")).toContain(k);
+    }
+    for (const k of ["1833-6972", "privacy.kisa.or.kr", "국번 없이 1301", "ecrm.police.go.kr"]) {
+      expect(text("remedy")).toContain(k);
+    }
   });
 });
