@@ -1,3 +1,4 @@
+import { normalizeDays } from "./activity";
 import type { BookmarkItem, LastPosition, LessonProgress, ProgressState, TabId } from "./types";
 
 /*
@@ -135,9 +136,16 @@ function bookmark(v: unknown, path: string): BookmarkItem {
   };
 }
 
+/** 학습한 날 목록. 배열이 아니면 버리고, 배열이면 올바른 날짜만 남긴다(진도 전체는 살린다). */
+function optActiveDays(v: unknown): string[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  return normalizeDays(v);
+}
+
 export function parseProgress(raw: unknown): ProgressState {
   const o = obj(raw, "$");
   if (o.version !== 1) fail("$.version");
+  const activeDays = optActiveDays(o.activeDays);
   return {
     version: 1,
     lessons: record(o.lessons, "$.lessons", lesson),
@@ -145,5 +153,6 @@ export function parseProgress(raw: unknown): ProgressState {
     badges: record(o.badges, "$.badges", (x, p) => ({ earnedAt: str(obj(x, p).earnedAt, `${p}.earnedAt`) })),
     waitlist: arr(o.waitlist, "$.waitlist").map((x, i) => str(x, `$.waitlist.${i}`)),
     bookmarks: arr(o.bookmarks, "$.bookmarks").map((x, i) => bookmark(x, `$.bookmarks.${i}`)),
+    ...(activeDays !== undefined ? { activeDays } : {}),
   };
 }

@@ -1,3 +1,4 @@
+import { addActiveDay, kstDay } from "./activity";
 import type {
   BookmarkItem,
   CheckPatch,
@@ -16,6 +17,16 @@ function baseLesson(s: ProgressState, courseId: string, lessonId: string): Lesso
   return s.lessons[lessonId] ?? { lessonId, courseId, tabsSeen: [] };
 }
 
+/** at이 속한 한국 날짜를 학습한 날로 기록한다. 이미 있으면 상태를 그대로 돌려준다. */
+function touchDay(s: ProgressState, at: string): ProgressState {
+  const day = kstDay(at);
+  if (day === null || s.activeDays?.includes(day)) return s;
+  const next = addActiveDay(s.activeDays, day);
+  // 상한에 걸려 더한 날이 바로 잘려 나가면(시계가 과거로 돌아간 기기) 바뀐 게 없다.
+  if (!next.includes(day)) return s;
+  return { ...s, activeDays: [...next] };
+}
+
 function withLesson(s: ProgressState, lesson: LessonProgress): ProgressState {
   return { ...s, lessons: { ...s.lessons, [lesson.lessonId]: lesson } };
 }
@@ -26,12 +37,14 @@ export function reduceTabSeen(
   lesson: LessonRef,
   tab: TabId,
 ): ProgressState {
+  const at = now();
   const current = baseLesson(s, courseId, lesson.id);
   const pos = s.lastPosition[courseId];
   const seen = current.tabsSeen.includes(tab);
-  if (seen && pos?.lessonId === lesson.id && pos.tab === tab) return s;
+  // 같은 자리를 다시 열어도 그날 처음이면 학습한 날로 남긴다.
+  if (seen && pos?.lessonId === lesson.id && pos.tab === tab) return touchDay(s, at);
   const withTabs = seen ? s : withLesson(s, { ...current, tabsSeen: [...current.tabsSeen, tab] });
-  return {
+  return touchDay({
     ...withTabs,
     lastPosition: {
       ...withTabs.lastPosition,
@@ -41,10 +54,10 @@ export function reduceTabSeen(
         lessonTitle: lesson.title,
         order: lesson.order,
         tab,
-        at: now(),
+        at,
       },
     },
-  };
+  }, at);
 }
 
 export function reduceQuiz(
@@ -56,11 +69,12 @@ export function reduceQuiz(
   const current = baseLesson(s, courseId, lessonId);
   const at = now();
   const quizPassedAt = r.allCorrect ? (current.quizPassedAt ?? at) : current.quizPassedAt;
-  return withLesson(s, {
+  const next = withLesson(s, {
     ...current,
     ...(quizPassedAt ? { quizPassedAt } : {}),
     lastQuiz: { answers: { ...r.answers }, correctIds: [...r.correctIds], at },
   });
+  return touchDay(next, at);
 }
 
 /** 서술·수정형 문항에서 자가 점검으로 체크한 요소 수를 기록한다(점수·통과와 무관, 기록만). */
@@ -74,7 +88,7 @@ export function reduceSelfCheck(
   const count = Number.isFinite(checked) ? Math.max(0, Math.floor(checked)) : 0;
   const current = baseLesson(s, courseId, lessonId);
   if (current.selfChecks?.[questionId] === count) return s;
-  return withLesson(s, { ...current, selfChecks: { ...current.selfChecks, [questionId]: count } });
+  return touchDay(withLesson(s, { ...current, selfChecks: { ...current.selfChecks, [questionId]: count } }), now());
 }
 
 /** 저장 지점에 도달했음을 기록한다(reached=false면 취소). 같은 값이면 상태를 그대로 돌려준다. */
@@ -89,7 +103,8 @@ export function reduceSavePoint(
   const list = current.savePoints ?? [];
   if (list.includes(savePointId) === reached) return s;
   const savePoints = reached ? [...list, savePointId] : list.filter((id) => id !== savePointId);
-  return withLesson(s, { ...current, savePoints });
+  const next = withLesson(s, { ...current, savePoints });
+  return reached ? touchDay(next, now()) : next;
 }
 
 const CHECK_KEYS = ["verified", "safeToUpload", "saved"] as const;
@@ -105,13 +120,15 @@ export function reduceCheck(
   const prev = current.check;
   const changed = CHECK_KEYS.some((k) => k in patch && patch[k] !== prev?.[k]);
   if (!changed) return s;
-  return withLesson(s, { ...current, check: { ...prev, ...patch, at: now() } });
+  const at = now();
+  return touchDay(withLesson(s, { ...current, check: { ...prev, ...patch, at } }), at);
 }
 
 export function reduceComplete(s: ProgressState, courseId: string, lessonId: string): ProgressState {
   const current = baseLesson(s, courseId, lessonId);
   if (current.completedAt) return s;
-  return withLesson(s, { ...current, completedAt: now() });
+  const at = now();
+  return touchDay(withLesson(s, { ...current, completedAt: at }), at);
 }
 
 export function reduceBadge(s: ProgressState, courseId: string): ProgressState {
