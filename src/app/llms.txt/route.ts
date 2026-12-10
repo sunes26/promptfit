@@ -2,6 +2,7 @@ import { getMcpItems, getSkillItems } from "@/lib/catalog";
 import { getGuides, getLessons, getPrompts, getVisibleCourses } from "@/lib/content";
 import { courseLlmsLines, llmsLine } from "@/lib/seo/llms-courses";
 import { getAllWeeks, newsItemPath, newsWeekPath } from "@/lib/news";
+import { LEGAL_CONTACT_EMAIL } from "@/content-legal/types";
 import { SITE } from "@/lib/site";
 import { guidePath } from "@/lib/content/guide-groups";
 
@@ -60,6 +61,7 @@ export function GET(): Response {
     `> ${SITE.description}`,
     "",
     "모든 글은 직접 실행해 확인한 날짜(마지막 확인)를 함께 적습니다. 한국어 문서입니다.",
+    `운영: 프롬핏 운영자(대표). 문의: ${LEGAL_CONTACT_EMAIL}. 모든 강의·가이드·템플릿은 무료입니다.`,
     "",
     "## 코스",
     ...courseLines,

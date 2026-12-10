@@ -14,9 +14,15 @@ export function jsonLdString(data: object): string {
 /**
  * 운영 주체(Organization)의 고정 식별자. 홈의 Organization·WebSite·Article·Course·카탈로그가
  * 모두 이 @id로 같은 엔티티를 가리킨다.
- * sameAs(공식 채널)는 저장소 안에서 운영 채널 주소를 확인할 수 없어 넣지 않았다. 확인되면 organizationJsonLd에만 추가한다.
  */
 export const ORGANIZATION_ID = `${SITE.url.replace(/\/$/, "")}/#organization`;
+
+/**
+ * 운영 주체의 공식 채널(sameAs). 실제로 운영하고 공개로 홍보하는 채널 주소만 넣는다.
+ * 2026-12-10 기준 공개 채널이 없다(강의 영상은 유튜브 '일부 공개'라 채널 자체는 홍보 채널이 아니고, GitHub 저장소는 채널이 아님).
+ * 공개 채널이 생기면 이 배열에 절대 주소 한 줄만 더하면 홈 Organization에 실린다.
+ */
+export const ORGANIZATION_SAME_AS: readonly string[] = [];
 
 const publisher = {
   "@type": "Organization",
@@ -37,11 +43,12 @@ export function organizationRef(): typeof publisher {
   return publisher;
 }
 
-/** 홈에 한 번 싣는 Organization 전체 정의. */
-export function organizationJsonLd(): object {
+/** 홈에 한 번 싣는 Organization 전체 정의. sameAs는 채널이 있을 때만 넣는다. */
+export function organizationJsonLd(sameAs: readonly string[] = ORGANIZATION_SAME_AS): object {
   return {
     "@context": "https://schema.org",
     ...articlePublisher,
+    ...(sameAs.length > 0 ? { sameAs: [...sameAs] } : {}),
   };
 }
 
@@ -153,6 +160,10 @@ export interface ArticleInput {
   learning?: LessonLearning;
   /** 이 글이 바탕으로 삼은 원문(뉴스 출처). 있으면 isBasedOn으로 담는다. */
   basedOn?: { url: string; publisher?: string };
+  /** 강의의 학습 목표. 화면의 '이 강의를 마치면'과 같은 문구일 때만 넘긴다(teaches). */
+  teaches?: readonly string[];
+  /** 강의가 속한 코스. 있으면 isPartOf(Course)와 educationalLevel을 담는다. */
+  course?: { name: string; path: string; level: string };
 }
 
 export function articleJsonLd(a: ArticleInput): object {
@@ -176,6 +187,13 @@ export function articleJsonLd(a: ArticleInput): object {
       ? {
           timeRequired: isoDuration(a.learning.minutes),
           learningResourceType: resourceType(a.learning),
+        }
+      : {}),
+    ...(a.teaches && a.teaches.length > 0 ? { teaches: [...a.teaches] } : {}),
+    ...(a.course
+      ? {
+          educationalLevel: a.course.level,
+          isPartOf: { "@type": "Course", name: a.course.name, url: absoluteUrl(a.course.path) },
         }
       : {}),
     ...(a.basedOn

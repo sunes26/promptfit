@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
     throw new Error(`NEXT_REDIRECT:${path}`);
   }),
   revalidatePath: vi.fn(),
+  scheduleCommentNotification: vi.fn(),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: mocks.createClient }));
@@ -16,6 +17,7 @@ vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidatePath }));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
 vi.mock("@/lib/monitoring", () => ({ reportError: vi.fn() }));
+vi.mock("@/lib/email/comment-hook", () => ({ scheduleCommentNotification: mocks.scheduleCommentNotification }));
 
 import { createCommentAction, createPostAction, reportAction } from "./actions";
 
@@ -114,6 +116,7 @@ describe("createCommentAction", () => {
       body: "좋은 글이에요",
     });
     expect(mocks.revalidatePath).toHaveBeenCalledWith("/board/7");
+    expect(mocks.scheduleCommentNotification).toHaveBeenCalledWith(7, "u-1");
   });
 
   it("답글이면 parent_id를 싣는다", async () => {
@@ -143,6 +146,7 @@ describe("createCommentAction", () => {
     expect(result).toMatchObject({ ok: false, error: "failed" });
     expect(result).toHaveProperty("message", expect.stringContaining("1분"));
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    expect(mocks.scheduleCommentNotification).not.toHaveBeenCalled();
   });
 });
 
