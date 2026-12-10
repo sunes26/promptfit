@@ -1,5 +1,5 @@
 import { currentBoardNow } from "./now";
-import { BOARD_CATEGORIES, type BoardPostCategory } from "./schema";
+import { BOARD_CATEGORIES, type BoardPostCategory } from "./categories";
 
 const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;

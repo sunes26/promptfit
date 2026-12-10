@@ -4,19 +4,15 @@ import { createFakeSupabase, type FakeSupabaseOptions } from "@/lib/board/fake-s
 const mocks = vi.hoisted(() => ({
   createClient: vi.fn(),
   readEnv: vi.fn(),
-  cookieStore: { has: vi.fn(), set: vi.fn() },
-  cookies: vi.fn(),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: mocks.createClient }));
 vi.mock("@/lib/supabase/env", () => ({ readSupabaseEnv: mocks.readEnv }));
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
-vi.mock("next/headers", () => ({ cookies: mocks.cookies }));
 vi.mock("@/lib/monitoring", () => ({ reportError: vi.fn() }));
 
 import {
-  recordViewAction,
   toggleCommentLikeAction,
   togglePostLikeAction,
   togglePostScrapAction,
@@ -31,8 +27,6 @@ function setup(options: FakeSupabaseOptions = {}) {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.readEnv.mockReturnValue({ url: "https://x.supabase.co", publishableKey: "k".repeat(30) });
-  mocks.cookies.mockResolvedValue(mocks.cookieStore);
-  mocks.cookieStore.has.mockReturnValue(false);
 });
 
 const ops = (fake: ReturnType<typeof createFakeSupabase>) => fake.calls.map((c) => `${c.table}.${c.op}`);
@@ -122,48 +116,5 @@ describe("toggleCommentLikeAction", () => {
     setup({ user: null });
     expect(await toggleCommentLikeAction(9)).toMatchObject({ error: "login" });
     expect(await toggleCommentLikeAction(0)).toMatchObject({ error: "invalid" });
-  });
-});
-
-describe("recordViewAction", () => {
-  it("쿠키가 없으면 rpc를 부르고 24시간 httpOnly 쿠키를 건다", async () => {
-    const fake = setup();
-    await recordViewAction(12);
-    expect(fake.rpcCalls).toEqual([{ name: "increment_post_views", args: { p_post_id: 12 } }]);
-    expect(mocks.cookieStore.set).toHaveBeenCalledWith(
-      "bv_12",
-      "1",
-      expect.objectContaining({ httpOnly: true, sameSite: "lax", maxAge: 86400 }),
-    );
-  });
-
-  it("쿠키가 있으면 아무것도 하지 않는다", async () => {
-    mocks.cookieStore.has.mockReturnValue(true);
-    const fake = setup();
-    await recordViewAction(12);
-    expect(fake.rpcCalls).toHaveLength(0);
-    expect(mocks.cookieStore.set).not.toHaveBeenCalled();
-  });
-
-  it("rpc가 실패하면 쿠키를 걸지 않고 조용히 넘어간다", async () => {
-    setup({ rpcResult: { error: { message: "fail" } } });
-    await expect(recordViewAction(12)).resolves.toBeUndefined();
-    expect(mocks.cookieStore.set).not.toHaveBeenCalled();
-  });
-
-  it("env가 없거나 클라이언트 생성이 던져도 던지지 않는다", async () => {
-    mocks.readEnv.mockReturnValue(null);
-    await expect(recordViewAction(12)).resolves.toBeUndefined();
-    mocks.readEnv.mockReturnValue({ url: "https://x.supabase.co", publishableKey: "k".repeat(30) });
-    mocks.createClient.mockRejectedValue(new Error("boom"));
-    await expect(recordViewAction(12)).resolves.toBeUndefined();
-    mocks.cookies.mockRejectedValue(new Error("no request scope"));
-    await expect(recordViewAction(12)).resolves.toBeUndefined();
-  });
-
-  it("잘못된 id는 무시", async () => {
-    const fake = setup();
-    await recordViewAction("abc");
-    expect(fake.rpcCalls).toHaveLength(0);
   });
 });

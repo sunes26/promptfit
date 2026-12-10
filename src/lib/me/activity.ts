@@ -1,6 +1,6 @@
 import { boardPostPath } from "@/lib/board/constants";
 import { getCategoryLabel } from "@/lib/board/format";
-import type { BoardPostCategory } from "@/lib/board/schema";
+import type { BoardPostCategory } from "@/lib/board/categories";
 import { formatDotDate } from "./account";
 
 /** 내가 쓴 글 한 줄 */

@@ -5,11 +5,13 @@
  * - 보관한 값은 호출자가 고칠 수 없게 호출할 때마다 복사본(structuredClone)을 돌려준다.
  *   파싱(파일 읽기·gray-matter·zod)보다 복사가 훨씬 싸고, 호출자가 중첩 배열을 바꿔도 다른 호출에 새지 않는다.
  */
-export function memoizeInProduction<T>(compute: () => T): () => T {
+export function memoizeInProduction<T>(compute: () => T, options: { clone?: boolean } = {}): () => T {
+  const clone = options.clone ?? true;
   let cached: { value: T } | undefined;
   return () => {
     if (process.env.NODE_ENV !== "production") return compute();
     cached ??= { value: compute() };
-    return structuredClone(cached.value);
+    // clone: false는 모듈 안에서만 읽고 밖으로 그대로 내보내지 않는 값(조회용 Map·Set)에만 쓴다. 복사 비용이 없다.
+    return clone ? structuredClone(cached.value) : cached.value;
   };
 }

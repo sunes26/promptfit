@@ -1,6 +1,7 @@
 import "server-only";
 import { lessonLabel } from "@/components/learn/lesson-label";
 import { readJson } from "./files";
+import { memoizeInProduction } from "./memo";
 import { getCourse, getLessons, type PublicLesson } from "./index";
 import { evaluateAnswers, type ItemScore } from "./diagnostic.score";
 import { diagnosticSchema, type DiagnosticData } from "./diagnostic.schema";
@@ -15,9 +16,10 @@ import type {
 /** 정답·점검 요소·규칙은 이 모듈에서만 읽는다. 클라이언트 번들에 들어가면 빌드가 실패한다(server-only). */
 export const DIAGNOSTIC_FILE = "diagnostic/diagnostic.json";
 
-export function getDiagnostic(): DiagnosticData {
-  return readJson(DIAGNOSTIC_FILE, diagnosticSchema);
-}
+// 요청마다 JSON을 읽고 zod로 검증하지 않도록 운영에서는 한 번만 읽는다(호출자에게는 복사본을 준다).
+export const getDiagnostic: () => DiagnosticData = memoizeInProduction(() =>
+  readJson(DIAGNOSTIC_FILE, diagnosticSchema),
+);
 
 /** 화면에 보내도 되는 것만: 문제·보기·입력 안내. 정답, 성과, 안전 여부, 규칙은 뺀다. */
 export function getPublicDiagnostic(): PublicDiagnostic {
@@ -26,7 +28,12 @@ export function getPublicDiagnostic(): PublicDiagnostic {
     courseSlug: data.course,
     questions: data.questions.map((q): PublicDiagnosticQuestion =>
       q.type === "open"
-        ? { id: q.id, type: "open", question: q.question, ...(q.placeholder ? { placeholder: q.placeholder } : {}) }
+        ? {
+            id: q.id,
+            type: "open",
+            question: q.question,
+            ...(q.placeholder ? { placeholder: q.placeholder } : {}),
+          }
         : { id: q.id, type: "choice", question: q.question, options: q.options.map((o) => ({ ...o })) },
     ),
   };
@@ -78,7 +85,8 @@ function feedbackOf(item: ItemScore): DiagnosticItemFeedback {
   };
 }
 
-const SAFETY_ALL_GOOD = "안전과 관련된 문항은 모두 잘 짚으셨어요. 추천은 참고일 뿐이라 어느 강이든 바로 들어갈 수 있어요.";
+const SAFETY_ALL_GOOD =
+  "안전과 관련된 문항은 모두 잘 짚으셨어요. 추천은 참고일 뿐이라 어느 강이든 바로 들어갈 수 있어요.";
 const SAFETY_FALLBACK = "안전과 관련해 헷갈린 곳이 있었어요. 안전 강의를 먼저 꼭 보세요.";
 
 /**

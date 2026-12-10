@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { togglePostLikeAction, togglePostScrapAction } from "@/app/board/actions";
 import { cn } from "@/components/ui/cn";
-import { formatCount } from "@/lib/board";
+import { formatCount } from "@/lib/board/format";
 import type { ViewerState } from "@/lib/board/viewer";
 import { ACTION_ACTIVE, ACTION_BUTTON, ACTION_IDLE } from "./action-styles";
 import { LoginLink } from "./LoginLink";

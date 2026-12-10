@@ -1,9 +1,12 @@
+// 주차별 뉴스 전체 데이터(zod 검증 포함)를 끌어오므로 서버에서만 쓴다. 클라이언트 컴포넌트는 paths.ts·schema.ts(타입)를 직접 import한다.
+import "server-only";
 import { NEWS_WEEKS } from "./data";
 import type { NewsItem, NewsWeek } from "./schema";
 
 export type { NewsItem, NewsMedia, NewsWeek } from "./schema";
 
-export const NEWS_BASE_PATH = "/news";
+// 주소·번호 표시 함수는 데이터 없이 쓸 수 있도록 paths.ts에 있다(클라이언트 컴포넌트는 그쪽에서 가져온다).
+export { NEWS_BASE_PATH, formatIssueNumber, newsItemPath, newsWeekPath } from "./paths";
 
 const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"] as const;
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -29,18 +32,6 @@ export function getAdjacentItems(week: NewsWeek, id: number): { prev?: NewsItem;
   const index = week.items.findIndex((item) => item.id === id);
   if (index === -1) return {};
   return { prev: week.items[index - 1], next: week.items[index + 1] };
-}
-
-export function newsWeekPath(slug: string): string {
-  return `${NEWS_BASE_PATH}/${slug}`;
-}
-
-export function newsItemPath(weekSlug: string, id: number): string {
-  return `${newsWeekPath(weekSlug)}/${id}`;
-}
-
-export function formatIssueNumber(id: number): string {
-  return String(id).padStart(2, "0");
 }
 
 function parseIsoDate(iso: string): { year: string; month: string; day: string; date: Date } {

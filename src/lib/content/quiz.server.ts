@@ -1,8 +1,7 @@
 import "server-only";
-import { listMdx, readContent } from "./files";
-import { getLessons } from "./index";
+import { getLessonQuiz } from "./index";
 import { isQuizPassed, OPEN_SHOWN, type QuizGradeResult } from "./quiz-types";
-import { lessonSchema, type LessonMeta } from "./schema";
+import type { LessonMeta } from "./schema";
 
 export { isQuizPassed };
 export type GradeResult = QuizGradeResult;
@@ -21,12 +20,7 @@ const keep: TextResolver = (text) => text;
 
 /** 공개된 강의(숨김 코스·draft 제외)의 퀴즈만 채점한다. 비공개 강의의 정답이 id 추측으로 새지 않게 한다. */
 function loadQuiz(lessonId: string): LessonMeta["quiz"] | undefined {
-  if (!getLessons().some((l) => l.id === lessonId)) return undefined;
-  for (const rel of listMdx("courses")) {
-    const { meta } = readContent(rel, lessonSchema);
-    if (meta.id === lessonId) return meta.quiz;
-  }
-  return undefined;
+  return getLessonQuiz(lessonId);
 }
 
 /** 객관식 문항의 정답 키만 돌려준다(규격 v1 때와 같다). */
@@ -34,7 +28,9 @@ export function getQuizKey(lessonId: string): Map<string, QuizKeyItem> | undefin
   const quiz = loadQuiz(lessonId);
   if (!quiz) return undefined;
   return new Map(
-    quiz.flatMap((q) => (q.type === "open" ? [] : [[q.id, { answerId: q.answerId, explanation: q.explanation }] as const])),
+    quiz.flatMap((q) =>
+      q.type === "open" ? [] : [[q.id, { answerId: q.answerId, explanation: q.explanation }] as const],
+    ),
   );
 }
 
