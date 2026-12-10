@@ -1,3 +1,4 @@
+import { ImageCredit } from "@/components/news/ImageCredit";
 import { formatIssueNumber, formatPublishedDate } from "@/lib/news";
 import type { NewsItem, NewsWeek } from "@/lib/news";
 
@@ -14,7 +15,7 @@ export function NewsDetailHeader({ week, item }: NewsDetailHeaderProps) {
           ISSUE #{formatIssueNumber(item.id)}
         </span>
         <span className="text-[0.75rem] font-medium text-text-secondary md:text-[0.8438rem]">
-          {week.label} · {item.readTime}
+          {week.label}
         </span>
       </div>
       <h1 className="text-[1.625rem] font-bold leading-[1.3] tracking-[-0.02em] md:tracking-[-0.03em] text-text-primary md:text-[2.125rem]">
@@ -27,6 +28,7 @@ export function NewsDetailHeader({ week, item }: NewsDetailHeaderProps) {
         <span>
           출처: {item.source} · 발행일 <time dateTime={week.publishedAt}>{formatPublishedDate(week.publishedAt)}</time>
         </span>
+        <ImageCredit item={item} />
         <a
           href={item.sourceUrl}
           target="_blank"

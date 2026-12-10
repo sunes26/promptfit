@@ -295,7 +295,7 @@ const baseWeek = {
         "width": 1600,
         "height": 1035,
         "credit": "SCSP",
-        "creditUrl": "https://www.prnewswire.com/news-releases/bipartisan-task-force-releases-final-report-on-ai-and-the-future-of-work-urging-cross-sector-action-within-24-months-302955632.html"
+        "creditUrl": "https://www.scsp.ai/wp-content/uploads/2026/11/TF-Final-Report.pdf"
       },
       "readTime": "2분 컷",
       "source": "SCSP 보도자료 (PR Newswire)",

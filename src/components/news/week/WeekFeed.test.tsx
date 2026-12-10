@@ -54,16 +54,17 @@ describe("WeekFeed", () => {
     expect(screen.getAllByTestId("news-card")).toHaveLength(week.items.length);
   });
 
-  it("카드마다 링크는 하나이고 북마크 버튼은 링크 밖에 있어 눌러도 href가 안 바뀐다", () => {
+  it("카드마다 소식 링크는 하나이고 북마크 버튼은 링크 밖에 있어 눌러도 href가 안 바뀐다", () => {
     setup();
     const cards = screen.getAllByTestId("news-card");
     for (const card of cards) {
-      const links = within(card).getAllByRole("link");
+      // 이미지 출처가 원문과 다른 카드에는 외부 출처 링크가 하나 더 있다.
+      const links = within(card).getAllByRole("link").filter((a) => a.getAttribute("href")?.startsWith("/"));
       expect(links).toHaveLength(1);
       const btn = within(card).getByRole("button");
       expect(links[0].contains(btn)).toBe(false);
     }
-    const link = within(cards[1]).getByRole("link");
+    const link = within(cards[1]).getByRole("link", { name: /상세 페이지 보기/ });
     const href = link.getAttribute("href");
     fireEvent.click(within(cards[1]).getByRole("button"));
     expect(link.getAttribute("href")).toBe(href);

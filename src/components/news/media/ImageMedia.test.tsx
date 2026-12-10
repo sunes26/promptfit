@@ -39,3 +39,10 @@ describe("ImageMedia 로딩 우선순위", () => {
     expect(img).toHaveAttribute("fetchpriority", "high");
   });
 });
+
+describe("ImageMedia 출처 표기", () => {
+  it("이미지 위에는 출처를 그리지 않는다(출처는 카드 하단·상세 머리에만)", () => {
+    const { container } = render(<ImageMedia media={media} size="card" />);
+    expect(container.textContent).not.toContain("출처");
+  });
+});

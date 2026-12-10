@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/components/ui/cn";
+import { ImageCredit } from "@/components/news/ImageCredit";
 import { NewsMediaView } from "@/components/news/media/NewsMediaView";
 import { NewsBookmarkButton } from "@/components/news/week/BookmarkButton";
 import { formatIssueNumber, newsItemPath } from "@/lib/news";
@@ -25,7 +26,6 @@ export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summary
     >
       <header className="flex items-center gap-2">
         <span className="rounded-full bg-accent-badge px-2 py-0.5 text-label font-bold text-accent-strong">#{issue}</span>
-        <span className="text-label text-text-secondary">{item.readTime}</span>
         <span className="relative z-10 ml-auto -mr-2 -mt-2">
           <NewsBookmarkButton pressed={bookmarked} title={item.title} onToggle={() => onToggleBookmark(item.id)} />
         </span>
@@ -43,7 +43,10 @@ export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summary
         ))}
       </ul>
       <footer className={cn("mt-5 flex items-center justify-between gap-3 border-t border-border-default pt-4")}>
-        <span className="min-w-0 truncate text-label text-text-tertiary">출처: {item.source}</span>
+        <div className="flex min-w-0 flex-col text-label text-text-tertiary">
+          <span className="truncate">출처: {item.source}</span>
+          {summaryOnly ? null : <ImageCredit item={item} className="truncate" />}
+        </div>
         <Link
           href={newsItemPath(weekSlug, item.id)}
           className="shrink-0 text-caption font-bold text-accent-strong after:absolute after:inset-0 after:rounded-[20px] after:content-[''] group-hover/card:underline focus-visible:outline-none"

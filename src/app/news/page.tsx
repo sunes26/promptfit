@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { LatestIssueCard } from "@/components/news/list/LatestIssueCard";
 import { NewsListHero } from "@/components/news/list/NewsListHero";
 import { NewsNoticeBar } from "@/components/news/list/NewsNoticeBar";
+import { WeekCardGrid } from "@/components/news/list/WeekCardGrid";
 import { SubscribeBand } from "@/components/news/list/SubscribeBand";
 import { Container } from "@/components/layout/Container";
-import { NEWS_BASE_PATH, getLatestWeek } from "@/lib/news";
+import { NEWS_BASE_PATH, getAllWeeks, getLatestWeek } from "@/lib/news";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
@@ -42,6 +43,7 @@ export default function NewsListPage() {
           <p className="text-caption text-text-tertiary">카드를 클릭하면 주간 전체소식으로 이동합니다</p>
         </div>
         <LatestIssueCard week={latest} />
+        <WeekCardGrid weeks={getAllWeeks()} />
       </Container>
       <SubscribeBand />
     </>

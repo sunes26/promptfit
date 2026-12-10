@@ -45,3 +45,10 @@ describe("NewsCardGrid 이미지 우선순위", () => {
     }
   });
 });
+
+describe("NewsCardGrid 읽기 시간", () => {
+  it("카드에 'N분' 읽기 시간 문구를 보여 주지 않는다", () => {
+    render(<NewsCardGrid weekSlug="2026-12-1w" items={[imageItem(1)]} bookmarkedIds={new Set()} onToggleBookmark={() => {}} />);
+    expect(screen.getByTestId("news-card").textContent).not.toContain("3분");
+  });
+});
