@@ -7,13 +7,21 @@ import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { loadBrowserClient } from "@/lib/me/useAccount";
 import {
+  REAUTH_ERROR_CODE,
   WITHDRAW_CONFIRM_TEXT,
   WITHDRAW_MESSAGES,
   WITHDRAW_PATH,
+  WITHDRAW_REAUTH_PATH,
   isWithdrawConfirmed,
 } from "@/lib/me/withdraw";
 
-async function requestWithdraw(): Promise<string | null> {
+interface WithdrawFailure {
+  message: string;
+  /** 서버가 최근 로그인을 요구하면 true(재로그인 안내로 바꾼다). */
+  reauth: boolean;
+}
+
+async function requestWithdraw(): Promise<WithdrawFailure | null> {
   try {
     const res = await fetch(WITHDRAW_PATH, {
       method: "POST",
@@ -21,10 +29,13 @@ async function requestWithdraw(): Promise<string | null> {
       body: JSON.stringify({ confirm: WITHDRAW_CONFIRM_TEXT }),
     });
     if (res.ok) return null;
-    const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
-    return body?.error?.message ?? WITHDRAW_MESSAGES.server;
+    const body = (await res.json().catch(() => null)) as { error?: { message?: string; code?: string } } | null;
+    return {
+      message: body?.error?.message ?? WITHDRAW_MESSAGES.server,
+      reauth: body?.error?.code === REAUTH_ERROR_CODE,
+    };
   } catch {
-    return WITHDRAW_MESSAGES.server;
+    return { message: WITHDRAW_MESSAGES.server, reauth: false };
   }
 }
 
@@ -34,6 +45,7 @@ export function WithdrawCard() {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [needsReauth, setNeedsReauth] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const close = (): void => {
@@ -41,6 +53,7 @@ export function WithdrawCard() {
     setOpen(false);
     setText("");
     setError(null);
+    setNeedsReauth(false);
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
@@ -50,7 +63,8 @@ export function WithdrawCard() {
     setError(null);
     const failure = await requestWithdraw();
     if (failure) {
-      setError(failure);
+      setNeedsReauth(failure.reauth);
+      setError(failure.reauth ? null : failure.message);
       setBusy(false);
       return;
     }
@@ -94,20 +108,36 @@ export function WithdrawCard() {
             autoComplete="off"
             onChange={(e) => setText(e.target.value)}
           />
-          <p role="alert" className="min-h-5 text-caption text-pen-red">
-            {error ?? ""}
-          </p>
+          {needsReauth ? (
+            // 시안 30-R(Figma 155:488): 최근 로그인이 아니면 재로그인 안내로 바꾼다(이메일·소셜 공통).
+            <div role="alert" className="rounded-card bg-bg-surface p-4">
+              <p className="text-body-sm font-bold text-text-primary">다시 로그인이 필요해요</p>
+              <p className="mt-1 text-body-sm text-text-secondary">
+                안전을 위해 로그인한 지 10분이 지나면 탈퇴할 수 없어요. 다시 로그인하면 이 화면으로 돌아와요.
+              </p>
+            </div>
+          ) : (
+            <p role="alert" className="min-h-5 text-caption text-pen-red">
+              {error ?? ""}
+            </p>
+          )}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="secondary" onClick={close} disabled={busy}>
               취소
             </Button>
-            <button
-              type="submit"
-              disabled={!isWithdrawConfirmed(text) || busy}
-              className="inline-flex min-h-11 items-center justify-center rounded-button bg-pen-red px-5 text-body-sm font-bold text-text-inverse disabled:pointer-events-none disabled:bg-bg-surface-2 disabled:text-text-secondary"
-            >
-              {busy ? "처리하는 중…" : "탈퇴하기"}
-            </button>
+            {needsReauth ? (
+              <Button href={WITHDRAW_REAUTH_PATH} prefetch={false}>
+                다시 로그인하기
+              </Button>
+            ) : (
+              <button
+                type="submit"
+                disabled={!isWithdrawConfirmed(text) || busy}
+                className="inline-flex min-h-11 items-center justify-center rounded-button bg-pen-red px-5 text-body-sm font-bold text-text-inverse disabled:pointer-events-none disabled:bg-bg-surface-2 disabled:text-text-secondary"
+              >
+                {busy ? "처리하는 중…" : "탈퇴하기"}
+              </button>
+            )}
           </div>
         </form>
       </Modal>

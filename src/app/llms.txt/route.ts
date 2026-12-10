@@ -2,6 +2,7 @@ import { getMcpItems, getSkillItems } from "@/lib/catalog";
 import { getGuides, getLessons, getPrompts, getVisibleCourses } from "@/lib/content";
 import { courseLlmsLines, llmsLine } from "@/lib/seo/llms-courses";
 import { getAllWeeks, newsItemPath, newsWeekPath } from "@/lib/news";
+import { LEGAL_CONTACT_EMAIL } from "@/content-legal/types";
 import { SITE } from "@/lib/site";
 import { guidePath } from "@/lib/content/guide-groups";
 
@@ -22,6 +23,7 @@ const LIST_PAGES: readonly (readonly [string, string, string])[] = [
 
 /** 운영·정책 안내 페이지. 신뢰 정보(문의 창구, 개인정보, 약관)를 한곳에 모은다. */
 const SITE_INFO_PAGES: readonly (readonly [string, string, string])[] = [
+  ["프롬핏 소개", "/about", "무엇을 배우는 곳인지, 코스 구성, 운영 주체와 문의처, 자주 묻는 질문"],
   ["문의하기", "/contact", "궁금한 점, 틀린 정보, 새 강의 요청, 제휴, 개인정보 요청을 보내는 방법"],
   ["개인정보처리방침", "/privacy", "모으는 개인정보, 쓰는 목적, 보관 기간, 이용자의 권리"],
   ["이용약관", "/terms", "서비스 내용, 회원의 의무, 콘텐츠 저작권, 면책"],
@@ -59,6 +61,7 @@ export function GET(): Response {
     `> ${SITE.description}`,
     "",
     "모든 글은 직접 실행해 확인한 날짜(마지막 확인)를 함께 적습니다. 한국어 문서입니다.",
+    `운영: 프롬핏 운영자(대표). 문의: ${LEGAL_CONTACT_EMAIL}. 모든 강의·가이드·템플릿은 무료입니다.`,
     "",
     "## 코스",
     ...courseLines,

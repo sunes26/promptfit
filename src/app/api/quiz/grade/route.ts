@@ -36,7 +36,7 @@ function clientKey(request: Request): string {
 
 /** 정답·해설은 이 라우트에서 제출 뒤에만 내려간다. */
 export async function POST(request: Request): Promise<Response> {
-  const limited = rateLimit(`quiz:${clientKey(request)}`, LIMIT);
+  const limited = await rateLimit(`quiz:${clientKey(request)}`, LIMIT);
   if (!limited.ok) {
     return json({ success: false, error: "요청이 너무 많아요. 잠시 뒤에 다시 해 주세요." }, 429, {
       "Retry-After": String(limited.retryAfter),

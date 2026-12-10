@@ -6,6 +6,7 @@ import { getMcpItems, getSkillItems } from "@/lib/catalog";
 import { getCourse, getLessons } from "@/lib/content";
 import { getAllWeeks, newsWeekPath } from "@/lib/news";
 import { absoluteUrl } from "@/lib/seo/jsonld";
+import { LEGAL_CONTACT_EMAIL } from "@/content-legal/types";
 
 // 운영 빌드처럼 approved 강의만 본다(초안 강의는 어디에도 나오면 안 된다).
 vi.stubEnv("CONTENT_SHOW_DRAFTS", "0");
@@ -21,6 +22,12 @@ function sectionOf(body: string, heading: string): string {
 }
 
 describe("llms.txt", () => {
+  it("머리말에 운영 주체와 문의 메일을 적는다", async () => {
+    const head = (await bodyPromise).split("## ")[0];
+    expect(head).toContain("운영: 프롬핏 운영자(대표)");
+    expect(head).toContain(LEGAL_CONTACT_EMAIL);
+  });
+
   it("마크다운이고 CDN 캐시 헤더가 있다", () => {
     expect(res.headers.get("Content-Type")).toBe("text/markdown; charset=utf-8");
     expect(res.headers.get("Cache-Control")).toBe("public, max-age=3600, s-maxage=86400");
@@ -100,11 +107,11 @@ describe("llms.txt", () => {
     for (const l of lines) expect(l.startsWith("- [")).toBe(true);
   });
 
-  it("진단·문의·개인정보·약관 페이지를 안내하고 게시판은 넣지 않는다", async () => {
+  it("진단·소개·문의·개인정보·약관 페이지를 안내하고 게시판은 넣지 않는다", async () => {
     const body = await bodyPromise;
     expect(sectionOf(body, "목록 페이지")).toContain(`](${absoluteUrl("/courses/diagnostic")})`);
     const info = sectionOf(body, "사이트 정보");
-    for (const p of ["/contact", "/privacy", "/terms"]) expect(info).toContain(`](${absoluteUrl(p)})`);
+    for (const p of ["/about", "/contact", "/privacy", "/terms"]) expect(info).toContain(`](${absoluteUrl(p)})`);
     expect(body).not.toContain("/board");
   });
 

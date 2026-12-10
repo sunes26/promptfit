@@ -3,6 +3,7 @@ import { Container } from "@/components/layout/Container";
 import { toLessonRef } from "@/components/learn/course-input";
 import { LessonProvider } from "@/components/learn/LessonContext";
 import { LessonHeader } from "@/components/learn/LessonHeader";
+import { LessonOutcomes } from "@/components/learn/LessonOutcomes";
 import { LessonProgressStrip } from "@/components/learn/LessonProgressStrip";
 import { v2PageComponents } from "@/components/learn/LessonSectionsV2";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
@@ -85,6 +86,8 @@ export default async function LessonAllPage({ params }: PageProps) {
             section: course.title,
             keywords: lessonKeywords(r),
             learning: lessonLearningInput(lesson),
+            teaches: lesson.outcomes,
+            course: { name: course.title, path: `/courses/${course.slug}`, level: course.level },
           }),
           breadcrumbJsonLd(crumbs),
         ]}
@@ -123,6 +126,7 @@ export default async function LessonAllPage({ params }: PageProps) {
               alternate={{ href: r.path, label: "탭으로 나눠 보기" }}
               bookmark={{ id: lesson.id, href: r.path }}
             />
+            <LessonOutcomes outcomes={lesson.outcomes} />
             <div className="mt-10">
               <LessonProvider
                 value={{

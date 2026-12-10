@@ -16,6 +16,8 @@ export interface CanonicalUrl {
 }
 
 const LEGAL_DATE = "2026-10-01";
+/** /about 문구를 마지막으로 고친 날(YYYY-MM-DD). 소개 문구를 바꾸면 함께 바꾼다. */
+const ABOUT_DATE = "2026-12-10";
 
 function latest(dates: readonly string[], fallback: string): string {
   return dates.reduce((a, b) => (a > b ? a : b), fallback);
@@ -108,6 +110,7 @@ export function getCanonicalUrls(): CanonicalUrl[] {
       })),
     ),
     { path: "/glossary", lastModified: getGlossaryVerifiedAt(), priority: 0.6, changeFrequency: "monthly" },
+    { path: "/about", lastModified: ABOUT_DATE, priority: 0.5, changeFrequency: "monthly" },
     { path: "/privacy", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/terms", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },
     { path: "/contact", lastModified: LEGAL_DATE, priority: 0.2, changeFrequency: "yearly" },

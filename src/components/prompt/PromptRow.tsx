@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import { cn } from "@/components/ui/cn";
 import { fillTemplate } from "./fillTemplate";
-import { openOnPlainClick, PromptBadges, type PromptItem } from "./PromptCard";
+import { openOnPlainClick, type PromptItem } from "./PromptCard";
 import { PromptCopyButton } from "./PromptCopyButton";
 import { ToolOpenLink } from "./ToolOpenLink";
 import { previewTemplate } from "./template";
@@ -16,7 +16,7 @@ export interface PromptRowProps {
   selected?: boolean;
 }
 
-/** 목록 보기의 한 줄(검색 결과 줄과 같은 모양, 그림 없음): 제목·배지·한 줄 미리보기·도구·저장·복사. */
+/** 목록 보기의 한 줄(검색 결과 줄과 같은 모양, 그림 없음): 제목·한 줄 미리보기·도구·저장·복사. */
 export function PromptRow({ prompt, onOpen, selected = false }: PromptRowProps) {
   const href = `/prompts/${prompt.slug}`;
   const blankText = fillTemplate(prompt.template, {}, prompt.variables);
@@ -30,22 +30,19 @@ export function PromptRow({ prompt, onOpen, selected = false }: PromptRowProps) 
       )}
     >
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 className="text-h4 font-bold text-text-primary">
-            <Link
-              href={href}
-              prefetch={false}
-              onClick={(e) => openOnPlainClick(e, prompt.slug, onOpen)}
-              className={cn(
-                "inline-flex min-h-11 items-center hover:text-accent-strong hover:underline",
-                onOpen && "after:absolute after:inset-0",
-              )}
-            >
-              {prompt.title}
-            </Link>
-          </h3>
-          <PromptBadges prompt={prompt} />
-        </div>
+        <h3 className="text-h4 font-bold text-text-primary">
+          <Link
+            href={href}
+            prefetch={false}
+            onClick={(e) => openOnPlainClick(e, prompt.slug, onOpen)}
+            className={cn(
+              "inline-flex min-h-11 items-center hover:text-accent-strong hover:underline",
+              onOpen && "after:absolute after:inset-0",
+            )}
+          >
+            {prompt.title}
+          </Link>
+        </h3>
         <p className="truncate text-body-sm text-text-secondary">
           <TemplateText template={first} variables={prompt.variables} />
         </p>
