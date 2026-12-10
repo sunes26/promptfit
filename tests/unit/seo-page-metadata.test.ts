@@ -44,5 +44,8 @@ describe("/courses description", () => {
     expect(d.length).toBeLessThanOrEqual(120);
     expect(d).not.toContain("초급에서 고급까지");
     expect(d).toContain("초급");
+    // 네 코스가 모두 열려 있다. 닫힌 코스를 준비 중이라고 쓰지 않는다
+    expect(d).not.toContain("준비 중");
+    expect(d).toContain("전문가");
   });
 });
