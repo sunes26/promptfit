@@ -142,6 +142,16 @@ export interface Database {
       increment_post_views: { Args: { p_post_id: number }; Returns: undefined };
       delete_own_post: { Args: { p_post_id: number }; Returns: undefined };
       delete_own_comment: { Args: { p_comment_id: number }; Returns: undefined };
+      my_profile_settings: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          nickname: string;
+          nickname_changed_at: string | null;
+          notify_news: boolean;
+          notify_content: boolean;
+          notify_comment: boolean;
+        }[];
+      };
     };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };

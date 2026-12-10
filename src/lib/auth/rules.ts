@@ -20,6 +20,22 @@ export function isValidNickname(value: string): boolean {
   return v.length >= NICKNAME_MIN && v.length <= NICKNAME_MAX;
 }
 
+/**
+ * 쓸 수 없는 닉네임(DB private.is_reserved_nickname과 같은 규칙, 운영진이 아닐 때).
+ * 탈퇴한 회원·자동 닉네임 사칭과 운영진 사칭을 막는다. 공백·기호는 빼고 소문자로 비교한다.
+ */
+export function isReservedNickname(value: string): boolean {
+  const v = value.replace(/[^0-9A-Za-z가-힣]/g, "").toLowerCase();
+  return (
+    v.startsWith("탈퇴한회원") ||
+    v.startsWith("탈퇴회원") ||
+    /^회원[0-9a-f]{6,7}$/.test(v) ||
+    /(운영자|운영진|운영팀|관리자|admin|moderator|프롬핏|promptfit)/.test(v)
+  );
+}
+
+export const NICKNAME_RESERVED_MESSAGE = "운영진이나 탈퇴한 회원으로 보일 수 있는 닉네임은 쓸 수 없어요. 다른 이름을 입력해 주세요.";
+
 export interface SignupInput {
   email: string;
   password: string;
@@ -42,6 +58,7 @@ export function validateSignup(input: SignupInput): SignupErrors {
   }
   if (!isValidNickname(input.nickname))
     errors.nickname = `닉네임은 ${NICKNAME_MIN}~${NICKNAME_MAX}자로 정해 주세요.`;
+  else if (isReservedNickname(input.nickname)) errors.nickname = NICKNAME_RESERVED_MESSAGE;
   if (!input.over14) errors.over14 = "만 14세 이상만 가입할 수 있어요.";
   if (!input.terms) errors.terms = "이용약관에 동의해 주세요.";
   if (!input.privacy) errors.privacy = "개인정보 수집·이용에 동의해 주세요.";
