@@ -28,4 +28,12 @@ test("글쓰기 툴바: 굵게·목록·링크·프롬프트 블록이 선택한
   await select(0, 2);
   await press("프롬프트 블록");
   await expect(body).toHaveValue("```\n요청\n```");
+
+  await body.fill("**중요** 안내");
+  await page.getByRole("button", { name: "미리보기", exact: true }).click();
+  const preview = page.getByRole("region", { name: "미리보기" });
+  await expect(preview.locator("strong")).toHaveText("중요");
+  await expect(body).toBeHidden();
+  await page.getByRole("button", { name: "쓰기", exact: true }).click();
+  await expect(body).toHaveValue("**중요** 안내");
 });

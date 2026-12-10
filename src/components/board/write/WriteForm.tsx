@@ -6,6 +6,7 @@ import { createPostAction } from "@/app/board/actions";
 import { failure } from "@/lib/board/action-errors";
 import type { ActionFailure } from "@/lib/board/action-types";
 import { BOARD_WRITE_PATH } from "@/lib/board/constants";
+import { getPromptLabel } from "@/lib/board/format";
 import { loginHref } from "@/lib/board/login-href";
 import {
   EMPTY_WRITE_VALUES,
@@ -200,6 +201,7 @@ export function WriteForm({ canSubmit = true }: WriteFormProps) {
         value={values.body}
         error={errors.body}
         textareaRef={bodyRef}
+        promptLabel={getPromptLabel(values.category)}
         onChange={(v) => setField("body", v)}
         onFormat={handleFormat}
       />

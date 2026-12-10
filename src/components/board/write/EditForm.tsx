@@ -8,7 +8,7 @@ import { failure } from "@/lib/board/action-errors";
 import type { ActionFailure } from "@/lib/board/action-types";
 import { boardPostPath } from "@/lib/board/constants";
 import { loginHref } from "@/lib/board/login-href";
-import { getCategoryLabel } from "@/lib/board/format";
+import { getCategoryLabel, getPromptLabel } from "@/lib/board/format";
 import type { EditablePost } from "@/lib/board/edit-source";
 import {
   firstErrorField,
@@ -152,6 +152,7 @@ export function EditForm({ post }: EditFormProps) {
         value={values.body}
         error={errors.body}
         textareaRef={bodyRef}
+        promptLabel={getPromptLabel(post.category)}
         onChange={(v) => setField("body", v)}
         onFormat={handleFormat}
       />
