@@ -13,6 +13,7 @@ const LABELS: readonly (readonly [string, string])[] = [
   ["/admin/inbox/contact", "문의"],
   ["/admin/members", "회원 관리"],
   ["/admin/content-check", "콘텐츠 점검"],
+  ["/admin/stats", "학습 통계"],
   ["/admin/audit-log", "감사 로그"],
 ];
 

@@ -21,7 +21,13 @@ export function buildNavGroups(counts: SidebarCounts, role: AdminContext["role"]
       ],
     },
     { title: "회원", items: [{ href: "/admin/members", label: "회원 관리", icon: "members" }] },
-    { title: "운영", items: [{ href: "/admin/content-check", label: "콘텐츠 점검", icon: "content" }] },
+    {
+      title: "운영",
+      items: [
+        { href: "/admin/stats", label: "학습 통계", icon: "stats" },
+        { href: "/admin/content-check", label: "콘텐츠 점검", icon: "content" },
+      ],
+    },
   ];
   // 설정·감사 로그는 관리자만 쓸 수 있다(DB 규칙과 같다).
   if (role === "admin") groups.push({ title: "설정", items: [

@@ -41,3 +41,13 @@ describe("콘텐츠 점검", () => {
     expect(report).toEqual({ checked: 6, broken: ["https://gone.com", "https://nx.com"], unknown: 2 });
   });
 });
+
+describe("사이드바 시안 구성", () => {
+  it("그룹과 설정 메뉴(금칙어 분리), 모든 항목에 아이콘", async () => {
+    const { buildNavGroups } = await import("@/components/admin/AdminShell");
+    const groups = buildNavGroups({ reports: 0, errorReports: 0, courseRequests: 0, contact: 0 }, "admin");
+    expect(groups.map((g) => g.title)).toEqual(["개요", "처리함", "회원", "운영", "설정"]);
+    expect(groups.at(-1)?.items.map((i) => i.label)).toEqual(["사이트 설정", "금칙어", "감사 로그"]);
+    expect(groups.flatMap((g) => g.items).every((i) => i.icon)).toBe(true);
+  });
+});
