@@ -178,6 +178,14 @@ describe("getCategoryCounts", () => {
   });
 });
 
+describe("getCategoryCounts 실패", () => {
+  it("rpc가 실패하면 던지지 않고 0으로 채운다", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { repo } = setup(() => ({ error: { message: "boom" } }));
+    expect(await repo.getCategoryCounts()).toEqual({ all: 0, question: 0, prompt: 0, tips: 0, showcase: 0, chat: 0 });
+  });
+});
+
 describe("getPost", () => {
   it("글과 댓글을 오래된 순으로 가져와 매핑한다", async () => {
     const { repo, calls } = setup((call) =>
@@ -204,10 +212,10 @@ describe("getPost", () => {
     expect(await repo.getPost(404)).toBeUndefined();
   });
 
-  it("오류가 나면 undefined이고 서버 로그에만 남는다", async () => {
+  it("조회가 실패하면 없는 글(undefined)로 굳히지 않고 던진다", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const { repo } = setup(() => ({ error: { message: "boom" } }));
-    expect(await repo.getPost(5)).toBeUndefined();
+    await expect(repo.getPost(5)).rejects.toThrow("게시글을 불러오지 못했어요");
     expect(spy).toHaveBeenCalled();
   });
 

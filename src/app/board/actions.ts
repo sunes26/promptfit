@@ -94,6 +94,9 @@ export async function updatePostAction(input: unknown): Promise<ActionFailure> {
     if (!Array.isArray(data) || data.length === 0) {
       return failure("failed", "수정할 수 있는 글이 아니에요. 삭제됐거나 내 글이 아닐 수 있어요.");
     }
+    // 금칙어 '자동 숨김'에 걸리면 수정한 글이 보이지 않는다(트리거가 RETURNING 뒤에 바꾼다). 404로 보내지 말고 알려 준다.
+    const { data: shown } = await session.ctx.supabase.from("board_posts").select("id").eq("id", postId).maybeSingle();
+    if (shown === null) return failure("failed", "수정은 저장했지만 운영자가 확인하기 전까지는 보이지 않아요.");
   } catch (error) {
     reportError(error, { where: "board/updatePost" });
     return failure("failed");
