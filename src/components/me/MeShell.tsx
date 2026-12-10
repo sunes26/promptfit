@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { formatDotDate, primaryProvider, providerLabel, type Account } from "@/lib/me/account";
 import { AccountProvider, useMeAccount } from "./AccountProvider";
@@ -38,19 +39,33 @@ function ProfileHead({ account }: { account: Account }) {
   );
 }
 
-function GuestHead() {
+const GUEST_HEADS = {
+  "/me/activity": { title: "내 활동", description: "게시판에 내가 쓴 글과 댓글을 모아 봐요." },
+  "/me/settings": { title: "설정", description: "닉네임, 로그인 정보, 내 학습 기록을 관리해요." },
+} as const;
+
+const LEARN_HEAD = {
+  title: "내 학습",
+  description: "이어서 배울 강의와 저장한 북마크를 모아 봤어요. 기록은 이 브라우저에만 저장돼요.",
+};
+
+function guestHeadFor(pathname: string | null) {
+  const path = (pathname ?? "").replace(/\/+$/, "");
+  return GUEST_HEADS[path as keyof typeof GUEST_HEADS] ?? LEARN_HEAD;
+}
+
+function GuestHead({ title, description }: { title: string; description: string }) {
   return (
     <div className="min-w-0">
-      <h1 className="text-h2 font-bold text-text-primary md:text-h1">내 학습</h1>
-      <p className="mt-1 text-body-sm text-text-secondary md:mt-2.5 md:text-body">
-        이어서 배울 강의와 저장한 북마크를 모아 봤어요. 기록은 이 브라우저에만 저장돼요.
-      </p>
+      <h1 className="text-h2 font-bold text-text-primary md:text-h1">{title}</h1>
+      <p className="mt-1 text-body-sm text-text-secondary md:mt-2.5 md:text-body">{description}</p>
     </div>
   );
 }
 
 function MeHeader() {
   const { state } = useMeAccount();
+  const pathname = usePathname();
 
   if (state.status === "member") {
     return (
@@ -66,13 +81,16 @@ function MeHeader() {
     );
   }
 
+  const head = guestHeadFor(pathname);
+  const isLearnHead = head === LEARN_HEAD;
+
   // 불러오는 동안에도 비로그인과 같은 머리글을 두어, 정적으로 내려온 첫 화면이 움직이지 않게 한다.
   return (
     <header className="flex flex-col gap-3 pb-4 md:flex-row md:items-center md:gap-10 md:pb-8">
       <div className="min-w-0 flex-1">
-        <GuestHead />
+        <GuestHead {...head} />
       </div>
-      <MeStats />
+      {isLearnHead ? <MeStats /> : null}
     </header>
   );
 }

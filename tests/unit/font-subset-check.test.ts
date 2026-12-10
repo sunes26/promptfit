@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkRepo, findMissing, formatReport, readCoverage } from "../../scripts/font-subset-check.mjs";
+import { checkRepo, findMissing, formatNotInSource, formatReport, readCoverage, splitBySource } from "../../scripts/font-subset-check.mjs";
 
 const FONT = path.resolve(__dirname, "../../src/app/fonts/PretendardSubset.woff2");
 
@@ -60,9 +60,23 @@ describe("readCoverage (실제 woff2)", () => {
   });
 });
 
-// 실제 저장소 상태 검사. 뉴스 데이터를 고친 뒤 서브셋을 아직 다시 만들지 않았으면 실패할 수 있어 환경 변수로만 켠다.
-describe.runIf(process.env.FONT_SUBSET_STRICT === "1")("저장소 서브셋 검사 (FONT_SUBSET_STRICT=1)", () => {
-  it("사이트 글자가 모두 서브셋에 있다", () => {
-    expect(formatReport(checkRepo())).toBe(formatReport([]));
+describe("splitBySource", () => {
+  it("원본에 있는 글자만 고칠 수 있는 목록에 넣는다", () => {
+    const missing = [
+      { ch: "뷁", code: 0xbdc1, files: ["a.ts"] },
+      { ch: "😀", code: 0x1f600, files: ["b.ts"] },
+    ];
+    const { fixable, notInSource } = splitBySource(missing, new Set([0xbdc1]));
+    expect(fixable.map((m) => m.ch)).toEqual(["뷁"]);
+    expect(notInSource.map((m) => m.ch)).toEqual(["😀"]);
+    expect(formatNotInSource(notInSource)).toContain("😀  U+1F600  b.ts");
+    expect(formatNotInSource([])).toBe("");
+  });
+});
+
+// 실제 저장소 상태 검사. 콘텐츠에 새 글자를 넣고 `pnpm font:subset`을 다시 돌리지 않으면 CI에서 실패한다.
+describe("저장소 서브셋 검사", () => {
+  it("원본 글꼴에 있는 사이트 글자가 모두 서브셋에 있다", () => {
+    expect(formatReport(checkRepo().fixable)).toBe(formatReport([]));
   });
 });
