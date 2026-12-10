@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteSettings } from "@/lib/site-settings-server";
 import { Container } from "@/components/layout/Container";
 import { CourseRequestBlock } from "@/components/home/CourseRequestBlock";
 import { Hero } from "@/components/home/Hero";
@@ -70,7 +71,8 @@ function templateItems(prompts: readonly PromptEntry[]): RailItem[] {
   }));
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { features } = await getSiteSettings();
   const course = getCourse(COURSE);
   const lessons = getLessons(COURSE);
   const guides = getGuides();
@@ -125,7 +127,7 @@ export default function HomePage() {
       </Container>
       <StartCta href={hrefFor(1)} />
       <Container className="pb-12 md:pb-16">
-        <CourseRequestBlock />
+        {features.course_requests ? <CourseRequestBlock /> : null}
       </Container>
       <ToolStrip guideCounts={toolGuideCounts(guides)} />
     </>

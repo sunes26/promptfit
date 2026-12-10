@@ -34,7 +34,7 @@ beforeEach(() => {
 
 describe("createPostAction", () => {
   it("성공하면 새 글 주소로 redirect 하고, 작성자는 서버가 getUser()로 채운다", async () => {
-    const fake = setup({ user: { id: "u-9" }, results: { "board_posts.insert": { data: { id: 42 }, error: null } } });
+    const fake = setup({ user: { id: "u-9" }, results: { "board_posts.insert": { data: { id: 42 }, error: null }, "board_posts.select": { data: { id: 42 }, error: null } },});
     await expect(createPostAction({ ...validPost, author_id: "attacker" })).rejects.toThrow("NEXT_REDIRECT:/board/42");
     expect(mocks.redirect).toHaveBeenCalledWith("/board/42");
     expect(stepArg(fake.calls[0], "insert")).toEqual({

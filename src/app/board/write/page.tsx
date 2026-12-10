@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BOARD_CLOSED, ClosedNotice } from "@/components/site/ClosedNotice";
+import { getSiteSettings } from "@/lib/site-settings-server";
 import { redirect } from "next/navigation";
 import { WriteBanNotice } from "@/components/board/WriteBanNotice";
 import { Container } from "@/components/layout/Container";
@@ -34,6 +36,7 @@ export const instant = false;
 export default async function BoardWritePage() {
   const backendReady = readSupabaseEnv() !== null;
   if (backendReady && !(await getSessionUser())) redirect(LOGIN_PATH);
+  const { features } = await getSiteSettings();
   const ban = backendReady ? await getWriteBan() : null;
 
   return (
@@ -41,7 +44,13 @@ export default async function BoardWritePage() {
       <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_296px]">
         <div className="flex min-w-0 flex-col gap-5">
           <WritePageHead />
-          {ban ? <WriteBanNotice ban={ban} place="write" /> : <WriteForm canSubmit={backendReady} />}
+          {ban ? (
+            <WriteBanNotice ban={ban} place="write" />
+          ) : features.board_write ? (
+            <WriteForm canSubmit={backendReady} />
+          ) : (
+            <ClosedNotice {...BOARD_CLOSED} />
+          )}
         </div>
         <WriteSideGuide />
       </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CONTACT_CLOSED, ClosedNotice } from "@/components/site/ClosedNotice";
+import { getSiteSettings } from "@/lib/site-settings-server";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Mail, MessageSquare } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -54,7 +56,8 @@ function mailto(email: string, subject: string): string {
   return `mailto:${email}?subject=${encodeURIComponent(`${subject} `)}`;
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { features } = await getSiteSettings();
   const email = SITE.contactEmail;
   return (
     <Container className="pb-20 pt-10 md:pt-14">
@@ -73,7 +76,7 @@ export default function ContactPage() {
             사이트에서 바로 문의하기
           </h2>
           <div className="mt-4">
-            <ContactForm />
+            {features.contact_form ? <ContactForm /> : <ClosedNotice {...CONTACT_CLOSED} />}
           </div>
         </section>
 

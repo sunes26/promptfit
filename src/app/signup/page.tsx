@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ClosedNotice, SIGNUP_CLOSED } from "@/components/site/ClosedNotice";
+import { getSiteSettings } from "@/lib/site-settings-server";
 import { SignupForm } from "@/components/auth/SignupForm";
 import { Container } from "@/components/layout/Container";
 
@@ -9,12 +11,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function SignupPage() {
+export default async function SignupPage() {
+  const { features } = await getSiteSettings();
   return (
     <Container className="pb-20 pt-12 md:pt-20">
       <div className="mx-auto w-full max-w-[368px]">
         <h1 className="mb-6 text-h1 font-bold text-text-primary">회원가입</h1>
-        <SignupForm />
+        {features.signup ? <SignupForm /> : <ClosedNotice {...SIGNUP_CLOSED} />}
       </div>
     </Container>
   );

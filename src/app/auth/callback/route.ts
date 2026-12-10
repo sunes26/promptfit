@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { safeNextPath } from "@/lib/auth/rules";
+import { isSignupBlocked, safeNextPath } from "@/lib/auth/rules";
 import { reportError } from "@/lib/monitoring";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -19,5 +19,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       reportError(e, { where: "auth/callback" });
     }
   }
-  return NextResponse.redirect(new URL("/login?error=callback", url.origin));
+  // 소셜 가입이 거절되면 code 없이 error_description 이 온다. 원문은 넘기지 않고 구분 값만 넘긴다.
+  const reason = isSignupBlocked(url.searchParams.get("error_description")) ? "signup" : "callback";
+  return NextResponse.redirect(new URL(`/login?error=${reason}`, url.origin));
 }

@@ -15,6 +15,8 @@ export const ADMIN_MESSAGES = {
   lastAdmin: "마지막 관리자는 강등할 수 없어요.",
   authorDeleted: "작성자가 직접 삭제한 글·댓글은 복구할 수 없어요.",
   contentPurged: "보관 기간이 지나 내용을 지운 글·댓글은 복구할 수 없어요.",
+  duplicateWord: "이미 등록한 금칙어예요.",
+  tooManyWords: "금칙어는 500개까지 등록할 수 있어요.",
   failed: "처리하지 못했어요. 잠시 뒤에 다시 시도해 주세요.",
 } as const;
 
@@ -26,6 +28,8 @@ export function fail(message: string): AdminActionResult {
 export function mapRpcError(error: RpcErrorLike): AdminActionResult {
   const message = error.message ?? "";
   if (message.includes("forbidden_target")) return fail(ADMIN_MESSAGES.forbiddenTarget);
+  if (message.includes("duplicate_word")) return fail(ADMIN_MESSAGES.duplicateWord);
+  if (message.includes("too_many_words")) return fail(ADMIN_MESSAGES.tooManyWords);
   if (message.includes("last_admin")) return fail(ADMIN_MESSAGES.lastAdmin);
   if (error.code === "42501" || message.includes("forbidden")) return fail(ADMIN_MESSAGES.forbidden);
   if (error.code === "P0002" || message.includes("not_found")) return fail(ADMIN_MESSAGES.notFound);

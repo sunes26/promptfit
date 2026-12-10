@@ -53,6 +53,35 @@ export const setRoleSchema = z.object({
   reason: reasonSchema,
 });
 
+const dateString = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { error: ADMIN_MESSAGES.invalid }).nullable();
+
+export const saveSettingsSchema = z.object({
+  banner: z
+    .object({
+      enabled: z.boolean(),
+      text: z.string().trim().max(200, { error: ADMIN_MESSAGES.invalid }),
+      kind: z.enum(["info", "warn", "maintenance"], { error: ADMIN_MESSAGES.invalid }),
+      start: dateString,
+      end: dateString,
+    })
+    .refine((v) => !v.enabled || v.text !== "", { message: "배너를 켜려면 문구를 적어 주세요." })
+    .refine((v) => !v.start || !v.end || v.start <= v.end, { message: "종료일이 시작일보다 빨라요." }),
+  features: z.object({
+    board_write: z.boolean(),
+    signup: z.boolean(),
+    error_reports: z.boolean(),
+    course_requests: z.boolean(),
+    contact_form: z.boolean(),
+  }),
+});
+
+export const addBannedWordSchema = z.object({
+  pattern: z.string().trim().min(2, { error: "금칙어는 2자 이상이어야 해요." }).max(100, { error: ADMIN_MESSAGES.invalid }),
+  mode: z.enum(["block", "flag"], { error: ADMIN_MESSAGES.invalid }),
+});
+
+export const removeBannedWordSchema = z.object({ id: z.number().int().positive() });
+
 export const liftBanSchema = z.object({ userId: userIdSchema, reason: reasonSchema });
 
 const NOTE_MAX = 500;
