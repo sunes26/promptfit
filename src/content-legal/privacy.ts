@@ -235,10 +235,9 @@ export const PRIVACY: LegalDocumentData = {
           head: ["항목", "Supabase", "Vercel", "Google (Analytics·AdSense·구글 로그인·YouTube)"],
           rows: [
             ["이전받는 자", "Supabase, Inc.", "Vercel Inc.", "Google LLC"],
-            // TODO: Supabase 프로젝트의 실제 리전(예: 서울 ap-northeast-2)은 Supabase 대시보드에서 확인해 반영해야 한다. 확인 전까지 업체 소재국인 미국으로 적는다.
             [
               "이전 국가",
-              "미국 등 Supabase 서버가 있는 국가",
+              "저장 위치는 대한민국(서울 리전, AWS ap-northeast-2). 운영사는 미국 법인이라 유지·보수를 위해 미국에서 원격 접근할 수 있습니다",
               "미국 등 Vercel 서버가 있는 국가",
               "미국 등 Google 서버가 있는 국가",
             ],
