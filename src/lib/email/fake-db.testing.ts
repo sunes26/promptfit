@@ -1,7 +1,7 @@
 /**
  * 메일 테스트용 메모리 DB. 실제 서비스 코드에서는 가져오지 않는다.
  * 알림 코드가 쓰는 만큼만 흉내 낸다: select/eq/is/in/gte/like/order/range/limit/maybeSingle,
- * upsert(onConflict, ignoreDuplicates)+select, insert(+select), update(+select), delete, count head,
+ * neq, upsert(onConflict, ignoreDuplicates)+select, insert(+select), update(+select), delete, count head,
  * unique 열(uniques) 위반 시 23505, auth.admin.getUserById.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -36,6 +36,8 @@ function likeToRegex(pattern: string): RegExp {
   }
   return new RegExp(`^${out}$`);
 }
+
+const NUMERIC_ID_TABLES: ReadonlySet<string> = new Set(["marketing_consent_events"]);
 
 class Query {
   private filters: ((r: Row) => boolean)[] = [];
@@ -91,6 +93,15 @@ class Query {
     this.filters.push((r) => r[col] === v);
     return this;
   }
+  neq(col: string, v: unknown): this {
+    this.filters.push((r) => r[col] !== v);
+    return this;
+  }
+  /** .not(col, "is", null)만 흉내 낸다. */
+  not(col: string, _op: "is", v: null): this {
+    this.filters.push((r) => (r[col] ?? null) !== v);
+    return this;
+  }
   is(col: string, v: unknown): this {
     this.filters.push((r) => (r[col] ?? null) === v);
     return this;
@@ -135,7 +146,7 @@ class Query {
       : filtered;
     if (this.op === "update") {
       for (const r of matched) Object.assign(r, this.patch);
-      return { data: this.returning ? matched.map((r) => ({ id: r.id })) : null, error: null };
+      return { data: this.returning ? matched.map((r) => ({ ...r })) : null, error: null };
     }
     if (this.op === "delete") {
       const keep = this.rows().filter((r) => !matched.includes(r));
@@ -147,7 +158,10 @@ class Query {
       if (unique.some((col) => this.rows().some((r) => r[col] === this.insertRow[col]))) {
         return { data: null, error: { code: "23505" } };
       }
-      const row = { id: `00000000-0000-4000-9000-${String(this.rows().length + 1).padStart(12, "0")}`, ...this.insertRow };
+      // bigint identity 표(이력)는 숫자 id, 나머지는 uuid 모양 id.
+      const nextId = this.rows().length + 1;
+      const id = NUMERIC_ID_TABLES.has(this.table) ? nextId : `00000000-0000-4000-9000-${String(nextId).padStart(12, "0")}`;
+      const row = { id, ...this.insertRow };
       this.rows().push(row);
       const out = { id: row.id };
       return { data: this.returning ? (this.single ? out : [out]) : null, error: null };

@@ -7,12 +7,23 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * claim이 새 행을 만들었을 때만 보낸다 → 크론이 두 번 돌거나 재시도해도 한 통.
  */
 
-export type DeliveryKind = "comment" | "news" | "content" | "newsletter" | "newsletter_confirm";
+export type DeliveryKind =
+  | "comment"
+  | "news"
+  | "content"
+  | "newsletter"
+  | "newsletter_confirm"
+  | "consent_notice"
+  | "consent_reconfirm";
 
-/** 누구에게 보낸 메일인지: 회원(profiles.id) 또는 비회원 구독자(newsletter_subscribers.id, 0035). */
-export type DeliveryOwner = { readonly userId: string } | { readonly subscriberId: string };
+/**
+ * 누구에게 보낸 메일인지: 회원(profiles.id) 또는 비회원 구독자(newsletter_subscribers.id, 0035).
+ * none은 수신 거부로 구독 행이 이미 지워진 비회원에게 처리 결과를 다시 알릴 때만 쓴다(consent_notice 한정, 0036).
+ */
+export type DeliveryOwner = { readonly userId: string } | { readonly subscriberId: string } | { readonly none: true };
 
 export function ownerColumns(owner: DeliveryOwner): { user_id: string | null; subscriber_id: string | null } {
+  if ("none" in owner) return { user_id: null, subscriber_id: null };
   return "userId" in owner
     ? { user_id: owner.userId, subscriber_id: null }
     : { user_id: null, subscriber_id: owner.subscriberId };

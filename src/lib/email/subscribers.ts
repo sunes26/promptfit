@@ -111,14 +111,18 @@ export async function requestSubscription(db: SupabaseClient, email: string, now
   return { action: "confirm", subscriberId: (data as { id: string }).id, token };
 }
 
-export type ConfirmOutcome = "confirmed" | "invalid";
+export type ConfirmOutcome =
+  | { readonly status: "confirmed"; readonly id: string; readonly email: string }
+  | { readonly status: "invalid" };
+
+const INVALID: ConfirmOutcome = { status: "invalid" };
 
 /**
  * 확인 링크 처리. 토큰 해시가 맞고 기한 안이면 confirmed로 바꾸고 토큰을 지운다.
  * 이미 확인한 링크를 다시 누르면 토큰이 없어 invalid(화면에서 "이미 확인했거나 만료"로 안내).
  */
 export async function confirmSubscription(db: SupabaseClient, token: string, now: Date = new Date()): Promise<ConfirmOutcome> {
-  if (!isConfirmTokenShape(token)) return "invalid";
+  if (!isConfirmTokenShape(token)) return INVALID;
   const notBefore = new Date(now.getTime() - CONFIRM_TTL_DAYS * DAY_MS).toISOString();
   const at = now.toISOString();
   const { data, error } = await db
@@ -127,9 +131,10 @@ export async function confirmSubscription(db: SupabaseClient, token: string, now
     .eq("confirm_token_hash", hashToken(token))
     .eq("status", "pending")
     .gte("confirm_sent_at", notBefore)
-    .select("id");
+    .select("id, email");
   if (error) throw new Error(`subscriber confirm failed: ${error.code ?? "unknown"}`);
-  return Array.isArray(data) && data.length > 0 ? "confirmed" : "invalid";
+  const row = Array.isArray(data) ? (data[0] as { id: string; email: string } | undefined) : undefined;
+  return row ? { status: "confirmed", id: row.id, email: row.email } : INVALID;
 }
 
 export interface ConfirmedSubscriber {
@@ -150,6 +155,29 @@ export async function confirmedSubscribers(db: SupabaseClient): Promise<readonly
     if (error) throw new Error(`subscribers query failed: ${error.code ?? "unknown"}`);
     const page = (data ?? []) as ConfirmedSubscriber[];
     rows.push(...page);
+    if (page.length < PAGE) break;
+  }
+  return rows;
+}
+
+export interface ConfirmedSubscriberWithDate extends ConfirmedSubscriber {
+  /** 구독을 확인한(수신 동의한) 시각. 2년 주기 확인의 기준. */
+  readonly confirmedAt: string;
+}
+
+/** 확인을 마친 구독자와 동의 시각(2년 주기 확인 안내용). */
+export async function confirmedSubscribersWithDate(db: SupabaseClient): Promise<readonly ConfirmedSubscriberWithDate[]> {
+  const rows: ConfirmedSubscriberWithDate[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db
+      .from(TABLE)
+      .select("id, email, confirmed_at")
+      .eq("status", "confirmed")
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error(`subscribers query failed: ${error.code ?? "unknown"}`);
+    const page = (data ?? []) as { id: string; email: string; confirmed_at: string | null }[];
+    for (const r of page) if (r.confirmed_at) rows.push({ id: r.id, email: r.email, confirmedAt: r.confirmed_at });
     if (page.length < PAGE) break;
   }
   return rows;

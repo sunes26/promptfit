@@ -1,12 +1,16 @@
+import { formatKstDate } from "@/lib/date/kst";
+
 export type ConfirmState = "ready" | "working" | "done" | "invalid" | "error";
 
 /** 구독 확인 페이지 문구(Figma '알림 메일 · 시안' 157:607 ①②③). */
-export function confirmCopy(state: ConfirmState): { title: string; description: string } {
+export function confirmCopy(state: ConfirmState, now: Date = new Date()): { title: string; description: string; receipt?: string } {
   switch (state) {
     case "done":
       return {
         title: "구독을 확인했어요",
         description: "다음 월요일부터 뉴스 브리핑을 보내 드려요. 그만 받고 싶으면 메일 아래 수신 거부를 눌러 주세요.",
+        // 수신 동의 처리 결과(정보통신망법 시행령 제62조의2): 전송자 명칭·날짜·결과.
+        receipt: `프롬핏 · ${formatKstDate(now)} · 뉴스 브리핑 수신 동의 처리 완료`,
       };
     case "invalid":
       return {

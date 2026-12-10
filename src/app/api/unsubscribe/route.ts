@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { currentEmailConfig } from "@/lib/email/config";
+import { sendSubscriberConsentNotice } from "@/lib/email/consent-notices";
+import { createEmailContext } from "@/lib/email/server";
 import { applyUnsubscribe } from "@/lib/email/unsubscribe";
 import { verifyUnsubscribe } from "@/lib/email/unsubscribe-token";
 import { reportError } from "@/lib/monitoring";
 import { rateLimit } from "@/lib/rate-limit";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 /**
  * 수신 거부. 두 곳에서 부른다.
@@ -54,10 +55,23 @@ export async function POST(request: Request): Promise<NextResponse> {
   const verified = verifyUnsubscribe(unsubscribeSecret, await readParams(request));
   if (!verified) return fail(400, "invalid_link");
 
-  const db = createSupabaseAdminClient();
-  if (!db) return fail(503, "not_configured");
+  const ctx = createEmailContext();
+  if (!ctx) return fail(503, "not_configured");
   try {
-    await applyUnsubscribe(db, verified);
+    // 비회원은 구독 행을 지우기 전에 수신 거부 처리 결과를 알린다. 알림이 실패해도 수신 거부는 그대로 진행한다.
+    await applyUnsubscribe(ctx.db, verified, async (subscriber) => {
+      try {
+        await sendSubscriberConsentNotice(ctx, {
+          subscriberId: subscriber.id,
+          email: subscriber.email,
+          action: "opt_out",
+          source: "unsubscribe",
+          now: new Date(),
+        });
+      } catch (error) {
+        reportError(error, { route: "unsubscribe/notice" });
+      }
+    });
   } catch (error) {
     reportError(error, { route: "unsubscribe" });
     return fail(500, "failed");

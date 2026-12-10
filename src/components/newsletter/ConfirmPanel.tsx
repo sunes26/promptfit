@@ -35,6 +35,11 @@ export function ConfirmPanel() {
     <section className="rounded-2xl border border-border-default bg-bg-card p-8" aria-live="polite">
       <h1 className="text-h3 font-bold text-text-primary">{copy.title}</h1>
       <p className="mt-3 text-body-sm leading-[1.7] text-text-secondary">{copy.description}</p>
+      {copy.receipt ? (
+        <p role="status" className="mt-3 text-caption font-medium text-text-primary">
+          {copy.receipt}
+        </p>
+      ) : null}
       {state === "ready" || state === "working" || state === "error" ? (
         <Button className="mt-6" onClick={submit} disabled={state === "working"}>
           {state === "working" ? "확인하는 중…" : "구독 확인하기"}
