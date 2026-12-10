@@ -121,8 +121,16 @@ export function Overlay({
 
   if (!mounted || typeof document === "undefined") return null;
 
+  // 닫힘 전환(EXIT_MS) 동안은 아직 DOM에 남아 있지만 닫힌 것으로 다룬다: inert로 초점·클릭을 막고
+  // aria-hidden으로 접근성 트리에서 뺀다(스크린리더가 사라지는 dialog를 읽지 않게).
+  const closing = !open;
   return createPortal(
-    <div className={clsx("fixed inset-0 z-50 flex", WRAPPER[placement], !dim && "pointer-events-none")}>
+    <div
+      data-overlay-state={closing ? "closing" : "open"}
+      inert={closing}
+      aria-hidden={closing ? "true" : undefined}
+      className={clsx("fixed inset-0 z-50 flex", WRAPPER[placement], (!dim || closing) && "pointer-events-none")}
+    >
       {dim ? (
         <div
           aria-hidden="true"

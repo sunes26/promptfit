@@ -70,3 +70,31 @@ describe("Drawer resetKey", () => {
     expect(scroller.scrollTop).toBe(0);
   });
 });
+
+describe("Drawer closing transition", () => {
+  it.each([
+    ["modal", true],
+    ["non-modal", false],
+  ])("hides the closing dialog from assistive tech and focus while it animates out (%s)", async (_label, dim) => {
+    const user = userEvent.setup();
+    render(<Harness dim={dim} />);
+    await user.click(screen.getByRole("button", { name: "열기" }));
+    const dialog = await screen.findByRole("dialog");
+    const wrapper = dialog.parentElement as HTMLElement;
+    expect(wrapper).not.toHaveAttribute("inert");
+    expect(wrapper).not.toHaveAttribute("aria-hidden");
+
+    await user.keyboard("{Escape}");
+
+    // 닫힘 전환 200ms 동안 DOM에는 남아 있지만, 접근성 트리·초점 대상에서는 빠져 있어야 한다
+    expect(document.body.contains(dialog)).toBe(true);
+    expect(wrapper).toHaveAttribute("inert");
+    expect(wrapper).toHaveAttribute("aria-hidden", "true");
+    expect(wrapper).toHaveAttribute("data-overlay-state", "closing");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "닫기" })).not.toBeInTheDocument();
+    expect(dialog.contains(document.activeElement)).toBe(false);
+
+    await waitFor(() => expect(document.body.contains(dialog)).toBe(false));
+  });
+});
