@@ -125,9 +125,10 @@ set search_path = ''
 as $$
 declare
   meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
-  consented boolean :=
-    (meta ->> 'over14') = 'true' and (meta ->> 'terms') = 'true' and (meta ->> 'privacy') = 'true';
-  marketing boolean := (meta ->> 'marketing_opt_in') = 'true';
+  consented boolean := coalesce(
+    (meta ->> 'over14') = 'true' and (meta ->> 'terms') = 'true' and (meta ->> 'privacy') = 'true', false);
+  -- 키가 없으면 비교 결과가 null 이라 not null 열에 넣을 때 가입이 실패한다. 반드시 false 로 바꾼다.
+  marketing boolean := coalesce((meta ->> 'marketing_opt_in') = 'true', false);
   consent_at timestamptz := case when consented then now() else null end;
 begin
   begin
