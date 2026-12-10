@@ -50,3 +50,11 @@ describe("boardPostText", () => {
     expect(boardPostText(post({ body: [""] }), 500)).toBe("");
   });
 });
+
+describe("서식 기호", () => {
+  it("설명과 구조화 데이터 글에는 서식 기호가 없다", () => {
+    const target = post({ body: ["**굵게** [문서](https://a.com)", "```", "- 항목", "```"] });
+    expect(boardPostDescription(target)).toBe("굵게 문서");
+    expect(boardPostText(target, 100)).toBe("굵게 문서 항목");
+  });
+});
