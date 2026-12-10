@@ -21,7 +21,7 @@ interface BoardPaginationProps {
 /** 데스크톱 페이지 이동. 모바일에서는 '더 보기'가 대신한다. */
 export function BoardPagination({ query, page, pageCount }: BoardPaginationProps) {
   if (pageCount <= 1) return null;
-  const hrefFor = (p: number) => boardListHref({ category: query.category, sort: query.sort, page: p });
+  const hrefFor = (p: number) => boardListHref({ category: query.category, sort: query.sort, q: query.q, page: p });
   return (
     <nav aria-label="페이지 이동" className="hidden justify-center pt-9 md:flex">
       <ul className="flex items-center gap-1.5">

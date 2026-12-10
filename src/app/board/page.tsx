@@ -5,9 +5,10 @@ import { Container } from "@/components/layout/Container";
 import { BoardHead } from "@/components/board/list/BoardHead";
 import { BoardListView } from "@/components/board/list/BoardListView";
 import { BoardSide } from "@/components/board/list/BoardSide";
-import { currentBoardNow, parseBoardSearchParams } from "@/lib/board";
+import { BOARD_BASE_PATH, currentBoardNow, parseBoardSearchParams, type BoardListResult } from "@/lib/board";
 import { boardListCanonicalPath } from "@/lib/board/list-canonical";
 import { getBoardRepository } from "@/lib/board/repository";
+import { checkBoardSearchLimit } from "@/lib/board/search-limit";
 import { boardListRobots } from "@/lib/board/seo-robots";
 import type { BoardCategoryId, BoardSort } from "@/lib/board/schema";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
@@ -31,24 +32,59 @@ interface BoardPageProps {
 /** 한 요청 안에서 저장소를 한 번만 만든다(generateMetadata와 본문이 같이 쓴다). */
 const requestRepository = cache(getBoardRepository);
 
+/** 검색 요청 한도는 요청당 한 번만 센다(generateMetadata와 본문이 같이 부른다). */
+const limitSearch = cache(checkBoardSearchLimit);
+
+const LIMITED_RESULT: BoardListResult = Object.freeze({
+  notices: [],
+  posts: [],
+  total: 0,
+  page: 1,
+  pageCount: 1,
+  hasMore: false,
+});
+
+/** 검색 결과는 색인하지 않는다(무한한 주소 조합·얇은 콘텐츠). 링크는 따라가게 둔다. */
+const SEARCH_ROBOTS: Metadata["robots"] = { index: false, follow: true };
+
 /**
  * 목록과 분류별 글 수. generateMetadata(robots 판단)와 본문이 같은 값을 쓰므로 요청당 한 번만 조회한다.
  * react cache는 인자를 참조로 비교하므로 원시값으로 받는다.
  */
-const loadList = cache(async (category: BoardCategoryId | "all", sort: BoardSort, page: number) => {
-  // DB 읽기는 프리렌더에 들어가면 안 되므로 요청 시점까지 기다린다(저장소가 오류로 삼키기 전에).
-  await io();
-  const repo = requestRepository();
-  const [result, counts] = await Promise.all([
-    repo.queryPosts({ category, sort, page }),
-    repo.getCategoryCounts(),
-  ]);
-  return { result, counts };
-});
+const loadList = cache(
+  async (category: BoardCategoryId | "all", sort: BoardSort, page: number, q: string | undefined) => {
+    // DB 읽기는 프리렌더에 들어가면 안 되므로 요청 시점까지 기다린다(저장소가 오류로 삼키기 전에).
+    await io();
+    const repo = requestRepository();
+    if (q) {
+      const limit = await limitSearch();
+      if (!limit.ok) {
+        return {
+          result: LIMITED_RESULT,
+          counts: await repo.getCategoryCounts(),
+          retryAfter: limit.retryAfter,
+        };
+      }
+    }
+    const [result, counts] = await Promise.all([
+      repo.queryPosts({ category, sort, page, ...(q ? { q } : {}) }),
+      repo.getCategoryCounts(),
+    ]);
+    return { result, counts, retryAfter: undefined };
+  },
+);
 
 export async function generateMetadata({ searchParams }: BoardPageProps): Promise<Metadata> {
   const query = parseBoardSearchParams(await searchParams);
-  const { result, counts } = await loadList(query.category, query.sort, query.page);
+  const { result, counts } = await loadList(query.category, query.sort, query.page, query.q);
+  if (query.q) {
+    return {
+      title: `‘${query.q}’ 검색 결과 · ${TITLE}`,
+      description: DESCRIPTION,
+      alternates: { canonical: BOARD_BASE_PATH },
+      robots: SEARCH_ROBOTS,
+    };
+  }
   const path = boardListCanonicalPath(query);
   return {
     title: TITLE,
@@ -72,17 +108,23 @@ export default async function BoardPage({ searchParams }: BoardPageProps) {
   await io();
   const now = currentBoardNow();
   const repo = requestRepository();
-  const [{ result, counts }, popular, unanswered] = await Promise.all([
-    loadList(query.category, query.sort, query.page),
+  const [{ result, counts, retryAfter }, popular, unanswered] = await Promise.all([
+    loadList(query.category, query.sort, query.page, query.q),
     repo.getPopularThisWeek(5),
     repo.getUnansweredQuestions(3),
   ]);
   return (
     <Container as="section">
       <div className="mx-auto max-w-[1200px] pb-0 md:pb-[72px]">
-        <BoardHead />
+        <BoardHead q={query.q} />
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_296px] lg:items-start lg:gap-9">
-          <BoardListView query={query} result={result} counts={counts} now={now} />
+          <BoardListView
+            query={query}
+            result={result}
+            counts={counts}
+            now={now}
+            searchRetryAfter={retryAfter}
+          />
           <BoardSide popular={popular} unanswered={unanswered} now={now} />
         </div>
       </div>

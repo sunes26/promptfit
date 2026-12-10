@@ -8,6 +8,7 @@ import {
   getCategoryCounts,
   getPopularThisWeek,
   getUnansweredQuestions,
+  matchesBoardSearch,
   queryBoardPosts,
 } from "./query";
 
@@ -156,5 +157,31 @@ describe("getUnansweredQuestions", () => {
   });
   it("limit를 따른다", () => {
     expect(getUnansweredQuestions(1)).toHaveLength(1);
+  });
+});
+
+describe("queryBoardPosts 검색", () => {
+  const search = (q: string, over: Partial<Parameters<typeof queryBoardPosts>[0]> = {}) =>
+    queryBoardPosts({ category: "all", sort: "latest", page: 1, q, ...over });
+
+  it("제목·본문에 낱말이 모두 든 글만, 공지는 고정하지 않고 결과에 섞는다", () => {
+    const result = search("프롬프트 챌린지");
+    expect(result.notices).toEqual([]);
+    expect(result.posts.length).toBeGreaterThan(0);
+    for (const post of result.posts) expect(matchesBoardSearch(post, "프롬프트 챌린지")).toBe(true);
+    expect(result.posts.some((p) => p.category === "notice")).toBe(true);
+    expect(result.total).toBe(BOARD_POSTS.filter((p) => matchesBoardSearch(p, "프롬프트 챌린지")).length);
+  });
+
+  it("조사가 붙은 한국어도 부분 일치로 찾고 대소문자를 가리지 않는다", () => {
+    const post = BOARD_POSTS.find((p) => p.title.includes("ChatGPT"))!;
+    expect(matchesBoardSearch(post, "chatgpt")).toBe(true);
+    expect(matchesBoardSearch({ ...post, title: "프롬프트를 고쳤어요", body: ["x"] }, "프롬프트")).toBe(true);
+  });
+
+  it("없는 낱말이면 빈 결과, 분류를 고르면 그 분류만", () => {
+    expect(search("존재하지않는낱말xyz")).toMatchObject({ total: 0, posts: [], pageCount: 1 });
+    const tips = search("프롬프트", { category: "tips" });
+    for (const post of tips.posts) expect(post.category).toBe("tips");
   });
 });

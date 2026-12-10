@@ -35,8 +35,15 @@ const CHAIN_METHODS = [
   "single",
 ] as const;
 
-function createBuilder(kind: FakeCall["kind"], name: string, resolve: FakeResolver, args?: unknown) {
-  const ops: FakeOp[] = kind === "rpc" ? [["rpc", args]] : [];
+function createBuilder(
+  kind: FakeCall["kind"],
+  name: string,
+  resolve: FakeResolver,
+  args?: unknown,
+  rpcOptions?: unknown,
+) {
+  const ops: FakeOp[] =
+    kind === "rpc" ? [["rpc", args, ...(rpcOptions === undefined ? [] : [rpcOptions])]] : [];
   const builder: Record<string, unknown> = {
     then(onFulfilled: (value: FakeResult) => unknown, onRejected?: (reason: unknown) => unknown) {
       const result = resolve({ kind, name, ops });
@@ -69,7 +76,8 @@ export function createFakeClient(options: FakeClientOptions) {
   };
   const client = {
     from: (table: string) => createBuilder("from", table, record),
-    rpc: (fn: string, args?: unknown) => createBuilder("rpc", fn, record, args),
+    rpc: (fn: string, args?: unknown, rpcOptions?: unknown) =>
+      createBuilder("rpc", fn, record, args, rpcOptions),
     auth: {
       getUser: async () => ({
         data: { user: options.user ?? null },

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { boardListHref, type BoardListQuery, type BoardListResult } from "@/lib/board";
 
-
 interface BoardMoreLinkProps {
   query: BoardListQuery;
   result: BoardListResult;
@@ -13,7 +12,7 @@ interface BoardMoreLinkProps {
  */
 export function BoardMoreLink({ query, result }: BoardMoreLinkProps) {
   if (!result.hasMore && result.page <= 1) return null;
-  const base = { category: query.category, sort: query.sort };
+  const base = { category: query.category, sort: query.sort, q: query.q };
   return (
     <div className="flex flex-col gap-2 pb-9 pt-[22px] md:hidden">
       {result.hasMore && (

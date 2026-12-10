@@ -14,11 +14,13 @@ const TABS: readonly { id: TabId; label: string }[] = [{ id: "all", label: "전�
 interface BoardTabsProps {
   active: TabId;
   sort: BoardSort;
+  /** 검색 중이면 검색어. 탭을 바꿔도 검색은 유지하고, 전체 글 수 대신 숫자를 숨긴다(결과 수와 헷갈리지 않게). */
+  q?: string;
   counts: Readonly<Record<TabId, number>>;
 }
 
 /** 분류 탭. 링크로 이동하고(page는 1로), 정렬은 유지한다. 모바일은 가로 스크롤이며 선택 탭을 가운데로 맞춘다. */
-export function BoardTabs({ active, sort, counts }: BoardTabsProps) {
+export function BoardTabs({ active, sort, q, counts }: BoardTabsProps) {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export function BoardTabs({ active, sort, counts }: BoardTabsProps) {
           return (
             <li key={tab.id}>
               <Link
-                href={boardListHref({ category: tab.id, sort })}
+                href={boardListHref({ category: tab.id, sort, q })}
                 aria-current={selected ? "page" : undefined}
                 className={cn(
                   "inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 py-[11px] text-[0.875rem] md:py-3 md:text-[0.9375rem]",
@@ -50,14 +52,16 @@ export function BoardTabs({ active, sort, counts }: BoardTabsProps) {
                 )}
               >
                 {tab.label}
-                <span
-                  className={cn(
-                    "hidden text-[0.75rem] font-medium md:inline",
-                    selected ? "text-accent" : "text-text-tertiary",
-                  )}
-                >
-                  {formatCount(counts[tab.id])}
-                </span>
+                {q ? null : (
+                  <span
+                    className={cn(
+                      "hidden text-[0.75rem] font-medium md:inline",
+                      selected ? "text-accent" : "text-text-tertiary",
+                    )}
+                  >
+                    {formatCount(counts[tab.id])}
+                  </span>
+                )}
               </Link>
             </li>
           );
