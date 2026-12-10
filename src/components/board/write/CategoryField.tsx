@@ -1,5 +1,5 @@
 import { Select, type SelectOption } from "@/components/ui/Select";
-import { BOARD_CATEGORIES } from "@/lib/board/schema";
+import { BOARD_CATEGORIES } from "@/lib/board/categories";
 
 interface CategoryFieldProps {
   value: string;

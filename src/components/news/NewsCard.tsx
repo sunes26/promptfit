@@ -3,7 +3,7 @@ import { cn } from "@/components/ui/cn";
 import { ImageCredit } from "@/components/news/ImageCredit";
 import { NewsMediaView } from "@/components/news/media/NewsMediaView";
 import { NewsBookmarkButton } from "@/components/news/week/BookmarkButton";
-import { formatIssueNumber, newsItemPath } from "@/lib/news";
+import { formatIssueNumber, newsItemPath } from "@/lib/news/paths";
 import type { NewsItem } from "@/lib/news/schema";
 
 export interface NewsCardProps {
@@ -17,7 +17,14 @@ export interface NewsCardProps {
   priority?: boolean;
 }
 
-export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summaryOnly = false, priority = false }: NewsCardProps) {
+export function NewsCard({
+  weekSlug,
+  item,
+  bookmarked,
+  onToggleBookmark,
+  summaryOnly = false,
+  priority = false,
+}: NewsCardProps) {
   const issue = formatIssueNumber(item.id);
   return (
     <article
@@ -25,14 +32,24 @@ export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summary
       className="group/card relative flex h-full flex-col rounded-[20px] border border-border-strong bg-bg-card p-5 shadow-card transition-[border-color,box-shadow] hover:border-accent-border hover:shadow-popover focus-within:border-accent focus-within:shadow-popover"
     >
       <header className="flex items-center gap-2">
-        <span className="rounded-full bg-accent-badge px-2 py-0.5 text-label font-bold text-accent-strong">#{issue}</span>
+        <span className="rounded-full bg-accent-badge px-2 py-0.5 text-label font-bold text-accent-strong">
+          #{issue}
+        </span>
         <span className="relative z-10 ml-auto -mr-2 -mt-2">
-          <NewsBookmarkButton pressed={bookmarked} title={item.title} onToggle={() => onToggleBookmark(item.id)} />
+          <NewsBookmarkButton
+            pressed={bookmarked}
+            title={item.title}
+            onToggle={() => onToggleBookmark(item.id)}
+          />
         </span>
       </header>
-      {summaryOnly ? null : <NewsMediaView media={item.media} size="card" className="mt-3" priority={priority} />}
+      {summaryOnly ? null : (
+        <NewsMediaView media={item.media} size="card" className="mt-3" priority={priority} />
+      )}
       <h3 className="mt-4 line-clamp-3 text-h4 font-bold text-text-primary">{item.title}</h3>
-      {summaryOnly ? null : <p className="mt-2 line-clamp-3 text-body-sm text-text-secondary">{item.subtitle}</p>}
+      {summaryOnly ? null : (
+        <p className="mt-2 line-clamp-3 text-body-sm text-text-secondary">{item.subtitle}</p>
+      )}
       <hr className="my-4 border-border-default" />
       <ul className="flex flex-1 flex-col gap-2">
         {item.bullets.map((bullet) => (
@@ -42,7 +59,9 @@ export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summary
           </li>
         ))}
       </ul>
-      <footer className={cn("mt-5 flex items-center justify-between gap-3 border-t border-border-default pt-4")}>
+      <footer
+        className={cn("mt-5 flex items-center justify-between gap-3 border-t border-border-default pt-4")}
+      >
         <div className="flex min-w-0 flex-col text-label text-text-tertiary">
           <span className="truncate">출처: {item.source}</span>
           {summaryOnly ? null : <ImageCredit item={item} className="truncate" />}

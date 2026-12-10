@@ -1,8 +1,9 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { cn } from "@/components/ui/cn";
-import { boardListHref, formatCount } from "@/lib/board";
-import { BOARD_SORTS, type BoardCategoryId, type BoardSort } from "@/lib/board/schema";
+import { BOARD_SORTS, type BoardCategoryId, type BoardSort } from "@/lib/board/categories";
+import { formatCount } from "@/lib/board/format";
+import { boardListHref } from "@/lib/board/search-params";
 
 interface BoardSortRowProps {
   total: number;
@@ -30,7 +31,9 @@ export function BoardSortRow({ total, category, sort }: BoardSortRowProps) {
                   aria-current={option.id === sort ? "true" : undefined}
                   className={cn(
                     "whitespace-nowrap",
-                    option.id === sort ? "font-bold text-text-primary" : "text-text-secondary hover:text-text-primary",
+                    option.id === sort
+                      ? "font-bold text-text-primary"
+                      : "text-text-secondary hover:text-text-primary",
                   )}
                 >
                   {option.label}

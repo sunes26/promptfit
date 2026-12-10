@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { deleteCommentAction, toggleCommentLikeAction } from "@/app/board/actions";
 import { cn } from "@/components/ui/cn";
-import { formatCount } from "@/lib/board";
+import { formatCount } from "@/lib/board/format";
 import { ACTION_ACTIVE, ACTION_BUTTON_SMALL, ACTION_IDLE } from "./action-styles";
 import { CommentForm } from "./CommentForm";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
@@ -28,7 +28,8 @@ interface CommentActionsProps {
   canReply?: boolean;
 }
 
-const TEXT_BUTTON = "text-[0.75rem] text-text-tertiary underline underline-offset-4 hover:text-text-secondary";
+const TEXT_BUTTON =
+  "text-[0.75rem] text-text-tertiary underline underline-offset-4 hover:text-text-secondary";
 
 /** 댓글 아래 한 줄: 추천 · 답글 · 삭제(내 댓글) · 신고. 추천은 낙관적으로 바꾸고 실패하면 되돌린다. */
 export function CommentActions({
@@ -114,7 +115,11 @@ export function CommentActions({
         ) : null}
         <ReportButton targetType="comment" targetId={commentId} loggedIn={loggedIn} />
       </div>
-      <p role="status" aria-live="polite" className={cn("text-[0.75rem] text-text-secondary", !notice && "hidden")}>
+      <p
+        role="status"
+        aria-live="polite"
+        className={cn("text-[0.75rem] text-text-secondary", !notice && "hidden")}
+      >
         {notice?.text}
         {notice?.login ? (
           <>

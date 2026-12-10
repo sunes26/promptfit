@@ -1,25 +1,21 @@
 import { z } from "zod";
 
-/** 게시판 분류. 'notice'는 운영팀 공지 전용이며 분류 탭에는 나오지 않는다. */
-export const BOARD_CATEGORIES = [
-  { id: "question", label: "질문" },
-  { id: "prompt", label: "프롬프트 공유" },
-  { id: "tips", label: "쓰는 법·팁" },
-  { id: "showcase", label: "만든 것 자랑" },
-  { id: "chat", label: "잡담" },
-] as const;
+import {
+  BOARD_CATEGORIES,
+  BOARD_CATEGORY_IDS,
+  BOARD_SORTS,
+  BOARD_SORT_IDS,
+  type BoardCategoryId,
+  type BoardPostCategory,
+  type BoardSort,
+} from "./categories";
 
-export const boardCategoryIdSchema = z.enum(["question", "prompt", "tips", "showcase", "chat"]);
-export type BoardCategoryId = z.infer<typeof boardCategoryIdSchema>;
-export type BoardPostCategory = BoardCategoryId | "notice";
+// 분류·정렬 목록은 zod가 없는 categories.ts에 있다(클라이언트 번들에 스키마가 함께 들어가지 않게). 기존 import 경로를 위해 다시 내보낸다.
+export { BOARD_CATEGORIES, BOARD_SORTS };
+export type { BoardCategoryId, BoardPostCategory, BoardSort };
 
-export const BOARD_SORTS = [
-  { id: "latest", label: "최신순" },
-  { id: "popular", label: "인기순" },
-  { id: "comments", label: "댓글 많은 순" },
-] as const;
-export const boardSortSchema = z.enum(["latest", "popular", "comments"]);
-export type BoardSort = z.infer<typeof boardSortSchema>;
+export const boardCategoryIdSchema = z.enum(BOARD_CATEGORY_IDS);
+export const boardSortSchema = z.enum(BOARD_SORT_IDS);
 
 const isoDateTime = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/); // 예: 2026-12-09T09:41 (KST 기준 표기)
 

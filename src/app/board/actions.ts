@@ -1,10 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { reportError } from "@/lib/monitoring";
-import { resolveActionContext, resolveAnonymousClient } from "@/lib/board/action-context";
+import { resolveActionContext } from "@/lib/board/action-context";
 import { failure, isExpectedDeleteRejection, mapDbError, mapDeleteError } from "@/lib/board/action-errors";
 import { createCommentSchema, parseInput, reportSchema, targetIdSchema } from "@/lib/board/action-schemas";
 import { COMMENT_LIKE, POST_LIKE, POST_SCRAP, toggleMembership } from "@/lib/board/action-toggle";
@@ -16,9 +15,6 @@ import type {
 } from "@/lib/board/action-types";
 import { BOARD_BASE_PATH, boardPostPath } from "@/lib/board/constants";
 import { validateEdit, validateWrite, type WriteFormValues } from "@/lib/board/write-schema";
-
-const VIEW_COOKIE_PREFIX = "bv_";
-const VIEW_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24;
 
 function asText(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -207,7 +203,12 @@ export async function toggleCommentLikeAction(commentId: unknown): Promise<Toggl
   const session = await resolveActionContext();
   if (!session.ok) return session;
   try {
-    const result = await toggleMembership(session.ctx.supabase, COMMENT_LIKE, parsed.data, session.ctx.userId);
+    const result = await toggleMembership(
+      session.ctx.supabase,
+      COMMENT_LIKE,
+      parsed.data,
+      session.ctx.userId,
+    );
     return result.ok ? { ok: true, liked: result.active } : result;
   } catch (error) {
     reportError(error, { where: "board/toggleCommentLike" });
@@ -242,26 +243,5 @@ export async function reportAction(input: unknown): Promise<ActionResult> {
   return { ok: true };
 }
 
-/** 조회수 +1. 같은 사람은 글마다 24시간에 한 번만 센다. 실패는 조용히 넘긴다(대략치). */
-export async function recordViewAction(postId: unknown): Promise<void> {
-  const parsed = parseInput(targetIdSchema, postId);
-  if (!parsed.ok) return;
-  try {
-    const cookieStore = await cookies();
-    const cookieName = `${VIEW_COOKIE_PREFIX}${parsed.data}`;
-    if (cookieStore.has(cookieName)) return;
-    const supabase = await resolveAnonymousClient();
-    if (!supabase) return;
-    const { error } = await supabase.rpc("increment_post_views", { p_post_id: parsed.data });
-    if (error) return;
-    cookieStore.set(cookieName, "1", {
-      httpOnly: true,
-      sameSite: "lax",
-      maxAge: VIEW_COOKIE_MAX_AGE_SECONDS,
-      path: BOARD_BASE_PATH,
-      secure: process.env.NODE_ENV === "production",
-    });
-  } catch {
-    // 조회수는 대략치라 실패해도 화면에는 영향이 없다.
-  }
-}
+// 조회수 기록은 서버 액션이 아니라 Route Handler(src/app/api/board/[id]/view/route.ts)다.
+// 서버 액션에서 쿠키를 쓰면 Next가 현재 글 화면을 서버에서 한 번 더 그려 DB 조회가 두 배가 된다.

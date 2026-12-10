@@ -1,10 +1,5 @@
 import { BOARD_BASE_PATH } from "./constants";
-import {
-  boardCategoryIdSchema,
-  boardSortSchema,
-  type BoardCategoryId,
-  type BoardSort,
-} from "./schema";
+import { isBoardCategoryId, isBoardSort, type BoardCategoryId, type BoardSort } from "./categories";
 
 export interface BoardListQuery {
   category: BoardCategoryId | "all";
@@ -21,13 +16,11 @@ export const DEFAULT_BOARD_QUERY: BoardListQuery = Object.freeze({
 type RawSearchParams = Record<string, string | string[] | undefined>;
 
 function parseCategory(value: unknown): BoardListQuery["category"] {
-  const parsed = boardCategoryIdSchema.safeParse(value);
-  return parsed.success ? parsed.data : DEFAULT_BOARD_QUERY.category;
+  return isBoardCategoryId(value) ? value : DEFAULT_BOARD_QUERY.category;
 }
 
 function parseSort(value: unknown): BoardSort {
-  const parsed = boardSortSchema.safeParse(value);
-  return parsed.success ? parsed.data : DEFAULT_BOARD_QUERY.sort;
+  return isBoardSort(value) ? value : DEFAULT_BOARD_QUERY.sort;
 }
 
 function parsePage(value: unknown): number {

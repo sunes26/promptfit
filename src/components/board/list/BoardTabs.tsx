@@ -3,15 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { cn } from "@/components/ui/cn";
-import { boardListHref, formatCount } from "@/lib/board";
-import { BOARD_CATEGORIES, type BoardCategoryId, type BoardSort } from "@/lib/board/schema";
+import { BOARD_CATEGORIES, type BoardCategoryId, type BoardSort } from "@/lib/board/categories";
+import { formatCount } from "@/lib/board/format";
+import { boardListHref } from "@/lib/board/search-params";
 
 type TabId = BoardCategoryId | "all";
 
-const TABS: readonly { id: TabId; label: string }[] = [
-  { id: "all", label: "전체" },
-  ...BOARD_CATEGORIES,
-];
+const TABS: readonly { id: TabId; label: string }[] = [{ id: "all", label: "전체" }, ...BOARD_CATEGORIES];
 
 interface BoardTabsProps {
   active: TabId;

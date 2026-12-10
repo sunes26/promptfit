@@ -17,3 +17,15 @@ export function boardPostPath(id: number): string {
 export function boardEditPath(id: number): string {
   return `${BOARD_BASE_PATH}/${id}/edit`;
 }
+
+/** 조회수 기록 API 주소. 서버 액션이 아니라 Route Handler라서 쿠키를 써도 글 화면을 다시 그리지 않는다. */
+export function boardViewApiPath(id: number): string {
+  return `/api/board/${id}/view`;
+}
+
+/** 같은 사람이 글마다 24시간에 한 번만 세도록 거는 쿠키. 조회수 API 주소에서만 서버로 간다. */
+export const VIEW_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24;
+
+export function viewCookieName(id: number): string {
+  return `bv_${id}`;
+}
