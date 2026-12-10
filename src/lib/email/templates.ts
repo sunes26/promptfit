@@ -47,7 +47,7 @@ export function renderCommentEmail(input: CommentEmailInput, links: FooterLinks)
     ? `${input.commenterNickname} 님이 글 「${input.postTitle}」의 회원님 댓글에 답글을 남겼어요.`
     : `${input.commenterNickname} 님이 회원님의 글 「${input.postTitle}」에 댓글을 남겼어요.`;
   const footer: FooterInput = { ...links, reason: "이 메일은 알림 설정에서 '내 글에 댓글이 달리면'을 켠 회원에게 보냈어요." };
-  const quote = `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px;"><tr><td style="padding:14px 16px;background:${MAIL_COLORS.surface};border-left:3px solid ${MAIL_COLORS.accent};border-radius:8px;">${mailText(`${input.commenterNickname} · ${input.commentedAtLabel}`, "label")}<p style="margin:0;font-size:14px;line-height:1.65;color:${MAIL_COLORS.textPrimary};">${escapeHtml(preview)}</p></td></tr></table>`;
+  const quote = `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 20px;"><tr><td style="padding:14px 16px;background:${MAIL_COLORS.surface};border:1px solid ${MAIL_COLORS.border};border-radius:8px;">${mailText(`${input.commenterNickname} · ${input.commentedAtLabel}`, "label")}<p style="margin:0;font-size:14px;line-height:1.65;color:${MAIL_COLORS.textPrimary};">${escapeHtml(preview)}</p></td></tr></table>`;
   const bodyHtml = [
     mailText(input.isReply ? "새 답글이 달렸어요" : "새 댓글이 달렸어요", "h2"),
     mailText(lead, "body"),
