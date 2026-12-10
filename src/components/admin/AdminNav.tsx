@@ -1,10 +1,30 @@
 "use client";
 
+import { ChartColumn, FileCheck, FileText, Flag, LayoutGrid, Lightbulb, Mail, MessageSquare, Shield, SlidersHorizontal, TriangleAlert, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/components/ui/cn";
 
+/** 시안 사이드바 아이콘. 서버에서 만든 메뉴를 넘기므로 이름으로 고른다. */
+const ICONS = {
+  dashboard: LayoutGrid,
+  reports: Flag,
+  board: MessageSquare,
+  errors: TriangleAlert,
+  courses: Lightbulb,
+  contact: Mail,
+  members: Users,
+  stats: ChartColumn,
+  content: FileCheck,
+  settings: SlidersHorizontal,
+  banned: Shield,
+  audit: FileText,
+} as const;
+
+export type AdminNavIcon = keyof typeof ICONS;
+
 export interface AdminNavItem {
+  readonly icon: AdminNavIcon;
   readonly href: string;
   readonly label: string;
   /** 미처리 건수. 0이면 뱃지를 그리지 않는다. */
@@ -32,6 +52,7 @@ export function AdminNav({ groups }: { groups: readonly AdminNavGroup[] }) {
           <ul className="flex flex-col gap-0.5">
             {group.items.map((item) => {
               const active = isActive(pathname, item.href);
+              const Icon = ICONS[item.icon];
               return (
                 <li key={item.href}>
                   <Link
@@ -44,7 +65,10 @@ export function AdminNav({ groups }: { groups: readonly AdminNavGroup[] }) {
                         : "text-text-inverse/80 hover:bg-text-inverse/10 hover:text-text-inverse",
                     )}
                   >
-                    <span>{item.label}</span>
+                    <span className="flex items-center gap-2.5">
+                      <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+                      {item.label}
+                    </span>
                     {item.count ? (
                       <span
                         className="inline-flex min-w-5 items-center justify-center rounded-full bg-error-strong px-1.5 py-0.5 text-label font-bold leading-none text-text-inverse"
