@@ -43,6 +43,7 @@ const COLUMNS: readonly FooterColumn[] = [
   {
     title: "정책",
     links: [
+      { href: "/about", label: "프롬핏 소개" },
       { href: "/contact", label: "문의하기" },
       { href: "/terms", label: "이용약관" },
       { href: "/privacy", label: "개인정보처리방침", emphasis: true },

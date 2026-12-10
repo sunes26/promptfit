@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Modal } from "./Modal";
 
@@ -13,6 +13,9 @@ function Harness() {
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="3강 완료">
         <button type="button">다음 강의</button>
+        <button type="button" onClick={() => setOpen(false)}>
+          취소
+        </button>
       </Modal>
     </>
   );
@@ -37,6 +40,31 @@ describe("Modal", () => {
     await screen.findByRole("dialog");
     expect(opener).not.toHaveFocus();
     await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(opener).toHaveFocus();
+  });
+
+  // Safari·macOS는 버튼을 클릭해도 초점을 주지 않는다. 그래도 닫으면 누른 버튼으로 돌아와야 한다.
+  it("여는 버튼이 클릭으로 초점을 받지 못해도 ESC로 닫으면 그 버튼으로 돌아온다", async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    const opener = screen.getByRole("button", { name: "열기" });
+    fireEvent.pointerDown(opener);
+    fireEvent.click(opener);
+    expect(opener).not.toHaveFocus();
+    await screen.findByRole("dialog");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(opener).toHaveFocus();
+  });
+
+  it("여는 버튼이 클릭으로 초점을 받지 못해도 취소로 닫으면 그 버튼으로 돌아온다", async () => {
+    render(<Harness />);
+    const opener = screen.getByRole("button", { name: "열기" });
+    fireEvent.pointerDown(opener);
+    fireEvent.click(opener);
+    await screen.findByRole("dialog");
+    fireEvent.click(screen.getByRole("button", { name: "취소" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(opener).toHaveFocus();
   });

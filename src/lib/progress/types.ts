@@ -49,6 +49,11 @@ export interface ProgressState {
   /** courseId 목록 */
   waitlist: string[];
   bookmarks: BookmarkItem[];
+  /**
+   * 학습한 날(한국 날짜 "YYYY-MM-DD", 오름차순, 최대 400개). 강의 안 학습 행동이 있던 날을 기록한다.
+   * 선택 필드라 옛 저장값에는 없을 수 있다.
+   */
+  activeDays?: string[];
 }
 
 export interface LessonRef {

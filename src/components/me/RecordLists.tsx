@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Award, CheckCircle2, type LucideIcon } from "lucide-react";
+import { Award, CheckCircle2, Lock, type LucideIcon } from "lucide-react";
 import { lessonLabel } from "@/components/learn/lesson-label";
 import { effectiveRecord, effectiveStatus, type ProgressState } from "@/lib/progress";
+import type { Achievement } from "./achievements";
 import { formatDate } from "./format";
 import type { MeCourse } from "./types";
 
@@ -65,26 +66,45 @@ export function CompletedList({ courses, state }: ListProps) {
   );
 }
 
-export function BadgeList({ courses, state }: ListProps) {
-  const earned = courses.flatMap((course) => {
-    const badge = state.badges[course.id];
-    return badge ? [{ course, at: badge.earnedAt }] : [];
-  });
-  if (earned.length === 0) {
-    return (
-      <EmptyBox icon={Award} title="아직 받은 배지가 없어요" text="코스의 모든 강의를 마치면 수료 배지를 받아요." />
-    );
-  }
+interface AchievementListProps {
+  items: readonly Achievement[];
+}
+
+/** "2026-12-08" → "2026.12.08" */
+const dotDay = (day: string): string => day.replaceAll("-", ".");
+
+/** 받은 배지와 아직 못 받은 배지(흐리게·조건 표시). */
+export function AchievementList({ items }: AchievementListProps) {
   return (
-    <ul className={`${BOX} divide-y divide-border-default`}>
-      {earned.map(({ course, at }) => (
-        <li key={course.id} className="flex min-h-[72px] items-center gap-3 px-5 py-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-teal-weak text-teal-strong">
-            <Award aria-hidden="true" strokeWidth={1.75} className="size-5" />
+    <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
+      {items.map((a) => (
+        <li
+          key={a.id}
+          className={`flex min-h-[88px] items-center gap-3.5 rounded-card px-[18px] py-4 ${
+            a.earned ? "border border-border-default bg-bg-card" : "bg-bg-surface"
+          }`}
+        >
+          <span
+            className={`grid size-12 shrink-0 place-items-center rounded-full ${
+              a.earned ? "bg-accent-weak text-accent" : "bg-border-default text-text-tertiary"
+            }`}
+          >
+            {a.earned ? (
+              <Award aria-hidden="true" strokeWidth={1.75} className="size-6" />
+            ) : (
+              <Lock aria-hidden="true" strokeWidth={1.75} className="size-5" />
+            )}
           </span>
-          <div>
-            <p className="text-body-sm font-bold text-text-primary">{course.title} 수료</p>
-            <p className="text-caption text-text-secondary">{formatDate(at)} 받음</p>
+          <div className="min-w-0">
+            <p className={`text-body-sm font-bold ${a.earned ? "text-text-primary" : "text-text-secondary"}`}>
+              {a.title}
+              {a.earned ? null : <span className="sr-only"> (아직 못 받음)</span>}
+            </p>
+            <p className="text-caption text-text-secondary">
+              {a.description}
+              {a.earned && a.earnedDay ? ` · ${dotDay(a.earnedDay)}` : ""}
+              {!a.earned && a.progress && a.progress.value > 0 ? ` · 지금 ${a.progress.value}/${a.progress.goal}` : ""}
+            </p>
           </div>
         </li>
       ))}

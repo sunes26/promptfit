@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { progressStore } from "@/lib/progress/store";
+import { kstDay } from "@/lib/progress/activity";
 import { LearningRecord } from "./LearningRecord";
 import { MeStats } from "./MeStats";
 import type { MeCourse } from "./types";
@@ -77,5 +78,20 @@ describe("LearningRecord", () => {
     fireEvent.click(screen.getByRole("button", { name: "사과 메일 쓰기 북마크 해제" }));
     expect(screen.queryByRole("link", { name: "사과 메일 쓰기" })).toBeNull();
     expect(screen.getByText("저장한 북마크가 없어요")).toBeInTheDocument();
+  });
+
+  it("연속 학습 카드와 배지(받은 것·잠긴 것)를 보여 준다", () => {
+    act(() => {
+      progressStore.completeLesson("beginner", "l1");
+    });
+    const today = kstDay(new Date()) ?? "";
+    render(<LearningRecord courses={courses} today={today} />);
+    expect(screen.getByText("1일")).toBeInTheDocument();
+    expect(screen.getByText("오늘도 배웠어요. 내일 오면 2일째예요.")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "최근 14일 학습 기록" }).children).toHaveLength(14);
+    const badges = screen.getByRole("heading", { name: /받은 배지/ });
+    expect(badges).toHaveTextContent("받은 배지 1 / 7");
+    expect(screen.getByText("첫 강의 완료")).toBeInTheDocument();
+    expect(screen.getByText(/강의 5개를 마치면 받아요 · 지금 1\/5/)).toBeInTheDocument();
   });
 });
