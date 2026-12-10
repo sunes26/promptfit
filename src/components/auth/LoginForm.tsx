@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { authErrorMessage, isValidEmail, nextFromSearch } from "@/lib/auth/rules";
+import { authErrorMessage, isValidEmail, nextFromSearch, SIGNUP_BLOCKED_MESSAGE } from "@/lib/auth/rules";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { AuthNotReady, OAuthButtons, OrEmail } from "./OAuthButtons";
@@ -13,12 +13,17 @@ import { PasswordInput } from "./PasswordInput";
 
 const ERROR_ID = "login-error";
 
+const noSubscribe = () => () => {};
+const blockedFromUrl = () => new URLSearchParams(window.location.search).get("error") === "signup";
+
 /** 로그인: 카카오·구글, 또는 이메일+비밀번호 */
 export function LoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  // 소셜 가입이 거절되면 /auth/callback이 ?error=signup 으로 보낸다. 서버 렌더에서는 없다고 본다.
+  const signupBlocked = useSyncExternalStore(noSubscribe, blockedFromUrl, () => false);
   const [busy, setBusy] = useState(false);
   const ready = readSupabaseEnv() !== null;
 
@@ -58,7 +63,7 @@ export function LoginForm() {
         <Input label="이메일" type="email" autoComplete="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} disabled={!ready} {...errorLink} />
         <PasswordInput label="비밀번호" autoComplete="current-password" placeholder="비밀번호 입력" value={password} onChange={(e) => setPassword(e.target.value)} disabled={!ready} {...errorLink} />
         <p id={ERROR_ID} role="alert" className="min-h-5 text-caption text-pen-red">
-          {error ?? ""}
+          {error ?? (signupBlocked ? SIGNUP_BLOCKED_MESSAGE : "")}
         </p>
         <Button type="submit" size="lg" disabled={!ready || busy}>
           {busy ? "로그인하는 중…" : "로그인"}

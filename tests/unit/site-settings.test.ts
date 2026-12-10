@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { SIGNUP_BLOCKED_MESSAGE, authErrorMessage } from "@/lib/auth/rules";
 import { mapDbError } from "@/lib/board/action-errors";
 import { activeBanner, kstDate, parseBanner, parseFeatures, parseSiteSettings } from "@/lib/site-settings";
 
@@ -34,8 +35,16 @@ describe("사이트 설정", () => {
   });
 
   it("DB 거절 이름은 안내 문구가 된다", () => {
-    expect(mapDbError({ message: "board_banned_word" }, "post").message).toContain("쓸 수 없는 표현");
+    expect(mapDbError({ message: "board_banned_word" }, "post").message).toContain("사용할 수 없는 표현");
     expect(mapDbError({ message: "board_write_closed" }, "comment").message).toContain("잠시 멈췄어요");
+  });
+
+  it("가입 거절 원문은 그대로 보여 주지 않는다", () => {
+    expect(authErrorMessage("Database error saving new user")).toBe(SIGNUP_BLOCKED_MESSAGE);
+  });
+
+  it("0025: 가입 트리거는 fail-open", () => {
+    expect(sql).toMatch(/exception when others then\s+closed := false;/);
   });
 
   it("0025: 관리 RPC는 admin만, anon 실행 불가", () => {

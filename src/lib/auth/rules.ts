@@ -48,9 +48,17 @@ export function validateSignup(input: SignupInput): SignupErrors {
   return errors;
 }
 
+/** 가입이 DB에서 거절됐을 때(관리자가 가입을 끈 경우 등). Supabase 원문은 "Database error saving new user"다. */
+export const SIGNUP_BLOCKED_MESSAGE = "지금은 새 회원 가입을 잠시 멈췄어요. 이미 가입했다면 로그인해 주세요.";
+
+export function isSignupBlocked(raw: string | undefined | null): boolean {
+  return (raw ?? "").toLowerCase().includes("database error saving new user");
+}
+
 /** Supabase 오류를 초보자가 읽을 수 있는 말로 바꾼다. 원문은 화면에 보이지 않는다. */
 export function authErrorMessage(raw: string | undefined | null): string {
   const m = (raw ?? "").toLowerCase();
+  if (isSignupBlocked(m)) return SIGNUP_BLOCKED_MESSAGE;
   if (m.includes("invalid login credentials"))
     return "이메일이나 비밀번호가 맞지 않아요. 다시 확인해 주세요.";
   if (m.includes("email not confirmed"))

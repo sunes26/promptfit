@@ -79,8 +79,16 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  closed boolean := false;
 begin
-  if not private.feature_enabled('signup') then
+  -- 설정을 읽다가 무슨 오류가 나도 가입은 막지 않는다(fail-open).
+  begin
+    closed := not private.feature_enabled('signup');
+  exception when others then
+    closed := false;
+  end;
+  if closed then
     raise exception 'signup_closed' using errcode = 'P0001';
   end if;
   return new;
