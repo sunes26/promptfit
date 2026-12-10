@@ -1,3 +1,5 @@
+import { WriteBanNotice } from "@/components/board/WriteBanNotice";
+import { getWriteBan } from "@/lib/board/write-ban-status";
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound, redirect } from "next/navigation";
@@ -39,13 +41,14 @@ export default async function BoardEditPage({ params }: PageProps) {
   const supabase = await resolveAnonymousClient();
   const post = supabase ? await loadEditablePost(supabase, id, user.id) : null;
   if (!post) notFound();
+  const ban = await getWriteBan();
 
   return (
     <Container as="div" className="pb-16 pt-8 md:pb-20 md:pt-11">
       <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_296px]">
         <div className="flex min-w-0 flex-col gap-5">
           <EditPageHead postId={post.id} />
-          <EditForm post={post} />
+          {ban ? <WriteBanNotice ban={ban} place="write" /> : <EditForm post={post} />}
         </div>
         <WriteSideGuide />
       </div>

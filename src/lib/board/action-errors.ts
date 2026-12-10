@@ -24,6 +24,7 @@ const EMAIL_UNCONFIRMED_MESSAGE =
 
 /** DB 트리거가 던지는 오류 이름 → 안내 문구. 원문은 사용자에게 보이지 않는다. */
 const TRIGGER_MESSAGES: ReadonlyArray<readonly [marker: string, message: string]> = [
+  ["board_write_banned", "글쓰기가 제한된 상태예요. 제한이 끝난 뒤에 다시 시도해 주세요."],
   ["board_rate_limit_post", "글은 5분에 3개까지 올릴 수 있어요. 잠시 뒤에 다시 올려 주세요."],
   ["board_rate_limit_comment", "댓글을 너무 빠르게 남기고 있어요. 1분 뒤에 다시 시도해 주세요."],
   ["board_too_many_links", "링크는 글 하나에 3개까지만 넣을 수 있어요. 링크 수를 줄여 주세요."],
