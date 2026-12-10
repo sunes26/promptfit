@@ -23,8 +23,16 @@ describe("법적 문서의 문의 이메일", () => {
     expect(JSON.stringify(PRIVACY) + JSON.stringify(TERMS)).not.toMatch(/확정 후/);
   });
 
-  it("버전·시행일은 공고 7일 뒤(v2, 2026-12-17)", () => {
-    expect(PRIVACY.version).toBe("v2 · 시행 2026-12-17 (공고 2026-12-10)");
+  it("버전·시행일은 v2 시행일(2026-12-17) 뒤의 v3(2026-12-18)", () => {
+    expect(PRIVACY.version).toBe("v3 · 시행 2026-12-18 (공고 2026-12-10)");
+  });
+
+  it("알림 메일 발송 업체(Resend)가 위탁·국외 이전 표에 있고 '예정' 자리표시가 없다", () => {
+    const { container } = render(<LegalDocument document={PRIVACY} />);
+    const text = container.querySelector("#processors")?.parentElement?.textContent ?? "";
+    expect(text).toContain("Plus Five Five, Inc. (Resend)");
+    expect(text).not.toContain("메일 발송 서비스(예정)");
+    expect(container.querySelector("#retention")?.parentElement?.textContent).toContain("알림 메일 발송 기록");
   });
 
   it("보관 기간 표에 운영자 권한 변경 이력이 있고 자동 파기가 현행화되어 있다", () => {
