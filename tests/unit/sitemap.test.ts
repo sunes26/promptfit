@@ -54,9 +54,9 @@ describe("sitemap", () => {
     }
   });
 
-  it("숨김 전문가 코스는 어떤 주소도 사이트맵에 없다", () => {
-    expect(urls).not.toContain(absoluteUrl("/courses/expert"));
-    expect(urls.some((u) => u.includes("/courses/expert"))).toBe(false);
+  it("공개된 전문가 코스와 강의는 사이트맵에 있다", () => {
+    expect(urls).toContain(absoluteUrl("/courses/expert"));
+    expect(urls).toContain(absoluteUrl("/courses/expert/success-criteria"));
   });
 
   it("레벨 진단과 용어 사전은 포함하고, 경험자 경로(noindex)는 어떤 코스도 넣지 않는다", () => {
