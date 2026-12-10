@@ -11,6 +11,10 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/supabase/env", () => ({ readSupabaseEnv: mocks.readEnv }));
 vi.mock("@/lib/board/action-context", () => ({ getSessionUser: mocks.getSessionUser }));
+vi.mock("@/lib/site-settings-server", async () => {
+  const { DEFAULT_SETTINGS } = await import("@/lib/site-settings");
+  return { getSiteSettings: async () => DEFAULT_SETTINGS };
+});
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("@/app/board/actions", () => ({ createPostAction: vi.fn() }));
 

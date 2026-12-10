@@ -52,6 +52,9 @@ export async function createPostAction(input: unknown): Promise<ActionFailure> {
       return mapDbError(error, "post");
     }
     postId = Number(data?.id);
+    // 금칙어 '자동 숨김'에 걸리면 방금 쓴 글이 보이지 않는다. 404로 보내지 말고 알려 준다.
+    const { data: shown } = await supabase.from("board_posts").select("id").eq("id", postId).maybeSingle();
+    if (shown === null) return failure("failed", "글을 등록했지만 운영자가 확인하기 전까지는 보이지 않아요.");
   } catch (error) {
     reportError(error, { where: "board/createPost" });
     return failure("failed");

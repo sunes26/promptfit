@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { NoticeBannerBar } from "@/components/site/NoticeBannerBar";
 import localFont from "next/font/local";
 import { Suspense, type ReactNode } from "react";
 // 글꼴 둘째 줄: 아래 사이트 전용 글꼴에 없는 글자(검색창에 직접 친 글자 등)만 글자 조각(unicode-range)으로 받는다.
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SkipLink />
           <SiteChrome>
             <Header />
+            <NoticeBannerBar />
           </SiteChrome>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}

@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { AudienceBox } from "@/components/guide/AudienceBox";
 import { GuideMeta } from "@/components/guide/GuideMeta";
 import { GUIDE_GROUP_LABEL, guideGroupPath, guidePath } from "@/lib/content/guide-groups";
+import { getSiteSettings } from "@/lib/site-settings-server";
 import { GuideReportBox } from "@/components/guide/GuideReportBox";
 import { GuideToc } from "@/components/guide/GuideToc";
 import { MobileTocBar } from "@/components/guide/MobileTocBar";
@@ -105,6 +106,7 @@ function GuideHero({ group }: { group: GuideEntry["group"] }) {
 }
 
 export default async function GuidePage({ params }: GuidePageProps) {
+  const { features } = await getSiteSettings();
   const { tool, slug } = await params;
   const guide = getGuide(tool, slug);
   if (!guide) notFound();
@@ -174,7 +176,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             <Body />
           </div>
 
-          <GuideReportBox guide={{ id: guide.id, title: guide.title, path, lastVerified: guide.lastVerified }} />
+          {features.error_reports ? <GuideReportBox guide={{ id: guide.id, title: guide.title, path, lastVerified: guide.lastVerified }} /> : null}
 
           <RelatedLinks previous={previous} next={next} related={buildRelated(guide)} />
         </article>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSiteSettings } from "@/lib/site-settings-server";
 import { Container } from "@/components/layout/Container";
 import { ContinueBand } from "@/components/learn/ContinueBand";
 import { CourseCard } from "@/components/learn/CourseCard";
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 
 const toRef = (l: PublicLesson): LessonRef => toLessonRef(l);
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
+  const { features } = await getSiteSettings();
   const courses = getVisibleCourses();
   const first = courses.find((c) => c.status === "open");
   const firstLessons = first ? getLessons(first.slug) : [];
@@ -80,7 +82,7 @@ export default function CoursesPage() {
 
         <AdSlot size="leaderboard" className="mt-12" />
 
-        <CourseRequestSection className="mt-12 md:mt-16" />
+        {features.course_requests ? <CourseRequestSection className="mt-12 md:mt-16" /> : null}
       </Container>
     </>
   );
