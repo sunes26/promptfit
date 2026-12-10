@@ -3,7 +3,6 @@ import { LatestIssueCard } from "@/components/news/list/LatestIssueCard";
 import { NewsListHero } from "@/components/news/list/NewsListHero";
 import { NewsNoticeBar } from "@/components/news/list/NewsNoticeBar";
 import { WeekCardGrid } from "@/components/news/list/WeekCardGrid";
-import { SubscribeBand } from "@/components/news/list/SubscribeBand";
 import { Container } from "@/components/layout/Container";
 import { NEWS_BASE_PATH, getAllWeeks, getLatestWeek } from "@/lib/news";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -45,7 +44,6 @@ export default function NewsListPage() {
         <LatestIssueCard week={latest} />
         <WeekCardGrid weeks={getAllWeeks()} />
       </Container>
-      <SubscribeBand />
     </>
   );
 }

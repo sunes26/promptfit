@@ -9,26 +9,9 @@ export interface BreadcrumbItem {
 
 export interface BreadcrumbProps {
   items: readonly BreadcrumbItem[];
-  /** 절대 주소(예: https://promptfit.kr). 주면 BreadcrumbList JSON-LD를 함께 출력한다. */
-  baseUrl?: string;
 }
 
-function buildJsonLd(items: readonly BreadcrumbItem[], baseUrl: string): string {
-  const base = baseUrl.replace(/\/+$/, "");
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      ...(item.href ? { item: `${base}${item.href}` } : {}),
-    })),
-  };
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
-
-export function Breadcrumb({ items, baseUrl }: BreadcrumbProps) {
+export function Breadcrumb({ items }: BreadcrumbProps) {
   const lastIndex = items.length - 1;
   return (
     <nav aria-label="경로" className="text-caption text-text-tertiary">
@@ -60,12 +43,6 @@ export function Breadcrumb({ items, baseUrl }: BreadcrumbProps) {
           );
         })}
       </ol>
-      {baseUrl ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: buildJsonLd(items, baseUrl) }}
-        />
-      ) : null}
     </nav>
   );
 }

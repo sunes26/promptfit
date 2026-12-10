@@ -188,6 +188,12 @@ describe("BoardSide", () => {
     expect(screen.getByRole("link", { name: "답변 대기" }).getAttribute("href")).toBe("/board/9");
   });
 
+  it("목록이 비면 빈 상태 문구를 보여 준다", () => {
+    render(<BoardSide popular={[]} unanswered={[]} now="2026-12-09T12:00" />);
+    expect(screen.getByText("아직 답을 기다리는 질문이 없어요")).toBeTruthy();
+    expect(screen.getByText("이번 주에 많이 읽힌 글이 아직 없어요")).toBeTruthy();
+  });
+
   it("이용 안내 박스에는 링크가 없다", () => {
     render(<BoardSide popular={[]} unanswered={[]} now="2026-12-09T12:00" />);
     expect(screen.getByText("글 쓰기 전에")).toBeTruthy();

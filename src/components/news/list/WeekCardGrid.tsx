@@ -18,7 +18,7 @@ export function WeekCardGrid({ weeks }: { weeks: readonly NewsWeek[] }) {
               <span className="text-label text-text-secondary">총 {week.items.length}개 소식</span>
               <Link
                 href={newsWeekPath(week.slug)}
-                className="text-caption font-bold text-accent-strong outline-none after:absolute after:inset-0 after:content-[''] group-hover:underline"
+                className="text-caption font-bold text-accent-strong after:absolute after:inset-0 after:rounded-[24px] after:content-[''] group-hover:underline focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
               >
                 전체소식 한눈에 보기 <span aria-hidden="true">→</span>
                 <span className="sr-only">: {week.shortLabel}</span>
