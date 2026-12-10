@@ -5,7 +5,7 @@ import type { NewsMedia } from "@/lib/news/schema";
 
 type ImageMediaData = Extract<NewsMedia, { type: "image" }>;
 
-/** 원문에서 가져온 대표 이미지. 하단에 출처를 항상 표기한다(링크는 부모 카드와 겹치지 않게 텍스트만). */
+/** 원문에서 가져온 대표 이미지. 출처는 이미지 위가 아니라 카드 하단·상세 머리의 "출처:" 줄에 표기한다. */
 export function ImageMedia({
   media,
   size,
@@ -32,13 +32,6 @@ export function ImageMedia({
         {...(isEager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
         className="absolute inset-0 size-full object-cover"
       />
-      <span
-        className={`absolute bottom-2 right-2 rounded-full bg-black/55 px-[10px] py-[3px] font-medium leading-[1.2] text-white ${
-          size === "hero" ? "text-xs" : "text-[0.625rem]"
-        }`}
-      >
-        출처: {media.credit}
-      </span>
     </MediaFrame>
   );
 }

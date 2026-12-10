@@ -1,35 +1,7 @@
 import Link from "next/link";
-import { formatPublishedDate, newsWeekPath } from "@/lib/news";
+import { newsWeekPath } from "@/lib/news";
 import type { NewsWeek } from "@/lib/news/schema";
-import { CoverIllustration } from "./CoverIllustration";
-
-const PILL = "rounded-full px-3 py-1 text-label font-bold";
-
-function Cover({ week, summary }: { week: NewsWeek; summary: string | undefined }) {
-  return (
-    <div className="relative flex h-[420px] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#2a56d8] via-[#1c3fae] to-[#141f4a] p-5 text-text-inverse md:h-auto md:min-h-[440px] md:w-[384px] md:shrink-0 md:p-5">
-      <CoverIllustration className="pointer-events-none absolute inset-x-0 top-12 h-[300px] w-full" />
-      <div className="relative flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className={`${PILL} bg-white text-text-primary`}>AI TREND</span>
-          <span className={`${PILL} bg-accent text-text-inverse`}>최신호</span>
-        </div>
-        <time dateTime={week.publishedAt} className={`${PILL} bg-black/30`}>
-          {formatPublishedDate(week.publishedAt)}
-        </time>
-      </div>
-      <div className="relative">
-        <span className="inline-block rounded-full border border-white/50 px-2.5 py-0.5 text-label font-semibold">
-          대표 소식
-        </span>
-        <p className="mt-3 text-[1.75rem] font-extrabold leading-[1.25] tracking-[-0.03em]">
-          {week.shortLabel} AI뉴스
-        </p>
-        {summary ? <p className="mt-2 line-clamp-3 text-body-sm text-white/90">{summary}</p> : null}
-      </div>
-    </div>
-  );
-}
+import { WeekCover } from "./WeekCover";
 
 export function LatestIssueCard({ week }: { week: NewsWeek }) {
   const byId = new Map(week.items.map((item) => [item.id, item]));
@@ -38,11 +10,10 @@ export function LatestIssueCard({ week }: { week: NewsWeek }) {
     return item ? [item] : [];
   });
   const rest = Math.max(week.items.length - headlines.length, 0);
-  const featured = byId.get(week.featuredItemId);
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[20px] border border-border-default shadow-card transition-shadow focus-within:shadow-popover hover:shadow-popover md:flex-row">
-      <Cover week={week} summary={featured?.title} />
+      <WeekCover week={week} latest className="md:h-auto md:min-h-[440px] md:w-[384px] md:shrink-0" />
       <div className="flex flex-1 flex-col gap-5 overflow-hidden bg-gradient-to-br from-accent to-accent-strong p-6 text-text-inverse md:p-10">
         <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-6 hidden items-end gap-4 md:flex">
           <span className="h-[120px] w-14 rounded-t-lg bg-white/10" />

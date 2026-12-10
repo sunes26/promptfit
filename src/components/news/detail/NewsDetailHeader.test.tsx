@@ -15,3 +15,12 @@ describe("NewsDetailHeader", () => {
     expect(container.textContent).toContain("출처: 출처 · 발행일 2026.12.07");
   });
 });
+
+describe("NewsDetailHeader 읽기 시간", () => {
+  it("'1분 컷' 문구를 보여 주지 않는다", () => {
+    const week = { label: "2026년 12월 1주차", publishedAt: "2026-12-07" } as NewsWeek;
+    const item = { id: 1, readTime: "1분 컷", source: "출처", sourceUrl: "https://example.com/a", title: "제목", subtitle: "부제" } as NewsItem;
+    const { container } = render(<NewsDetailHeader week={week} item={item} />);
+    expect(container.textContent).not.toContain("분 컷");
+  });
+});

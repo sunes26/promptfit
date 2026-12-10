@@ -25,7 +25,6 @@ export function NewsCard({ weekSlug, item, bookmarked, onToggleBookmark, summary
     >
       <header className="flex items-center gap-2">
         <span className="rounded-full bg-accent-badge px-2 py-0.5 text-label font-bold text-accent-strong">#{issue}</span>
-        <span className="text-label text-text-secondary">{item.readTime}</span>
         <span className="relative z-10 ml-auto -mr-2 -mt-2">
           <NewsBookmarkButton pressed={bookmarked} title={item.title} onToggle={() => onToggleBookmark(item.id)} />
         </span>

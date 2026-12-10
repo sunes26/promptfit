@@ -38,7 +38,7 @@ export function BriefingList({ weekSlug, items, bookmarkedIds, onToggleBookmark,
               <p className="mt-1 text-body-sm text-text-secondary">{item.subtitle}</p>
             )}
             <p className="mt-2 text-label text-text-tertiary">
-              {item.readTime} · 출처: {item.source}
+              출처: {item.source}
             </p>
           </div>
           <div className="relative z-10 flex shrink-0 items-center gap-1">
