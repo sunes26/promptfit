@@ -10,7 +10,7 @@ import {
   type BoardSort,
 } from "./categories";
 
-// 분류·정렬 목록은 zod가 없는 categories.ts에 있다(클라이언트 번들에 스키마가 딸려 가지 않게). 기존 import 경로를 위해 다시 내보낸다.
+// 분류·정렬 목록은 zod가 없는 categories.ts에 있다(클라이언트 번들에 스키마가 함께 들어가지 않게). 기존 import 경로를 위해 다시 내보낸다.
 export { BOARD_CATEGORIES, BOARD_SORTS };
 export type { BoardCategoryId, BoardPostCategory, BoardSort };
 
