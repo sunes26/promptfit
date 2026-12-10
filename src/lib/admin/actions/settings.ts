@@ -42,7 +42,7 @@ export async function addBannedWordAction(input: unknown): Promise<AdminActionRe
     reportError(error, { where: "admin/addBannedWord" });
     return mapRpcError(error);
   }
-  revalidatePath("/admin/settings");
+  revalidatePath("/admin/banned-words");
   return { ok: true };
 }
 
@@ -57,6 +57,6 @@ export async function removeBannedWordAction(input: unknown): Promise<AdminActio
     reportError(error, { where: "admin/removeBannedWord" });
     return mapRpcError(error);
   }
-  revalidatePath("/admin/settings");
+  revalidatePath("/admin/banned-words");
   return { ok: true };
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { PageHeader, StatusBadge, TableCard, Td, Th, EmptyRow } from "@/components/admin/primitives";
+import { PageHeader, TableCard, Td, Th, EmptyRow } from "@/components/admin/primitives";
+import { Badge } from "@/components/ui/Badge";
 import { chipClass } from "@/components/admin/settings/SettingsForm";
 import { cn } from "@/components/ui/cn";
 import { checkContentLinksAction } from "@/lib/admin/actions/content-check";
@@ -9,14 +10,14 @@ import { buildIssues, ISSUE_LABEL, type ContentPage, type IssueKind } from "@/li
 import type { LinkReport } from "@/lib/admin/link-check";
 import { ageInDays } from "@/lib/content/facts.age";
 
-const TONE = { stale: "accent", link: "danger", shot: "neutral" } as const;
+const BADGE = { stale: "bg-warning-weak text-warning-strong", link: "bg-error-weak text-error-strong", shot: "bg-accent-weak text-accent-strong" } as const;
 const FILTERS = ["all", "stale", "link", "shot"] as const;
 
 function Card({ label, value, hint, alert }: { label: string; value: string; hint: string; alert?: boolean }) {
   return (
-    <div className={cn("flex flex-col gap-1 rounded-card border border-border-default p-5", alert ? "bg-bg-surface" : "bg-bg-card")}>
+    <div className={cn("flex flex-col gap-1 rounded-card border border-border-default p-5", alert ? "bg-warning-weak" : "bg-bg-card")}>
       <p className="text-caption text-text-secondary">{label}</p>
-      <p className={cn("text-h2 font-bold", alert ? "text-error-strong" : "text-text-primary")}>{value}</p>
+      <p className={cn("text-h2 font-bold", alert ? "text-warning-strong" : "text-text-primary")}>{value}</p>
       <p className="text-caption text-text-secondary">{hint}</p>
     </div>
   );
@@ -104,7 +105,7 @@ export function ContentCheck({
                 <span className="block max-w-md break-words text-caption text-text-tertiary">{kind === "stale" ? page.source : detail}</span>
               </Td>
               <Td>
-                <StatusBadge tone={TONE[kind]}>{ISSUE_LABEL[kind]}</StatusBadge>
+                <Badge className={BADGE[kind]}>{ISSUE_LABEL[kind]}</Badge>
               </Td>
               <Td className="whitespace-nowrap">
                 {page.lastVerified}

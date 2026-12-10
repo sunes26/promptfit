@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { io } from "next/cache";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import { reportError } from "@/lib/monitoring";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -68,6 +68,9 @@ async function resolve(required: AdminRole): Promise<AdminContext | null> {
     await io();
     return await resolveAdminContext(await createSupabaseServerClient(), required);
   } catch (error) {
+    // 프리렌더가 중간에 끊기며 나는 중단은 오류가 아니다. 삼키지 않고 Next에 돌려준다.
+    unstable_rethrow(error);
+    if (error instanceof Error && error.name === "AbortError") throw error;
     reportError(error, { where: "admin/guard" });
     return null;
   }
