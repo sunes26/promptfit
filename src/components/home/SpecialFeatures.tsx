@@ -15,25 +15,29 @@ const FEATURES: readonly Feature[] = [
   { title: "복사 활용형", lines: ["ChatGPT, Claude, Gemini", "어디든 붙여 넣어요"] },
 ];
 
-/** 칸 위치. Tailwind가 찾을 수 있게 클래스 전체를 적어 둔다. */
-const OFFSET = ["left-0", "-left-full", "-left-[200%]", "-left-[300%]"] as const;
-
 /**
- * 아이콘 띠(960×320, 3:1)에서 index번째 칸(1/4)만 보이게 잘라 낸다.
- * 그림은 480×160(3:1 그대로)으로 그리고, 가운데 부분 96px만 보이게 위로 올린다.
+ * 칸 위치. 띠를 0.4배(384×128)로 그리면 한 칸은 96×128이다.
+ * 그림이 칸 안 세로 36~264px(원본 320px 기준)에 있어, 위로 12px 올리면 위아래 잘림 없이 96px 높이에 들어간다.
+ * 보이는 폭을 칸 폭(96px)으로 맞춰 이웃 칸 그림이 비치지 않게 하고, 120px 상자 안 가운데 둔다.
+ * Tailwind가 찾을 수 있게 클래스 전체를 적어 둔다.
  */
+const OFFSET = ["left-0", "left-[-96px]", "left-[-192px]", "left-[-288px]"] as const;
+
+/** 아이콘 띠(960×320, 3:1)에서 index번째 칸(1/4)의 그림 전체를 120×96 상자(29:322) 안에 보여 준다. */
 function StripIcon({ index }: { index: number }) {
   const strip = IMAGES.iconStripB;
   return (
-    <span aria-hidden="true" className="relative block h-24 w-[120px] overflow-hidden">
-      <Image
-        src={strip.src}
-        alt=""
-        width={strip.width}
-        height={strip.height}
-        sizes="480px"
-        className={`absolute top-[-33.33%] h-[166.67%] w-[400%] max-w-none ${OFFSET[index] ?? "left-0"}`}
-      />
+    <span aria-hidden="true" className="flex h-24 w-[120px] justify-center">
+      <span className="relative block h-24 w-24 overflow-hidden">
+        <Image
+          src={strip.src}
+          alt=""
+          width={strip.width}
+          height={strip.height}
+          sizes="384px"
+          className={`absolute top-[-12px] h-[128px] w-[384px] max-w-none ${OFFSET[index] ?? OFFSET[0]}`}
+        />
+      </span>
     </span>
   );
 }
