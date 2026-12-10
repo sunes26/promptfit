@@ -69,6 +69,11 @@ export function LoginForm() {
           {busy ? "로그인하는 중…" : "로그인"}
         </Button>
       </form>
+      <p className="mt-4 text-body-sm">
+        <Link href="/login/reset" className="text-accent underline underline-offset-4">
+          비밀번호를 잊었어요
+        </Link>
+      </p>
       <p className="mt-5 flex flex-wrap items-center gap-2 text-body-sm text-text-secondary">
         <span>처음이면</span>
         <Link href="/signup" className="text-accent underline underline-offset-4">
