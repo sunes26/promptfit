@@ -10,6 +10,8 @@ export const BOARD_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
 /** 글 하나에 넣을 수 있는 사진 수(DB 트리거의 글당 붙임 한도와 같다). */
 export const BOARD_IMAGE_MAX_PER_POST = 10;
 export const BOARD_IMAGE_URL_PREFIX = "/api/board/images/";
+/** 이미지 줄을 넣을 때 쓰는 자리 표시 설명. 이 글자 그대로면 화면에 캡션을 달지 않는다. */
+export const BOARD_IMAGE_DEFAULT_ALT = "사진 설명";
 export const BOARD_IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/gif";
 
 export const BOARD_IMAGE_MIME: Readonly<Record<BoardImageExt, string>> = {

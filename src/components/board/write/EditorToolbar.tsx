@@ -160,7 +160,12 @@ export function EditorToolbar({ onFormat, imageCount, onInsertImage }: EditorToo
         />
       </div>
       <div role="status" aria-live="polite" className={uploading > 0 ? "bg-bg-surface px-4 py-2 text-caption font-medium text-accent" : "sr-only"}>
-        {uploading > 0 ? `사진 ${uploading}장 올리는 중…` : null}
+        {uploading > 0 ? (
+          <>
+            {`사진 ${uploading}장 올리는 중…`}
+            <span className="hidden font-normal text-text-secondary md:inline"> 다 올라가면 본문 커서 자리에 사진 주소가 들어가요.</span>
+          </>
+        ) : null}
       </div>
       {failures.length > 0 ? (
         <div role="alert" className="flex flex-col gap-0.5 bg-error-weak px-4 py-2 text-caption font-medium text-error-strong">

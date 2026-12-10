@@ -1,3 +1,5 @@
+import { BOARD_IMAGE_DEFAULT_ALT } from "@/lib/board/image-format";
+
 export type FormatKind = "bold" | "list" | "link" | "prompt";
 
 export interface EditorState {
@@ -100,7 +102,7 @@ export function insertFormat(text: string, selectionStart: number, selectionEnd:
   }
 }
 
-const IMAGE_ALT = "사진 설명";
+const IMAGE_ALT = BOARD_IMAGE_DEFAULT_ALT;
 
 /** 커서 위치에 이미지 줄을 넣는다(앞 글자가 같은 줄에 있으면 줄을 바꾼다). 커서는 넣은 줄 다음에 둔다. */
 export function insertImage(text: string, selectionStart: number, selectionEnd: number, url: string): EditorState {
