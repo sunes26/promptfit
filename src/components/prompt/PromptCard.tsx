@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
-import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/components/ui/cn";
 import type { PromptEntry } from "@/lib/content";
 import { fillTemplate } from "./fillTemplate";
@@ -35,18 +34,7 @@ export function openOnPlainClick(
   onOpen(slug);
 }
 
-/** 분류 배지 + 빈칸 개수 배지. 카드·목록 줄이 같이 쓴다. */
-export function PromptBadges({ prompt }: { prompt: PromptItem }) {
-  const blanks = prompt.variables.length;
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      <Badge variant="success">{prompt.category}</Badge>
-      {blanks > 0 ? <Badge variant="neutral">빈칸 {blanks}개</Badge> : null}
-    </div>
-  );
-}
-
-/** 템플릿 카드(4안 33:331, 그림 없음): 분류·빈칸 배지와 저장, 제목·설명, 도구 열기 링크와 복사. */
+/** 템플릿 카드(4안 33:331, 그림 없음): 위 오른쪽 저장, 제목·설명, 도구 열기 링크와 복사. */
 export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps) {
   const href = `/prompts/${prompt.slug}`;
   const blankText = fillTemplate(prompt.template, {}, prompt.variables);
@@ -59,8 +47,7 @@ export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps
       )}
     >
       <div className="flex flex-1 flex-col gap-2.5 px-[22px] pb-4 pt-5">
-        <div className="flex items-start justify-between gap-2">
-          <PromptBadges prompt={prompt} />
+        <div className="flex justify-end">
           <div className="relative z-10 -mr-2 -mt-2 shrink-0">
             <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} iconOnly />
           </div>
