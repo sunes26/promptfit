@@ -26,6 +26,22 @@ export function normalizeEmail(raw: unknown): string | null {
   return EMAIL_PATTERN.test(email) ? email : null;
 }
 
+const GMAIL_DOMAINS: ReadonlySet<string> = new Set(["gmail.com", "googlemail.com"]);
+
+/**
+ * 요청 제한용 우편함 키. 저장하는 주소는 바꾸지 않고, 같은 우편함으로 가는 변형만 한 키로 묶는다.
+ *  - 로컬 부분의 +태그를 뗀다(a+1@x → a@x).
+ *  - Gmail은 점을 무시하고 googlemail.com을 gmail.com으로 본다.
+ * 입력은 normalizeEmail을 거친 값이어야 한다.
+ */
+export function mailboxKey(email: string): string {
+  const at = email.lastIndexOf("@");
+  const domain = email.slice(at + 1);
+  const local = email.slice(0, at).split("+")[0] ?? "";
+  if (GMAIL_DOMAINS.has(domain)) return `${local.replaceAll(".", "")}@gmail.com`;
+  return `${local}@${domain}`;
+}
+
 export function hashToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
 }
@@ -60,12 +76,15 @@ async function findByEmail(db: SupabaseClient, email: string): Promise<Subscribe
 async function refreshToken(db: SupabaseClient, id: string, now: Date): Promise<SubscribeOutcome> {
   const { token, hash } = newConfirmToken();
   const at = now.toISOString();
-  const { error } = await db
+  const { data, error } = await db
     .from(TABLE)
     .update({ confirm_token_hash: hash, confirm_sent_at: at, updated_at: at })
     .eq("id", id)
-    .eq("status", "pending");
+    .eq("status", "pending")
+    .select("id");
   if (error) throw new Error(`subscriber refresh failed: ${error.code ?? "unknown"}`);
+  // 조회와 갱신 사이에 확인이 끝났으면 바뀐 행이 없다: 이미 구독 중으로 본다(죽은 링크를 보내지 않는다).
+  if (!Array.isArray(data) || data.length === 0) return { action: "already" };
   return { action: "confirm", subscriberId: id, token };
 }
 

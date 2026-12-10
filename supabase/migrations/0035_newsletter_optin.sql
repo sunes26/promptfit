@@ -192,7 +192,7 @@ create index notification_deliveries_subscriber_idx
   on public.notification_deliveries (subscriber_id, kind, created_at desc)
   where subscriber_id is not null;
 
--- 4) 7일 넘게 확인하지 않은 구독 신청 지우기 ------------------------------------------
+-- 4) 마지막 확인 메일 뒤 7일 넘게 확인하지 않은 구독 신청 지우기(링크 기한과 맞춤) ------------------------------------------
 create function private.purge_unconfirmed_subscribers()
 returns integer
 language sql
@@ -203,7 +203,7 @@ as $$
   with gone as (
     delete from public.newsletter_subscribers
      where status = 'pending'
-       and created_at < now() - interval '7 days'
+       and coalesce(confirm_sent_at, created_at) < now() - interval '7 days'
     returning 1
   )
   select count(*)::integer from gone;

@@ -55,7 +55,7 @@ describe("0035 newsletter opt-in (static)", () => {
   });
 
   it("purges unconfirmed sign-ups after 7 days on its own cron job", () => {
-    expect(CODE).toMatch(/status = 'pending'\s+and created_at < now\(\) - interval '7 days'/);
+    expect(CODE).toMatch(/status = 'pending'\s+and coalesce\(confirm_sent_at, created_at\) < now\(\) - interval '7 days'/);
     expect(CODE).toContain("'promptfit-newsletter-pending-purge'");
     expect(CODE).not.toContain("run_retention_purge");
   });

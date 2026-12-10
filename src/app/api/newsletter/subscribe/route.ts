@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createEmailContext } from "@/lib/email/server";
 import { currentNewsletterEnv, isNewsletterSignupOpen, sendConfirmEmail } from "@/lib/email/newsletter";
-import { normalizeEmail, requestSubscription } from "@/lib/email/subscribers";
+import { mailboxKey, normalizeEmail, requestSubscription } from "@/lib/email/subscribers";
 import { reportError } from "@/lib/monitoring";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -11,12 +11,17 @@ import { rateLimit } from "@/lib/rate-limit";
  *  - website: 화면에 보이지 않는 칸(허니팟). 채워져 있으면 성공처럼 답하고 버린다.
  *  - 새 신청·확인 전 재신청이면 확인 메일을 보낸다. 이미 구독 중이면 보내지 않는다.
  *  - 응답은 어느 경우든 같다(그 주소가 구독 중인지 드러내지 않는다).
- * 요청 제한: 같은 IP 10분 5번, 같은 주소 하루 3번(주소 원문은 키에 쓰지 않고 해시).
+ * 요청 제한(모두 공유 저장소에서 세고, 저장소를 못 쓰면 막는다 = failClosed):
+ *  - 같은 IP 10분 5번
+ *  - 같은 우편함 하루 3번(+태그·Gmail 점 변형을 한 키로 묶고, 원문 대신 해시)
+ *  - 사이트 전체 1시간 확인 메일 GLOBAL_HOURLY번(여러 IP로 남의 주소에 메일을 퍼붓는 것 차단)
  */
 
 const MAX_BODY_CHARS = 1000;
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
+const HOUR_MS = 60 * MINUTE_MS;
+const GLOBAL_HOURLY = 60;
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 const MSG = {
@@ -60,7 +65,11 @@ export async function POST(request: Request): Promise<NextResponse> {
   const ctx = createEmailContext();
   if (!ctx || !isNewsletterSignupOpen(ctx.config, currentNewsletterEnv())) return fail(503, MSG.closed);
 
-  const ipLimit = await rateLimit(`newsletter:ip:${hashKey(clientIp(request))}`, { limit: 5, windowMs: 10 * MINUTE_MS });
+  const ipLimit = await rateLimit(`newsletter:ip:${hashKey(clientIp(request))}`, {
+    limit: 5,
+    windowMs: 10 * MINUTE_MS,
+    failClosed: true,
+  });
   if (!ipLimit.ok) return fail(429, MSG.rateLimited, { "Retry-After": String(ipLimit.retryAfter) });
 
   const body = await readJson(request);
@@ -70,8 +79,15 @@ export async function POST(request: Request): Promise<NextResponse> {
   const email = normalizeEmail(body.email);
   if (!email) return fail(400, MSG.invalid);
 
-  const emailLimit = await rateLimit(`newsletter:email:${hashKey(email)}`, { limit: 3, windowMs: DAY_MS });
+  const emailLimit = await rateLimit(`newsletter:email:${hashKey(mailboxKey(email))}`, {
+    limit: 3,
+    windowMs: DAY_MS,
+    failClosed: true,
+  });
   if (!emailLimit.ok) return fail(429, MSG.rateLimited, { "Retry-After": String(emailLimit.retryAfter) });
+
+  const globalLimit = await rateLimit("newsletter:global", { limit: GLOBAL_HOURLY, windowMs: HOUR_MS, failClosed: true });
+  if (!globalLimit.ok) return fail(429, MSG.rateLimited, { "Retry-After": String(globalLimit.retryAfter) });
 
   try {
     const outcome = await requestSubscription(ctx.db, email);

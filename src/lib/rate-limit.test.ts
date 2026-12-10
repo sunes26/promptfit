@@ -104,3 +104,21 @@ describe("rateLimit (fallback to instance memory)", () => {
     }
   });
 });
+
+describe("rateLimit (failClosed)", () => {
+  it("blocks instead of falling back when the store is unavailable", async () => {
+    mocks.admin.mockReturnValue(null);
+    const res = await rateLimit("fc", { limit: 5, windowMs: 60_000, failClosed: true });
+    expect(res).toEqual({ ok: false, retryAfter: 60 });
+  });
+
+  it("blocks when the RPC fails", async () => {
+    rpcReturning({ data: null, error: { message: "boom" } });
+    expect((await rateLimit("fc2", { limit: 5, windowMs: 60_000, failClosed: true })).ok).toBe(false);
+  });
+
+  it("still uses the store's decision when it works", async () => {
+    rpcReturning({ data: [{ ok: true, retry_after: 0 }], error: null });
+    expect(await rateLimit("fc3", { limit: 5, windowMs: 60_000, failClosed: true })).toEqual({ ok: true, retryAfter: 0 });
+  });
+});
