@@ -46,7 +46,7 @@ async function readParams(request: Request): Promise<{ u?: unknown; k?: unknown;
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const limit = rateLimit(`unsubscribe:${clientKey(request)}`, { limit: 20, windowMs: MINUTE_MS });
+  const limit = await rateLimit(`unsubscribe:${clientKey(request)}`, { limit: 20, windowMs: MINUTE_MS });
   if (!limit.ok) return fail(429, "rate_limited");
 
   const { unsubscribeSecret } = currentEmailConfig();
