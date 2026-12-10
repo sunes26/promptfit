@@ -35,6 +35,7 @@ describe("법적 문서의 문의 이메일", () => {
     for (const k of ["첨부 이미지", "학습 기록", "비회원 구독 이메일"]) expect(text("processors")).toContain(k);
     expect(text("board")).toContain("EXIF");
     expect(text("newsletter")).toContain("7일");
+    expect(text("newsletter")).toContain("탈퇴해도 비회원 구독은 그대로 남으며");
     expect(text("history")).toContain("v4");
     expect(text("scope")).not.toContain("학습 진도, 북마크, 이용자가 고른 AI 도구 같은 선택값은 이 기기의 브라우저 저장공간에만");
     expect(text("items")).not.toContain("처음에는 모두 꺼짐");
