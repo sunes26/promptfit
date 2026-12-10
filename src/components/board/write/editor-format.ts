@@ -30,20 +30,17 @@ function wrapInline(text: string, start: number, end: number, before: string, af
 /** 굵게는 한 줄 안에서만 알아보므로 줄마다 감싸고, 목록 기호는 밖에 남긴다. */
 function formatBold(text: string, start: number, end: number): EditorState {
   const selected = text.slice(start, end);
-  if (!selected.includes("
-") && !selected.startsWith("- ")) {
+  if (!selected.includes("\n") && !selected.startsWith("- ")) {
     return wrapInline(text, start, end, "**", "**", BOLD_PLACEHOLDER);
   }
   const wrapped = selected
-    .split("
-")
+    .split("\n")
     .map((line) => {
       const prefix = line.startsWith("- ") ? "- " : "";
       const rest = line.slice(prefix.length);
       return rest.trim() ? `${prefix}**${rest}**` : line;
     })
-    .join("
-");
+    .join("\n");
   return { text: splice(text, start, end, wrapped), selectionStart: start, selectionEnd: start + wrapped.length };
 }
 
