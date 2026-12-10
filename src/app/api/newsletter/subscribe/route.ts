@@ -14,7 +14,7 @@ import { rateLimit } from "@/lib/rate-limit";
  * 요청 제한(모두 공유 저장소에서 세고, 저장소를 못 쓰면 막는다 = failClosed):
  *  - 같은 IP 10분 5번
  *  - 같은 우편함 하루 3번(+태그·Gmail 점 변형을 한 키로 묶고, 원문 대신 해시)
- *  - 사이트 전체 1시간 확인 메일 GLOBAL_HOURLY번(여러 IP로 남의 주소에 메일을 퍼붓는 것 차단)
+ *  - 사이트 전체 1시간 확인 메일 GLOBAL_HOURLY번(여러 IP로 남의 주소로 메일을 몰아 보내는 것 차단)
  */
 
 const MAX_BODY_CHARS = 1000;
