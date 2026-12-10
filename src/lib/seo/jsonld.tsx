@@ -58,6 +58,40 @@ export function websiteJsonLd(): object {
   };
 }
 
+/** 소개 페이지(/about)의 AboutPage. 운영 주체는 홈 Organization과 같은 @id로 가리키기만 한다(중복 정의 없음). */
+export function aboutPageJsonLd(a: { title: string; description: string; path: string }): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: a.title,
+    description: a.description,
+    url: absoluteUrl(a.path),
+    inLanguage: "ko-KR",
+    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
+    about: { "@id": ORGANIZATION_ID },
+    mainEntity: { "@id": ORGANIZATION_ID },
+  };
+}
+
+export interface FaqEntry {
+  readonly question: string;
+  readonly answer: string;
+}
+
+/** 화면에 그대로 보이는 질문·답만 넣는다(보이지 않는 FAQ를 만들지 않는다). */
+export function faqPageJsonLd(items: readonly FaqEntry[]): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "ko-KR",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.question,
+      acceptedAnswer: { "@type": "Answer", text: it.answer },
+    })),
+  };
+}
+
 export interface BreadcrumbEntry {
   name: string;
   path: string;

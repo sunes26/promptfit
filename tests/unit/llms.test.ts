@@ -100,11 +100,11 @@ describe("llms.txt", () => {
     for (const l of lines) expect(l.startsWith("- [")).toBe(true);
   });
 
-  it("진단·문의·개인정보·약관 페이지를 안내하고 게시판은 넣지 않는다", async () => {
+  it("진단·소개·문의·개인정보·약관 페이지를 안내하고 게시판은 넣지 않는다", async () => {
     const body = await bodyPromise;
     expect(sectionOf(body, "목록 페이지")).toContain(`](${absoluteUrl("/courses/diagnostic")})`);
     const info = sectionOf(body, "사이트 정보");
-    for (const p of ["/contact", "/privacy", "/terms"]) expect(info).toContain(`](${absoluteUrl(p)})`);
+    for (const p of ["/about", "/contact", "/privacy", "/terms"]) expect(info).toContain(`](${absoluteUrl(p)})`);
     expect(body).not.toContain("/board");
   });
 
