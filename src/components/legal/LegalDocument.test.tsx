@@ -23,8 +23,8 @@ describe("법적 문서의 문의 이메일", () => {
     expect(JSON.stringify(PRIVACY) + JSON.stringify(TERMS)).not.toMatch(/확정 후/);
   });
 
-  it("개정 이력 버전·시행일은 그대로(v2)", () => {
-    expect(PRIVACY.version).toBe("v2 · 시행 2026-12-16 (공고 2026-12-09)");
+  it("버전·시행일은 공고 7일 뒤(v2, 2026-12-17)", () => {
+    expect(PRIVACY.version).toBe("v2 · 시행 2026-12-17 (공고 2026-12-10)");
   });
 
   it("보관 기간 표에 운영자 권한 변경 이력이 있고 자동 파기가 현행화되어 있다", () => {
