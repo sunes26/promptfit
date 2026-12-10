@@ -17,7 +17,7 @@ export function PromptBlock({ label, text }: PromptBlockProps) {
         {label}
       </figcaption>
       <div className="relative">
-        <blockquote className="min-h-[3.75rem] whitespace-pre-wrap break-words rounded-control border-l-[3px] border-accent bg-bg-surface py-3.5 pl-4 pr-24 text-[0.875rem] leading-[1.6] text-text-primary md:py-4 md:pl-5 md:pr-28 md:text-[0.9375rem]">
+        <blockquote className="min-h-[3.75rem] whitespace-pre-wrap break-words rounded-control border-l-[3px] border-accent bg-bg-surface py-3.5 pl-4 pr-28 text-[0.875rem] leading-[1.6] text-text-primary md:py-4 md:pl-5 md:text-[0.9375rem]">
           {text}
         </blockquote>
         <CopyButton
