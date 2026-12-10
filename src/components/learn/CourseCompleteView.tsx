@@ -170,7 +170,7 @@ export function CourseCompleteView({ input, outline, next }: CourseCompleteViewP
           {`${input.courseTitle}${objectParticle(input.courseTitle)} 마쳤어요!`}
         </h1>
         <p className="mt-3 text-body text-text-secondary">
-          {view.total}강을 모두 마치고 퀴즈를 통과했어요. 수료 배지는 이 브라우저에 저장돼요
+          {view.total}강을 모두 마치고 퀴즈를 통과했어요. 수료 배지는 내 학습에서 볼 수 있어요
           {sum.earnedOn ? ` (${sum.earnedOn})` : ""}.
         </p>
         <CompleteStats stats={stats} />

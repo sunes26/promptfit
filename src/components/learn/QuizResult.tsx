@@ -140,7 +140,7 @@ export function QuizResult({
       </div>
 
       <p className="text-[0.9375rem] text-text-secondary">
-        진도는 이 브라우저에 저장돼요. 로그인 기능이 열리면 다른 기기에서도 이어 볼 수 있어요.
+        진도는 이 브라우저에 저장돼요. 로그인하면 계정에도 저장돼 다른 기기에서 이어 볼 수 있어요.
       </p>
     </div>
   );

@@ -100,7 +100,7 @@ export function WithdrawCard() {
           <ul className="list-disc space-y-1.5 pl-5 text-body-sm text-text-secondary">
             <li>계정과 추천·스크랩 기록이 삭제되고, 같은 계정으로 돌아올 수 없어요.</li>
             <li>쓴 글과 댓글은 지워지지 않고 &lsquo;탈퇴한 회원&rsquo;이 쓴 것으로 남아요. 지우고 싶은 글은 탈퇴 전에 직접 삭제해 주세요.</li>
-            <li>이 브라우저에 저장된 학습 기록은 그대로 남아요.</li>
+            <li>계정에 저장된 학습 기록은 삭제돼요. 이 브라우저에 저장된 기록은 그대로 남아요.</li>
           </ul>
           <Input
             label={`확인을 위해 '${WITHDRAW_CONFIRM_TEXT}'를 입력해 주세요`}

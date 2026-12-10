@@ -12,6 +12,7 @@ import { AchievementList, CompletedList } from "./RecordLists";
 import { ResetProgress } from "./ResetProgress";
 import { BANNER_MIN_H, ResumeBanner } from "./ResumeBanner";
 import { StreakCard } from "./StreakCard";
+import { SyncStatusLine } from "./SyncStatusLine";
 import type { MeCourse } from "./types";
 
 interface SectionProps {
@@ -87,6 +88,7 @@ export function LearningRecord({ courses, today: fixedToday }: LearningRecordPro
 
   return (
     <div className="flex flex-col gap-8 md:gap-12">
+      <SyncStatusLine />
       <Section id="resume" title="이어서 듣기" srOnlyTitle>
         {hydrated ? (
           <ResumeBanner courses={courses} state={state} />
