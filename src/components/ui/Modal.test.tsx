@@ -50,6 +50,19 @@ describe("Modal", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
+  it("본문이 제목을 그리면(titleId) 빈 머리줄 없이 닫기 버튼만 위에 띄운다", () => {
+    render(
+      <Modal open onClose={() => {}} titleId="confirm-title" size="compact">
+        <h2 id="confirm-title">이 글을 삭제할까요?</h2>
+      </Modal>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "이 글을 삭제할까요?" });
+    const close = screen.getByRole("button", { name: "닫기" });
+    expect(close).toHaveClass("absolute");
+    expect(close.parentElement).toBe(dialog);
+    expect(dialog).toHaveClass("p-6");
+  });
+
   it("Tab이 모달 안에서만 돈다", async () => {
     const user = userEvent.setup();
     render(<Harness />);

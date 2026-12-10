@@ -32,15 +32,17 @@ export function DeleteConfirmModal({
 }: DeleteConfirmModalProps) {
   const titleId = useId();
   return (
-    <Modal open={open} onClose={onClose} titleId={titleId}>
-      <h2 id={titleId} className="text-h4 font-bold text-text-primary">
+    <Modal open={open} onClose={onClose} titleId={titleId} size="compact">
+      {/* 오른쪽 위 닫기 버튼과 겹치지 않도록 제목 오른쪽을 비워 둔다 */}
+      <h2 id={titleId} className="pr-20 text-h4 font-bold text-text-primary">
         {title}
       </h2>
       <p className="mt-2 text-body-sm text-text-secondary">{description}</p>
-      <p role="alert" className="mt-3 min-h-5 text-label text-error-strong">
+      {/* 알림 영역은 항상 두되, 오류가 없을 땐 높이를 차지하지 않는다 */}
+      <p role="alert" className={error ? "mt-3 text-label text-error-strong" : undefined}>
         {error}
       </p>
-      <div className="mt-4 flex justify-end gap-2.5">
+      <div className="mt-6 flex justify-end gap-2.5">
         <button type="button" onClick={onClose} disabled={pending} className={CANCEL}>
           취소
         </button>
