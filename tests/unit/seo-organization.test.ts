@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ORGANIZATION_ID, articleJsonLd, courseJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
+import { ORGANIZATION_ID, ORGANIZATION_SAME_AS, articleJsonLd, courseJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { softwareSourceCodeJsonLd } from "@/lib/catalog/jsonld";
 import { getSkillItem } from "@/lib/catalog";
 import { SITE } from "@/lib/site";
@@ -24,6 +24,15 @@ describe("Organization JSON-LD @id", () => {
 
   it("공식 채널을 증명할 수 없으면 sameAs를 내지 않는다", () => {
     expect(organizationJsonLd()).not.toHaveProperty("sameAs");
+  });
+
+  it("확인된 공식 채널 배열이 비어 있다(채널이 생기면 한 줄 추가)", () => {
+    expect(ORGANIZATION_SAME_AS).toEqual([]);
+  });
+
+  it("채널 주소를 넘기면 sameAs로 그대로 싣는다", () => {
+    const url = "https://www.youtube.com/@example";
+    expect(organizationJsonLd([url])).toMatchObject({ sameAs: [url] });
   });
 
   it("WebSite·Article·Course가 같은 @id로 발행자를 가리킨다", () => {
