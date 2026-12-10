@@ -56,9 +56,11 @@ describe("llms.txt", () => {
     }
     expect(section).not.toContain("/courses/expert");
     expect(body).not.toContain("전문가 코스");
-    for (const slug of ["folder-delegate", "publish-site", "build-first-agent"]) {
-      expect(body).not.toContain(`/courses/advanced/${slug}`);
+    // 2026-12-10 공개: E0 폴더 일 맡기기, E2 웹사이트 올리기. E4 첫 에이전트 만들기는 아직 초안(영상·기준 도구 미정)
+    for (const slug of ["folder-delegate", "publish-site"]) {
+      expect(body).toContain(`/courses/advanced/${slug}`);
     }
+    expect(body).not.toContain(`/courses/advanced/build-first-agent`);
   });
 
   it("초급 코스 줄에 핵심 강 수와 시간을 쓰고 강 줄에 번호 표시와 분량을 쓴다", async () => {

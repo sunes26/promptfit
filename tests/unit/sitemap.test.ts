@@ -49,9 +49,11 @@ describe("sitemap", () => {
     expect(urls).toContain(absoluteUrl("/courses/advanced"));
     expect(urls.some((u) => u.includes("/courses/intermediate/"))).toBe(true);
     expect(urls.some((u) => u.includes("/courses/advanced/"))).toBe(true);
-    for (const slug of ["folder-delegate", "publish-site", "build-first-agent"]) {
-      expect(urls).not.toContain(absoluteUrl(`/courses/advanced/${slug}`));
+    // 2026-12-10 공개: E0 폴더 일 맡기기, E2 웹사이트 올리기. E4 첫 에이전트 만들기는 아직 초안(영상·기준 도구 미정)
+    for (const slug of ["folder-delegate", "publish-site"]) {
+      expect(urls).toContain(absoluteUrl(`/courses/advanced/${slug}`));
     }
+    expect(urls).not.toContain(absoluteUrl(`/courses/advanced/build-first-agent`));
   });
 
   it("숨김 전문가 코스는 어떤 주소도 사이트맵에 없다", () => {
