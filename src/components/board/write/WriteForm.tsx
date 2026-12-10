@@ -19,7 +19,7 @@ import {
 import { BodyField } from "./BodyField";
 import { CategoryField } from "./CategoryField";
 import { clearDraft, loadDraft, saveDraft } from "./draft-storage";
-import { insertFormat, type FormatKind } from "./editor-format";
+import { insertFormat, insertImage, type FormatKind } from "./editor-format";
 import { SaveStatus, type SaveStatusKind } from "./SaveStatus";
 import { TitleField } from "./TitleField";
 import { WriteActions } from "./WriteActions";
@@ -88,6 +88,14 @@ export function WriteForm({ canSubmit = true }: WriteFormProps) {
       return next;
     });
     setStatus("idle");
+  }
+
+  function handleInsertImage(url: string): void {
+    const el = bodyRef.current;
+    if (!el) return;
+    const next = insertImage(el.value, el.selectionStart, el.selectionEnd, url);
+    pendingSelection.current = { start: next.selectionStart, end: next.selectionEnd };
+    setField("body", next.text);
   }
 
   function handleFormat(kind: FormatKind): void {
@@ -204,6 +212,7 @@ export function WriteForm({ canSubmit = true }: WriteFormProps) {
         promptLabel={getPromptLabel(values.category)}
         onChange={(v) => setField("body", v)}
         onFormat={handleFormat}
+        onInsertImage={handleInsertImage}
       />
       <SaveStatus kind={status} />
       <WriteActions onSaveDraft={handleSaveDraft} pending={pending} submitDisabled={!canSubmit} />
