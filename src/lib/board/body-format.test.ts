@@ -76,3 +76,18 @@ describe("stripFormat", () => {
     expect(stripFormat("```")).toBe("");
   });
 });
+
+describe("리뷰에서 나온 경우", () => {
+  it("``` 뒤에 글이 붙은 줄은 블록 표시가 아니라 글자다", () => {
+    const blocks = parseBody("```이렇게 보내 보세요\n내용\n``` 이상입니다");
+    expect(blocks.map((b) => b.type)).toEqual(["paragraph", "paragraph", "paragraph"]);
+  });
+
+  it("목록 줄을 굵게 해도 목록으로 남는다", () => {
+    for (const source of ["- 하나", "- 하나\n- 둘"]) {
+      const text = insertFormat(source, 0, source.length, "bold").text;
+      expect(parseBody(text).map((b) => b.type)).toEqual(["list"]);
+      expect(text).toContain("- **하나**");
+    }
+  });
+});

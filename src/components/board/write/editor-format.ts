@@ -27,14 +27,23 @@ function wrapInline(text: string, start: number, end: number, before: string, af
   return { text: next, selectionStart: innerStart, selectionEnd: innerStart + inner.length };
 }
 
-/** 굵게는 한 줄 안에서만 알아보므로 여러 줄을 고르면 줄마다 감싼다. */
+/** 굵게는 한 줄 안에서만 알아보므로 줄마다 감싸고, 목록 기호는 밖에 남긴다. */
 function formatBold(text: string, start: number, end: number): EditorState {
   const selected = text.slice(start, end);
-  if (!selected.includes("\n")) return wrapInline(text, start, end, "**", "**", BOLD_PLACEHOLDER);
+  if (!selected.includes("
+") && !selected.startsWith("- ")) {
+    return wrapInline(text, start, end, "**", "**", BOLD_PLACEHOLDER);
+  }
   const wrapped = selected
-    .split("\n")
-    .map((line) => (line.trim() ? `**${line}**` : line))
-    .join("\n");
+    .split("
+")
+    .map((line) => {
+      const prefix = line.startsWith("- ") ? "- " : "";
+      const rest = line.slice(prefix.length);
+      return rest.trim() ? `${prefix}**${rest}**` : line;
+    })
+    .join("
+");
   return { text: splice(text, start, end, wrapped), selectionStart: start, selectionEnd: start + wrapped.length };
 }
 

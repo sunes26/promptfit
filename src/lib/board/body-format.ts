@@ -14,7 +14,7 @@ export type Block =
 
 /** 굵게 | 링크(http·https만, 주소 안 괄호는 한 겹까지) */
 const INLINE = /\*\*(.+?)\*\*|\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
-const FENCE = /^\s*```/;
+const FENCE = /^\s*```\s*$/;
 const LIST_ITEM = /^\s*- +(.*)$/;
 
 export function parseInline(text: string): Inline[] {
