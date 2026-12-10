@@ -35,4 +35,17 @@ describe("법적 문서의 문의 이메일", () => {
     expect(text).not.toContain("준비 중");
     expect(container.querySelector("#history")?.parentElement?.textContent).toContain("보관 항목 보완");
   });
+
+  it("보호책임자·국외 이전 내역·권익침해 구제방법 절이 있다", () => {
+    const { container } = render(<LegalDocument document={PRIVACY} />);
+    const text = (id: string) => container.querySelector(`#${id}`)?.parentElement?.textContent ?? "";
+    expect(text("officer")).toContain("개인정보 보호책임자");
+    expect(text("officer")).toContain(LEGAL_CONTACT_EMAIL);
+    for (const k of ["이전 국가", "이전 일시와 방법", "받는 자의 연락처", "보유·이용 기간", "거부 방법과 결과"]) {
+      expect(text("processors")).toContain(k);
+    }
+    for (const k of ["1833-6972", "privacy.kisa.or.kr", "국번 없이 1301", "ecrm.police.go.kr"]) {
+      expect(text("remedy")).toContain(k);
+    }
+  });
 });
