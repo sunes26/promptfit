@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { allowMemoryInbox } from "@/lib/inbox-storage-mode";

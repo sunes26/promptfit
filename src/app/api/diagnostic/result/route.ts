@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { DIAGNOSTIC_MAX_TEXT, DIAGNOSTIC_QUESTION_COUNT } from "@/lib/content/diagnostic.schema";
 import { getDiagnostic, gradeDiagnostic } from "@/lib/content/diagnostic.server";
 import type { DiagnosticResultData } from "@/lib/content/diagnostic.types";

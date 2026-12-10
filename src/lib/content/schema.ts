@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 /** 콘텐츠 규격 v2 — content/README.md와 함께 고친다. */
 

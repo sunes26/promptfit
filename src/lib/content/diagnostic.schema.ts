@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import {
   DIAGNOSTIC_OPEN_RANGE,
   DIAGNOSTIC_QUESTION_COUNT,

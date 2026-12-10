@@ -46,19 +46,19 @@ describe("next.config headers(): HSTS", () => {
   });
 });
 
-describe("next.config headers(): CSP report-only", () => {
+describe("next.config headers(): CSP enforced", () => {
   async function rootHeaders() {
     const rule = (await rules()).find((r) => r.source === "/:path*");
     return rule?.headers ?? [];
   }
   async function csp() {
-    return (await rootHeaders()).find((h) => h.key === "Content-Security-Policy-Report-Only")?.value ?? "";
+    return (await rootHeaders()).find((h) => h.key === "Content-Security-Policy")?.value ?? "";
   }
 
-  it("sends only the report-only header, never an enforcing one", async () => {
+  it("sends the enforcing header and no report-only copy", async () => {
     const keys = (await rootHeaders()).map((h) => h.key);
-    expect(keys).toContain("Content-Security-Policy-Report-Only");
-    expect(keys).not.toContain("Content-Security-Policy");
+    expect(keys).toContain("Content-Security-Policy");
+    expect(keys).not.toContain("Content-Security-Policy-Report-Only");
   });
 
   it("keeps existing security headers", async () => {

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { boardCategoryIdSchema } from "./schema";
 
 export const WRITE_TITLE_MIN = 2;

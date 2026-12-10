@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { buildMergedRedirects } from "./src/lib/content/merged-redirects";
-import { buildCspReportOnly } from "./src/lib/security/csp";
+import { buildCsp } from "./src/lib/security/csp";
 
 /** 파일명에 해시가 없는 정적 파일: 하루 캐시, 그 뒤 일주일은 낡은 걸 먼저 보여 주며 갱신(immutable 아님) */
 const STATIC_FILE_CACHE = "public, max-age=86400, stale-while-revalidate=604800";
@@ -63,10 +63,10 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           // 1년. includeSubDomains·preload는 운영 도메인과 하위 도메인 정책이 확정된 뒤에 검토한다.
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
-          // 강제(Content-Security-Policy)가 아니라 보고 전용. 위반은 브라우저 콘솔에서만 본다.
+          // 강제 적용. 2026-12 Report-Only로 주요 화면 위반 0을 확인한 뒤 전환했다. 위반은 브라우저 콘솔에서 본다.
           {
-            key: "Content-Security-Policy-Report-Only",
-            value: buildCspReportOnly(process.env.NODE_ENV === "production"),
+            key: "Content-Security-Policy",
+            value: buildCsp(process.env.NODE_ENV === "production"),
           },
         ],
       },

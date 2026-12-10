@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { ADMIN_MESSAGES } from "./errors";
 
 /** 처분 사유: 앞뒤 공백을 걷고 2~500자. DB(clean_reason)와 같은 규칙이다. */
