@@ -1,12 +1,16 @@
 import type { BoardPostSeed } from "./seed-type";
 
-/** 운영팀 공지(id 1~2). 추천은 항상 0. */
+/**
+ * 운영팀 공지(id 1~2). 추천은 항상 0.
+ * 코드에 고정된 공식 글이라 운영진 배지를 고정으로 켠다(사용자 입력·DB 경로와 무관).
+ */
 export const NOTICE_POSTS: readonly BoardPostSeed[] = [
   {
     id: 1,
     category: "notice",
     title: "게시판 이용 안내, 처음이라면 먼저 읽어 주세요",
     author: "프롬핏 운영팀",
+    isStaff: true,
     postedAt: "2026-12-01T09:00",
     views: 4208,
     likes: 0,
@@ -23,6 +27,7 @@ export const NOTICE_POSTS: readonly BoardPostSeed[] = [
     category: "notice",
     title: "12월 프롬프트 공유 챌린지 참여 방법",
     author: "프롬핏 운영팀",
+    isStaff: true,
     postedAt: "2026-12-05T09:00",
     views: 1972,
     likes: 0,
