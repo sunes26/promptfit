@@ -46,7 +46,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const parsed = errorReportSchema.safeParse(body);
   if (!parsed.success) return fail(400, parsed.error.issues[0]?.message ?? MSG.invalid);
 
-  const limit = rateLimit(`error-report:h:${clientKey(request)}`, { limit: 5, windowMs: HOUR_MS });
+  const limit = await rateLimit(`error-report:h:${clientKey(request)}`, { limit: 5, windowMs: HOUR_MS });
   if (!limit.ok) return fail(429, MSG.rateLimited, { "Retry-After": String(limit.retryAfter) });
 
   try {
