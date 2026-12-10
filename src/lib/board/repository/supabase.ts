@@ -6,12 +6,7 @@ import { boardCategoryIdSchema } from "../schema";
 import type { BoardListQuery } from "../search-params";
 import { ANONYMOUS_VIEWER, type ViewerState } from "../viewer";
 import { logBoardRepositoryError } from "./log";
-import {
-  mapPostRow,
-  mapPostRows,
-  type CommentRowWithAuthor,
-  type PostRowWithAuthor,
-} from "./mappers";
+import { mapPostRow, mapPostRows, type CommentRowWithAuthor, type PostRowWithAuthor } from "./mappers";
 import type { BoardRepository } from "./types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -44,9 +39,10 @@ function visiblePosts(client: SupabaseClient) {
   return client.from("board_posts").select(POST_SELECT).eq("status", "visible");
 }
 
-function applySort<
-  Q extends { order: (column: string, options: { ascending: boolean }) => Q },
->(query: Q, sort: BoardSort): Q {
+function applySort<Q extends { order: (column: string, options: { ascending: boolean }) => Q }>(
+  query: Q,
+  sort: BoardSort,
+): Q {
   switch (sort) {
     case "popular":
       return query
@@ -80,6 +76,38 @@ async function fetchRegularPage(client: SupabaseClient, q: BoardListQuery, page:
   const { data, error } = await applySort(query, q.sort).range(from, from + PAGE_SIZE - 1);
   if (error) throw error;
   return mapPostRows(asRows<PostRowWithAuthor>(data));
+}
+
+/** 검색 RPC(0033). security invoker라 board_posts RLS가 그대로 걸린다. */
+const SEARCH_RPC = "board_search_posts";
+
+async function countSearch(client: SupabaseClient, q: string, category: BoardListQuery["category"]) {
+  let query = client.rpc(SEARCH_RPC, { p_query: q }, { count: "exact", head: true });
+  if (category !== "all") query = query.eq("category", category);
+  const { count, error } = await query;
+  if (error) throw error;
+  return count ?? 0;
+}
+
+async function fetchSearchPage(client: SupabaseClient, q: BoardListQuery & { q: string }, page: number) {
+  const from = (page - 1) * PAGE_SIZE;
+  let query = client.rpc(SEARCH_RPC, { p_query: q.q }).select(POST_SELECT);
+  if (q.category !== "all") query = query.eq("category", q.category);
+  const { data, error } = await applySort(query, q.sort).range(from, from + PAGE_SIZE - 1);
+  if (error) throw error;
+  return mapPostRows(asRows<PostRowWithAuthor>(data));
+}
+
+/** 검색 결과. 공지도 일반 글과 섞어 같은 정렬로 보여 주고 위에 고정하지 않는다. */
+async function querySearch(
+  client: SupabaseClient,
+  q: BoardListQuery & { q: string },
+): Promise<BoardListResult> {
+  const total = await countSearch(client, q.q, q.category);
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(Math.max(1, Math.trunc(q.page) || 1), pageCount);
+  const posts = total === 0 ? [] : await fetchSearchPage(client, q, page);
+  return { notices: [], posts, total, page, pageCount, hasMore: page < pageCount };
 }
 
 async function fetchNotices(client: SupabaseClient) {
@@ -127,7 +155,12 @@ function toCategoryCounts(rows: readonly { category: string; total: number | str
 
 async function fetchViewerState(client: SupabaseClient, userId: string, postId: number) {
   const [liked, scrapped, commentLikes] = await Promise.all([
-    client.from("board_post_likes").select("post_id").eq("user_id", userId).eq("post_id", postId).maybeSingle(),
+    client
+      .from("board_post_likes")
+      .select("post_id")
+      .eq("user_id", userId)
+      .eq("post_id", postId)
+      .maybeSingle(),
     client.from("board_scraps").select("post_id").eq("user_id", userId).eq("post_id", postId).maybeSingle(),
     client
       .from("board_comment_likes")
@@ -167,6 +200,7 @@ export function createSupabaseBoardRepository(
     async queryPosts(q): Promise<BoardListResult> {
       try {
         const client = await getClient();
+        if (q.q !== undefined) return await querySearch(client, { ...q, q: q.q });
         const total = await countRegular(client, q.category);
         const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
         const page = Math.min(Math.max(1, Math.trunc(q.page) || 1), pageCount);

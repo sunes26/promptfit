@@ -36,14 +36,35 @@ function sortedRegular(sort: BoardSort): BoardPost[] {
   return [...REGULAR_LATEST].sort(COMPARATORS[sort]);
 }
 
+/** 제목·본문에 모든 낱말이 들어 있는지(대소문자 무시). DB 함수 board_search_posts와 같은 규칙. */
+export function matchesBoardSearch(post: BoardPost, query: string): boolean {
+  const haystacks = [post.title.toLowerCase(), post.body.join("\n").toLowerCase()];
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((term) => haystacks.some((text) => text.includes(term)));
+}
+
+/** 검색 결과: 공지도 일반 글과 같이 섞어 정렬한다(위에 고정하지 않는다). */
+function searchPosts(q: BoardListQuery & { q: string }): BoardPost[] {
+  const query = q.q;
+  return [...BOARD_POSTS]
+    .sort(COMPARATORS[q.sort])
+    .filter((p) => (q.category === "all" || p.category === q.category) && matchesBoardSearch(p, query));
+}
+
 export function queryBoardPosts(q: BoardListQuery): BoardListResult {
-  const filtered = sortedRegular(q.sort).filter((p) => q.category === "all" || p.category === q.category);
+  const searching = q.q !== undefined;
+  const filtered = searching
+    ? searchPosts({ ...q, q: q.q as string })
+    : sortedRegular(q.sort).filter((p) => q.category === "all" || p.category === q.category);
   const total = filtered.length;
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(Math.max(1, Math.trunc(q.page) || 1), pageCount);
   const start = (page - 1) * PAGE_SIZE;
   return {
-    notices: q.category === "all" && page === 1 ? [...NOTICES].sort((a, b) => a.id - b.id) : [],
+    notices: !searching && q.category === "all" && page === 1 ? [...NOTICES].sort((a, b) => a.id - b.id) : [],
     posts: filtered.slice(start, start + PAGE_SIZE),
     total,
     page,

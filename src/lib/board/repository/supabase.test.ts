@@ -47,10 +47,7 @@ const commentRow = (id: number, over: Partial<CommentRowWithAuthor> = {}): Comme
   ...over,
 });
 
-function setup(
-  resolve: (call: FakeCall) => FakeResult,
-  extra: Omit<FakeClientOptions, "resolve"> = {},
-) {
+function setup(resolve: (call: FakeCall) => FakeResult, extra: Omit<FakeClientOptions, "resolve"> = {}) {
   const fake = createFakeClient({ resolve, ...extra });
   const repo = createSupabaseBoardRepository(async () => fake.client as unknown as SupabaseClient, {
     now: () => NOW,
@@ -118,7 +115,9 @@ describe("queryPosts", () => {
     const result = await repo.queryPosts({ category: "tips", sort: "latest", page: 1 });
     expect(result.notices).toEqual([]);
     expect(calls.every((c) => !opsNamed(c, "eq").some((a) => a[1] === "notice"))).toBe(true);
-    expect(calls.some((c) => opsNamed(c, "eq").some((a) => a[0] === "category" && a[1] === "tips"))).toBe(true);
+    expect(calls.some((c) => opsNamed(c, "eq").some((a) => a[0] === "category" && a[1] === "tips"))).toBe(
+      true,
+    );
   });
 
   it("2페이지부터는 공지를 담지 않고 range가 이동한다", async () => {
@@ -156,6 +155,48 @@ describe("queryPosts", () => {
   });
 });
 
+describe("queryPosts 검색(q)", () => {
+  const isCount = (call: FakeCall) => {
+    const rpc = opArgs(call, "rpc");
+    return (rpc?.[1] as { head?: boolean } | undefined)?.head === true;
+  };
+
+  it("검색 RPC로 세고 가져오며, 공지는 위에 고정하지 않는다", async () => {
+    const { repo, calls } = setup((call) => {
+      if (call.kind !== "rpc" || call.name !== "board_search_posts")
+        throw new Error(`unexpected ${call.name}`);
+      return isCount(call) ? { count: 2 } : { data: [postRow(3), postRow(1)] };
+    });
+    const result = await repo.queryPosts({ category: "all", sort: "latest", page: 1, q: "프롬프트 표" });
+    expect(result.notices).toEqual([]);
+    expect(result.posts.map((p) => p.id)).toEqual([3, 1]);
+    expect(result.total).toBe(2);
+    for (const call of calls) expect(opArgs(call, "rpc")?.[0]).toEqual({ p_query: "프롬프트 표" });
+    const page = calls.find((call) => !isCount(call))!;
+    expect(opArgs(page, "select")?.[0]).toContain("author:profiles");
+    expect(opsNamed(page, "order")[0]).toEqual(["created_at", { ascending: false }]);
+    expect(opArgs(page, "range")).toEqual([0, PAGE_SIZE - 1]);
+    expect(calls.some((call) => call.kind === "from")).toBe(false);
+  });
+
+  it("분류를 고르면 검색 결과에서 그 분류만 센다", async () => {
+    const { calls, repo } = setup((call) => (isCount(call) ? { count: 0 } : { data: [] }));
+    const result = await repo.queryPosts({ category: "tips", sort: "popular", page: 3, q: "엑셀" });
+    expect(result).toMatchObject({ total: 0, page: 1, pageCount: 1, posts: [] });
+    expect(calls).toHaveLength(1);
+    expect(opArgs(calls[0], "eq")).toEqual(["category", "tips"]);
+  });
+
+  it("검색이 실패하면 일반 오류를 던진다", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { repo } = setup(() => ({ error: { message: "boom" } }));
+    await expect(repo.queryPosts({ category: "all", sort: "latest", page: 1, q: "x" })).rejects.toThrow(
+      "게시글 목록을 불러오지 못했어요",
+    );
+    spy.mockRestore();
+  });
+});
+
 describe("getCategoryCounts", () => {
   it("rpc 결과로 채우고 없는 분류는 0, all은 합계", async () => {
     const { repo, calls } = setup(() => ({
@@ -182,7 +223,14 @@ describe("getCategoryCounts 실패", () => {
   it("rpc가 실패하면 던지지 않고 0으로 채운다", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     const { repo } = setup(() => ({ error: { message: "boom" } }));
-    expect(await repo.getCategoryCounts()).toEqual({ all: 0, question: 0, prompt: 0, tips: 0, showcase: 0, chat: 0 });
+    expect(await repo.getCategoryCounts()).toEqual({
+      all: 0,
+      question: 0,
+      prompt: 0,
+      tips: 0,
+      showcase: 0,
+      chat: 0,
+    });
   });
 });
 
@@ -271,7 +319,9 @@ describe("getPopularThisWeek / getUnansweredQuestions", () => {
     const { repo, calls } = setup(() => ({ data: [postRow(1), postRow(2)] }));
     const posts = await repo.getPopularThisWeek(2);
     expect(posts).toHaveLength(2);
-    expect(opsNamed(calls[0]!, "gte")).toEqual([["created_at", new Date(NOW - 7 * 86_400_000).toISOString()]]);
+    expect(opsNamed(calls[0]!, "gte")).toEqual([
+      ["created_at", new Date(NOW - 7 * 86_400_000).toISOString()],
+    ]);
     expect(opsNamed(calls[0]!, "order")[0]).toEqual(["views", { ascending: false }]);
     expect(opsNamed(calls[0]!, "limit")).toEqual([[2]]);
     expect(opsNamed(calls[0]!, "neq")).toContainEqual(["category", "notice"]);
