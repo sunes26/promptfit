@@ -28,6 +28,8 @@ const TOGGLED_TRIGGERS: readonly (readonly [string, string])[] = [
   ["public.board_posts", "board_posts_guard_insert"],
   ["public.board_comments", "board_comments_guard_insert"],
   ["public.board_comments", "board_comments_sync_count"],
+  ["public.board_posts", "board_posts_guard_consent"],
+  ["public.board_comments", "board_comments_guard_consent"],
 ];
 
 /** 텍스트에 없는 태그로 달러 인용한다(따옴표·백슬래시·$$ 가 섞여도 깨지지 않는다). */

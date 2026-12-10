@@ -4,13 +4,14 @@ import { Info } from "lucide-react";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
-import { Checkbox } from "@/components/ui/Checkbox";
 import { Input } from "@/components/ui/Input";
 import { authErrorMessage, isValidPassword, NICKNAME_MAX, NICKNAME_MIN, validateSignup, type SignupErrors, type SignupInput } from "@/lib/auth/rules";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { ConsentFieldset, hasRequiredConsent, type ConsentValue } from "./ConsentFieldset";
 import { AuthNotReady, OAuthButtons, OrEmail } from "./OAuthButtons";
 import { PasswordInput } from "./PasswordInput";
+import { rememberConsent } from "@/app/signup/actions";
 
 const EMPTY: SignupInput = {
   email: "",
@@ -21,8 +22,6 @@ const EMPTY: SignupInput = {
   terms: false,
   privacy: false,
 };
-
-type Consent = "over14" | "terms" | "privacy";
 
 /** 회원가입: 카카오·구글, 또는 이메일. 만 14세 이상·약관·개인정보 동의는 필수, 마케팅은 선택. */
 export function SignupForm() {
@@ -37,11 +36,12 @@ export function SignupForm() {
   const set = <K extends keyof SignupInput>(key: K, value: SignupInput[K]): void => {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
-  const allChecked = form.over14 && form.terms && form.privacy && marketing;
-  const toggleAll = (checked: boolean): void => {
-    setForm((prev) => ({ ...prev, over14: checked, terms: checked, privacy: checked }));
-    setMarketing(checked);
+  const consent: ConsentValue = { over14: form.over14, terms: form.terms, privacy: form.privacy, marketing };
+  const setConsent = (next: ConsentValue): void => {
+    setForm((prev) => ({ ...prev, over14: next.over14, terms: next.terms, privacy: next.privacy }));
+    setMarketing(next.marketing);
   };
+  const requiredOk = hasRequiredConsent(consent);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -56,7 +56,7 @@ export function SignupForm() {
         password: form.password,
         options: {
           emailRedirectTo: `${window.location.origin}/auth/callback?next=/`,
-          data: { nickname: form.nickname.trim(), marketing_opt_in: marketing },
+          data: { nickname: form.nickname.trim(), marketing_opt_in: marketing, over14: true, terms: true, privacy: true },
         },
       });
       if (error) {
@@ -86,17 +86,10 @@ export function SignupForm() {
   }
 
   const passwordOk = form.password.length > 0 && isValidPassword(form.password);
-  const consents: readonly { key: Consent; label: string; link?: { href: string; text: string } }[] = [
-    { key: "over14", label: "만 14세 이상입니다 (필수)" },
-    { key: "terms", label: "이용약관 동의 (필수)", link: { href: "/terms", text: "이용약관 보기" } },
-    { key: "privacy", label: "개인정보 수집·이용 동의 (필수)", link: { href: "/privacy", text: "개인정보 처리 내용 보기" } },
-  ];
 
   return (
     <>
       <AuthNotReady />
-      <OAuthButtons verb="시작하기" onError={setServerError} />
-      <OrEmail />
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <Input label="이메일" type="email" autoComplete="email" placeholder="name@example.com" value={form.email} onChange={(e) => set("email", e.target.value)} error={errors.email} disabled={!ready} required />
         <PasswordInput
@@ -122,35 +115,7 @@ export function SignupForm() {
           required
         />
 
-        <fieldset className="mt-2 flex flex-col" disabled={!ready}>
-          <legend className="sr-only">약관 동의</legend>
-          <Checkbox label={<span className="font-semibold">전체 동의</span>} checked={allChecked} onChange={(e) => toggleAll(e.target.checked)} />
-          <div className="my-1 h-px bg-border-default" />
-          {consents.map((c) => (
-            <div key={c.key}>
-              <div className="flex items-center justify-between gap-3">
-                <Checkbox
-                  label={c.label}
-                  checked={form[c.key]}
-                  onChange={(e) => set(c.key, e.target.checked)}
-                  aria-invalid={errors[c.key] ? true : undefined}
-                  aria-describedby={errors[c.key] ? `signup-${c.key}-error` : undefined}
-                />
-                {c.link ? (
-                  <Link href={c.link.href} target="_blank" rel="noopener noreferrer" className="shrink-0 text-caption text-accent underline underline-offset-4">
-                    {c.link.text}
-                  </Link>
-                ) : null}
-              </div>
-              {errors[c.key] ? (
-                <p id={`signup-${c.key}-error`} role="alert" className="mb-1 text-caption text-pen-red">
-                  {errors[c.key]}
-                </p>
-              ) : null}
-            </div>
-          ))}
-          <Checkbox label="마케팅 정보 수신 (선택)" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
-        </fieldset>
+        <ConsentFieldset value={consent} onChange={setConsent} errors={errors} disabled={!ready} />
 
         <p className="flex gap-2 rounded-card bg-bg-surface px-4 py-3 text-body-sm text-text-secondary">
           <Info size={18} strokeWidth={1.75} aria-hidden="true" className="mt-0.5 shrink-0" />
@@ -164,6 +129,16 @@ export function SignupForm() {
           {busy ? "가입하는 중…" : "가입하기"}
         </Button>
       </form>
+      <OrEmail label="또는 소셜 계정으로" />
+      <OAuthButtons
+        verb="시작하기"
+        onError={setServerError}
+        disabled={!requiredOk}
+        beforeStart={() => rememberConsent(marketing)}
+      />
+      {!requiredOk ? (
+        <p className="mt-2 text-caption text-text-tertiary">필수 항목에 동의하면 카카오·구글로 시작할 수 있어요.</p>
+      ) : null}
       <p className="mt-5 flex flex-wrap items-center gap-2 text-body-sm text-text-secondary">
         <span>이미 계정이 있으면</span>
         <Link href="/login" className="text-accent underline underline-offset-4">
