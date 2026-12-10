@@ -167,7 +167,7 @@ describe("WriteForm", () => {
   it("이미지 버튼은 켜져 있고 사진 안내 문구가 에디터 아래에 있다", () => {
     render(<WriteForm />);
     expect(screen.getByRole("button", { name: "이미지 첨부" })).toBeEnabled();
-    expect(screen.getByText(/한 장에 5MB까지, 글 하나에 10장까지/)).toBeInTheDocument();
+    expect(screen.getByText(/한 장에 4MB까지, 글 하나에 10장까지/)).toBeInTheDocument();
   });
 
   it("취소는 /board로 가는 링크", () => {

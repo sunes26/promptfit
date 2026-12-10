@@ -9,6 +9,7 @@ import {
   BOARD_IMAGE_MESSAGES as MESSAGES,
   BOARD_IMAGE_MIME,
 } from "@/lib/board/image-format";
+import { shrinkForUpload } from "@/lib/board/image-shrink";
 import type { FormatKind } from "./editor-format";
 
 interface ToolbarAction {
@@ -72,11 +73,16 @@ async function uploadImage(file: File): Promise<UploadResult> {
   }
 }
 
-/** 올리기 전에 브라우저에서 먼저 걸러 본다(서버가 다시 검사한다). 이유 문구, 통과하면 null. */
+/** 올리기 전에 브라우저에서 형식을 먼저 걸러 본다(서버가 다시 검사한다). 이유 문구, 통과하면 null. */
 function precheck(file: File): string | null {
-  if (!ALLOWED_MIME.has(file.type)) return MESSAGES.badType;
-  if (file.size > BOARD_IMAGE_MAX_BYTES) return MESSAGES.tooBig;
-  return null;
+  return ALLOWED_MIME.has(file.type) ? null : MESSAGES.badType;
+}
+
+/** 브라우저에서 2048px·4MB 안으로 줄인 뒤 올린다. 줄여도 4MB를 넘으면(큰 GIF 등) 올리지 않는다. */
+async function shrinkAndUpload(file: File): Promise<UploadResult> {
+  const ready = await shrinkForUpload(file);
+  if (ready.size > BOARD_IMAGE_MAX_BYTES) return { ok: false, message: MESSAGES.shrinkFailed };
+  return uploadImage(ready);
 }
 
 export function EditorToolbar({ onFormat, imageCount, onInsertImage }: EditorToolbarProps) {
@@ -109,7 +115,7 @@ export function EditorToolbar({ onFormat, imageCount, onInsertImage }: EditorToo
     setUploading(queue.length);
     try {
       for (const file of queue) {
-        const result = await uploadImage(file);
+        const result = await shrinkAndUpload(file);
         if (result.ok) onInsertImage(result.url);
         else errors.push(`${file.name}: ${result.message}`);
       }

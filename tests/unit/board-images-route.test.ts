@@ -96,14 +96,14 @@ describe("POST /api/board/images", () => {
     expect((await POST(request({ file: "not a file" }))).status).toBe(400);
   });
 
-  it("5MB를 넘으면 413", async () => {
+  it("4MB를 넘으면 413", async () => {
     const big = new File([new Uint8Array(BOARD_IMAGE_MAX_BYTES + 1)], "big.png", { type: "image/png" });
     const res = await POST(request({ file: big }));
     expect(res.status).toBe(413);
     expect(mocks.reencode).not.toHaveBeenCalled();
   });
 
-  it("다시 인코딩한 결과가 5MB를 넘으면 413", async () => {
+  it("다시 인코딩한 결과가 4MB를 넘으면 413", async () => {
     mocks.reencode.mockResolvedValue(Buffer.alloc(BOARD_IMAGE_MAX_BYTES + 1));
     expect((await POST(request())).status).toBe(413);
     expect(mocks.insert).not.toHaveBeenCalled();

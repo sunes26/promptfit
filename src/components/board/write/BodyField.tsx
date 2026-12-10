@@ -78,7 +78,7 @@ export function BodyField({ value, error, textareaRef, promptLabel, onChange, on
             ) : null}
           </div>
           <p className="text-caption text-text-tertiary">
-            사진은 jpg·png·webp·gif, 한 장에 5MB까지, 글 하나에 10장까지 올릴 수 있어요. 사진 속 위치 정보(EXIF)는 올릴 때 지워요.
+            사진은 jpg·png·webp·gif, 한 장에 4MB까지, 글 하나에 10장까지 올릴 수 있어요. 사진 속 위치 정보(EXIF)는 올릴 때 지워요.
           </p>
           {error ? (
             <p id="write-body-error" className="flex items-start gap-1.5 text-label leading-[1.5] text-error-strong">

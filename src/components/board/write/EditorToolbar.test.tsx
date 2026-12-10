@@ -53,15 +53,15 @@ describe("EditorToolbar 사진 올리기", () => {
     expect((init.body as FormData).get("file")).toBeInstanceOf(File);
   });
 
-  it("형식·크기는 보내기 전에 걸러 파일 이름과 함께 알린다", async () => {
+  it("형식은 보내기 전에, 줄여도 4MB를 넘는 사진은 줄인 뒤에 걸러 파일 이름과 함께 알린다", async () => {
     const { onInsertImage, input } = setup();
     const svg = new File(["<svg/>"], "x.svg", { type: "image/svg+xml" });
-    const big = new File([new Uint8Array(5 * 1024 * 1024 + 1)], "big.png", { type: "image/png" });
+    const big = new File([new Uint8Array(4 * 1024 * 1024 + 1)], "big.png", { type: "image/png" });
     pick(input, [svg, big]);
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("x.svg: jpg, png, webp, gif 사진만 올릴 수 있어요.");
-    expect(alert).toHaveTextContent("big.png: 사진은 한 장에 5MB까지 올릴 수 있어요.");
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("big.png: 사진을 4MB 아래로 줄이지 못했어요."));
     expect(fetchMock).not.toHaveBeenCalled();
     expect(onInsertImage).not.toHaveBeenCalled();
   });
@@ -94,6 +94,6 @@ describe("EditorToolbar 사진 올리기", () => {
 
     const alert = await screen.findByRole("alert");
     await waitFor(() => expect(alert).toHaveTextContent("b.png: 연결에 문제가 있어"));
-    expect(alert).toHaveTextContent("a.png: 사진은 한 장에 5MB까지 올릴 수 있어요.");
+    expect(alert).toHaveTextContent("a.png: 사진은 한 장에 4MB까지 올릴 수 있어요.");
   });
 });

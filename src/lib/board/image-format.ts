@@ -5,7 +5,8 @@
 export type BoardImageExt = "jpg" | "png" | "webp" | "gif";
 
 export const BOARD_IMAGE_EXTS: readonly BoardImageExt[] = ["jpg", "png", "webp", "gif"];
-export const BOARD_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+/** Vercel 함수 요청 본문 한도(4.5MB) 안에 들도록 4MB로 둔다(버킷 한도 5MB보다 작다). */
+export const BOARD_IMAGE_MAX_BYTES = 4 * 1024 * 1024;
 /** 글 하나에 넣을 수 있는 사진 수(DB 트리거의 글당 붙임 한도와 같다). */
 export const BOARD_IMAGE_MAX_PER_POST = 10;
 export const BOARD_IMAGE_URL_PREFIX = "/api/board/images/";
@@ -69,7 +70,8 @@ export function detectImageExt(bytes: Uint8Array): BoardImageExt | null {
 
 export const BOARD_IMAGE_MESSAGES = {
   tooMany: `사진은 글 하나에 ${BOARD_IMAGE_MAX_PER_POST}장까지 넣을 수 있어요.`,
-  tooBig: "사진은 한 장에 5MB까지 올릴 수 있어요.",
+  tooBig: "사진은 한 장에 4MB까지 올릴 수 있어요.",
+  shrinkFailed: "사진을 4MB 아래로 줄이지 못했어요. 더 작은 사진을 골라 주세요.",
   badType: "jpg, png, webp, gif 사진만 올릴 수 있어요.",
   unreadable: "사진을 읽을 수 없어요. 다른 파일로 다시 시도해 주세요.",
   noFile: "올릴 사진을 찾지 못했어요.",
