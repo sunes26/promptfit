@@ -140,27 +140,29 @@ describe("A11-B2 작은 accent 글자가 surface 위에 놓이는 곳", () => {
 
 describe("A11-B3 EditorToolbar", () => {
   it("화살표 이동이 없으므로 toolbar가 아니라 이름 있는 group이다", () => {
-    render(<EditorToolbar onFormat={() => {}} />);
+    render(<EditorToolbar onFormat={() => {}} imageCount={0} onInsertImage={() => {}} />);
     expect(screen.queryByRole("toolbar")).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "글 서식" })).toBeInTheDocument();
   });
 
-  it("이미지 버튼은 aria-disabled + 보조 설명이고 누르면 아무 일도 없다", () => {
+  it("이미지 버튼은 실제 버튼이고 누르면 파일 선택창을 연다(서식 버튼은 부르지 않는다)", () => {
     const onFormat = vi.fn();
-    render(<EditorToolbar onFormat={onFormat} />);
-    const image = screen.getByRole("button", { name: /이미지/ });
-    expect(image).toHaveAttribute("aria-disabled", "true");
-    const describedBy = image.getAttribute("aria-describedby");
-    expect(describedBy).toBeTruthy();
-    expect(document.getElementById(describedBy!)).toHaveTextContent("이미지 첨부는 아직 준비 중이에요");
+    render(<EditorToolbar onFormat={onFormat} imageCount={0} onInsertImage={() => {}} />);
+    const image = screen.getByRole("button", { name: "이미지 첨부" });
+    expect(image).not.toHaveAttribute("aria-disabled");
+    const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+    expect(input).toHaveAttribute("accept", "image/jpeg,image/png,image/webp,image/gif");
+    expect(input).toHaveAttribute("multiple");
+    const click = vi.spyOn(input!, "click");
     fireEvent.click(image);
+    expect(click).toHaveBeenCalledTimes(1);
     expect(onFormat).not.toHaveBeenCalled();
   });
 });
 
 describe("A11-B4 BodyField", () => {
   const renderBody = (error?: string) =>
-    render(<BodyField value="" error={error} textareaRef={null} promptLabel="프롬프트" onChange={() => {}} onFormat={() => {}} />);
+    render(<BodyField value="" error={error} textareaRef={null} promptLabel="프롬프트" onChange={() => {}} onFormat={() => {}} onInsertImage={() => {}} />);
 
   it("오류 문구는 한 번만 그려지고 textarea와 연결된다", () => {
     renderBody("내용을 입력해 주세요.");

@@ -1,4 +1,5 @@
 import { z } from "@/lib/zod";
+import { BOARD_IMAGE_MAX_PER_POST, BOARD_IMAGE_MESSAGES, countBodyImages } from "./image-format";
 import { boardCategoryIdSchema } from "./schema";
 
 export const WRITE_TITLE_MIN = 2;
@@ -27,7 +28,8 @@ const bodySchema = z
   .string()
   .trim()
   .min(WRITE_BODY_MIN, `내용은 ${WRITE_BODY_MIN}자 이상 적어 주세요.`)
-  .max(WRITE_BODY_MAX, `내용은 ${WRITE_BODY_MAX.toLocaleString("ko-KR")}자까지 적을 수 있어요.`);
+  .max(WRITE_BODY_MAX, `내용은 ${WRITE_BODY_MAX.toLocaleString("ko-KR")}자까지 적을 수 있어요.`)
+  .refine((body) => countBodyImages(body) <= BOARD_IMAGE_MAX_PER_POST, BOARD_IMAGE_MESSAGES.tooMany);
 
 const validationSchema = z.object({
   category: categorySchema,

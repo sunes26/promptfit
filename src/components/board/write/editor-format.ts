@@ -99,3 +99,15 @@ export function insertFormat(text: string, selectionStart: number, selectionEnd:
       return formatPrompt(text, lo, hi);
   }
 }
+
+const IMAGE_ALT = "사진 설명";
+
+/** 커서 위치에 이미지 줄을 넣는다(앞 글자가 같은 줄에 있으면 줄을 바꾼다). 커서는 넣은 줄 다음에 둔다. */
+export function insertImage(text: string, selectionStart: number, selectionEnd: number, url: string): EditorState {
+  const lo = Math.max(0, Math.min(selectionStart, selectionEnd, text.length));
+  const hi = Math.min(text.length, Math.max(selectionStart, selectionEnd));
+  const lead = atLineStart(text, lo) ? "" : "\n";
+  const inserted = `${lead}![${IMAGE_ALT}](${url})\n`;
+  const cursor = lo + inserted.length;
+  return { text: splice(text, lo, hi, inserted), selectionStart: cursor, selectionEnd: cursor };
+}

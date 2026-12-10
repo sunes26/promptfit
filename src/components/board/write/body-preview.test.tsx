@@ -20,6 +20,7 @@ function Harness({ initial = "", error }: { initial?: string; error?: string }) 
           setMessage(undefined);
         }}
         onFormat={() => {}}
+        onInsertImage={() => {}}
       />
       <button type="button" onClick={() => setMessage(error)}>
         검사

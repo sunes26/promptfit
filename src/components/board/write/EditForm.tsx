@@ -17,7 +17,7 @@ import {
   type WriteFieldErrors,
 } from "@/lib/board/write-schema";
 import { BodyField } from "./BodyField";
-import { insertFormat, type FormatKind } from "./editor-format";
+import { insertFormat, insertImage, type FormatKind } from "./editor-format";
 import { TitleField } from "./TitleField";
 
 interface EditFormProps {
@@ -71,6 +71,14 @@ export function EditForm({ post }: EditFormProps) {
       delete next[field];
       return next;
     });
+  }
+
+  function handleInsertImage(url: string): void {
+    const el = bodyRef.current;
+    if (!el) return;
+    const next = insertImage(el.value, el.selectionStart, el.selectionEnd, url);
+    pendingSelection.current = { start: next.selectionStart, end: next.selectionEnd };
+    setField("body", next.text);
   }
 
   function handleFormat(kind: FormatKind): void {
@@ -155,6 +163,7 @@ export function EditForm({ post }: EditFormProps) {
         promptLabel={getPromptLabel(post.category)}
         onChange={(v) => setField("body", v)}
         onFormat={handleFormat}
+        onInsertImage={handleInsertImage}
       />
       <div className="flex flex-wrap items-center gap-2.5">
         <Button href={boardPostPath(post.id)} variant="secondary" className="order-last w-full md:order-none md:w-auto">
