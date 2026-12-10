@@ -43,6 +43,7 @@ describe("글쓰기 미리보기", () => {
     expect(screen.getByRole("link", { name: "문서" })).toHaveAttribute("href", "https://example.com");
     expect(screen.getByRole("listitem")).toHaveTextContent("하나");
     expect(container.querySelector("blockquote")).toHaveTextContent("요청");
+    expect(screen.getByRole("button", { name: "프롬프트 복사" })).toBeInTheDocument();
     expect(textarea()).not.toBeVisible();
     expect(screen.queryByRole("button", { name: "굵게 서식 넣기" })).toBeNull();
 
