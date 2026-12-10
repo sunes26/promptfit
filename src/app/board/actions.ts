@@ -15,6 +15,7 @@ import type {
 } from "@/lib/board/action-types";
 import { BOARD_BASE_PATH, boardPostPath } from "@/lib/board/constants";
 import { validateEdit, validateWrite, type WriteFormValues } from "@/lib/board/write-schema";
+import { scheduleCommentNotification } from "@/lib/email/comment-hook";
 
 function asText(value: unknown): string {
   return typeof value === "string" ? value : "";
@@ -122,6 +123,7 @@ export async function createCommentAction(input: unknown): Promise<ActionResult>
     reportError(error, { where: "board/createComment" });
     return failure("failed");
   }
+  scheduleCommentNotification(postId, session.ctx.userId);
   revalidatePath(boardPostPath(postId));
   return { ok: true };
 }
