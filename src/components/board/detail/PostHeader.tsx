@@ -1,5 +1,6 @@
 import { formatBoardDateTime, formatCount, getCategoryLabel } from "@/lib/board";
 import type { BoardPost } from "@/lib/board/schema";
+import { StaffBadge } from "../StaffBadge";
 
 interface PostHeaderProps {
   post: BoardPost;
@@ -25,7 +26,10 @@ export function PostHeader({ post }: PostHeaderProps) {
         {post.title}
       </h1>
       <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem] text-text-secondary md:gap-x-3.5 md:text-[0.8125rem]">
-        <li className="text-[0.8125rem] font-medium text-text-primary md:text-[0.875rem]">{post.author}</li>
+        <li className="flex items-center gap-1.5 text-[0.8125rem] font-medium text-text-primary md:text-[0.875rem]">
+          {post.author}
+          {post.isStaff ? <StaffBadge /> : null}
+        </li>
         <li className="flex gap-2 md:gap-3.5">
           {SEPARATOR}
           <time dateTime={post.postedAt}>{formatBoardDateTime(post.postedAt)}</time>

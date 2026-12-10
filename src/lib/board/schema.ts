@@ -24,6 +24,8 @@ export const boardCommentSchema = z.object({
   author: z.string().min(1),
   /** 글쓴이 본인 댓글이면 true → '글쓴이' 태그 */
   isPostAuthor: z.boolean().default(false),
+  /** 작성자가 운영진(서버 역할 moderator·admin)이면 true → '운영진' 배지. 닉네임으로 판단하지 않는다. 없으면 배지 없음 */
+  isStaff: z.boolean().optional(),
   postedAt: isoDateTime,
   body: z.array(z.string()).min(1),
   likes: z.number().int().min(0).default(0),
@@ -39,6 +41,8 @@ export const boardPostSchema = z.object({
   category: z.union([boardCategoryIdSchema, z.literal("notice")]),
   title: z.string().min(1).max(120),
   author: z.string().min(1),
+  /** 작성자가 운영진(서버 역할 moderator·admin)이면 true → '운영진' 배지. 닉네임으로 판단하지 않는다. 없으면 배지 없음 */
+  isStaff: z.boolean().optional(),
   postedAt: isoDateTime,
   /** 작성자가 제목·본문을 고친 시각(KST 표기). 한 번도 안 고쳤으면 없음 */
   editedAt: isoDateTime.optional(),

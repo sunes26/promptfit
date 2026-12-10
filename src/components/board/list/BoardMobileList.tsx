@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cn } from "@/components/ui/cn";
 import { boardPostPath, formatBoardDate, formatCount, getCategoryLabel } from "@/lib/board";
 import type { BoardPost } from "@/lib/board/schema";
+import { StaffBadge } from "../StaffBadge";
 
 function MetaLine({ post, now }: { post: BoardPost; now: string }) {
   const notice = post.category === "notice";
@@ -10,7 +11,10 @@ function MetaLine({ post, now }: { post: BoardPost; now: string }) {
     <span key="c" className={cn("font-bold", notice ? "text-accent-strong" : "text-text-secondary")}>
       {getCategoryLabel(post.category)}
     </span>,
-    <span key="a">{post.author}</span>,
+    <span key="a" className="inline-flex items-center gap-1">
+      {post.author}
+      {post.isStaff ? <StaffBadge /> : null}
+    </span>,
     <span key="d">{formatBoardDate(post.postedAt, now)}</span>,
     <span key="v">조회 {formatCount(post.views)}</span>,
   ];

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "@/components/ui/cn";
 import { boardPostPath, formatBoardDate, formatCount, getCategoryLabel } from "@/lib/board";
 import type { BoardPost } from "@/lib/board/schema";
+import { StaffBadge } from "../StaffBadge";
 
 const CELL = "px-1.5 py-[17px] align-middle";
 
@@ -42,11 +43,14 @@ export function BoardTableRow({ post, now }: { post: BoardPost; now: string }) {
       <td
         className={cn(
           CELL,
-          "truncate text-[0.8125rem]",
+          "text-[0.8125rem]",
           notice ? "font-medium text-text-primary" : "text-text-secondary",
         )}
       >
-        {post.author}
+        <span className="flex min-w-0 items-center gap-1">
+          <span className="truncate">{post.author}</span>
+          {post.isStaff ? <StaffBadge /> : null}
+        </span>
       </td>
       <td className={cn(CELL, "text-center text-[0.75rem] text-text-tertiary")}>
         {formatBoardDate(post.postedAt, now)}
