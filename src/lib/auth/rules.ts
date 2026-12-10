@@ -36,6 +36,9 @@ export function isReservedNickname(value: string): boolean {
 
 export const NICKNAME_RESERVED_MESSAGE = "운영진이나 탈퇴한 회원으로 보일 수 있는 닉네임은 쓸 수 없어요. 다른 이름을 입력해 주세요.";
 
+export const PASSWORD_MISMATCH_MESSAGE =
+  "비밀번호가 위 칸과 달라요. 보기를 눌러 두 칸을 비교한 뒤, 위 칸과 똑같이 다시 입력해 주세요.";
+
 export interface SignupInput {
   email: string;
   password: string;
@@ -52,10 +55,7 @@ export function validateSignup(input: SignupInput): SignupErrors {
   const errors: SignupErrors = {};
   if (!isValidEmail(input.email)) errors.email = "이메일 주소를 다시 확인해 주세요. 예: name@example.com";
   if (!isValidPassword(input.password)) errors.password = "영문과 숫자를 섞어 8자 이상으로 만들어 주세요.";
-  if (input.password !== input.passwordConfirm) {
-    errors.passwordConfirm =
-      "비밀번호가 위 칸과 달라요. 보기를 눌러 두 칸을 비교한 뒤, 위 칸과 똑같이 다시 입력해 주세요.";
-  }
+  if (input.password !== input.passwordConfirm) errors.passwordConfirm = PASSWORD_MISMATCH_MESSAGE;
   if (!isValidNickname(input.nickname))
     errors.nickname = `닉네임은 ${NICKNAME_MIN}~${NICKNAME_MAX}자로 정해 주세요.`;
   else if (isReservedNickname(input.nickname)) errors.nickname = NICKNAME_RESERVED_MESSAGE;
