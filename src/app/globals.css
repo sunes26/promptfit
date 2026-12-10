@@ -187,6 +187,11 @@
   ::selection {
     background: var(--color-highlight-weak);
   }
+  /* 관리자 화면(AdminShell)이 있으면 사이트 헤더·푸터·하단 탭을 숨긴다. 경로가 아니라 화면 유무로 정해서
+     비로그인 /admin(404)처럼 관리자 화면이 없을 때는 헤더가 그대로 보이고, 서버·클라이언트 HTML도 같다(SiteChrome 참고). */
+  body:has([data-admin-shell]) [data-site-chrome] {
+    display: none;
+  }
 }
 
 @layer components {

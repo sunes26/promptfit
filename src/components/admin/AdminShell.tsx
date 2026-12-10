@@ -44,10 +44,10 @@ interface AdminShellProps {
   children: ReactNode;
 }
 
-/** 관리자 공통 틀: 왼쪽 어두운 사이드바 + 상단 바 + 본문. 사이트 헤더·푸터는 SiteChrome이 가린다. 1024px 이상에서 사이드바가 화면 높이만큼 따라온다. */
+/** 관리자 공통 틀: 왼쪽 어두운 사이드바 + 상단 바 + 본문. 사이트 헤더·푸터는 data-admin-shell을 보고 globals.css가 가린다(SiteChrome 참고). 1024px 이상에서 사이드바가 화면 높이만큼 따라온다. */
 export function AdminShell({ ctx, counts, children }: AdminShellProps) {
   return (
-    <div className="flex min-h-dvh flex-col bg-bg-surface lg:flex-row">
+    <div data-admin-shell="" className="flex min-h-dvh flex-col bg-bg-surface lg:flex-row">
       <aside className="shrink-0 bg-bg-inverse lg:w-[248px]">
         <div className="flex flex-col gap-6 p-4 lg:sticky lg:top-0 lg:h-dvh">
           <Link href="/admin" className="flex items-center gap-2 px-2 pt-1 text-text-inverse">

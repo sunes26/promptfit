@@ -14,7 +14,7 @@ import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const DESCRIPTION =
-  "AI를 처음 쓰는 분을 위한 초급 코스가 열려 있어요. 좋은 질문 쓰는 법부터 안전하게 쓰는 법까지 무료로 배워요. 중급·고급은 준비 중이에요.";
+  "AI를 처음 쓰는 분을 위한 초급부터 중급·고급 코스까지 열려 있어요. 좋은 질문 쓰는 법부터 일을 나눠 맡기고 자동화하는 법까지 무료로 배워요. 전문가 코스는 준비 중이에요.";
 
 export const metadata: Metadata = {
   title: "학습 코스",
