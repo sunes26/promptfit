@@ -23,8 +23,23 @@ describe("법적 문서의 문의 이메일", () => {
     expect(JSON.stringify(PRIVACY) + JSON.stringify(TERMS)).not.toMatch(/확정 후/);
   });
 
-  it("버전·시행일은 v2 시행일(2026-12-17) 뒤의 v3(2026-12-18)", () => {
-    expect(PRIVACY.version).toBe("v3 · 시행 2026-12-18 (공고 2026-12-10)");
+  it("버전·시행일은 v4(2026-12-18, 공고 2026-12-10 — 7일 사전 공지)", () => {
+    expect(PRIVACY.version).toBe("v4 · 시행 2026-12-18 (공고 2026-12-10)");
+  });
+
+  it("v4: 게시판 이미지·학습 기록·비회원 구독이 수집·보관·위탁 표와 이력에 모두 있다", () => {
+    const { container } = render(<LegalDocument document={PRIVACY} />);
+    const text = (id: string) => container.querySelector(`#${id}`)?.parentElement?.textContent ?? "";
+    for (const k of ["학습 기록", "뉴스 브리핑 구독(비회원)", "글에 올린 이미지 파일"]) expect(text("items")).toContain(k);
+    for (const k of ["게시판 첨부 이미지", "학습 기록", "비회원 뉴스 브리핑 구독 정보"]) expect(text("retention")).toContain(k);
+    for (const k of ["첨부 이미지", "학습 기록", "비회원 구독 이메일"]) expect(text("processors")).toContain(k);
+    expect(text("board")).toContain("EXIF");
+    expect(text("newsletter")).toContain("7일");
+    expect(text("newsletter")).toContain("탈퇴해도 비회원 구독은 그대로 남으며");
+    expect(text("history")).toContain("v4");
+    expect(text("scope")).not.toContain("학습 진도, 북마크, 이용자가 고른 AI 도구 같은 선택값은 이 기기의 브라우저 저장공간에만");
+    expect(text("items")).not.toContain("처음에는 모두 꺼짐");
+    expect(text("inbox")).not.toContain("데이터베이스에는 저장하지 않습니다");
   });
 
   it("알림 메일 발송 업체(Resend)가 위탁·국외 이전 표에 있고 '예정' 자리표시가 없다", () => {
