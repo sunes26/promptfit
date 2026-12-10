@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import { BOARD_CLOSED, ClosedNotice } from "@/components/site/ClosedNotice";
 import { getSiteSettings } from "@/lib/site-settings-server";
 import { redirect } from "next/navigation";
@@ -34,6 +35,8 @@ export const metadata: Metadata = {
 export const instant = false;
 
 export default async function BoardWritePage() {
+  // 로그인 확인이 Date.now를 쓰므로 프리렌더에 들어가지 않게 요청 시점까지 기다린다.
+  await io();
   const backendReady = readSupabaseEnv() !== null;
   if (backendReady && !(await getSessionUser())) redirect(LOGIN_PATH);
   const { features } = await getSiteSettings();
