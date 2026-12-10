@@ -7,7 +7,9 @@ import { formatRelativeTime } from "./relative-time";
 function SideSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="border-t-2 border-text-primary py-3 text-[0.9375rem] font-bold text-text-primary">{title}</h2>
+      <h2 className="border-t-2 border-text-primary py-3 text-[0.9375rem] font-bold text-text-primary">
+        {title}
+      </h2>
       {children}
     </section>
   );
@@ -16,30 +18,38 @@ function SideSection({ title, children }: { title: string; children: React.React
 const ITEM = "border-b border-border-default py-3";
 const ITEM_TITLE = "text-[0.875rem] font-medium leading-[1.4] text-text-primary hover:underline";
 const ITEM_META = "mt-1 text-[0.75rem] text-text-tertiary";
+const EMPTY = "border-b border-border-default py-4 text-[0.8125rem] text-text-tertiary";
 
 export function PopularList({ posts }: { posts: readonly BoardPost[] }) {
   return (
     <SideSection title="이번 주 많이 읽은 글">
-      <ol role="list">
-        {posts.map((post, index) => (
-          <li key={post.id} className={cn(ITEM, "flex items-start gap-3")}>
-            <span
-              aria-hidden="true"
-              className={cn("w-[18px] text-[1rem] font-black", index < 3 ? "text-accent" : "text-text-tertiary")}
-            >
-              {index + 1}
-            </span>
-            <div className="min-w-0 flex-1">
-              <Link href={boardPostPath(post.id)} className={ITEM_TITLE}>
-                {post.title}
-              </Link>
-              <p className={ITEM_META}>
-                조회 {formatCount(post.views)} · 댓글 {formatCount(post.commentCount)}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      {posts.length === 0 ? (
+        <p className={EMPTY}>이번 주에 많이 읽힌 글이 아직 없어요</p>
+      ) : (
+        <ol role="list">
+          {posts.map((post, index) => (
+            <li key={post.id} className={cn(ITEM, "flex items-start gap-3")}>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "w-[18px] text-[1rem] font-black",
+                  index < 3 ? "text-accent" : "text-text-tertiary",
+                )}
+              >
+                {index + 1}
+              </span>
+              <div className="min-w-0 flex-1">
+                <Link href={boardPostPath(post.id)} className={ITEM_TITLE}>
+                  {post.title}
+                </Link>
+                <p className={ITEM_META}>
+                  조회 {formatCount(post.views)} · 댓글 {formatCount(post.commentCount)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
     </SideSection>
   );
 }
@@ -47,18 +57,22 @@ export function PopularList({ posts }: { posts: readonly BoardPost[] }) {
 export function UnansweredList({ posts, now }: { posts: readonly BoardPost[]; now: string }) {
   return (
     <SideSection title="답변을 기다리는 질문">
-      <ul>
-        {posts.map((post) => (
-          <li key={post.id} className={ITEM}>
-            <Link href={boardPostPath(post.id)} className={ITEM_TITLE}>
-              {post.title}
-            </Link>
-            <p className={ITEM_META}>
-              답변 {formatCount(post.commentCount)} · {formatRelativeTime(post.postedAt, now)}
-            </p>
-          </li>
-        ))}
-      </ul>
+      {posts.length === 0 ? (
+        <p className={EMPTY}>아직 답을 기다리는 질문이 없어요</p>
+      ) : (
+        <ul>
+          {posts.map((post) => (
+            <li key={post.id} className={ITEM}>
+              <Link href={boardPostPath(post.id)} className={ITEM_TITLE}>
+                {post.title}
+              </Link>
+              <p className={ITEM_META}>
+                답변 {formatCount(post.commentCount)} · {formatRelativeTime(post.postedAt, now)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </SideSection>
   );
 }

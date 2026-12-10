@@ -3,7 +3,6 @@ import { Container } from "@/components/layout/Container";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { formatIssueNumber, NEWS_BASE_PATH, newsWeekPath } from "@/lib/news";
 import type { NewsWeek } from "@/lib/news";
-import { SITE } from "@/lib/site";
 
 interface NewsDetailTopBarProps {
   week: NewsWeek;
@@ -24,7 +23,6 @@ export function NewsDetailTopBar({ week, itemId }: NewsDetailTopBarProps) {
           {week.shortLabel} 전체소식으로
         </Link>
         <Breadcrumb
-          baseUrl={SITE.url}
           items={[
             { label: "최신소식", href: NEWS_BASE_PATH },
             { label: week.shortLabel, href: weekPath },
