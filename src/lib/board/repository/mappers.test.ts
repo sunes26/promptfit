@@ -95,6 +95,43 @@ describe("mapPostRow", () => {
     expect(mapPostRow(postRow({ author: { nickname: "탈퇴한회원a1b2c3" } }))?.author).toBe("탈퇴한 회원");
   });
 
+  describe("운영진 배지(isStaff)", () => {
+    it("서버가 준 is_staff=true면 운영진", () => {
+      expect(mapPostRow(postRow({ author: { nickname: "하늘", is_staff: true } }))?.isStaff).toBe(true);
+    });
+
+    it("is_staff가 false·없음·null이면 운영진 아님", () => {
+      expect(mapPostRow(postRow({ author: { nickname: "하늘", is_staff: false } }))?.isStaff).toBe(false);
+      expect(mapPostRow(postRow({ author: { nickname: "하늘" } }))?.isStaff).toBe(false);
+      expect(mapPostRow(postRow({ author: { nickname: "하늘", is_staff: null } }))?.isStaff).toBe(false);
+      expect(mapPostRow(postRow({ author: null }))?.isStaff).toBe(false);
+    });
+
+    it("닉네임이 운영진처럼 보여도 서버 값이 없으면 배지 없음(사칭 방지)", () => {
+      for (const nickname of ["운영자", "프롬핏 운영팀", "관리자", "admin"]) {
+        expect(mapPostRow(postRow({ author: { nickname } }))?.isStaff).toBe(false);
+      }
+    });
+
+    it("탈퇴 회원으로 보이면 is_staff가 true여도 배지 없음", () => {
+      const post = mapPostRow(postRow({ author: { nickname: "탈퇴한회원a1b2c3", is_staff: true } }));
+      expect(post?.author).toBe("탈퇴한 회원");
+      expect(post?.isStaff).toBe(false);
+    });
+
+    it("댓글에도 같은 규칙으로 붙는다", () => {
+      const [staff, member] = mapCommentRows(
+        [
+          commentRow({ id: 11, author: { nickname: "운영", is_staff: true } }),
+          commentRow({ id: 12, author: { nickname: "운영자", is_staff: false } }),
+        ],
+        "user-a",
+      );
+      expect(staff.isStaff).toBe(true);
+      expect(member.isStaff).toBe(false);
+    });
+  });
+
   it("작성자 프로필이 없으면 '탈퇴한 회원'으로 둔다", () => {
     expect(mapPostRow(postRow({ author: null }))?.author).toBe("탈퇴한 회원");
   });
@@ -132,6 +169,7 @@ describe("mapPostRow", () => {
         id: 11,
         author: "바다",
         isPostAuthor: false,
+        isStaff: false,
         postedAt: "2026-12-09T10:00",
         body: ["저도 그랬어요"],
         likes: 3,
@@ -141,6 +179,7 @@ describe("mapPostRow", () => {
         id: 12,
         author: "하늘",
         isPostAuthor: true,
+        isStaff: false,
         postedAt: "2026-12-09T10:00",
         body: ["저도 그랬어요"],
         likes: 3,

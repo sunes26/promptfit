@@ -117,6 +117,16 @@ describe("A11-B2 작은 accent 글자가 surface 위에 놓이는 곳", () => {
     expect(usesPlainAccentText(screen.getByLabelText("댓글 2개"))).toBe(false);
   });
 
+  it("모바일 목록의 운영진 배지", () => {
+    const staff = makePost({ id: 41, author: "프롬핏운영자", isStaff: true });
+    const member = makePost({ id: 42, author: "운영자", isStaff: false });
+    render(<BoardMobileList notices={[]} posts={[staff, member]} now="2026-12-09T12:00" />);
+    const badges = screen.getAllByText("운영진");
+    expect(badges).toHaveLength(1);
+    expect(usesPlainAccentText(badges[0])).toBe(false);
+    expect(badges[0].className).toContain("text-accent-strong");
+  });
+
   it("로그인 링크(bg-surface 안내문 안에도 쓰임)", () => {
     render(<LoginLink />);
     expect(screen.getByRole("link").className).toContain("text-accent-strong");

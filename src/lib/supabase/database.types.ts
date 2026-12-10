@@ -12,6 +12,7 @@ export interface Database {
           created_at: string;
           deleted_at: string | null;
           id: string;
+          is_staff: boolean;
           nickname: string;
           nickname_changed_at: string | null;
           notify_comment: boolean;

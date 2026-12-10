@@ -79,6 +79,15 @@ describe("BoardTable", () => {
     expect(link.getAttribute("href")).toBe("/board/2");
   });
 
+  it("운영진 글에만 글쓴이 칸에 '운영진' 배지", () => {
+    const staff = makePost({ id: 30, title: "운영진 글", author: "프롬핏운영자", isStaff: true });
+    const member = makePost({ id: 31, title: "회원 글", author: "운영자흉내", isStaff: false });
+    render(<BoardTable notices={[]} posts={[staff, member]} now={NOW} />);
+    const rows = screen.getAllByRole("row", { hidden: true });
+    expect(within(rows[1]).getByText("운영진")).toBeTruthy();
+    expect(within(rows[2]).queryByText("운영진")).toBeNull();
+  });
+
   it("댓글 수가 0이면 숫자를 숨긴다", () => {
     render(<BoardTable notices={[]} posts={[open]} now={NOW} />);
     expect(screen.queryByLabelText(/댓글 \d+개/)).toBeNull();

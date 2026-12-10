@@ -17,9 +17,9 @@ import type { BoardRepository } from "./types";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const POST_COLUMNS =
   "id, author_id, category, title, body, prompt_block, views, likes_count, comment_count, status, pinned, created_at, updated_at, edited_at";
-const POST_SELECT = `${POST_COLUMNS}, author:profiles!author_id(nickname)`;
+const POST_SELECT = `${POST_COLUMNS}, author:profiles!author_id(nickname, is_staff)`;
 const COMMENT_SELECT =
-  "id, post_id, author_id, parent_id, body, likes_count, status, created_at, author:profiles!author_id(nickname)";
+  "id, post_id, author_id, parent_id, body, likes_count, status, created_at, author:profiles!author_id(nickname, is_staff)";
 const LIST_ERROR_MESSAGE = "게시글 목록을 불러오지 못했어요";
 const POST_ERROR_MESSAGE = "게시글을 불러오지 못했어요";
 

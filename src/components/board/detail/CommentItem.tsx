@@ -1,5 +1,6 @@
 import { cn } from "@/components/ui/cn";
 import type { BoardComment } from "@/lib/board/schema";
+import { StaffBadge } from "../StaffBadge";
 import { CommentActions } from "./CommentActions";
 import { splitCommentDate } from "./comment-tree";
 
@@ -16,7 +17,7 @@ interface CommentItemProps {
   isMine?: boolean;
 }
 
-/** 댓글 한 건. 글쓴이 본인 댓글에는 '글쓴이' 태그. 안쪽 <li>가 이 요소를 감싼다. */
+/** 댓글 한 건. 운영진이면 '운영진', 글쓴이 본인 댓글에는 '글쓴이' 태그. 안쪽 <li>가 이 요소를 감싼다. */
 export function CommentItem({
   comment,
   isReply = false,
@@ -40,6 +41,7 @@ export function CommentItem({
           </span>
         ) : null}
         <p className="text-[0.8125rem] font-bold md:text-[0.875rem]">{comment.author}</p>
+        {comment.isStaff ? <StaffBadge /> : null}
         {comment.isPostAuthor ? (
           <span className="rounded-[4px] border border-border-strong px-[5px] py-px text-[0.625rem] font-medium leading-[1.4] text-text-secondary md:px-1.5 md:text-[0.6875rem]">
             글쓴이

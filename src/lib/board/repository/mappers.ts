@@ -7,9 +7,11 @@ type CommentRow = Database["public"]["Tables"]["board_comments"]["Row"];
 
 interface AuthorJoin {
   readonly nickname: string;
+  /** profiles.is_staff(0029, role 기준 생성 열). 오래된 응답엔 없을 수 있다 */
+  readonly is_staff?: boolean | null;
 }
 
-/** `author:profiles!author_id(nickname)` 조인이 붙은 글 행. 프로필이 없으면 author는 null. */
+/** `author:profiles!author_id(nickname, is_staff)` 조인이 붙은 글 행. 프로필이 없으면 author는 null. */
 export type PostRowWithAuthor = PostRow & { readonly author: AuthorJoin | null };
 export type CommentRowWithAuthor = CommentRow & { readonly author: AuthorJoin | null };
 
@@ -37,13 +39,27 @@ export function splitParagraphs(text: string): string[] {
   return paragraphs.length > 0 ? paragraphs : [""];
 }
 
-function authorName(join: AuthorJoin | readonly AuthorJoin[] | null | undefined): string {
-  const first = Array.isArray(join) ? join[0] : join;
-  const nickname = (first as AuthorJoin | undefined)?.nickname;
+type AuthorJoinValue = AuthorJoin | readonly AuthorJoin[] | null | undefined;
+
+function firstJoin(join: AuthorJoinValue): AuthorJoin | undefined {
+  return (Array.isArray(join) ? join[0] : join) as AuthorJoin | undefined;
+}
+
+function authorName(join: AuthorJoinValue): string {
+  const nickname = firstJoin(join)?.nickname;
   if (!nickname || nickname.length === 0 || nickname.startsWith(WITHDRAWN_NICKNAME_PREFIX)) {
     return DELETED_MEMBER_NAME;
   }
   return nickname;
+}
+
+/**
+ * 운영진 배지 여부. 서버가 역할로 계산한 is_staff가 정확히 true일 때만.
+ * 닉네임 문자열로는 절대 판단하지 않는다(사칭 방지). 탈퇴 회원으로 보이면 배지 없음.
+ */
+export function isStaffAuthor(join: AuthorJoinValue): boolean {
+  if (authorName(join) === DELETED_MEMBER_NAME) return false;
+  return firstJoin(join)?.is_staff === true;
 }
 
 function toComment(row: CommentRowWithAuthor, postAuthorId: string): BoardComment | undefined {
@@ -51,6 +67,7 @@ function toComment(row: CommentRowWithAuthor, postAuthorId: string): BoardCommen
     const parsed = boardCommentSchema.safeParse({
       id: row.id,
       author: authorName(row.author),
+      isStaff: isStaffAuthor(row.author),
       isPostAuthor: row.author_id === postAuthorId,
       postedAt: toKstMinute(row.created_at),
       body: splitParagraphs(row.body),
@@ -83,6 +100,7 @@ export function mapPostRow(
       category: row.category,
       title: row.title,
       author: authorName(row.author),
+      isStaff: isStaffAuthor(row.author),
       postedAt: toKstMinute(row.created_at),
       editedAt: row.edited_at ? toKstMinute(row.edited_at) : undefined,
       authorId: row.author_id,

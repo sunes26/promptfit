@@ -18,7 +18,7 @@ export function BoardTable({ notices, posts, now }: BoardTableProps) {
       <colgroup>
         <col className="w-[110px]" />
         <col />
-        <col className="w-[116px]" />
+        <col className="w-[128px]" />
         <col className="w-[72px]" />
         <col className="w-[64px]" />
         <col className="w-[62px]" />

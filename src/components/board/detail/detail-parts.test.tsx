@@ -41,6 +41,13 @@ describe("PostHeader", () => {
     expect(screen.queryByText(/해결/)).not.toBeInTheDocument();
   });
 
+  it("shows the 운영진 badge next to the author only when isStaff", () => {
+    const { rerender } = render(<PostHeader post={makePost()} />);
+    expect(screen.queryByText("운영진")).not.toBeInTheDocument();
+    rerender(<PostHeader post={makePost({ author: "프롬핏운영자", isStaff: true })} />);
+    expect(screen.getByText("프롬핏운영자").textContent).toContain("운영진");
+  });
+
   it("labels notices as 공지", () => {
     render(<PostHeader post={makePost({ category: "notice" })} />);
     expect(screen.getByText("공지")).toBeInTheDocument();
@@ -126,6 +133,22 @@ describe("CommentList", () => {
     expect(screen.getAllByText("글쓴이")).toHaveLength(1);
     const reply = screen.getByText("대댓글 본문").closest("li");
     expect(within(reply as HTMLElement).getByText("글쓴이")).toBeInTheDocument();
+  });
+
+  it("tags staff comments with 운영진 only when isStaff", () => {
+    render(
+      <CommentList
+        postId={7}
+        comments={[
+          makeComment({ id: 1, author: "프롬핏운영자", isStaff: true, body: ["운영진 댓글"] }),
+          makeComment({ id: 2, author: "운영자", isStaff: false, body: ["흉내 댓글"] }),
+        ]}
+        commentCount={2}
+      />,
+    );
+    expect(screen.getAllByText("운영진")).toHaveLength(1);
+    const staffItem = screen.getByText("운영진 댓글").closest("li");
+    expect(within(staffItem as HTMLElement).getByText("운영진")).toBeInTheDocument();
   });
 
   it("shows an empty message when there are no comments", () => {
