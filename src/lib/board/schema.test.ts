@@ -7,6 +7,16 @@ import { boardPostSchema } from "./schema";
 const KEY_PATTERNS = [/sk-[A-Za-z0-9]{8,}/, /AIza[0-9A-Za-z_-]{20,}/, /\d{6}-\d{7}/, /\d{3}-\d{4}-\d{4}/];
 
 describe("게시판 시드 데이터", () => {
+  it("코드 공지에만 운영진 배지가 고정으로 켜진다", () => {
+    const notices = BOARD_POSTS.filter((p) => p.category === "notice");
+    expect(notices.length).toBeGreaterThan(0);
+    for (const post of notices) expect(post.isStaff, `id ${post.id}`).toBe(true);
+    for (const post of BOARD_POSTS.filter((p) => p.category !== "notice")) {
+      expect(post.isStaff, `id ${post.id}`).not.toBe(true);
+      for (const comment of post.comments) expect(comment.isStaff).not.toBe(true);
+    }
+  });
+
   it("전체가 스키마를 통과한다", () => {
     for (const post of BOARD_POSTS) {
       expect(boardPostSchema.safeParse(post).success, `id ${post.id}`).toBe(true);
