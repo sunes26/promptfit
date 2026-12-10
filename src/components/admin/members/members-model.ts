@@ -13,8 +13,17 @@ export const MEMBER_FILTER_LABEL: Readonly<Record<MemberFilter, string>> = {
 
 export const parseMemberQuery = parseInboxQuery;
 
-export const BAN_DAYS = [1, 3, 7, 30] as const;
+/** 0은 영구. DB(admin_apply_sanction)와 같은 값이다. */
+export const BAN_DAYS = [1, 3, 7, 30, 0] as const;
 export type BanDays = (typeof BAN_DAYS)[number];
+
+export const banDaysLabel = (days: BanDays): string => (days === 0 ? "영구" : `${days}일`);
+
+/** 영구 정지는 DB 값이 'infinity'라 Date로 읽히지 않는다. */
+export const isPermanent = (until: string | null): boolean => until === "infinity";
+
+export const MEMBER_ROLES = ["member", "moderator", "admin"] as const;
+export type MemberRole = (typeof MEMBER_ROLES)[number];
 
 export type SanctionKind = "warn" | "write_ban";
 
@@ -58,6 +67,7 @@ export function memberName(nickname: string): string {
 /** 정지가 남아 있나(해제 버튼 표시용). */
 export function isBanned(banUntil: string | null, nowMs: number): boolean {
   if (!banUntil) return false;
+  if (isPermanent(banUntil)) return true;
   const t = Date.parse(banUntil);
   return !Number.isNaN(t) && t > nowMs;
 }
@@ -65,6 +75,8 @@ export function isBanned(banUntil: string | null, nowMs: number): boolean {
 export function sanctionLabel(kind: string, until: string | null): string {
   if (kind === "warn") return "경고";
   if (kind === "unban") return "정지 해제";
+  if (kind === "role_change") return "권한 변경";
+  if (kind === "write_ban" && isPermanent(until)) return "글쓰기 영구 정지";
   if (kind === "write_ban") return until ? `글쓰기 정지 ~${shortDate(until)}` : "글쓰기 정지";
   return kind;
 }

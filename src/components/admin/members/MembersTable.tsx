@@ -11,7 +11,7 @@ interface MembersTableProps {
   readonly hrefFor: (userId: string) => string;
 }
 
-/** 회원 목록. 이메일은 싣지 않는다. */
+/** 회원 목록. 이메일은 관리자에게만 내려온다. */
 export function MembersTable({ rows, selectedId, nowMs, query, hrefFor }: MembersTableProps) {
   return (
     <TableCard caption="회원 목록">
@@ -37,6 +37,7 @@ export function MembersTable({ rows, selectedId, nowMs, query, hrefFor }: Member
                   <p className="text-caption text-text-tertiary">
                     가입 {shortDate(r.joinedAt)} · 글 {r.postCount} · 댓글 {r.commentCount}
                   </p>
+                  {r.email ? <p className="break-all text-caption text-text-tertiary">{r.email}</p> : null}
                 </Td>
                 <Td>
                   <StatusBadge tone={r.role === "member" ? "neutral" : "accent"}>{roleLabel(r.role)}</StatusBadge>

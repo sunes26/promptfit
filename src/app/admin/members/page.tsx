@@ -55,7 +55,7 @@ export default async function AdminMembersPage({ searchParams }: { searchParams:
 
   return (
     <>
-      <PageHeader title="회원 관리" description="이메일은 가려져요. 제재는 사유가 꼭 필요하고 감사 로그에 남아요." />
+      <PageHeader title="회원 관리" description="이메일은 관리자에게만 보여요. 제재는 사유가 꼭 필요하고 감사 로그에 남아요." />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <FilterChips ariaLabel="회원 분류" options={options} current={filter} hrefFor={(v) => base({ filter: v })} />
         <MemberSearch filter={filter} query={query} />
