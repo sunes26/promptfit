@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.admin }));
 vi.mock("@/lib/monitoring", () => ({ reportError: mocks.report }));
 
-import { rateLimit, resetRateLimit } from "./rate-limit";
+import { REPORT_INTERVAL_MS, rateLimit, resetRateLimit } from "./rate-limit";
 
 /** supabase-js rpc 빌더 흉내: rpc(...).abortSignal(...)이 결과 Promise를 돌려준다. */
 function rpcReturning(result: { data: unknown; error: unknown }) {
@@ -88,5 +88,19 @@ describe("rateLimit (fallback to instance memory)", () => {
     expect((await rateLimit("a", opts)).ok).toBe(true);
     expect((await rateLimit("b", opts)).ok).toBe(true);
     expect((await rateLimit("a", opts)).ok).toBe(false);
+  });
+
+  it("reports store failures at most once per interval (no log flood)", async () => {
+    vi.useFakeTimers();
+    try {
+      rpcReturning({ data: null, error: { message: "down" } });
+      for (let i = 0; i < 20; i += 1) await rateLimit(`flood-${i}`, { limit: 5, windowMs: 60_000 });
+      expect(mocks.report).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(REPORT_INTERVAL_MS + 1);
+      await rateLimit("flood-after", { limit: 5, windowMs: 60_000 });
+      expect(mocks.report).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

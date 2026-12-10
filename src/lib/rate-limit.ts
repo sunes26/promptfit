@@ -25,6 +25,16 @@ export interface RateLimitResult {
 
 /** 저장소 응답이 늦으면 기다리지 않고 메모리로 넘어간다. */
 const STORE_TIMEOUT_MS = 1500;
+/** 저장소가 계속 실패해도 오류 보고는 인스턴스당 이 간격에 한 번만(로그 폭주 방지). */
+export const REPORT_INTERVAL_MS = 5 * 60 * 1000;
+let lastReportAt = Number.NEGATIVE_INFINITY;
+
+function reportStoreFailure(error: unknown): void {
+  const now = Date.now();
+  if (now - lastReportAt < REPORT_INTERVAL_MS) return;
+  lastReportAt = now;
+  reportError(error, { module: "rate-limit", step: "shared-store" });
+}
 
 export async function rateLimit(key: string, opts: RateLimitOptions): Promise<RateLimitResult> {
   const shared = await hitSharedStore(key, opts);
@@ -58,7 +68,7 @@ async function hitSharedStore(key: string, opts: RateLimitOptions): Promise<Rate
     if (!isStoreRow(row)) throw new Error("rate_limit_hit: unexpected response");
     return { ok: row.ok, retryAfter: row.ok ? 0 : Math.max(1, row.retry_after) };
   } catch (error) {
-    reportError(error, { module: "rate-limit", step: "shared-store" });
+    reportStoreFailure(error);
     return null;
   }
 }
@@ -94,7 +104,8 @@ function hitMemory(key: string, opts: RateLimitOptions): RateLimitResult {
   return { ok: true, retryAfter: 0 };
 }
 
-/** 테스트용 초기화(메모리 경로) */
+/** 테스트용 초기화(메모리 경로와 오류 보고 간격) */
 export function resetRateLimit(): void {
   hits.clear();
+  lastReportAt = Number.NEGATIVE_INFINITY;
 }
