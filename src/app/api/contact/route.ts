@@ -48,7 +48,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return fail(400, parsed.error.issues[0]?.message ?? MSG.invalid);
 
-  const limit = rateLimit(`contact:h:${clientKey(request)}`, { limit: 3, windowMs: HOUR_MS });
+  const limit = await rateLimit(`contact:h:${clientKey(request)}`, { limit: 3, windowMs: HOUR_MS });
   if (!limit.ok) return fail(429, MSG.rateLimited, { "Retry-After": String(limit.retryAfter) });
 
   try {

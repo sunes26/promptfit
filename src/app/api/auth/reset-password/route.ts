@@ -45,8 +45,8 @@ export async function POST(request: Request): Promise<NextResponse> {
   const email = await readEmail(request);
   if (email === undefined || !isValidEmail(email)) return fail(400, RESET_MESSAGES.invalidEmail);
 
-  const byIp = rateLimit(`reset:ip:${clientKey(request)}`, RESET_LIMITS.ip);
-  const byEmail = rateLimit(`reset:email:${hash(email.toLowerCase())}`, RESET_LIMITS.email);
+  const byIp = await rateLimit(`reset:ip:${clientKey(request)}`, RESET_LIMITS.ip);
+  const byEmail = await rateLimit(`reset:email:${hash(email.toLowerCase())}`, RESET_LIMITS.email);
   const blocked = !byIp.ok ? byIp : !byEmail.ok ? byEmail : null;
   if (blocked) return fail(429, RESET_MESSAGES.rateLimited, { "Retry-After": String(blocked.retryAfter) });
 

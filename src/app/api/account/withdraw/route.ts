@@ -63,7 +63,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
   if (!recentlySignedIn) return fail(403, WITHDRAW_MESSAGES.reauth, undefined, REAUTH_ERROR_CODE);
 
-  const limit = rateLimit(`account-withdraw:${userId}`, { limit: 3, windowMs: HOUR_MS });
+  const limit = await rateLimit(`account-withdraw:${userId}`, { limit: 3, windowMs: HOUR_MS });
   if (!limit.ok) return fail(429, WITHDRAW_MESSAGES.rateLimited, { "Retry-After": String(limit.retryAfter) });
 
   const admin = createSupabaseAdminClient();

@@ -45,7 +45,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/board/[
   const cookieName = viewCookieName(postId);
   if (request.cookies.has(cookieName)) return respond(204);
 
-  const limited = rateLimit(`board-view:${clientKey(request)}`, LIMIT);
+  const limited = await rateLimit(`board-view:${clientKey(request)}`, LIMIT);
   if (!limited.ok) return respond(429, { "Retry-After": String(limited.retryAfter) });
 
   try {
