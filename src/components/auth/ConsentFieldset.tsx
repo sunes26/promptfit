@@ -10,6 +10,9 @@ export interface ConsentValue {
   readonly marketing: boolean;
 }
 
+/** 마케팅 동의가 켜는 것(0035): 알림 설정의 뉴스 브리핑·새 코스 알림. */
+export const MARKETING_NOTE = "뉴스 브리핑·새 코스 알림 메일을 받아요. 알림 설정에서 언제든 끌 수 있어요.";
+
 export const EMPTY_CONSENT: ConsentValue = { over14: false, terms: false, privacy: false, marketing: false };
 
 export type RequiredConsent = "over14" | "terms" | "privacy";
@@ -74,7 +77,15 @@ export function ConsentFieldset({
           ) : null}
         </div>
       ))}
-      <Checkbox label="마케팅 정보 수신 (선택)" checked={value.marketing} onChange={(e) => onChange({ ...value, marketing: e.target.checked })} />
+      <Checkbox
+        label="마케팅 정보 수신 (선택)"
+        checked={value.marketing}
+        onChange={(e) => onChange({ ...value, marketing: e.target.checked })}
+        aria-describedby={`${idPrefix}-marketing-note`}
+      />
+      <p id={`${idPrefix}-marketing-note`} className="-mt-1 ml-9 text-caption text-text-tertiary">
+        {MARKETING_NOTE}
+      </p>
     </fieldset>
   );
 }

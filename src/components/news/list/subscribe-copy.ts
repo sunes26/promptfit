@@ -1,0 +1,25 @@
+/** 구독 띠 문구(Figma '알림 메일 · 시안' 157:625 데스크톱, 157:702 모바일). */
+export const SUBSCRIBE_COPY = {
+  tag: "매주 월요일 아침 발송 · 무료",
+  title: "다음 주 AI 최신소식도 메일함으로 받아보세요",
+  body: "한 주의 핵심 AI 소식을 카드 브리핑으로 정리해 보내 드려요. 메일 아래 수신 거부로 언제든 끊을 수 있어요.",
+  emailLabel: "이메일 주소",
+  emailPlaceholder: "이메일 주소 (예: name@company.com)",
+  submit: "구독 신청하기",
+  submitting: "신청하는 중…",
+  guestNote:
+    "(광고) 뉴스 브리핑 메일을 받는 데 동의하고 신청해요. 확인 메일의 버튼을 눌러야 구독이 시작되고, 7일 안에 확인하지 않으면 주소를 지워요.",
+  privacyLink: "개인정보 처리방침",
+  invalidEmail: "이메일 주소를 확인해 주세요.",
+  sentTitle: "확인 메일을 보냈어요",
+  sentBody: "메일함에서 '구독 확인하기'를 눌러야 구독이 시작돼요. 메일이 보이지 않으면 스팸함도 확인해 주세요.",
+  again: "다른 주소로 신청하기",
+  memberLead: "로그인한 계정의 메일 주소로 보내 드려요.",
+  memberButton: "뉴스 브리핑 메일 받기",
+  memberWorking: "켜는 중…",
+  memberNote: "(광고) 뉴스 브리핑 메일 수신에 동의해요. 알림 설정에서 언제든 끌 수 있어요.",
+  memberOnTitle: "뉴스 브리핑 메일을 받고 있어요",
+  memberOnBody: "매주 월요일 아침, 계정 메일로 보내 드려요.",
+  settingsLink: "알림 설정에서 바꾸기 →",
+  failed: "지금은 신청하지 못했어요. 잠시 뒤에 다시 시도해 주세요.",
+} as const;

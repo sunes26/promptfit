@@ -2,10 +2,11 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 /**
  * 수신 거부 링크 서명. 로그인 없이 한 번에 끌 수 있게 하되, 남의 알림은 끌 수 없게 한다.
- * 서명 = HMAC-SHA256(secret, "unsubscribe:v1:{userId}:{kind}")의 base64url 앞 32자.
+ * 서명 = HMAC-SHA256(secret, "unsubscribe:v1:{id}:{kind}")의 base64url 앞 32자.
+ * id는 회원 id(news·content·comment) 또는 비회원 구독자 id(newsletter, 0035). kind가 달라 서로 섞이지 않는다.
  */
 
-export const UNSUBSCRIBE_KINDS = ["news", "content", "comment"] as const;
+export const UNSUBSCRIBE_KINDS = ["news", "content", "comment", "newsletter"] as const;
 export type UnsubscribeKind = (typeof UNSUBSCRIBE_KINDS)[number];
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

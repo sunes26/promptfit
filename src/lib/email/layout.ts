@@ -52,10 +52,21 @@ export function mailText(text: string, style: "h1" | "h2" | "h3" | "body" | "cap
 export interface FooterInput {
   /** 왜 이 메일을 받았는지(광고성이면 앞에 (광고)). */
   readonly reason: string;
+  /** 빈 문자열이면 수신 거부 줄을 넣지 않는다(구독 확인 메일처럼 신청에 대한 답장). */
   readonly unsubscribeUrl: string;
+  /** 빈 문자열이면 알림 설정 링크를 넣지 않는다(비회원 구독자). */
   readonly settingsUrl: string;
   readonly siteUrl: string;
   readonly contactEmail: string;
+}
+
+function optOutLine(input: FooterInput, p: string, link: string): string {
+  const settings = input.settingsUrl
+    ? `<a href="${escapeHtml(input.settingsUrl)}" style="${link}">알림 설정 바꾸기</a>`
+    : "";
+  if (!input.unsubscribeUrl) return settings ? `<p style="${p}">${settings}</p>` : "";
+  const unsubscribe = `더 받고 싶지 않으면 <a href="${escapeHtml(input.unsubscribeUrl)}" style="${link}">수신 거부</a>를 눌러 주세요. 바로 해제돼요.`;
+  return `<p style="${p}">${unsubscribe}${settings ? ` · ${settings}` : ""}</p>`;
 }
 
 function footer(input: FooterInput): string {
@@ -64,7 +75,7 @@ function footer(input: FooterInput): string {
   const host = input.siteUrl.replace(/^https?:\/\//, "");
   return `<tr><td style="padding:24px 32px 32px;border-top:1px solid ${MAIL_COLORS.border};">
 <p style="${p}">${escapeHtml(input.reason)}</p>
-<p style="${p}">더 받고 싶지 않으면 <a href="${escapeHtml(input.unsubscribeUrl)}" style="${link}">수신 거부</a>를 눌러 주세요. 바로 해제돼요. · <a href="${escapeHtml(input.settingsUrl)}" style="${link}">알림 설정 바꾸기</a></p>
+${optOutLine(input, p, link)}
 <p style="${p}color:${MAIL_COLORS.textTertiary};">프롬핏 · ${escapeHtml(host)}${input.contactEmail ? ` · 문의 ${escapeHtml(input.contactEmail)}` : ""}</p>
 </td></tr>`;
 }
@@ -87,8 +98,8 @@ export function textFooter(input: FooterInput): string {
     "",
     "—",
     input.reason,
-    `수신 거부: ${input.unsubscribeUrl}`,
-    `알림 설정: ${input.settingsUrl}`,
+    ...(input.unsubscribeUrl ? [`수신 거부: ${input.unsubscribeUrl}`] : []),
+    ...(input.settingsUrl ? [`알림 설정: ${input.settingsUrl}`] : []),
     `프롬핏 ${input.siteUrl}${input.contactEmail ? ` · 문의 ${input.contactEmail}` : ""}`,
   ].join("\n");
 }

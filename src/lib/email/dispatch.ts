@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EmailConfig } from "./config";
-import { claimDelivery, finishDelivery, type DeliveryKind } from "./deliveries";
+import { claimDelivery, finishDelivery, type DeliveryKind, type DeliveryOwner } from "./deliveries";
 import { logEmail } from "./log";
 import { RESEND_BATCH_LIMIT, sendBatch, sendOne, type FetchLike, type OutgoingEmail } from "./resend";
 import type { FooterLinks, RenderedEmail } from "./templates";
@@ -17,7 +17,7 @@ export interface EmailContext {
 }
 
 export interface PlannedEmail {
-  readonly userId: string;
+  readonly owner: DeliveryOwner;
   readonly to: string;
   readonly kind: DeliveryKind;
   readonly dedupeKey: string;
@@ -42,15 +42,26 @@ function add(a: DispatchSummary, b: Partial<DispatchSummary>): DispatchSummary {
   };
 }
 
-/** 수신 거부 링크가 들어간 메일과 RFC 8058 원클릭 헤더를 만든다. */
+/** 이 메일의 수신 거부 대상. 구독 확인 메일은 신청에 대한 답장이라 수신 거부 링크가 없다. */
+function unsubscribeTarget(plan: PlannedEmail): { readonly id: string; readonly kind: UnsubscribeKind } | null {
+  if (plan.kind === "newsletter_confirm") return null;
+  if ("subscriberId" in plan.owner) return { id: plan.owner.subscriberId, kind: "newsletter" };
+  if (plan.kind === "newsletter") return null;
+  return { id: plan.owner.userId, kind: plan.kind };
+}
+
+/** 수신 거부 링크가 들어간 메일과 RFC 8058 원클릭 헤더를 만든다. 비회원에게는 알림 설정 링크를 넣지 않는다. */
 export function buildOutgoing(ctx: EmailContext, plan: PlannedEmail): OutgoingEmail {
-  const kind = plan.kind as UnsubscribeKind;
-  const urls = ctx.config.unsubscribeSecret
-    ? unsubscribeUrls(ctx.siteUrl, ctx.config.unsubscribeSecret, plan.userId, kind)
-    : { page: `${ctx.siteUrl}/me/settings`, oneClick: "" };
+  const member = "userId" in plan.owner;
+  const settingsUrl = member ? `${ctx.siteUrl}/me/settings` : "";
+  const target = unsubscribeTarget(plan);
+  const urls =
+    target && ctx.config.unsubscribeSecret
+      ? unsubscribeUrls(ctx.siteUrl, ctx.config.unsubscribeSecret, target.id, target.kind)
+      : { page: target ? settingsUrl : "", oneClick: "" };
   const rendered = plan.render({
     unsubscribeUrl: urls.page,
-    settingsUrl: `${ctx.siteUrl}/me/settings`,
+    settingsUrl,
     siteUrl: ctx.siteUrl,
     contactEmail: ctx.contactEmail,
   });
@@ -69,7 +80,7 @@ async function claimAll(ctx: EmailContext, plans: readonly PlannedEmail[]): Prom
   const claimed: Claimed[] = [];
   let duplicate = 0;
   for (const plan of plans) {
-    const id = await claimDelivery(ctx.db, { userId: plan.userId, kind: plan.kind, dedupeKey: plan.dedupeKey });
+    const id = await claimDelivery(ctx.db, { owner: plan.owner, kind: plan.kind, dedupeKey: plan.dedupeKey });
     if (id === null) duplicate += 1;
     else claimed.push({ id, plan });
   }
