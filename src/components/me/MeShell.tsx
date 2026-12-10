@@ -46,7 +46,7 @@ const GUEST_HEADS = {
 
 const LEARN_HEAD = {
   title: "내 학습",
-  description: "이어서 배울 강의와 저장한 북마크를 모아 봤어요. 기록은 이 브라우저에만 저장돼요.",
+  description: "이어서 배울 강의와 저장한 북마크를 모아 봤어요.",
 };
 
 function guestHeadFor(pathname: string | null) {

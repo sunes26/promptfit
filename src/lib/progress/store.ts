@@ -132,6 +132,10 @@ export const progressStore = {
     return isBookmarked(item.type, item.id);
   },
   isBookmarked,
+  /** 계정 동기화(sync.ts)가 계정 기록이나 합친 기록으로 바꿀 때만 쓴다. */
+  replaceAll(next: ProgressState): void {
+    update(() => next);
+  },
   reset(): void {
     // EMPTY_PROGRESS와 같은 객체면 변경으로 보지 않으므로 새 객체로 교체한다.
     update(() => ({ version: 1, lessons: {}, lastPosition: {}, badges: {}, waitlist: [], bookmarks: [] }));

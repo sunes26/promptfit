@@ -8,7 +8,7 @@ import { getLessons, getVisibleCourses } from "@/lib/content";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const TITLE = "내 학습";
-const DESCRIPTION = "이 브라우저에 저장된 진도, 배지, 북마크를 모아 봐요.";
+const DESCRIPTION = "진도, 배지, 북마크를 모아 봐요. 로그인하면 계정에 저장돼 다른 기기에서도 이어져요.";
 
 export const metadata: Metadata = {
   title: TITLE,

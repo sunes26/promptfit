@@ -3,13 +3,23 @@
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { progressStore } from "@/lib/progress";
+import { reportError } from "@/lib/monitoring";
+import { useSyncStatus } from "@/lib/progress/sync-status";
 
 export function ResetProgress() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
+  // 계정과 맞추는 중(로그인 회원)이면 계정 기록도 함께 지운다.
+  const synced = useSyncStatus() !== "off";
+  const where = synced ? "이 브라우저와 계정" : "이 브라우저";
 
   function confirm() {
     progressStore.reset();
+    if (synced) {
+      import("@/lib/progress/sync")
+        .then(({ replaceRemoteProgress }) => replaceRemoteProgress())
+        .catch((error: unknown) => reportError(error, { scope: "progress.sync.reset" }));
+    }
     setOpen(false);
     setDone(true);
   }
@@ -18,7 +28,7 @@ export function ResetProgress() {
     <div>
       <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
         <p className="text-body-sm text-text-secondary">
-          이 브라우저에 저장된 진도, 배지, 북마크를 모두 지워요. 되돌릴 수 없어요.
+          {where}에 저장된 진도, 배지, 북마크를 모두 지워요. 되돌릴 수 없어요.
         </p>
         <button
           type="button"
@@ -36,7 +46,7 @@ export function ResetProgress() {
       </p>
       <Modal open={open} onClose={() => setOpen(false)} title="학습 기록을 지울까요?">
         <p className="text-body-sm text-text-secondary">
-          진도, 퀴즈 기록, 배지, 북마크가 이 브라우저에서 사라져요. 지운 기록은 다시 가져올 수 없어요.
+          진도, 퀴즈 기록, 배지, 북마크가 {where}에서 사라져요.{synced ? " 다른 기기에서도 지워져요." : ""} 지운 기록은 다시 가져올 수 없어요.
         </p>
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <button
