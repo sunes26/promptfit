@@ -1,3 +1,4 @@
+import { ImageCredit } from "@/components/news/ImageCredit";
 import { formatIssueNumber, formatPublishedDate } from "@/lib/news";
 import type { NewsItem, NewsWeek } from "@/lib/news";
 
@@ -27,6 +28,7 @@ export function NewsDetailHeader({ week, item }: NewsDetailHeaderProps) {
         <span>
           출처: {item.source} · 발행일 <time dateTime={week.publishedAt}>{formatPublishedDate(week.publishedAt)}</time>
         </span>
+        <ImageCredit item={item} />
         <a
           href={item.sourceUrl}
           target="_blank"
