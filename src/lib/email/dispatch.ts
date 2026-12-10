@@ -47,13 +47,20 @@ function add(a: DispatchSummary, b: Partial<DispatchSummary>): DispatchSummary {
   };
 }
 
+function ownerId(owner: PlannedEmail["owner"]): string | null {
+  if ("userId" in owner) return owner.userId;
+  return "subscriberId" in owner ? owner.subscriberId : null;
+}
+
 /** 이 메일의 수신 거부 대상. 구독 확인 메일은 신청에 대한 답장이라 수신 거부 링크가 없다. */
 function unsubscribeTarget(plan: PlannedEmail): { readonly id: string; readonly kind: UnsubscribeKind } | null {
   if (plan.kind === "newsletter_confirm" || plan.kind === "consent_notice") return null;
   if ("unsubscribe" in plan) {
-    if (plan.unsubscribe === null || plan.unsubscribe === undefined) return null;
-    return { id: "subscriberId" in plan.owner ? plan.owner.subscriberId : plan.owner.userId, kind: plan.unsubscribe };
+    const id = ownerId(plan.owner);
+    if (plan.unsubscribe === null || plan.unsubscribe === undefined || id === null) return null;
+    return { id, kind: plan.unsubscribe };
   }
+  if ("none" in plan.owner) return null;
   if ("subscriberId" in plan.owner) return { id: plan.owner.subscriberId, kind: "newsletter" };
   if (plan.kind === "newsletter" || plan.kind === "consent_reconfirm") return null;
   return { id: plan.owner.userId, kind: plan.kind };

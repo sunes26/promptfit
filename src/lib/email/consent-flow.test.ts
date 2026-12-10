@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readEmailConfig } from "./config";
 import { emailHash } from "./consent";
-import { nextReconfirmDeadline, reconfirmDeadlineIfDue } from "./consent-cycle";
+import { latestPastDeadline, nextReconfirmDeadline, reconfirmDeadlineIfDue, reconfirmDue } from "./consent-cycle";
 import { runConsentNotices } from "./consent-notices";
 import { runConsentReconfirm } from "./consent-reconfirm";
 import type { EmailContext } from "./dispatch";
@@ -205,6 +205,52 @@ describe("guest consent notices (immediate)", () => {
   });
 });
 
+describe("guest notice retry by the daily cron", () => {
+  it("keeps the event and email when sending fails, then retries and clears the email on send", async () => {
+    let status = 500;
+    const s = setup("send", () => status);
+    s.db.tables.marketing_consent_events = [];
+    await sendSubscriberConsentNotice(s.ctx, { subscriberId: A, email: "g@example.com", action: "opt_in", source: "confirm", now: NOW });
+    expect(events(s)[0]?.notice_sent_at ?? null).toBeNull();
+    expect(events(s)[0]?.notice_email).toBe("g@example.com");
+    s.db.tables.newsletter_subscribers = [{ id: A, email: "g@example.com", status: "confirmed" }];
+
+    status = 200;
+    const result = await runConsentNotices(s.ctx, new Date(NOW.getTime() + DAY));
+    expect(result).toMatchObject({ subscribers: 1, summary: { sent: 1 } });
+    expect(events(s)[0]).toMatchObject({ notice_sent_at: new Date(NOW.getTime() + DAY).toISOString(), notice_email: null });
+    const rows = s.db.tables.notification_deliveries ?? [];
+    expect(rows.at(-1)).toMatchObject({ subscriber_id: A, status: "sent", dedupe_key: `consent_notice:sub:1:2026-12-11` });
+  });
+
+  it("uses an owner-less delivery when the subscriber row is already gone", async () => {
+    const s = setup("send");
+    s.db.tables.marketing_consent_events = [
+      { id: 7, audience: "subscriber", subscriber_id: B, channel: "newsletter", action: "opt_out", source: "unsubscribe", occurred_at: "2026-12-09T05:00:00Z", notice_sent_at: null, notice_email: "gone@example.com" },
+      { id: 8, audience: "subscriber", subscriber_id: C, channel: "newsletter", action: "opt_out", source: "unsubscribe", occurred_at: "2026-11-01T05:00:00Z", notice_sent_at: null, notice_email: null },
+    ];
+    const result = await runConsentNotices(s.ctx, NOW);
+    expect(result).toMatchObject({ subscribers: 1, summary: { sent: 1 } });
+    expect(body(s, 0).text).toContain("뉴스 브리핑 메일 · 수신 거부(철회)");
+    expect(s.db.tables.notification_deliveries?.[0]).toMatchObject({ user_id: null, subscriber_id: null, kind: "consent_notice", status: "sent" });
+    expect(sentAt(s, 7)).not.toBeNull();
+    expect(events(s).find((e) => e.id === 7)?.notice_email).toBeNull();
+    expect(sentAt(s, 8)).toBeNull(); // 안내용 이메일이 이미 비워진 이력은 그대로
+  });
+});
+
+describe("member notice dry-run then send", () => {
+  it("goes out the next day once sending is on", async () => {
+    const s = setup("dry_run");
+    await runConsentNotices(s.ctx, NOW);
+    const live = setup("send");
+    const ctx = { ...live.ctx, db: s.ctx.db };
+    const result = await runConsentNotices(ctx, new Date(NOW.getTime() + DAY));
+    expect(result.summary).toMatchObject({ sent: 2, failed: 0 });
+    expect(sentAt(s, 1)).not.toBeNull();
+  });
+});
+
 describe("2-year reconfirm window", () => {
   const agreed = new Date("2024-12-25T00:00:00Z");
 
@@ -214,6 +260,16 @@ describe("2-year reconfirm window", () => {
     expect(reconfirmDeadlineIfDue(agreed, new Date("2026-11-24T00:00:00Z"))).toBeNull(); // 31일 전
     expect(nextReconfirmDeadline(agreed, new Date("2026-12-26T00:00:00Z")).toISOString()).toBe("2028-12-25T00:00:00.000Z");
     expect(reconfirmDeadlineIfDue(agreed, new Date("2026-12-26T00:00:00Z"))).toBeNull();
+  });
+
+  it("finds the most recent past deadline and the missed-cycle window", () => {
+    expect(latestPastDeadline(agreed, new Date("2026-12-24T00:00:00Z"))).toBeNull();
+    expect(latestPastDeadline(agreed, new Date("2027-01-01T00:00:00Z"))?.toISOString()).toBe("2026-12-25T00:00:00.000Z");
+    expect(reconfirmDue(agreed, new Date("2027-01-01T00:00:00Z"))).toMatchObject({ missed: true });
+    expect(reconfirmDue(agreed, new Date("2026-12-10T00:00:00Z"))).toMatchObject({ missed: false });
+    expect(reconfirmDue(agreed, new Date("2027-06-22T00:00:00Z"))).toMatchObject({ missed: true }); // 179일
+    expect(reconfirmDue(agreed, new Date("2027-06-24T00:00:00Z"))).toBeNull(); // 181일
+    expect(reconfirmDue(agreed, new Date("2025-06-01T00:00:00Z"))).toBeNull();
   });
 
   it("treats Feb 29 as Feb 28 in non-leap years", () => {
@@ -234,8 +290,41 @@ describe("2-year reconfirm window", () => {
     expect(mail.text).toContain("/me/settings");
 
     const again = await runConsentReconfirm(s.ctx, new Date(NOW.getTime() + DAY));
-    expect(again).toMatchObject({ sent: 0, duplicate: 1 });
-    expect((s.db.tables.notification_deliveries ?? [])[0]?.dedupe_key).toBe(`consent_reconfirm:member:${A}:news-2026-12-25`);
+    expect(again).toMatchObject({ sent: 0, dryRun: 0, failed: 0 });
+    expect(s.fetcher).toHaveBeenCalledTimes(1);
+    expect((s.db.tables.notification_deliveries ?? [])[0]?.dedupe_key).toBe(`consent_reconfirm:member:${A}:news-2026-12-25:2026-12-10`);
+  });
+
+  it("dry-run does not complete the cycle: the mail goes out the day sending is turned on", async () => {
+    const s = setup("dry_run");
+    s.db.tables.marketing_consent_events = [];
+    expect(await runConsentReconfirm(s.ctx, NOW)).toMatchObject({ sent: 0, dryRun: 1 });
+    expect(await runConsentReconfirm(s.ctx, new Date(NOW.getTime() + DAY))).toMatchObject({ sent: 0, dryRun: 1 });
+    const live = setup("send");
+    const ctx = { ...live.ctx, db: s.ctx.db };
+    expect(await runConsentReconfirm(ctx, new Date(NOW.getTime() + 2 * DAY))).toMatchObject({ sent: 1, failed: 0 });
+    expect(live.fetcher).toHaveBeenCalledTimes(1);
+    expect(await runConsentReconfirm(ctx, new Date(NOW.getTime() + 3 * DAY))).toMatchObject({ sent: 0 });
+  });
+
+  it("retries a failed send the next day", async () => {
+    let status = 500;
+    const s = setup("send", () => status);
+    s.db.tables.marketing_consent_events = [];
+    expect((await runConsentReconfirm(s.ctx, NOW)).failed).toBe(1);
+    status = 200;
+    expect((await runConsentReconfirm(s.ctx, new Date(NOW.getTime() + DAY))).sent).toBe(1);
+  });
+
+  it("catches up a cycle whose deadline passed while sending was off (within 180 days), once", async () => {
+    const s = setup("send");
+    s.db.tables.marketing_consent_events = [];
+    const late = new Date("2027-03-01T01:00:00Z"); // 마감 2026-12-25 → 66일 지남
+    expect(await runConsentReconfirm(s.ctx, late)).toMatchObject({ sent: 1 });
+    expect(await runConsentReconfirm(s.ctx, new Date(late.getTime() + DAY))).toMatchObject({ sent: 0 });
+    const tooLate = setup("send");
+    tooLate.db.tables.marketing_consent_events = [];
+    expect(await runConsentReconfirm(tooLate.ctx, new Date("2027-08-01T01:00:00Z"))).toMatchObject({ sent: 0 });
   });
 
   it("mails confirmed guests from their confirmation date", async () => {
@@ -250,7 +339,7 @@ describe("2-year reconfirm window", () => {
     const mail = body(s, 0);
     expect(mail.headers["List-Unsubscribe"]).toContain("k=newsletter");
     expect(mail.text).not.toContain("/me/settings");
-    expect(s.db.tables.notification_deliveries?.[0]?.dedupe_key).toBe(`consent_reconfirm:sub:${B}:2026-12-30`);
+    expect(s.db.tables.notification_deliveries?.[0]?.dedupe_key).toBe(`consent_reconfirm:sub:${B}:2026-12-30:2026-12-10`);
   });
 });
 

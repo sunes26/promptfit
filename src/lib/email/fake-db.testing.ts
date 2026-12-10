@@ -97,6 +97,11 @@ class Query {
     this.filters.push((r) => r[col] !== v);
     return this;
   }
+  /** .not(col, "is", null)만 흉내 낸다. */
+  not(col: string, _op: "is", v: null): this {
+    this.filters.push((r) => (r[col] ?? null) !== v);
+    return this;
+  }
   is(col: string, v: unknown): this {
     this.filters.push((r) => (r[col] ?? null) === v);
     return this;

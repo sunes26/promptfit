@@ -39,6 +39,8 @@ interface PrefsRow {
 
 export interface ConsentNoticeResult {
   readonly users: number;
+  /** 아직 알리지 못한 비회원 동의·거부 이력 수(이번에 다시 시도한 것). */
+  readonly subscribers: number;
   readonly skipped: number;
   readonly summary: DispatchSummary;
 }
@@ -74,6 +76,45 @@ async function currentPrefs(ctx: EmailContext, userIds: readonly string[]): Prom
     for (const row of (data ?? []) as PrefsRow[]) out.set(row.id, row);
   }
   return out;
+}
+
+interface PendingSubscriberEvent {
+  readonly id: number | string;
+  readonly subscriber_id: string;
+  readonly action: ConsentAction;
+  readonly occurred_at: string;
+  readonly notice_email: string;
+}
+
+/** 통지를 못 한 비회원 이력. 안내용 이메일이 비워진(14일 지난) 것은 알릴 곳이 없어 건드리지 않는다. */
+async function pendingSubscriberEvents(ctx: EmailContext): Promise<readonly PendingSubscriberEvent[]> {
+  const rows: PendingSubscriberEvent[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await ctx.db
+      .from("marketing_consent_events")
+      .select("id, subscriber_id, action, occurred_at, notice_email")
+      .eq("audience", "subscriber")
+      .is("notice_sent_at", null)
+      .not("notice_email", "is", null)
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error(`consent events query failed: ${error.code ?? "unknown"}`);
+    const page = (data ?? []) as PendingSubscriberEvent[];
+    rows.push(...page);
+    if (page.length < PAGE) break;
+  }
+  return rows;
+}
+
+/** 아직 남아 있는 구독 행의 id. 수신 거부로 지워졌으면 빠진다. */
+async function existingSubscriberIds(ctx: EmailContext, ids: readonly string[]): Promise<ReadonlySet<string>> {
+  const found = new Set<string>();
+  for (let i = 0; i < ids.length; i += PROFILE_CHUNK) {
+    const { data, error } = await ctx.db.from("newsletter_subscribers").select("id").in("id", ids.slice(i, i + PROFILE_CHUNK));
+    if (error) throw new Error(`subscribers query failed: ${error.code ?? "unknown"}`);
+    for (const row of (data ?? []) as { id: string }[]) found.add(row.id);
+  }
+  return found;
 }
 
 function groupByUser(events: readonly PendingEvent[]): ReadonlyMap<string, readonly PendingEvent[]> {
@@ -143,7 +184,48 @@ export async function runConsentNotices(ctx: EmailContext, now: Date = new Date(
     if (one.sent === 1) await markNoticeSent(ctx.db, userEvents.map((e) => e.id), now);
   }
   await markNoticeSent(ctx.db, unreachable, now);
-  return { users: groups.size, skipped: unreachable.length, summary };
+
+  const retried = await retrySubscriberNotices(ctx, now);
+  return { users: groups.size, subscribers: retried.count, skipped: unreachable.length, summary: addSummary(summary, retried.summary) };
+}
+
+/** 즉시 통지가 실패했거나 dry-run이던 비회원 이력을 다시 시도한다. 구독 행이 없으면 주인 없는 발송 기록으로 보낸다. */
+async function retrySubscriberNotices(ctx: EmailContext, now: Date): Promise<{ count: number; summary: DispatchSummary }> {
+  const pending = await pendingSubscriberEvents(ctx);
+  const alive = await existingSubscriberIds(ctx, [...new Set(pending.map((e) => e.subscriber_id))]);
+  let summary: DispatchSummary = { sent: 0, dryRun: 0, failed: 0, duplicate: 0 };
+  for (const event of pending) {
+    const owner = alive.has(event.subscriber_id) ? { subscriberId: event.subscriber_id } : { none: true as const };
+    const plan = subscriberNoticePlan({ owner, eventId: event.id, email: event.notice_email, action: event.action, date: new Date(event.occurred_at), today: now });
+    const one = await dispatch(ctx, [plan], "consent_notice");
+    summary = addSummary(summary, one);
+    if (one.sent === 1) await markNoticeSent(ctx.db, [event.id], now);
+  }
+  return { count: pending.length, summary };
+}
+
+interface SubscriberPlanInput {
+  readonly owner: PlannedEmail["owner"];
+  readonly eventId: number | string;
+  readonly email: string;
+  readonly action: ConsentAction;
+  /** 동의·거부한 날(이력의 occurred_at). */
+  readonly date: Date;
+  /** 오늘(중복 방지 키의 한국 날짜). 실패한 건 다음 날 새 키로 다시 시도된다. */
+  readonly today: Date;
+}
+
+function subscriberNoticePlan(input: SubscriberPlanInput): PlannedEmail {
+  const item: ConsentNoticeItem = { label: CONSENT_CHANNEL_LABEL.newsletter, action: input.action, date: formatKstDate(input.date) };
+  const result = `${item.label}: ${input.action === "opt_in" ? "앞으로 받아요" : "앞으로 보내지 않아요"}`;
+  return {
+    owner: input.owner,
+    to: input.email,
+    kind: "consent_notice",
+    dedupeKey: `consent_notice:sub:${input.eventId}:${kstIsoDate(input.today)}`,
+    unsubscribe: null,
+    render: (links) => renderConsentNotice({ items: [item], result }, links),
+  };
 }
 
 function addSummary(a: DispatchSummary, b: DispatchSummary): DispatchSummary {
@@ -156,16 +238,14 @@ function addSummary(a: DispatchSummary, b: DispatchSummary): DispatchSummary {
  */
 export async function sendSubscriberConsentNotice(ctx: EmailContext, input: SubscriberConsentInput): Promise<DispatchSummary> {
   const eventId = await recordSubscriberConsent(ctx.db, input);
-  const item: ConsentNoticeItem = { label: CONSENT_CHANNEL_LABEL.newsletter, action: input.action, date: formatKstDate(input.now) };
-  const result = `${item.label}: ${input.action === "opt_in" ? "앞으로 받아요" : "앞으로 보내지 않아요"}`;
-  const plan: PlannedEmail = {
+  const plan = subscriberNoticePlan({
     owner: { subscriberId: input.subscriberId },
-    to: input.email,
-    kind: "consent_notice",
-    dedupeKey: `consent_notice:sub:${eventId}`,
-    unsubscribe: null,
-    render: (links) => renderConsentNotice({ items: [item], result }, links),
-  };
+    eventId,
+    email: input.email,
+    action: input.action,
+    date: input.now,
+    today: input.now,
+  });
   const summary = await dispatch(ctx, [plan], "consent_notice");
   if (summary.sent === 1) await markNoticeSent(ctx.db, [eventId], input.now);
   return summary;

@@ -5,6 +5,8 @@
 --
 --   1) marketing_consent_events: 동의·철회 이력. 이메일은 SHA-256 해시(소문자 기준)만 둔다.
 --      서버(service_role)만 읽고 쓴다. 3년 보관(2년 확인 주기 + 분쟁 대비 1년) 뒤 매일 지운다.
+--      예외: 비회원에게 처리 결과를 알릴 이메일(notice_email)은 안내를 보내면 바로 비우고,
+--      보내지 못하면 14일(통지 기한) 뒤 비운다. 수신 거부로 구독 행이 지워져도 크론이 이 주소로 다시 시도할 수 있다.
 --   2) profiles 트리거: 회원이 뉴스 브리핑·새 코스 알림을 켜거나 끄면 이력에 한 줄 남긴다.
 --      통지 메일은 서버가 하루 한 번 묶어서 보낸다(notice_sent_at이 비어 있으면 아직 안 보낸 것).
 --   3) 발송 기록 종류에 통지(consent_notice)·재확인(consent_reconfirm)을 더한다.
@@ -24,6 +26,11 @@ create table public.marketing_consent_events (
   occurred_at timestamptz not null default now(),
   -- 처리 결과를 알린 시각. 비어 있고 통지가 필요한 이력이 '보낼 차례'다.
   notice_sent_at timestamptz,
+  -- 비회원에게 알릴 주소. 통지를 마치면 비운다(회원은 계정에서 찾으므로 쓰지 않는다).
+  notice_email text check (notice_email is null or char_length(notice_email) <= 254),
+  constraint marketing_consent_events_notice_email check (
+    notice_email is null or (audience = 'subscriber' and notice_sent_at is null)
+  ),
   constraint marketing_consent_events_member_owner check ((audience = 'member') = (user_id is not null)),
   constraint marketing_consent_events_subscriber_owner check ((audience = 'subscriber') = (subscriber_id is not null))
 );
@@ -112,7 +119,14 @@ create trigger profiles_log_member_consent
   for each row execute function private.log_member_consent();
 
 -- 3) 발송 기록 종류 ----------------------------------------------------------------
+-- 수신 거부로 구독 행이 지워진 비회원에게 통지를 다시 보낼 때는 주인(회원·구독자)이 없는 기록이 생긴다.
+-- 그래서 0035의 '주인은 정확히 하나' 제약을 통지(consent_notice)에 한해 '없어도 됨'으로 푼다.
 alter table public.notification_deliveries
+  drop constraint notification_deliveries_one_owner,
+  add constraint notification_deliveries_one_owner check (
+    num_nonnulls(user_id, subscriber_id) = 1
+    or (kind = 'consent_notice' and num_nonnulls(user_id, subscriber_id) = 0)
+  ),
   drop constraint notification_deliveries_kind_check,
   add constraint notification_deliveries_kind_check
     check (kind in (
@@ -120,7 +134,7 @@ alter table public.notification_deliveries
       'consent_notice', 'consent_reconfirm'
     ));
 
--- 4) 3년 지난 이력 정리 --------------------------------------------------------------
+-- 4) 3년 지난 이력 정리 + 14일 지난 안내용 이메일 비우기 ----------------------------------
 create function private.purge_consent_events()
 returns integer
 language sql
@@ -128,7 +142,15 @@ volatile
 security definer
 set search_path = ''
 as $$
-  with gone as (
+  with cleared as (
+    update public.marketing_consent_events
+       set notice_email = null
+     where notice_email is not null
+       and occurred_at < now() - interval '14 days'
+       and occurred_at >= now() - interval '3 years'
+    returning 1
+  ),
+  gone as (
     delete from public.marketing_consent_events
      where occurred_at < now() - interval '3 years'
     returning 1

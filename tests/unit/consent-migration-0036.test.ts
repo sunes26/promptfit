@@ -47,6 +47,18 @@ describe("0036 consent notices (static)", () => {
     expect(CODE).toContain("drop constraint notification_deliveries_kind_check");
   });
 
+  it("holds the guest notice email only until the notice is sent, at most 14 days", () => {
+    expect(CODE).toMatch(/notice_email text check/);
+    expect(CODE).toContain("notice_email is null or (audience = 'subscriber' and notice_sent_at is null)");
+    expect(CODE).toMatch(/set notice_email = null\s+where notice_email is not null\s+and occurred_at < now\(\) - interval '14 days'/);
+    expect(CODE).toMatch(/with cleared as \(\s+update public\.marketing_consent_events/);
+  });
+
+  it("lets consent_notice deliveries have no owner (unsubscribed guest) but nothing else", () => {
+    expect(CODE).toContain("drop constraint notification_deliveries_one_owner");
+    expect(CODE).toMatch(/num_nonnulls\(user_id, subscriber_id\) = 1\s+or \(kind = 'consent_notice' and num_nonnulls\(user_id, subscriber_id\) = 0\)/);
+  });
+
   it("purges events after 3 years on its own cron job", () => {
     expect(CODE).toContain("occurred_at < now() - interval '3 years'");
     expect(CODE).toContain("'promptfit-consent-events-purge'");

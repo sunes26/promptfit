@@ -45,6 +45,8 @@ export async function recordSubscriberConsent(db: SupabaseClient, input: Subscri
       action: input.action,
       source: input.source,
       occurred_at: input.now.toISOString(),
+      // 통지를 마칠 때까지만 둔다(크론이 다시 시도할 때 쓴다). 마치면 markNoticeSent가 비운다.
+      notice_email: input.email,
     })
     .select("id")
     .maybeSingle();
@@ -52,9 +54,9 @@ export async function recordSubscriberConsent(db: SupabaseClient, input: Subscri
   return (data as { id: number | string }).id;
 }
 
-/** 통지를 마친 이력에 시각을 찍는다. */
+/** 통지를 마친 이력에 시각을 찍고, 안내용 이메일을 비운다. */
 export async function markNoticeSent(db: SupabaseClient, ids: readonly (number | string)[], now: Date): Promise<void> {
   if (ids.length === 0) return;
-  const { error } = await db.from(TABLE).update({ notice_sent_at: now.toISOString() }).in("id", [...ids]);
+  const { error } = await db.from(TABLE).update({ notice_sent_at: now.toISOString(), notice_email: null }).in("id", [...ids]);
   if (error) throw new Error(`consent notice mark failed: ${error.code ?? "unknown"}`);
 }
