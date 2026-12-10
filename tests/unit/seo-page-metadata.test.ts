@@ -44,5 +44,8 @@ describe("/courses description", () => {
     expect(d.length).toBeLessThanOrEqual(120);
     expect(d).not.toContain("초급에서 고급까지");
     expect(d).toContain("초급");
+    // 중급·고급은 열려 있다. 아직 닫힌 건 전문가 코스뿐이다(전문가 코스가 열리면 이 문장도 바꾼다)
+    expect(d).not.toContain("중급·고급은 준비 중");
+    expect(d).toContain("전문가 코스는 준비 중");
   });
 });
