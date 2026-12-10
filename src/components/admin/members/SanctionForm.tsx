@@ -5,12 +5,12 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { liftBanAction, applySanctionAction } from "@/lib/admin/actions/members";
-import { BAN_DAYS, SANCTION_KIND_LABEL, type BanDays, type SanctionKind } from "./members-model";
+import { BAN_DAYS, SANCTION_KIND_LABEL, banDaysLabel, type BanDays, type SanctionKind } from "./members-model";
 import { cn } from "@/components/ui/cn";
 
 const KINDS: readonly SanctionKind[] = ["warn", "write_ban"];
 
-function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: string }) {
+export function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: string }) {
   return (
     <button
       type="button"
@@ -75,7 +75,7 @@ export function SanctionForm({ userId, banned }: { userId: string; banned: boole
           <div className="flex flex-wrap gap-2">
             {BAN_DAYS.map((d) => (
               <Chip key={d} selected={days === d} onClick={() => setDays(d)}>
-                {`${d}일`}
+                {banDaysLabel(d)}
               </Chip>
             ))}
           </div>

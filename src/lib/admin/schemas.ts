@@ -42,10 +42,16 @@ export const applySanctionSchema = z
     days: z.coerce.number().int().optional(),
     reason: reasonSchema,
   })
-  .refine((v) => v.kind === "warn" || [1, 3, 7, 30].includes(v.days ?? 0), {
+  .refine((v) => v.kind === "warn" || [0, 1, 3, 7, 30].includes(v.days ?? -1), {
     message: ADMIN_MESSAGES.invalid,
     path: ["days"],
   });
+
+export const setRoleSchema = z.object({
+  userId: userIdSchema,
+  role: z.enum(["member", "moderator", "admin"], { error: ADMIN_MESSAGES.invalid }),
+  reason: reasonSchema,
+});
 
 export const liftBanSchema = z.object({ userId: userIdSchema, reason: reasonSchema });
 

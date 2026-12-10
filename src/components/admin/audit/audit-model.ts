@@ -45,6 +45,10 @@ export function auditTime(iso: string): string {
 const STATUS_VERB: Readonly<Record<string, string>> = { visible: "복구", hidden: "숨김", deleted: "삭제" };
 
 const FIXED_LABEL: Readonly<Record<string, string>> = {
+  "member.warn": "회원 경고",
+  "member.write_ban": "글쓰기 정지",
+  "member.unban": "정지 해제",
+  "member.set_role": "권한 변경",
   "report.resolved": "신고 해결",
   "report.dismissed": "신고 기각",
   "inbox.set_status": "처리 상태 변경",
@@ -74,6 +78,7 @@ export function auditTargetLabel(targetType: string, targetId: string): string {
   if (targetType === "post") return `글 #${targetId}`;
   if (targetType === "comment") return `댓글 #${targetId}`;
   if (targetType === "system") return "시스템";
+  if (targetType === "member") return `회원 ${targetId.slice(0, 6)}`;
   return targetType ? `${targetType} ${targetId}` : targetId;
 }
 

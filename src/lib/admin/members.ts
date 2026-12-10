@@ -14,6 +14,8 @@ export interface MemberRow {
   readonly commentCount: number;
   readonly banUntil: string | null;
   readonly sanctionCount: number;
+  /** 관리자에게만 온다. 운영진에게는 null. */
+  readonly email: string | null;
 }
 
 export interface MemberSanction {
@@ -33,6 +35,9 @@ export interface MemberDetail {
   readonly postCount: number;
   readonly commentCount: number;
   readonly sanctions: readonly MemberSanction[];
+  readonly email: string | null;
+  readonly viewerIsAdmin: boolean;
+  readonly isSelf: boolean;
 }
 
 export type MemberCounts = Readonly<Record<MemberFilter, number>>;
@@ -66,6 +71,7 @@ export async function listMembers(
     commentCount: num(r.comment_count),
     banUntil: strOrNull(r.ban_until),
     sanctionCount: num(r.sanction_count),
+    email: strOrNull(r.email),
   }));
   const total = raw.length > 0 ? num(raw[0]?.total_count) : 0;
   const pageCount = rows.length === 0 && page > 1 ? page : Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -92,6 +98,9 @@ export async function getMemberDetail(supabase: SupabaseClient, userId: string):
     joinedAt: str(d.joined_at),
     banUntil: strOrNull(d.ban_until),
     protectedTarget: d.protected === true,
+    email: strOrNull(d.email),
+    viewerIsAdmin: d.viewer_is_admin === true,
+    isSelf: d.is_self === true,
     postCount: num(d.post_count),
     commentCount: num(d.comment_count),
     sanctions: list.map((s) => ({
