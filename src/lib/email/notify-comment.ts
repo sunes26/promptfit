@@ -95,7 +95,7 @@ export async function planCommentEmails(ctx: EmailContext, event: CommentEvent, 
   const postUrl = `${ctx.siteUrl}${boardPostPath(comment.post_id)}`;
   return [
     {
-      userId: recipient.userId,
+      owner: { userId: recipient.userId },
       to: recipient.email,
       kind: "comment",
       dedupeKey: `${keyPrefix}${comment.id}:${recipient.userId}`,

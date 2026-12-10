@@ -14,7 +14,8 @@ export interface WaitlistButtonProps {
   showNote?: boolean;
 }
 
-const NOTE = "로그인 기능이 열리면 알림을 보내 드려요";
+/** 이 버튼은 이 브라우저(로그인하면 계정)에 표시만 남긴다. 실제 메일은 알림 설정의 새 코스 알림이 보낸다. */
+const NOTE = "메일로 받으려면 로그인한 뒤 알림 설정에서 '새 코스·가이드 알림'을 켜 주세요";
 
 export function WaitlistButton({
   courseId,

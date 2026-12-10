@@ -73,11 +73,19 @@ export interface NewsEmailInput {
   readonly weekUrl: string;
 }
 
-export function renderNewsEmail(input: NewsEmailInput, links: FooterLinks): RenderedEmail {
+/** 회원(알림 설정에서 켬) 또는 비회원 구독자(구독 확인을 마침). 받은 이유 문구만 다르다. */
+export type NewsAudience = "member" | "subscriber";
+
+const NEWS_REASON: Readonly<Record<NewsAudience, string>> = {
+  member: "이 메일은 알림 설정에서 '뉴스 브리핑 메일'을 켠 회원에게 보냈어요.",
+  subscriber: "이 메일은 프롬핏 뉴스 브리핑 구독을 신청하고 확인 메일에서 구독을 확인한 분께 보냈어요.",
+};
+
+export function renderNewsEmail(input: NewsEmailInput, links: FooterLinks, audience: NewsAudience = "member"): RenderedEmail {
   const subject = `${AD_PREFIX}[프롬핏] ${excerpt(input.title, TITLE_IN_SUBJECT_MAX)} · ${input.weekLabel}`;
   const footer: FooterInput = {
     ...links,
-    reason: `(광고) 이 메일은 알림 설정에서 '뉴스 브리핑 메일'을 켠 회원에게 보냈어요. ${AD_TIME_NOTE}`,
+    reason: `(광고) ${NEWS_REASON[audience]} ${AD_TIME_NOTE}`,
   };
   const rows = input.items
     .map(
@@ -143,4 +151,29 @@ export function renderContentEmail(items: readonly ContentEmailItem[], links: Fo
     textFooter(footer),
   ].join("\n");
   return { subject, html: mailLayout({ preheader: first.title, bodyHtml, footer }), text };
+}
+
+export interface ConfirmEmailInput {
+  readonly confirmUrl: string;
+  readonly expiresInDays: number;
+}
+
+/**
+ * 뉴스 브리핑 구독 확인 메일(더블 옵트인). 본인이 신청한 것에 대한 답장이라 광고가 아니고,
+ * 수신 거부 링크 대신 "신청하지 않았다면 무시해도 된다"를 알린다. 누르기 전에는 아무것도 보내지 않는다.
+ */
+export function renderConfirmEmail(input: ConfirmEmailInput, links: FooterLinks): RenderedEmail {
+  const subject = "[프롬핏] 뉴스 브리핑 구독을 확인해 주세요";
+  const lead = "프롬핏 뉴스 브리핑 구독 신청을 받았어요. 아래 버튼을 눌러 구독을 확인하면 매주 월요일에 AI 소식을 보내 드려요.";
+  const ignore = `직접 신청하지 않았다면 이 메일을 무시해 주세요. ${input.expiresInDays}일 안에 확인하지 않으면 신청 기록(이메일 주소)을 지워요.`;
+  const footer: FooterInput = { ...links, unsubscribeUrl: "", settingsUrl: "", reason: "이 메일은 프롬핏 뉴스 브리핑 구독 신청을 받아 한 번만 보낸 확인 메일이에요." };
+  const bodyHtml = [
+    mailText("구독을 확인해 주세요", "h2"),
+    mailText(lead, "body"),
+    mailButton(input.confirmUrl, "구독 확인하기"),
+    `<div style="height:16px"></div>`,
+    mailText(ignore, "caption"),
+  ].join("");
+  const text = [lead, "", `구독 확인하기: ${input.confirmUrl}`, "", ignore, textFooter(footer)].join("\n");
+  return { subject, html: mailLayout({ preheader: lead, bodyHtml, footer }), text };
 }

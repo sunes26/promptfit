@@ -1,7 +1,8 @@
 /**
  * 메일 테스트용 메모리 DB. 실제 서비스 코드에서는 가져오지 않는다.
  * 알림 코드가 쓰는 만큼만 흉내 낸다: select/eq/is/in/gte/like/order/range/limit/maybeSingle,
- * upsert(onConflict, ignoreDuplicates)+select, update+eq, count head, auth.admin.getUserById.
+ * upsert(onConflict, ignoreDuplicates)+select, insert(+select), update(+select), delete, count head,
+ * unique 열(uniques) 위반 시 23505, auth.admin.getUserById.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -18,6 +19,8 @@ export interface FakeDb {
   readonly client: SupabaseClient;
   readonly tables: Record<string, Row[]>;
   readonly authUsers: Map<string, FakeAuthUser>;
+  /** 표마다 unique 열. insert가 겹치면 23505를 돌려준다. */
+  readonly uniques: Record<string, readonly string[]>;
 }
 
 function likeToRegex(pattern: string): RegExp {
@@ -36,7 +39,8 @@ function likeToRegex(pattern: string): RegExp {
 
 class Query {
   private filters: ((r: Row) => boolean)[] = [];
-  private op: "select" | "update" | "upsert" = "select";
+  private op: "select" | "update" | "upsert" | "insert" | "delete" = "select";
+  private insertRow: Row = {};
   private patch: Row = {};
   private upsertRow: Row = {};
   private conflictKey = "";
@@ -59,13 +63,22 @@ class Query {
   }
 
   select(_cols?: string, opts?: { count?: string; head?: boolean }): this {
-    if (this.op === "upsert") this.returning = true;
+    if (this.op !== "select") this.returning = true;
     else if (opts?.head) this.headCount = true;
     return this;
   }
   update(patch: Row): this {
     this.op = "update";
     this.patch = patch;
+    return this;
+  }
+  insert(row: Row): this {
+    this.op = "insert";
+    this.insertRow = row;
+    return this;
+  }
+  delete(): this {
+    this.op = "delete";
     return this;
   }
   upsert(row: Row, opts: { onConflict: string; ignoreDuplicates?: boolean }): this {
@@ -114,7 +127,7 @@ class Query {
     return this;
   }
 
-  private run(): { data: unknown; error: null; count?: number } {
+  private run(): { data: unknown; error: { code: string } | null; count?: number } {
     const filtered = this.rows().filter((r) => this.filters.every((f) => f(r)));
     const dir = this.sortAsc ? 1 : -1;
     const matched = this.sortCol
@@ -122,7 +135,22 @@ class Query {
       : filtered;
     if (this.op === "update") {
       for (const r of matched) Object.assign(r, this.patch);
+      return { data: this.returning ? matched.map((r) => ({ id: r.id })) : null, error: null };
+    }
+    if (this.op === "delete") {
+      const keep = this.rows().filter((r) => !matched.includes(r));
+      this.db.tables[this.table] = keep;
       return { data: null, error: null };
+    }
+    if (this.op === "insert") {
+      const unique = this.db.uniques[this.table] ?? [];
+      if (unique.some((col) => this.rows().some((r) => r[col] === this.insertRow[col]))) {
+        return { data: null, error: { code: "23505" } };
+      }
+      const row = { id: `00000000-0000-4000-9000-${String(this.rows().length + 1).padStart(12, "0")}`, ...this.insertRow };
+      this.rows().push(row);
+      const out = { id: row.id };
+      return { data: this.returning ? (this.single ? out : [out]) : null, error: null };
     }
     if (this.op === "upsert") {
       const key = this.conflictKey;
@@ -136,7 +164,7 @@ class Query {
     return { data: this.single ? (page[0] ?? null) : page, error: null };
   }
 
-  then<T>(resolve: (v: { data: unknown; error: null; count?: number }) => T): Promise<T> {
+  then<T>(resolve: (v: { data: unknown; error: { code: string } | null; count?: number }) => T): Promise<T> {
     return Promise.resolve(this.run()).then(resolve);
   }
 }
@@ -145,6 +173,7 @@ export function createFakeDb(seed: Partial<Record<string, Row[]>> = {}, users: r
   const db: FakeDb = {
     tables: Object.fromEntries(Object.entries(seed).map(([k, v]) => [k, [...(v ?? [])]])),
     authUsers: new Map(users.map((u) => [u.id, u])),
+    uniques: { newsletter_subscribers: ["email"] },
     client: undefined as unknown as SupabaseClient,
   };
   const client = {

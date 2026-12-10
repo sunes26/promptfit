@@ -15,7 +15,15 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 export interface RateLimitOptions {
   limit: number;
   windowMs: number;
+  /**
+   * 공유 저장소를 못 쓰면 메모리로 넘어가지 않고 막는다.
+   * 남에게 메일을 보내는 엔드포인트처럼, 한도가 느슨해지면 안 되는 곳에서 쓴다.
+   */
+  failClosed?: boolean;
 }
+
+/** failClosed인데 저장소를 못 쓸 때 안내하는 재시도 간격(초) */
+export const FAIL_CLOSED_RETRY_SECONDS = 60;
 
 export interface RateLimitResult {
   ok: boolean;
@@ -38,7 +46,9 @@ function reportStoreFailure(error: unknown): void {
 
 export async function rateLimit(key: string, opts: RateLimitOptions): Promise<RateLimitResult> {
   const shared = await hitSharedStore(key, opts);
-  return shared ?? hitMemory(key, opts);
+  if (shared) return shared;
+  if (opts.failClosed) return { ok: false, retryAfter: FAIL_CLOSED_RETRY_SECONDS };
+  return hitMemory(key, opts);
 }
 
 interface StoreRow {

@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { LatestIssueCard } from "@/components/news/list/LatestIssueCard";
 import { NewsListHero } from "@/components/news/list/NewsListHero";
 import { NewsNoticeBar } from "@/components/news/list/NewsNoticeBar";
+import { SubscribeBand } from "@/components/news/list/SubscribeBand";
 import { WeekCardGrid } from "@/components/news/list/WeekCardGrid";
 import { Container } from "@/components/layout/Container";
+import { currentEmailConfig } from "@/lib/email/config";
+import { currentNewsletterEnv, isNewsletterSignupOpen } from "@/lib/email/newsletter";
 import { NEWS_BASE_PATH, getAllWeeks, getLatestWeek } from "@/lib/news";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
@@ -44,6 +47,8 @@ export default function NewsListPage() {
         <LatestIssueCard week={latest} />
         <WeekCardGrid weeks={getAllWeeks()} />
       </Container>
+      {/* 실제로 메일을 보낼 수 있을 때만 구독을 받는다(보내지 않을 주소를 모으지 않는다). */}
+      {isNewsletterSignupOpen(currentEmailConfig(), currentNewsletterEnv()) ? <SubscribeBand /> : null}
     </>
   );
 }
