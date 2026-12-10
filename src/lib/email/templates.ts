@@ -177,3 +177,111 @@ export function renderConfirmEmail(input: ConfirmEmailInput, links: FooterLinks)
   const text = [lead, "", `구독 확인하기: ${input.confirmUrl}`, "", ignore, textFooter(footer)].join("\n");
   return { subject, html: mailLayout({ preheader: lead, bodyHtml, footer }), text };
 }
+
+export interface ConsentNoticeItem {
+  readonly label: string;
+  readonly action: "opt_in" | "opt_out";
+  /** "YYYY.MM.DD"(한국 날짜) */
+  readonly date: string;
+}
+
+export interface ConsentNoticeInput {
+  readonly items: readonly ConsentNoticeItem[];
+  /** 지금 상태 한 줄 요약(예: "뉴스 브리핑 메일: 받는 중"). */
+  readonly result: string;
+}
+
+const CONSENT_ACTION_LABEL = { opt_in: "수신 동의", opt_out: "수신 거부(철회)" } as const;
+
+function consentLine(item: ConsentNoticeItem): string {
+  return `${item.date} · ${item.label} · ${CONSENT_ACTION_LABEL[item.action]}`;
+}
+
+/**
+ * 광고성 정보 수신 동의·거부·철회 처리 결과 안내(정보통신망법 시행령 제62조의2).
+ * 전송자 명칭(프롬핏), 의사를 표시한 사실과 날짜, 처리 결과를 담는다. 광고가 아니라서 "(광고)"도 수신 거부 링크도 없다.
+ */
+export function renderConsentNotice(input: ConsentNoticeInput, links: FooterLinks): RenderedEmail {
+  const subject = "[프롬핏] 광고성 정보 수신 동의 처리 결과 안내";
+  const lead = "프롬핏이 광고성 정보 수신 동의·거부 의사를 아래와 같이 처리했어요.";
+  const lines = input.items.map(consentLine);
+  const resultLine = `처리 결과: ${input.result}`;
+  const footer: FooterInput = {
+    ...links,
+    unsubscribeUrl: "",
+    settingsUrl: "",
+    reason: "이 메일은 광고성 정보 수신 동의·거부 요청에 대한 처리 결과를 알리는 안내 메일이에요. 광고가 아니에요.",
+  };
+  const list = lines
+    .map((line) => `<li style="margin:0 0 6px;font-size:14px;line-height:1.65;color:${MAIL_COLORS.textPrimary};">${escapeHtml(line)}</li>`)
+    .join("");
+  const settings = links.settingsUrl
+    ? [`<div style="height:8px"></div>`, mailButton(links.settingsUrl, "알림 설정 바꾸기")]
+    : [];
+  const bodyHtml = [
+    mailText("수신 동의 처리 결과", "h2"),
+    mailText(lead, "body"),
+    `<ul style="margin:0 0 16px;padding:0 0 0 18px;">${list}</ul>`,
+    mailText(resultLine, "body"),
+    ...settings,
+  ].join("");
+  const text = [
+    lead,
+    "",
+    ...lines.map((line) => `- ${line}`),
+    "",
+    resultLine,
+    ...(links.settingsUrl ? ["", `알림 설정: ${links.settingsUrl}`] : []),
+    textFooter(footer),
+  ].join("\n");
+  return { subject, html: mailLayout({ preheader: lead, bodyHtml, footer }), text };
+}
+
+export interface ConsentReconfirmItem {
+  readonly label: string;
+  /** 동의한 날, "YYYY.MM.DD"(한국 날짜) */
+  readonly agreedDate: string;
+}
+
+export interface ConsentReconfirmInput {
+  readonly items: readonly ConsentReconfirmItem[];
+  readonly audience: NewsAudience;
+}
+
+/**
+ * 광고성 정보 수신 동의 2년 주기 확인 안내(정보통신망법 시행령 제62조의3).
+ * 응답이 없어도 동의는 그대로이고, 그만 받으려면 수신 거부 링크(회원은 알림 설정도)를 쓰면 된다.
+ */
+export function renderConsentReconfirm(input: ConsentReconfirmInput, links: FooterLinks): RenderedEmail {
+  const subject = "[프롬핏] 광고성 정보 수신 동의 확인 안내";
+  const lines = input.items.map((item) => `${item.agreedDate}에 동의한 ${item.label}`);
+  const lead = "프롬핏은 광고성 정보를 받겠다고 동의해 주신 분께 2년마다 동의 사실을 알려 드려요.";
+  const keep = "계속 받으려면 아무것도 하지 않아도 돼요. 동의는 그대로 유지돼요.";
+  const withdraw = input.audience === "member" ? "그만 받으려면 아래 수신 거부를 누르거나 알림 설정에서 끄면 돼요." : "그만 받으려면 아래 수신 거부를 누르면 바로 해제돼요.";
+  const footer: FooterInput = {
+    ...links,
+    reason: "이 메일은 광고성 정보 수신에 동의한 분께 2년마다 보내는 동의 확인 안내 메일이에요. 광고가 아니에요.",
+  };
+  const list = lines
+    .map((line) => `<li style="margin:0 0 6px;font-size:14px;line-height:1.65;color:${MAIL_COLORS.textPrimary};">${escapeHtml(line)}</li>`)
+    .join("");
+  const button = links.unsubscribeUrl ? [mailButton(links.unsubscribeUrl, "수신 거부하기")] : [];
+  const bodyHtml = [
+    mailText("수신 동의를 확인해 주세요", "h2"),
+    mailText(lead, "body"),
+    `<ul style="margin:0 0 16px;padding:0 0 0 18px;">${list}</ul>`,
+    mailText(keep, "body"),
+    mailText(withdraw, "body"),
+    ...button,
+  ].join("");
+  const text = [
+    lead,
+    "",
+    ...lines.map((line) => `- ${line}`),
+    "",
+    keep,
+    withdraw,
+    textFooter(footer),
+  ].join("\n");
+  return { subject, html: mailLayout({ preheader: lead, bodyHtml, footer }), text };
+}

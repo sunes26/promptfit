@@ -3,6 +3,7 @@
   "crons": [
     { "path": "/api/cron/news-digest", "schedule": "0 0 * * 1" },
     { "path": "/api/cron/content-digest", "schedule": "0 1 * * 1" },
-    { "path": "/api/cron/board-images-cleanup", "schedule": "30 19 * * *" }
+    { "path": "/api/cron/board-images-cleanup", "schedule": "30 19 * * *" },
+    { "path": "/api/cron/consent-notices", "schedule": "0 1 * * *" }
   ]
 }

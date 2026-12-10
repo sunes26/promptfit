@@ -22,6 +22,11 @@ export interface PlannedEmail {
   readonly kind: DeliveryKind;
   readonly dedupeKey: string;
   readonly render: (links: FooterLinks) => RenderedEmail;
+  /**
+   * 수신 거부 대상을 직접 정한다. null이면 수신 거부 링크·헤더를 넣지 않는다(처리 결과 통지는 광고가 아니다).
+   * 키를 아예 빼면 종류(kind)와 받는 사람에서 정한다.
+   */
+  readonly unsubscribe?: UnsubscribeKind | null;
 }
 
 export interface DispatchSummary {
@@ -44,9 +49,13 @@ function add(a: DispatchSummary, b: Partial<DispatchSummary>): DispatchSummary {
 
 /** 이 메일의 수신 거부 대상. 구독 확인 메일은 신청에 대한 답장이라 수신 거부 링크가 없다. */
 function unsubscribeTarget(plan: PlannedEmail): { readonly id: string; readonly kind: UnsubscribeKind } | null {
-  if (plan.kind === "newsletter_confirm") return null;
+  if (plan.kind === "newsletter_confirm" || plan.kind === "consent_notice") return null;
+  if ("unsubscribe" in plan) {
+    if (plan.unsubscribe === null || plan.unsubscribe === undefined) return null;
+    return { id: "subscriberId" in plan.owner ? plan.owner.subscriberId : plan.owner.userId, kind: plan.unsubscribe };
+  }
   if ("subscriberId" in plan.owner) return { id: plan.owner.subscriberId, kind: "newsletter" };
-  if (plan.kind === "newsletter") return null;
+  if (plan.kind === "newsletter" || plan.kind === "consent_reconfirm") return null;
   return { id: plan.owner.userId, kind: plan.kind };
 }
 

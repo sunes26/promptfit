@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
+import { sendSubscriberConsentNotice } from "@/lib/email/consent-notices";
+import { createEmailContext } from "@/lib/email/server";
 import { confirmSubscription } from "@/lib/email/subscribers";
 import { reportError } from "@/lib/monitoring";
 import { rateLimit } from "@/lib/rate-limit";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 /**
  * 구독 확인(더블 옵트인 2단계). /newsletter/confirm 페이지의 버튼이 POST JSON { t } 로 부른다.
@@ -42,14 +43,29 @@ export async function POST(request: Request): Promise<NextResponse> {
   const token = await readToken(request);
   if (typeof token !== "string") return fail(400, "invalid_link");
 
-  const db = createSupabaseAdminClient();
-  if (!db) return fail(503, "not_configured");
+  const ctx = createEmailContext();
+  if (!ctx) return fail(503, "not_configured");
+  const now = new Date();
+  let confirmed: { readonly id: string; readonly email: string };
   try {
-    const outcome = await confirmSubscription(db, token);
-    if (outcome === "invalid") return fail(400, "invalid_link");
+    const outcome = await confirmSubscription(ctx.db, token, now);
+    if (outcome.status === "invalid") return fail(400, "invalid_link");
+    confirmed = outcome;
   } catch (error) {
     reportError(error, { route: "newsletter/confirm" });
     return fail(500, "failed");
+  }
+  // 구독은 이미 확정됐다. 처리 결과 통지가 실패해도 확인 자체는 성공으로 답한다.
+  try {
+    await sendSubscriberConsentNotice(ctx, {
+      subscriberId: confirmed.id,
+      email: confirmed.email,
+      action: "opt_in",
+      source: "confirm",
+      now,
+    });
+  } catch (error) {
+    reportError(error, { route: "newsletter/confirm/notice" });
   }
   return NextResponse.json({ success: true }, { headers: NO_STORE });
 }

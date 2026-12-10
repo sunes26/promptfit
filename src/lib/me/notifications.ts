@@ -1,3 +1,5 @@
+import { formatKstDate } from "@/lib/date/kst";
+
 /** 알림 설정. profiles의 notify_* 열과 1:1로 맞는다(0006_account_settings). */
 
 export type NotificationKey = "news" | "content" | "comment";
@@ -52,4 +54,13 @@ export function toPrefs(row: PrefsRow | null | undefined): NotificationPrefs {
 
 export function withPref(prefs: NotificationPrefs, key: NotificationKey, value: boolean): NotificationPrefs {
   return { ...prefs, [key]: value };
+}
+
+/**
+ * 알림을 켜거나 끈 직후 보여 주는 처리 결과 한 줄. 광고성(뉴스·새 코스)은 수신 동의/철회로,
+ * 댓글 알림은 광고가 아니라서 켜짐/꺼짐 저장으로 알린다.
+ */
+export function consentResultLine(key: NotificationKey, title: string, next: boolean, now: Date = new Date()): string {
+  if (key === "comment") return `${title} ${next ? "켜짐" : "꺼짐"}으로 저장했어요`;
+  return `프롬핏 · ${formatKstDate(now)} · ${title} 수신 ${next ? "동의" : "철회"} 처리 완료`;
 }

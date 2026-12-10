@@ -7,7 +7,14 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * claim이 새 행을 만들었을 때만 보낸다 → 크론이 두 번 돌거나 재시도해도 한 통.
  */
 
-export type DeliveryKind = "comment" | "news" | "content" | "newsletter" | "newsletter_confirm";
+export type DeliveryKind =
+  | "comment"
+  | "news"
+  | "content"
+  | "newsletter"
+  | "newsletter_confirm"
+  | "consent_notice"
+  | "consent_reconfirm";
 
 /** 누구에게 보낸 메일인지: 회원(profiles.id) 또는 비회원 구독자(newsletter_subscribers.id, 0035). */
 export type DeliveryOwner = { readonly userId: string } | { readonly subscriberId: string };

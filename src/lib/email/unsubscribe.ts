@@ -24,8 +24,25 @@ export const UNSUBSCRIBE_LABEL: Readonly<Record<UnsubscribeKind, string>> = {
   newsletter: "뉴스 브리핑 메일",
 };
 
-export async function applyUnsubscribe(db: SupabaseClient, request: UnsubscribeRequest): Promise<void> {
+/** 구독 행을 지우기 전에 불린다(받는 주소가 그 행에만 있다). 실패해도 수신 거부는 막지 않는다. */
+export type BeforeSubscriberDelete = (subscriber: { readonly id: string; readonly email: string }) => Promise<void>;
+
+export async function applyUnsubscribe(
+  db: SupabaseClient,
+  request: UnsubscribeRequest,
+  beforeDelete?: BeforeSubscriberDelete,
+): Promise<void> {
   if (request.kind === "newsletter") {
+    if (beforeDelete) {
+      const { data, error: readError } = await db
+        .from("newsletter_subscribers")
+        .select("id, email")
+        .eq("id", request.userId)
+        .maybeSingle();
+      if (readError) throw new Error(`unsubscribe lookup failed: ${readError.code ?? "unknown"}`);
+      const row = data as { id: string; email: string } | null;
+      if (row) await beforeDelete(row);
+    }
     const { error } = await db.from("newsletter_subscribers").delete().eq("id", request.userId);
     if (error) throw new Error(`unsubscribe failed: ${error.code ?? "unknown"}`);
     return;

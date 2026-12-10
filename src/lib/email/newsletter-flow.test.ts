@@ -64,7 +64,7 @@ function subscribers(db: ReturnType<typeof setup>["db"]): Record<string, unknown
 async function subscribeAndConfirm(s: ReturnType<typeof setup>, email: string): Promise<string> {
   const outcome = await requestSubscription(s.ctx.db, email, NOW);
   if (outcome.action !== "confirm") throw new Error("expected confirm");
-  expect(await confirmSubscription(s.ctx.db, outcome.token, NOW)).toBe("confirmed");
+  expect((await confirmSubscription(s.ctx.db, outcome.token, NOW)).status).toBe("confirmed");
   return outcome.subscriberId;
 }
 
@@ -91,9 +91,9 @@ describe("double opt-in", () => {
     expect(row).toMatchObject({ email: "new@example.com", status: "pending", confirm_token_hash: hashToken(outcome.token) });
     expect(JSON.stringify(row)).not.toContain(outcome.token);
 
-    expect(await confirmSubscription(s.ctx.db, outcome.token, NOW)).toBe("confirmed");
+    expect(await confirmSubscription(s.ctx.db, outcome.token, NOW)).toMatchObject({ status: "confirmed", email: "new@example.com" });
     expect(subscribers(s.db)[0]).toMatchObject({ status: "confirmed", confirm_token_hash: null, confirmed_at: NOW.toISOString() });
-    expect(await confirmSubscription(s.ctx.db, outcome.token, NOW)).toBe("invalid");
+    expect(await confirmSubscription(s.ctx.db, outcome.token, NOW)).toEqual({ status: "invalid" });
   });
 
   it("issues a fresh token when asked again before confirming; the old link stops working", async () => {
@@ -103,8 +103,8 @@ describe("double opt-in", () => {
     if (first.action !== "confirm" || second.action !== "confirm") throw new Error("expected confirm");
     expect(second.subscriberId).toBe(first.subscriberId);
     expect(subscribers(s.db)).toHaveLength(1);
-    expect(await confirmSubscription(s.ctx.db, first.token, NOW)).toBe("invalid");
-    expect(await confirmSubscription(s.ctx.db, second.token, NOW)).toBe("confirmed");
+    expect(await confirmSubscription(s.ctx.db, first.token, NOW)).toEqual({ status: "invalid" });
+    expect((await confirmSubscription(s.ctx.db, second.token, NOW)).status).toBe("confirmed");
   });
 
   it("does nothing for an address that is already confirmed", async () => {
@@ -117,8 +117,8 @@ describe("double opt-in", () => {
     const s = setup();
     const outcome = await requestSubscription(s.ctx.db, "late@example.com", NOW);
     if (outcome.action !== "confirm") throw new Error("expected confirm");
-    expect(await confirmSubscription(s.ctx.db, outcome.token, new Date(NOW.getTime() + 8 * DAY))).toBe("invalid");
-    expect(await confirmSubscription(s.ctx.db, "short", NOW)).toBe("invalid");
+    expect(await confirmSubscription(s.ctx.db, outcome.token, new Date(NOW.getTime() + 8 * DAY))).toEqual({ status: "invalid" });
+    expect(await confirmSubscription(s.ctx.db, "short", NOW)).toEqual({ status: "invalid" });
     expect(subscribers(s.db)[0]?.status).toBe("pending");
   });
 });

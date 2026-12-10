@@ -5,6 +5,7 @@ import { Switch } from "@/components/ui/Switch";
 import {
   DEFAULT_PREFS,
   NOTIFICATION_ITEMS,
+  consentResultLine,
   toPrefs,
   withPref,
   type NotificationKey,
@@ -18,6 +19,7 @@ type Load = { status: "loading" } | { status: "unavailable" } | { status: "ready
 export function NotificationsCard({ userId }: { userId: string }) {
   const [load, setLoad] = useState<Load>({ status: "loading" });
   const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
   const [busyKey, setBusyKey] = useState<NotificationKey | null>(null);
 
   useEffect(() => {
@@ -36,16 +38,18 @@ export function NotificationsCard({ userId }: { userId: string }) {
     };
   }, [userId]);
 
-  const toggle = async (key: NotificationKey, column: string, next: boolean): Promise<void> => {
+  const toggle = async (key: NotificationKey, column: string, title: string, next: boolean): Promise<void> => {
     if (load.status !== "ready") return;
     const before = load.prefs;
     setLoad({ status: "ready", prefs: withPref(before, key, next) });
     setBusyKey(key);
     setError(null);
+    setSaved(null);
     try {
       const supabase = await loadBrowserClient();
       const { error: e } = await supabase.from("profiles").update({ [column]: next }).eq("id", userId);
       if (e) throw e;
+      setSaved(consentResultLine(key, title, next));
     } catch {
       setLoad({ status: "ready", prefs: before });
       setError("설정을 저장하지 못했어요. 잠시 뒤에 다시 시도해 주세요.");
@@ -83,16 +87,19 @@ export function NotificationsCard({ userId }: { userId: string }) {
                 label={item.title}
                 checked={prefs[item.key]}
                 disabled={load.status !== "ready" || busyKey === item.key}
-                onChange={(next) => void toggle(item.key, item.column, next)}
+                onChange={(next) => void toggle(item.key, item.column, item.title, next)}
               />
             </li>
           ))}
         </ul>
       )}
-      <p role="alert" className="min-h-5 pt-2 text-caption text-pen-red">
+      <p role="status" className="min-h-5 pt-2 text-caption font-medium text-text-primary">
+        {saved ?? ""}
+      </p>
+      <p role="alert" className="text-caption text-pen-red">
         {error ?? ""}
       </p>
-      <p className="text-caption text-text-secondary">메일 수신 동의는 여기서 언제든 철회할 수 있어요.</p>
+      <p className="pt-2 text-caption text-text-secondary">메일 수신 동의는 여기서 언제든 철회할 수 있어요.</p>
     </section>
   );
 }
