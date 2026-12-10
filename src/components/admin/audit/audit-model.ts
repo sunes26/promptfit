@@ -49,6 +49,9 @@ const FIXED_LABEL: Readonly<Record<string, string>> = {
   "member.write_ban": "글쓰기 정지",
   "member.unban": "정지 해제",
   "member.set_role": "권한 변경",
+  "settings.update": "설정 변경",
+  "banned_word.add": "금칙어 추가",
+  "banned_word.remove": "금칙어 삭제",
   "report.resolved": "신고 해결",
   "report.dismissed": "신고 기각",
   "inbox.set_status": "처리 상태 변경",
@@ -78,6 +81,8 @@ export function auditTargetLabel(targetType: string, targetId: string): string {
   if (targetType === "post") return `글 #${targetId}`;
   if (targetType === "comment") return `댓글 #${targetId}`;
   if (targetType === "system") return "시스템";
+  if (targetType === "setting") return targetId === "features" ? "기능 스위치" : "공지 배너";
+  if (targetType === "banned_word") return `금칙어 #${targetId}`;
   if (targetType === "member") return `회원 ${targetId.slice(0, 6)}`;
   return targetType ? `${targetType} ${targetId}` : targetId;
 }
