@@ -25,7 +25,7 @@ export function isValidNickname(value: string): boolean {
  * 탈퇴한 회원·자동 닉네임 사칭과 운영진 사칭을 막는다. 공백·기호는 빼고 소문자로 비교한다.
  */
 export function isReservedNickname(value: string): boolean {
-  const v = value.replace(/[^0-9A-Za-z가-힣]/g, "").toLowerCase();
+  const v = value.replace(/[^0-9A-Za-z\uAC00-\uD7A3]/g, "").toLowerCase();
   return (
     v.startsWith("탈퇴한회원") ||
     v.startsWith("탈퇴회원") ||
