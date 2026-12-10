@@ -56,3 +56,8 @@ export function getCategoryLabel(category: BoardPostCategory): string {
   if (category === "notice") return "공지";
   return BOARD_CATEGORIES.find((c) => c.id === category)?.label ?? category;
 }
+
+/** 프롬프트 블록 위 제목. 질문글만 다르다. */
+export function getPromptLabel(category: string): string {
+  return category === "question" ? "제가 보낸 프롬프트" : "프롬프트";
+}

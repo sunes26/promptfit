@@ -150,7 +150,7 @@ describe("A11-B3 EditorToolbar", () => {
 
 describe("A11-B4 BodyField", () => {
   const renderBody = (error?: string) =>
-    render(<BodyField value="" error={error} textareaRef={null} onChange={() => {}} onFormat={() => {}} />);
+    render(<BodyField value="" error={error} textareaRef={null} promptLabel="프롬프트" onChange={() => {}} onFormat={() => {}} />);
 
   it("오류 문구는 한 번만 그려지고 textarea와 연결된다", () => {
     renderBody("내용을 입력해 주세요.");
@@ -169,7 +169,7 @@ describe("A11-B4 BodyField", () => {
 
   it("textarea의 outline을 지운 대신 래퍼가 focus-within 테두리+링을 그린다", () => {
     const { container } = renderBody();
-    const wrapper = screen.getByRole("textbox").parentElement!;
+    const wrapper = screen.getByRole("textbox").closest('[class*="focus-within:"]')!;
     expect(screen.getByRole("textbox").className).toContain("focus:outline-none");
     expect(wrapper.className).toContain("focus-within:border-accent");
     expect(wrapper.className).toContain("focus-within:ring-");
