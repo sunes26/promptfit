@@ -2,7 +2,7 @@ import "server-only";
 import MiniSearch from "minisearch";
 import { lessonLabel } from "@/components/learn/lesson-label";
 import { getGuides, getPrompts, getVisibleCourses } from "@/lib/content";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { getFact } from "@/lib/content/facts";
 import { isPublished, listMdx, readContent } from "@/lib/content/files";
 import { lessonSchema } from "@/lib/content/schema";

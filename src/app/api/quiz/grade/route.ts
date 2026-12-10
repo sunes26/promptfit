@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { resolveFactTokens } from "@/lib/content/facts";
 import { gradeQuiz, isQuizPassed, type GradeResult } from "@/lib/content/quiz.server";
 import { reportError } from "@/lib/monitoring";

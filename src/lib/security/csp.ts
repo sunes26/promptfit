@@ -1,6 +1,11 @@
 /**
- * Content-Security-Policy 문자열 조립 (현재는 Report-Only로만 내보낸다).
+ * Content-Security-Policy 문자열 조립. next.config.ts가 강제 헤더(Content-Security-Policy)로 내보낸다.
  * 위반은 브라우저 개발자 도구 콘솔에서만 확인한다. report-uri/report-to는 쓰지 않는다.
+ *
+ * nonce를 쓰지 않는 이유: Next 공식 안내(node_modules/next/dist/docs/app/guides/content-security-policy.md)대로
+ * nonce는 모든 페이지를 동적 렌더링으로 바꿔야 하고 Partial Prerendering(cacheComponents의 정적 셸)과 함께 쓸 수 없다.
+ * 이 사이트는 정적 셸·CDN 캐시에 기대므로 같은 문서의 'Without Nonces' 방식('unsafe-inline')을 따른다.
+ * 그 대신 외부 출처는 아래 목록만 열어 둔다.
  */
 
 export type CspDirectives = Readonly<Record<string, readonly string[]>>;
@@ -62,6 +67,6 @@ export function buildCspDirectives(isProduction: boolean): CspDirectives {
   };
 }
 
-export function buildCspReportOnly(isProduction: boolean): string {
+export function buildCsp(isProduction: boolean): string {
   return serializeCsp(buildCspDirectives(isProduction));
 }

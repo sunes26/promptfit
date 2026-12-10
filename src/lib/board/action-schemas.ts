@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { failure } from "./action-errors";
 import type { ActionFailure } from "./action-types";
 

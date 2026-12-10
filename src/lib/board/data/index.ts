@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { deepFreeze } from "@/lib/news/data/freeze";
 import { boardPostSchema, type BoardPost } from "../schema";
 import { CHAT_POSTS } from "./chat";

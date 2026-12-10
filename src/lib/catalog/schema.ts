@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 const slug = z.string().regex(/^[a-z0-9-]+$/, "소문자·숫자·하이픈만");
 const repoName = z.string().regex(/^[\w.-]+\/[\w.-]+$/, "owner/repo 형식");
