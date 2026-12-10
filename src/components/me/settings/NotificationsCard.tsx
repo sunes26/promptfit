@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Switch } from "@/components/ui/Switch";
 import {
   DEFAULT_PREFS,
-  NOTIFICATION_COLUMNS,
   NOTIFICATION_ITEMS,
   toPrefs,
   withPref,
@@ -24,10 +23,12 @@ export function NotificationsCard({ userId }: { userId: string }) {
   useEffect(() => {
     let cancelled = false;
     loadBrowserClient()
-      .then((supabase) => supabase.from("profiles").select(NOTIFICATION_COLUMNS).eq("id", userId).maybeSingle())
+      // 알림 설정은 본인만 읽도록 함수로 연다(0027).
+      .then((supabase) => supabase.rpc("my_profile_settings"))
       .then(({ data, error: e }) => {
         if (cancelled) return;
-        setLoad(e ? { status: "unavailable" } : { status: "ready", prefs: toPrefs(data as Parameters<typeof toPrefs>[0]) });
+        const row = Array.isArray(data) ? data[0] : null;
+        setLoad(e ? { status: "unavailable" } : { status: "ready", prefs: toPrefs(row as Parameters<typeof toPrefs>[0]) });
       })
       .catch(() => !cancelled && setLoad({ status: "unavailable" }));
     return () => {

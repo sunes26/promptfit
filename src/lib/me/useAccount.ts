@@ -14,11 +14,9 @@ export async function loadBrowserClient(): Promise<SupabaseClient> {
 async function readAccount(supabase: SupabaseClient): Promise<Account | null> {
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("nickname, nickname_changed_at")
-    .eq("id", data.user.id)
-    .maybeSingle();
+  // 닉네임 변경 시각 같은 설정 열은 본인만 읽도록 함수로 연다(0027).
+  const { data: rows } = await supabase.rpc("my_profile_settings");
+  const profile = Array.isArray(rows) && rows.length > 0 ? (rows[0] as { nickname: string; nickname_changed_at: string | null }) : null;
   return toAccount(data.user, profile);
 }
 

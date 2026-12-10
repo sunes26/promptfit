@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   authErrorMessage,
+  isReservedNickname,
   isValidNickname,
+  NICKNAME_RESERVED_MESSAGE,
   isValidPassword,
   nextFromSearch,
   safeNextPath,
@@ -103,5 +105,27 @@ describe("auth rules", () => {
     expect(nextFromSearch("?next=/%09/evil.example")).toBe("/");
     expect(nextFromSearch("?next=/%0a/evil.example")).toBe("/");
     expect(nextFromSearch("?next=/%5Cevil.example")).toBe("/");
+  });
+});
+
+describe("isReservedNickname", () => {
+  it("탈퇴한 회원·자동 닉네임·운영진 사칭을 막는다", () => {
+    expect(isReservedNickname("탈퇴한회원a1b2c3")).toBe(true);
+    expect(isReservedNickname("탈퇴한 회원")).toBe(true);
+    expect(isReservedNickname("회원a1b2c3")).toBe(true);
+    expect(isReservedNickname("운영자")).toBe(true);
+    expect(isReservedNickname("프롬핏_관리자")).toBe(true);
+    expect(isReservedNickname("Admin1")).toBe(true);
+  });
+
+  it("평범한 닉네임은 통과한다", () => {
+    expect(isReservedNickname("운영체제덕후")).toBe(false);
+    expect(isReservedNickname("회원님")).toBe(false);
+    expect(isReservedNickname("프롬프트러버")).toBe(false);
+  });
+
+  it("가입 검사에서 예약어를 거절한다", () => {
+    const errors = validateSignup({ ...ok, nickname: "운영자" });
+    expect(errors.nickname).toBe(NICKNAME_RESERVED_MESSAGE);
   });
 });

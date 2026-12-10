@@ -17,6 +17,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/lib/me/useAccount", () => ({
   useAccount: () => ({ state: account.state, reload: vi.fn(), patch: vi.fn() }),
   loadBrowserClient: async () => ({
+    rpc: async () => ({ data: [], error: null }),
     from: () => ({
       update: (v: unknown) => ({ eq: () => supabase.update(v) }),
       select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }),

@@ -3,6 +3,8 @@
  * Supabase 호출은 account-client.ts가 맡고, 여기는 값 변환과 문구만 다룬다(테스트하기 쉽게).
  */
 
+import { NICKNAME_RESERVED_MESSAGE } from "@/lib/auth/rules";
+
 export interface Account {
   id: string;
   email: string | null;
@@ -113,6 +115,9 @@ export function canChangeNickname(changedAt: string | null, now: Date = new Date
 /** 닉네임 저장 오류를 읽을 수 있는 말로 바꾼다. 원문은 화면에 보이지 않는다. */
 export function nicknameErrorMessage(error: { code?: string; message?: string } | null | undefined): string {
   const message = (error?.message ?? "").toLowerCase();
+  if (message.includes("nickname_reserved")) {
+    return NICKNAME_RESERVED_MESSAGE;
+  }
   if (message.includes("nickname_change_too_soon")) {
     return `닉네임은 ${NICKNAME_COOLDOWN_DAYS}일에 한 번만 바꿀 수 있어요.`;
   }

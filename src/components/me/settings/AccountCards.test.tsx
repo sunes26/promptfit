@@ -12,8 +12,8 @@ const db = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({ useRouter: () => router, usePathname: () => "/me/settings" }));
 vi.mock("@/lib/me/useAccount", () => ({
   loadBrowserClient: async () => ({
+    rpc: (name: string) => db.select(name),
     from: () => ({
-      select: () => ({ eq: () => ({ maybeSingle: () => db.select() }) }),
       update: (v: unknown) => ({ eq: () => db.update(v) }),
     }),
     auth: { signOut: db.signOut },
@@ -27,7 +27,7 @@ beforeEach(() => {
   router.replace.mockReset();
   router.refresh.mockReset();
   db.select.mockReset().mockResolvedValue({
-    data: { notify_news: true, notify_content: false, notify_comment: false },
+    data: [{ nickname: "닉", nickname_changed_at: null, notify_news: true, notify_content: false, notify_comment: false }],
     error: null,
   });
   db.update.mockReset().mockResolvedValue({ error: null });
