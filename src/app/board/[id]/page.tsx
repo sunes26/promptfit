@@ -60,11 +60,12 @@ export default async function BoardPostPage({ params }: PageProps) {
   if (!post) notFound();
   const repo = requestRepository();
   // 공지는 분류 목록이 없어서 '같은 분류의 인기 글'을 보여 주지 않는다.
+  // 관련 글은 곁가지라 조회가 실패해도 본문은 보여 주고 목록만 비운다.
   const [{ prev, next }, relatedResult, viewer] = await Promise.all([
     repo.getAdjacentPosts(post.id),
     post.category === "notice"
       ? Promise.resolve(undefined)
-      : repo.queryPosts({ category: post.category, sort: "popular", page: 1 }),
+      : repo.queryPosts({ category: post.category, sort: "popular", page: 1 }).catch(() => undefined),
     repo.getViewerState(post.id),
   ]);
   const { features } = await getSiteSettings();

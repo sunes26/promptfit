@@ -24,7 +24,10 @@ const VALID = { postId: 7, title: "고친 제목입니다", body: "고친 본문
 
 function setup(options: FakeSupabaseOptions = {}) {
   const fake = createFakeSupabase({
-    results: { "board_posts.update": { data: [{ id: 7 }], error: null } },
+    results: {
+      "board_posts.update": { data: [{ id: 7 }], error: null },
+      "board_posts.select": { data: { id: 7 }, error: null },
+    },
     ...options,
   });
   mocks.createClient.mockResolvedValue(fake.client);
@@ -85,6 +88,19 @@ describe("updatePostAction", () => {
     const result = await updatePostAction(VALID);
     expect(result).toMatchObject({ ok: false, error: "failed" });
     expect(result.message).toContain("수정할 수 있는 글이 아니에요");
+    expect(mocks.redirect).not.toHaveBeenCalled();
+  });
+
+  it("저장 뒤 자동 숨김으로 안 보이게 되면 404로 보내지 않고 안내한다", async () => {
+    setup({
+      results: {
+        "board_posts.update": { data: [{ id: 7 }], error: null },
+        "board_posts.select": { data: null, error: null },
+      },
+    });
+    const result = await updatePostAction(VALID);
+    expect(result).toMatchObject({ ok: false, error: "failed" });
+    expect(result.message).toContain("운영자가 확인하기 전까지는 보이지 않아요");
     expect(mocks.redirect).not.toHaveBeenCalled();
   });
 
