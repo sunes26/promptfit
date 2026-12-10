@@ -72,6 +72,14 @@ describe("MeShell", () => {
     expect(screen.queryByRole("navigation", { name: "내 정보" })).not.toBeInTheDocument();
   });
 
+  it("비로그인이어도 /me/activity에서는 '내 활동' 머리글만 보이고 학습 요약은 없다", () => {
+    nav.pathname = "/me/activity";
+    render(<MeShell>본문</MeShell>);
+    expect(screen.getByRole("heading", { level: 1, name: "내 활동" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1, name: "내 학습" })).not.toBeInTheDocument();
+    nav.pathname = "/me";
+  });
+
   it("로그인했으면 프로필과 세 탭이 보이고 현재 탭이 표시된다", () => {
     setAccount();
     nav.pathname = "/me/activity";

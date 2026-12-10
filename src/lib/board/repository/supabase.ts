@@ -21,7 +21,7 @@ const POST_SELECT = `${POST_COLUMNS}, author:profiles!author_id(nickname)`;
 const COMMENT_SELECT =
   "id, post_id, author_id, parent_id, body, likes_count, status, created_at, author:profiles!author_id(nickname)";
 const LIST_ERROR_MESSAGE = "게시글 목록을 불러오지 못했어요";
-const COUNTS_ERROR_MESSAGE = "분류별 글 수를 불러오지 못했어요";
+const POST_ERROR_MESSAGE = "게시글을 불러오지 못했어요";
 
 type CategoryCounts = Record<BoardCategoryId | "all", number>;
 
@@ -182,20 +182,18 @@ export function createSupabaseBoardRepository(
       }
     },
 
-    async getCategoryCounts() {
-      try {
+    // 분류별 글 수는 탭 옆 숫자일 뿐이라 실패해도 0으로 그리고 목록은 보여 준다.
+    getCategoryCounts: () =>
+      degrade<CategoryCounts>("getCategoryCounts", toCategoryCounts([]), async () => {
         const client = await getClient();
         const { data, error } = await client.rpc("board_category_counts");
         if (error) throw error;
         return toCategoryCounts(asRows(data));
-      } catch (error) {
-        logBoardRepositoryError("getCategoryCounts", error);
-        throw new Error(COUNTS_ERROR_MESSAGE);
-      }
-    },
+      }),
 
-    getPost: (id) =>
-      degrade("getPost", undefined, async () => {
+    // '없는 글'(undefined)과 '조회 실패'를 구분한다. 실패는 던져서 error.tsx가 보여 주고, 404로 굳히지 않는다.
+    async getPost(id) {
+      try {
         const client = await getClient();
         const [postResult, commentResult] = await Promise.all([
           visiblePosts(client).eq("id", id).maybeSingle(),
@@ -216,7 +214,11 @@ export function createSupabaseBoardRepository(
           comments = asRows<CommentRowWithAuthor>(commentResult.data);
         }
         return mapPostRow(postResult.data as unknown as PostRowWithAuthor, comments);
-      }),
+      } catch (error) {
+        logBoardRepositoryError("getPost", error);
+        throw new Error(POST_ERROR_MESSAGE);
+      }
+    },
 
     getAdjacentPosts: (id) =>
       degrade<{ prev?: BoardPost; next?: BoardPost }>("getAdjacentPosts", {}, async () => {

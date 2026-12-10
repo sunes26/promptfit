@@ -1,6 +1,6 @@
 // 사용법: node scripts/font-subset-check.mjs
 // src/app/fonts/PretendardSubset.woff2에 없는 글자가 사이트 글(content·src)에 쓰였는지 검사한다(파일을 읽기만 한다).
-// 없는 글자가 있으면 코드 포인트와 쓰인 파일을 찍고 종료 코드 1로 끝난다. 고치려면 `pnpm font:subset`을 다시 실행한다.
+// 원본 글꼴에는 있는데 서브셋에 없는 글자가 있으면 코드 포인트와 쓰인 파일을 찍고 종료 코드 1로 끝난다(원본에도 없는 글자는 참고로만 찍는다). 고치려면 `pnpm font:subset`을 다시 실행한다.
 // 글자 모으는 규칙은 build-font-subset.mjs와 같은 font-chars.mjs(SOURCES·FIXED_CHARS)를 쓴다. 새 의존성 없음.
 // 동적 서브셋(layout.tsx의 pretendardvariable-dynamic-subset.css)은 안전망일 뿐 추가 요청을 만들기 때문에 예외로 치지 않는다.
 import fs from "node:fs";
@@ -11,6 +11,8 @@ import { collectFiles, SOURCES } from "./font-chars.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FONT_FILE = path.join(ROOT, "src/app/fonts/PretendardSubset.woff2");
+// 서브셋의 원본(build-font-subset.mjs와 같은 파일). 원본에도 없는 글자(이모지·한자 등)는 서브셋으로 고칠 수 없어 실패로 치지 않는다.
+const SOURCE_FONT_FILE = path.join(ROOT, "node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2");
 
 // WOFF2 표 디렉터리의 알려진 태그(인덱스 0~62).
 const KNOWN_TAGS = (
@@ -159,25 +161,51 @@ export function readSourceEntries(root = ROOT) {
   return entries;
 }
 
-/** 저장소 현재 상태를 검사해 부족한 글자 목록을 돌려준다. */
-export function checkRepo(root = ROOT, fontFile = FONT_FILE) {
+/**
+ * 부족한 글자를 원본 글꼴 기준으로 나눈다.
+ * fixable: 원본에는 있는데 서브셋에 빠진 글자(pnpm font:subset으로 고칠 수 있음, 실패로 친다).
+ * notInSource: 원본에도 없는 글자(대체 글꼴로 그려진다, 참고로만 알린다).
+ * @param {{ch: string, code: number, files: string[]}[]} missing
+ * @param {Set<number>} sourceCoverage
+ */
+export function splitBySource(missing, sourceCoverage) {
+  return {
+    fixable: missing.filter((m) => sourceCoverage.has(m.code)),
+    notInSource: missing.filter((m) => !sourceCoverage.has(m.code)),
+  };
+}
+
+/** 저장소 현재 상태를 검사해 {fixable, notInSource}를 돌려준다. */
+export function checkRepo(root = ROOT, fontFile = FONT_FILE, sourceFontFile = SOURCE_FONT_FILE) {
   const coverage = readCoverage(fs.readFileSync(fontFile));
-  return findMissing(readSourceEntries(root), coverage);
+  const sourceCoverage = readCoverage(fs.readFileSync(sourceFontFile));
+  return splitBySource(findMissing(readSourceEntries(root), coverage), sourceCoverage);
+}
+
+function formatLines(missing) {
+  return missing.map(({ ch, code, files }) => {
+    const hex = `U+${code.toString(16).toUpperCase().padStart(4, "0")}`;
+    return `  ${ch}  ${hex}  ${files.join(", ")}`;
+  });
 }
 
 export function formatReport(missing) {
   if (missing.length === 0) return "폰트 서브셋에 빠진 글자가 없어요.";
-  const lines = missing.map(({ ch, code, files }) => {
-    const hex = `U+${code.toString(16).toUpperCase().padStart(4, "0")}`;
-    return `  ${ch}  ${hex}  ${files.join(", ")}`;
-  });
-  return [`폰트 서브셋에 없는 글자 ${missing.length}개 (pnpm font:subset으로 다시 만들어 주세요):`, ...lines].join("\n");
+  return [`폰트 서브셋에 없는 글자 ${missing.length}개 (pnpm font:subset으로 다시 만들어 주세요):`, ...formatLines(missing)].join("\n");
+}
+
+/** 원본 글꼴에도 없는 글자 안내(실패 아님). */
+export function formatNotInSource(missing) {
+  if (missing.length === 0) return "";
+  return [`참고: Pretendard 원본에도 없어 대체 글꼴로 그려지는 글자 ${missing.length}개:`, ...formatLines(missing)].join("\n");
 }
 
 function main() {
-  const missing = checkRepo();
-  const report = formatReport(missing);
-  if (missing.length > 0) {
+  const { fixable, notInSource } = checkRepo();
+  const note = formatNotInSource(notInSource);
+  if (note) process.stdout.write(`${note}\n`);
+  const report = formatReport(fixable);
+  if (fixable.length > 0) {
     process.stderr.write(`${report}\n`);
     process.exit(1);
   }
