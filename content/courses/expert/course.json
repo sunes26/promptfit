@@ -3,8 +3,8 @@
   "slug": "expert",
   "level": "전문가",
   "title": "전문가 코스",
-  "status": "coming-soon",
-  "visibility": "hidden",
+  "status": "open",
+  "visibility": "public",
   "summary": "팀과 조직의 AI 업무 시스템을 책임지는 분을 위한 코스예요. 평가·감시·비용·책임을 다뤄요.",
   "description": "고급을 마친 분이 남이 쓰는 AI 시스템을 평가하고 감시하는 코스예요. 성공 기준과 골든셋, 오류 분석, AI 심사 검증, 위험 설계, 비용 계산, 운영 지표, 책임과 개인정보를 샘플 시스템으로 연습해요. 개발자 코스가 아니에요.",
   "outcomes": [

@@ -48,14 +48,12 @@ describe("llms.txt", () => {
     ]);
   });
 
-  it("코스 묶음에는 열린 초·중·고급이 있고 숨김 전문가 코스·초안 강의는 없다", async () => {
+  it("코스 묶음에는 열린 초·중·고급·전문가가 있고 초안 강의는 없다", async () => {
     const body = await bodyPromise;
     const section = sectionOf(body, "코스");
-    for (const c of ["beginner", "intermediate", "advanced"]) {
+    for (const c of ["beginner", "intermediate", "advanced", "expert"]) {
       expect(section).toContain(`](${absoluteUrl(`/courses/${c}`)})`);
     }
-    expect(section).not.toContain("/courses/expert");
-    expect(body).not.toContain("전문가 코스");
     // 2026-12-10 공개: E0 폴더 일 맡기기, E2 웹사이트 올리기. E4 첫 에이전트 만들기는 아직 초안(영상·기준 도구 미정)
     for (const slug of ["folder-delegate", "publish-site"]) {
       expect(body).toContain(`/courses/advanced/${slug}`);
@@ -72,9 +70,8 @@ describe("llms.txt", () => {
     expect(section).toContain(`(약 ${first.minutes}분`);
   });
 
-  it("합쳐진 강과 숨김 코스의 주소는 어디에도 없다", async () => {
+  it("합쳐진 강의 주소는 어디에도 없다", async () => {
     const body = await bodyPromise;
-    expect(body).not.toContain("/courses/expert");
     const lessonSlugs = new Set(getLessons().map((l) => l.slug));
     for (const m of body.matchAll(/\/courses\/beginner\/([a-z0-9-]+)\)/g))
       expect(lessonSlugs.has(m[1])).toBe(true);

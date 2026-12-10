@@ -25,8 +25,8 @@ describe("코스 로더(코스별 course.json)", () => {
     const courses = getAllCourses();
     expect(courses.map((c) => c.slug)).toEqual(["beginner", "intermediate", "advanced", "expert"]);
     expect(courses.map((c) => c.level)).toEqual(["초급", "중급", "고급", "전문가"]);
-    expect(courses.map((c) => c.status)).toEqual(["open", "open", "open", "coming-soon"]);
-    expect(courses.map((c) => c.visibility)).toEqual(["public", "public", "public", "hidden"]);
+    expect(courses.map((c) => c.status)).toEqual(["open", "open", "open", "open"]);
+    expect(courses.map((c) => c.visibility)).toEqual(["public", "public", "public", "public"]);
   });
 
   it("숨김 코스는 getVisibleCourses에서 빠진다", async () => {
@@ -34,10 +34,10 @@ describe("코스 로더(코스별 course.json)", () => {
     expect(getVisibleCourses().map((c) => c.slug)).toEqual(["alpha", "beta"]);
   });
 
-  it("실제 콘텐츠: 전문가 코스는 목록에 없고 getCourse도 못 찾는다(직접 주소는 404)", async () => {
+  it("실제 콘텐츠: 공개된 전문가 코스는 목록에 있고 getCourse로 찾는다", async () => {
     const { getVisibleCourses, getCourse } = await loadContentModule("content");
-    expect(getVisibleCourses().map((c) => c.slug)).toEqual(["beginner", "intermediate", "advanced"]);
-    expect(getCourse("expert")).toBeUndefined();
+    expect(getVisibleCourses().map((c) => c.slug)).toEqual(["beginner", "intermediate", "advanced", "expert"]);
+    expect(getCourse("expert")?.slug).toBe("expert");
     expect(getCourse("beginner")?.slug).toBe("beginner");
   });
 
@@ -48,11 +48,11 @@ describe("코스 로더(코스별 course.json)", () => {
     expect(getLessons().map((l) => l.slug)).toEqual(["alpha-lesson"]);
   });
 
-  it("고급 코스의 next가 숨김 전문가여도 getCourse로는 찾을 수 없다", async () => {
+  it("고급 코스의 next는 공개된 전문가 코스로 이어진다", async () => {
     const { getCourse } = await loadContentModule("content");
     const advanced = getCourse("advanced");
     expect(advanced?.next).toBe("expert");
-    expect(advanced?.next ? getCourse(advanced.next) : undefined).toBeUndefined();
+    expect(advanced?.next ? getCourse(advanced.next)?.slug : undefined).toBe("expert");
   });
 
   it("폴더 이름과 slug가 다르면 멈춘다", async () => {

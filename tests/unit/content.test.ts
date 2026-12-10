@@ -67,9 +67,9 @@ describe("콘텐츠 규격", () => {
     expect(courseList.map((c) => c.slug)).toEqual(expect.arrayContaining(["beginner", "intermediate", "advanced", "expert"]));
   });
 
-  it("전문가 코스는 숨김이고 아직 열지 않았다", () => {
+  it("전문가 코스는 공개되어 열려 있다", () => {
     const expert = courseList.find((c) => c.slug === "expert");
-    expect(expert).toMatchObject({ level: "전문가", visibility: "hidden", status: "coming-soon" });
+    expect(expert).toMatchObject({ level: "전문가", visibility: "public", status: "open" });
     expect(expert?.outline).toHaveLength(9);
   });
 

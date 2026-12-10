@@ -3081,6 +3081,87 @@
         "https://www.make.com/en/register"
       ],
       "note": "2026-12-07 가입 페이지 첫 화면만 확인, 폼 이후 단계는 가입 금지로 미확인"
+    },
+    {
+      "id": "claude.api.deprecation-notice",
+      "kind": "policy",
+      "label": "Claude 모델 종료 예고 기간",
+      "value": "공개 출시된 Claude 모델은 사용을 끝내기(은퇴) 최소 60일 전에 알려요. 종료 공지 페이지에 올리고, API로 쓰는 고객에게는 메일로도 알려요. 은퇴한 모델로 보낸 요청은 실패해요.",
+      "tools": [
+        "claude"
+      ],
+      "sourceUrls": [
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "M",
+      "owner": "haeseong",
+      "note": "공식 문서 'at least 60 days' notice before retirement', 'emails customers with active deployments', 'Requests to retired models fail' 확인. 단계: active → legacy → deprecated → retired."
+    },
+    {
+      "id": "llm.context-rot",
+      "kind": "feature",
+      "label": "넣은 글이 많을수록 정확도가 떨어지는 현상(컨텍스트 로트)",
+      "value": "AI에게 넣은 글이 많아질수록 정확도와 기억해 내는 힘이 떨어질 수 있어요. 공식 문서는 이걸 '컨텍스트 로트'라고 부르고, 많이 넣는 것보다 무엇을 넣을지 고르는 게 중요하다고 해요.",
+      "tools": [
+        "claude"
+      ],
+      "sourceUrls": [
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "H",
+      "owner": "haeseong",
+      "note": "context-windows 문서: 'more context isn't automatically better ... context rot'. 엔지니어링 글(2025-09-29): 'smallest possible set of high-signal tokens'."
+    },
+    {
+      "id": "law.pipa.outsourcing",
+      "kind": "law",
+      "label": "개인정보 처리 업무 위탁(개인정보 보호법 제26조)",
+      "value": "개인정보 처리 업무를 남(외부 서비스 포함)에게 맡기면 정해진 내용을 담은 문서로 맡기고, 맡긴 업무와 맡은 곳을 정보주체가 쉽게 볼 수 있게 공개하고, 맡은 곳이 안전하게 처리하는지 감독해야 해요(개인정보 보호법 제26조).",
+      "tools": [
+        "etc"
+      ],
+      "sourceUrls": [
+        "https://www.law.go.kr/법령/개인정보보호법/제26조"
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "M",
+      "owner": "haeseong",
+      "note": "국가법령정보센터 현행(2026-09-11 시행) 제26조 제1·2·4항 본문 확인. 외부 AI 서비스 이용이 위탁인지 제3자 제공인지는 사안별 판단이 필요해 본문에서 단정하지 않을 것."
+    },
+    {
+      "id": "law.pipa.cross-border",
+      "kind": "law",
+      "label": "개인정보 국외 이전(개인정보 보호법 제28조의8)",
+      "value": "개인정보를 나라 밖으로 보내거나 맡기거나 보관하려면 별도 동의를 받는 등 법이 정한 경우에만 할 수 있어요. 계약 이행에 필요한 처리위탁·보관이라면 이전 항목·국가·받는 곳 등을 처리방침에 공개하거나 알리는 방법도 있어요(개인정보 보호법 제28조의8).",
+      "tools": [
+        "etc"
+      ],
+      "sourceUrls": [
+        "https://www.law.go.kr/법령/개인정보보호법/제28조의8"
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "M",
+      "owner": "haeseong",
+      "note": "현행 제28조의8 제1항 각 호와 제2항 확인. 해외 AI 서비스 서버로 보내는 경우가 해당할 수 있음."
+    },
+    {
+      "id": "law.pipa.automated-decision",
+      "kind": "law",
+      "label": "자동화된 결정에 대한 권리(개인정보 보호법 제37조의2)",
+      "value": "AI를 포함해 완전히 자동화된 시스템이 내린 결정이 사람의 권리나 의무에 중대한 영향을 주면, 그 사람은 결정을 거부하거나 설명을 요구할 수 있어요. 그러면 사람이 다시 처리하거나 설명해야 하고, 결정의 기준과 절차도 공개해야 해요(개인정보 보호법 제37조의2).",
+      "tools": [
+        "etc"
+      ],
+      "sourceUrls": [
+        "https://www.law.go.kr/법령/개인정보보호법/제37조의2"
+      ],
+      "verifiedAt": "2026-12-10",
+      "confidence": "M",
+      "owner": "haeseong",
+      "note": "현행 제37조의2 제1~4항 확인. 제1항 단서(제15조제1항제1·2·4호에 따른 경우 거부권 예외) 있음."
     }
   ]
 }
