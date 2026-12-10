@@ -142,6 +142,11 @@ export interface Database {
       increment_post_views: { Args: { p_post_id: number }; Returns: undefined };
       delete_own_post: { Args: { p_post_id: number }; Returns: undefined };
       delete_own_comment: { Args: { p_comment_id: number }; Returns: undefined };
+      record_consent: {
+        Args: { p_over14: boolean; p_terms: boolean; p_privacy: boolean; p_marketing: boolean };
+        Returns: undefined;
+      };
+      my_consent_status: { Args: Record<PropertyKey, never>; Returns: boolean };
       my_profile_settings: {
         Args: Record<PropertyKey, never>;
         Returns: {

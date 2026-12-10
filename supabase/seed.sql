@@ -15,6 +15,8 @@ alter table public.profiles disable trigger profiles_guard_update;
 alter table public.board_posts disable trigger board_posts_guard_insert;
 alter table public.board_comments disable trigger board_comments_guard_insert;
 alter table public.board_comments disable trigger board_comments_sync_count;
+alter table public.board_posts disable trigger board_posts_guard_consent;
+alter table public.board_comments disable trigger board_comments_guard_consent;
 
 -- 1) 개발용 가짜 계정 + 프로필 (가입 트리거가 프로필을 만들어 주므로 중복은 건너뛴다)
 insert into auth.users (
@@ -289,5 +291,7 @@ alter table public.profiles enable trigger profiles_guard_update;
 alter table public.board_posts enable trigger board_posts_guard_insert;
 alter table public.board_comments enable trigger board_comments_guard_insert;
 alter table public.board_comments enable trigger board_comments_sync_count;
+alter table public.board_posts enable trigger board_posts_guard_consent;
+alter table public.board_comments enable trigger board_comments_guard_consent;
 
 commit;

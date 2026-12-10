@@ -37,6 +37,7 @@ describe("사이트 설정", () => {
   it("DB 거절 이름은 안내 문구가 된다", () => {
     expect(mapDbError({ message: "board_banned_word" }, "post").message).toContain("사용할 수 없는 표현");
     expect(mapDbError({ message: "board_write_closed" }, "comment").message).toContain("잠시 멈췄어요");
+    expect(mapDbError({ message: "consent_required" }, "post").message).toContain("가입 동의를 마치면");
   });
 
   it("가입 거절 원문은 그대로 보여 주지 않는다", () => {

@@ -51,9 +51,15 @@ function callbackNext(): string {
 export function OAuthButtons({
   verb,
   onError,
+  disabled = false,
+  beforeStart,
 }: {
   verb: "계속하기" | "시작하기";
   onError: (message: string) => void;
+  /** true면 두 버튼 모두 누를 수 없다(가입 동의 전). */
+  disabled?: boolean;
+  /** 로그인 화면으로 이동하기 직전에 부른다(가입 동의 기억 등). 실패하면 이동하지 않는다. */
+  beforeStart?: () => Promise<void>;
 }) {
   const [busy, setBusy] = useState<Provider | null>(null);
   const [enabled, setEnabled] = useState<Partial<Record<Provider, boolean>>>({});
@@ -77,6 +83,7 @@ export function OAuthButtons({
   const start = async (provider: Provider): Promise<void> => {
     setBusy(provider);
     try {
+      if (beforeStart) await beforeStart();
       const supabase = createSupabaseBrowserClient();
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
@@ -96,7 +103,7 @@ export function OAuthButtons({
         <button
           key={p.id}
           type="button"
-          disabled={!ready || busy !== null || enabled[p.id] === false}
+          disabled={!ready || disabled || busy !== null || enabled[p.id] === false}
           onClick={() => start(p.id)}
           className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-border-default bg-bg-card px-4 text-body-sm font-semibold text-text-primary hover:border-border-strong disabled:cursor-not-allowed disabled:text-text-tertiary"
         >
@@ -115,15 +122,15 @@ export function OAuthButtons({
 }
 
 /** "또는 이메일" 구분선 */
-export function OrEmail() {
+export function OrEmail({ label = "또는 이메일" }: { label?: string }) {
   return (
     <div
       className="my-5 flex items-center gap-3 text-caption text-text-tertiary"
       role="separator"
-      aria-label="또는 이메일"
+      aria-label={label}
     >
       <span className="h-px flex-1 bg-border-default" />
-      또는 이메일
+      {label}
       <span className="h-px flex-1 bg-border-default" />
     </div>
   );
