@@ -117,4 +117,40 @@ describe("WithdrawCard", () => {
     expect(router.replace).not.toHaveBeenCalled();
     expect(db.signOut).not.toHaveBeenCalled();
   });
+
+  it("최근 로그인이 아니라고 하면 재로그인 안내와 로그인 링크를 보여 주고 탈퇴하기를 숨긴다", async () => {
+    const user = userEvent.setup();
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(
+        JSON.stringify({ success: false, error: { message: "다시 로그인해 주세요.", code: "reauth_required" } }),
+        { status: 403 },
+      ),
+    );
+    render(<WithdrawCard />);
+    await openDialog(user);
+    await user.type(await screen.findByLabelText(/탈퇴.*입력/), "탈퇴");
+    await user.click(screen.getByRole("button", { name: "탈퇴하기" }));
+    expect(await screen.findByText("다시 로그인이 필요해요")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "다시 로그인하기" });
+    expect(link).toHaveAttribute("href", "/login?next=%2Fme%2Fsettings");
+    expect(screen.queryByRole("button", { name: "탈퇴하기" })).not.toBeInTheDocument();
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(db.signOut).not.toHaveBeenCalled();
+  });
+
+  it("재로그인 안내 뒤 닫았다 다시 열면 처음 상태로 돌아간다", async () => {
+    const user = userEvent.setup();
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(JSON.stringify({ success: false, error: { message: "x", code: "reauth_required" } }), { status: 403 }),
+    );
+    render(<WithdrawCard />);
+    await openDialog(user);
+    await user.type(await screen.findByLabelText(/탈퇴.*입력/), "탈퇴");
+    await user.click(screen.getByRole("button", { name: "탈퇴하기" }));
+    await screen.findByText("다시 로그인이 필요해요");
+    await user.click(screen.getByRole("button", { name: "취소" }));
+    await openDialog(user);
+    expect(await screen.findByRole("button", { name: "탈퇴하기" })).toBeDisabled();
+    expect(screen.queryByText("다시 로그인이 필요해요")).not.toBeInTheDocument();
+  });
 });
