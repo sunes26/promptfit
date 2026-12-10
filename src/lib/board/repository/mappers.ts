@@ -90,6 +90,7 @@ export function mapPostRow(
       likes: row.likes_count,
       commentCount: row.comment_count,
       body: splitParagraphs(row.body),
+      bodyRaw: row.body,
       promptBlock: row.prompt_block ?? undefined,
       comments: mapCommentRows(commentRows, row.author_id),
     });

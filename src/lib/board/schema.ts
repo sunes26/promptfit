@@ -53,6 +53,8 @@ export const boardPostSchema = z.object({
   /** 목록에 보이는 댓글 수. 시드에 댓글 본문이 없어도 이 숫자는 유지한다(상세는 comments 길이와 일치시킬 것) */
   commentCount: z.number().int().min(0),
   body: z.array(z.string()).min(1),
+  /** DB에 저장된 본문 원문(줄바꿈·들여쓰기 보존). 상세의 서식 해석에 쓴다. 시드는 없음 */
+  bodyRaw: z.string().optional(),
   /** 본문 뒤에 붙는 프롬프트 블록(왼쪽 파란 막대) */
   promptBlock: z.string().optional(),
   comments: z.array(boardCommentSchema).default([]),
