@@ -1,3 +1,5 @@
+import { WriteBanNotice } from "@/components/board/WriteBanNotice";
+import type { WriteBan } from "@/lib/board/write-ban";
 import { Container } from "@/components/layout/Container";
 import type { BoardPost } from "@/lib/board/schema";
 import { ANONYMOUS_VIEWER, type ViewerState } from "@/lib/board/viewer";
@@ -20,6 +22,8 @@ interface PostDetailProps {
   related: readonly BoardPost[];
   /** 지금 보는 사람의 로그인·추천·스크랩 상태. 없으면 비로그인으로 본다. */
   viewer?: ViewerState;
+  /** 글쓰기 제한 중이면 댓글 입력 대신 안내를 보여 준다. */
+  writeBan?: WriteBan | null;
 }
 
 /**
@@ -27,7 +31,7 @@ interface PostDetailProps {
  * 모바일 시안은 좌우 20 여백 안에서 구분선이 화면 끝까지 닿아서, 본문 열에 -mx-5를 주고 각 구획이 px-5를 가진다.
  * 모바일 시안에 없는 댓글 입력·이전/다음글·사이드는 md/lg에서만 보이게 한다(display:none이라 접근성 트리에도 없다).
  */
-export function PostDetail({ post, prev, next, related, viewer = ANONYMOUS_VIEWER }: PostDetailProps) {
+export function PostDetail({ post, prev, next, related, viewer = ANONYMOUS_VIEWER, writeBan }: PostDetailProps) {
   return (
     <Container className="pb-0 pt-0 md:pb-20 md:pt-9">
       <div className="mx-auto flex max-w-[1200px] gap-9">
@@ -50,7 +54,13 @@ export function PostDetail({ post, prev, next, related, viewer = ANONYMOUS_VIEWE
             viewer={viewer}
           />
           <div className="hidden md:block">
-            <CommentForm postId={post.id} loggedIn={viewer.loggedIn} />
+            {writeBan ? (
+              <div className="px-5 pt-6 md:px-0">
+                <WriteBanNotice ban={writeBan} place="comment" />
+              </div>
+            ) : (
+              <CommentForm postId={post.id} loggedIn={viewer.loggedIn} />
+            )}
           </div>
           <AdjacentPosts prev={prev} next={next} className="hidden pt-10 md:block" />
           <ListActions />

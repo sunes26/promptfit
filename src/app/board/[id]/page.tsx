@@ -1,3 +1,4 @@
+import { getWriteBan } from "@/lib/board/write-ban-status";
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import { notFound } from "next/navigation";
@@ -65,11 +66,12 @@ export default async function BoardPostPage({ params }: PageProps) {
       : repo.queryPosts({ category: post.category, sort: "popular", page: 1 }),
     repo.getViewerState(post.id),
   ]);
+  const writeBan = viewer.loggedIn ? await getWriteBan() : null;
   const related = (relatedResult?.posts ?? []).filter((p) => p.id !== post.id).slice(0, RELATED_LIMIT);
   return (
     <>
       <BoardJsonLd post={post} />
-      <PostDetail post={post} prev={prev} next={next} related={related} viewer={viewer} />
+      <PostDetail post={post} prev={prev} next={next} related={related} viewer={viewer} writeBan={writeBan} />
     </>
   );
 }

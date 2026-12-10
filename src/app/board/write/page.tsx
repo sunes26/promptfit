@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { WriteBanNotice } from "@/components/board/WriteBanNotice";
 import { Container } from "@/components/layout/Container";
 import { WriteForm } from "@/components/board/write/WriteForm";
 import { WritePageHead } from "@/components/board/write/WritePageHead";
 import { WriteSideGuide } from "@/components/board/write/WriteSideGuide";
 import { getSessionUser } from "@/lib/board/action-context";
 import { BOARD_WRITE_PATH } from "@/lib/board/constants";
+import { getWriteBan } from "@/lib/board/write-ban-status";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 import { readSupabaseEnv } from "@/lib/supabase/env";
 
@@ -32,13 +34,14 @@ export const instant = false;
 export default async function BoardWritePage() {
   const backendReady = readSupabaseEnv() !== null;
   if (backendReady && !(await getSessionUser())) redirect(LOGIN_PATH);
+  const ban = backendReady ? await getWriteBan() : null;
 
   return (
     <Container as="div" className="pb-16 pt-8 md:pb-20 md:pt-11">
       <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_296px]">
         <div className="flex min-w-0 flex-col gap-5">
           <WritePageHead />
-          <WriteForm canSubmit={backendReady} />
+          {ban ? <WriteBanNotice ban={ban} place="write" /> : <WriteForm canSubmit={backendReady} />}
         </div>
         <WriteSideGuide />
       </div>
