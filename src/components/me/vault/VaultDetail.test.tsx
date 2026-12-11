@@ -58,6 +58,18 @@ describe("VaultDetail 보기", () => {
     expect(screen.getByRole("status", { name: "프롬프트 불러오는 중" })).toBeInTheDocument();
   });
 
+  it("준비 전에는 편집 화면 모양의 자리만 보이고 실제 입력칸은 없다", () => {
+    open({ ready: false });
+    const { container } = render(<VaultDetail />);
+    const status = screen.getByRole("status", { name: "프롬프트 불러오는 중" });
+    expect(status.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThanOrEqual(3);
+    expect(status.querySelectorAll(".motion-safe\\:animate-pulse").length).toBeGreaterThanOrEqual(4);
+    expect(container.querySelector("textarea, input")).toBeNull();
+    expect(screen.queryByRole("heading")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+
   it("없는 id면 찾을 수 없다는 빈 상태와 목록 링크를 보인다", () => {
     open({}, "nope");
     render(<VaultDetail />);

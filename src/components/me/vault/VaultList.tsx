@@ -11,6 +11,7 @@ import { VAULT_LIMITS, type VaultItem } from "@/lib/vault/types";
 import { useVault } from "@/lib/vault/use-vault";
 import { useNow } from "./use-now";
 import { filterVault, sourceCounts, type VaultFilter } from "./filter";
+import { ListSkeleton } from "./ListSkeleton";
 import { SavedPages, savedPagesOf } from "./SavedPages";
 import { VaultCard } from "./VaultCard";
 import { VaultEmptyState } from "./VaultEmptyState";
@@ -45,10 +46,6 @@ function ListHead({ count, button }: { count: number; button: ReactNode }) {
       {button}
     </div>
   );
-}
-
-function Skeleton() {
-  return <div role="status" aria-label="내 프롬프트 불러오는 중" className="min-h-64 rounded-card bg-bg-surface" />;
 }
 
 interface GridProps {
@@ -87,7 +84,7 @@ export function VaultList() {
   const [filter, setFilter] = useState<VaultFilter>(INITIAL_FILTER);
   const now = useNow();
 
-  if (!vault.ready) return <Skeleton />;
+  if (!vault.ready) return <ListSkeleton />;
 
   if (vault.error && vault.items.length === 0) return <LoadError onRetry={vault.refresh} />;
 

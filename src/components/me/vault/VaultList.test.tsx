@@ -39,6 +39,18 @@ describe("VaultList 기본", () => {
     expect(screen.queryByText("아직 저장한 프롬프트가 없어요")).toBeNull();
   });
 
+  it("준비되기 전에는 카드 모양 자리 6개가 보이고 실제 화면 요소는 없다", () => {
+    useItems([], { ready: false });
+    render(<VaultList />);
+    const status = screen.getByRole("status", { name: "내 프롬프트 불러오는 중" });
+    expect(within(status).getAllByTestId("vault-skeleton-card")).toHaveLength(6);
+    expect(status.querySelectorAll("li")).toHaveLength(6);
+    expect(screen.queryByRole("heading")).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("searchbox")).toBeNull();
+  });
+
   it("회원이면 제목·개수·동기화 줄·새 프롬프트 버튼과 카드를 보인다", () => {
     render(<VaultList />);
     expect(screen.getByRole("heading", { name: "내 프롬프트3" })).toBeInTheDocument();
