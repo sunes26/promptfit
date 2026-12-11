@@ -3,6 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PromptBlock } from "./PromptBlock";
 import { buildOpenTarget } from "./prompt-links";
 
+vi.mock("@/components/vault/LessonSaveButton", () => ({
+  LessonSaveButton: () => <button type="button">저장</button>,
+}));
+
 const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
 
 function mockClipboard(writeText: (text: string) => Promise<void>): void {

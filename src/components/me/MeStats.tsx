@@ -1,6 +1,7 @@
 "use client";
 
 import { useHydrated, useProgress } from "@/lib/progress";
+import { useVault } from "@/lib/vault/use-vault";
 import { meStats } from "./stats";
 
 const EMPTY_VALUE = "–";
@@ -23,15 +24,16 @@ function StatTile({ value, label }: StatTileProps) {
 export function MeStats() {
   const state = useProgress();
   const hydrated = useHydrated();
+  const vault = useVault();
   const stats = meStats(state);
   const show = (n: number | null, suffix = ""): string =>
     hydrated && n !== null ? `${n}${suffix}` : EMPTY_VALUE;
 
   return (
-    <ul aria-label="학습 요약" aria-busy={!hydrated} className="flex w-full gap-2.5 md:w-auto md:gap-3.5">
+    <ul aria-label="학습 요약" aria-busy={!hydrated || !vault.ready} className="flex w-full gap-2.5 md:w-auto md:gap-3.5">
       <StatTile value={show(stats.completed)} label="완료한 강의" />
       <StatTile value={show(stats.accuracy, "%")} label="퀴즈 정답률" />
-      <StatTile value={show(stats.bookmarks)} label="북마크" />
+      <StatTile value={vault.ready ? String(vault.items.length) : EMPTY_VALUE} label="내 프롬프트" />
     </ul>
   );
 }

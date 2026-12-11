@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
+import { TemplateSaveButton } from "@/components/vault/TemplateSaveButton";
 import { cn } from "@/components/ui/cn";
 import { fillTemplate } from "./fillTemplate";
 import { openOnPlainClick, type PromptItem } from "./PromptCard";
@@ -55,7 +55,10 @@ export function PromptRow({ prompt, onOpen, selected = false }: PromptRowProps) 
         </ul>
       </div>
       <div className="relative z-10 flex shrink-0 items-center gap-1.5">
-        <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} iconOnly />
+        <TemplateSaveButton
+          promptId={prompt.id} slug={prompt.slug} title={prompt.title} template={prompt.template} variables={prompt.variables} surface="light"
+          iconOnly
+        />
         <PromptCopyButton text={blankText} promptId={prompt.id} tool={prompt.tools[0] ?? "etc"} />
       </div>
     </article>

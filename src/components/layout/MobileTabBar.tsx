@@ -20,11 +20,14 @@ export const TABS: readonly TabItem[] = [
   { href: "/me", label: "내 학습", Icon: UserRound },
 ];
 
+/** 내 학습 안의 목록 화면(탭이 있는 곳)에서도 보인다. 보관함 상세(/me/prompts/[id])는 자체 아래 막대가 있어 숨긴다. */
+const EXTRA_TAB_BAR_PATHS: readonly string[] = ["/me/prompts"];
+
 /** 레슨·상세처럼 자체 아래 막대가 있거나 읽기에 집중하는 화면에서는 숨긴다. */
 export function shouldShowTabBar(pathname: string | null): boolean {
   if (!pathname) return false;
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return TABS.some((tab) => tab.href === normalized);
+  return TABS.some((tab) => tab.href === normalized) || EXTRA_TAB_BAR_PATHS.includes(normalized);
 }
 
 export function MobileTabBar() {

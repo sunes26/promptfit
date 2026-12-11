@@ -1,7 +1,15 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { PostBody } from "./PostBody";
 import { makePost } from "./fixtures";
+
+vi.mock("@/components/vault/BoardSaveButton", () => ({
+  BoardSaveButton: ({ postId, postTitle }: { postId: number; postTitle: string }) => (
+    <button type="button" data-post-id={postId} data-post-title={postTitle}>
+      저장
+    </button>
+  ),
+}));
 
 afterEach(cleanup);
 

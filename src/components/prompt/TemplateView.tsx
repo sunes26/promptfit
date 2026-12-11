@@ -1,7 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
 import type { PromptEntry } from "@/lib/content";
-import { TemplateFiller } from "./TemplateFiller";
+import { TemplateSaveButton } from "@/components/vault/TemplateSaveButton";
+import { TemplateFiller, type FillerValues } from "./TemplateFiller";
 
 export interface TemplateViewProps {
   prompt: PromptEntry;
@@ -12,13 +14,23 @@ export interface TemplateViewProps {
 }
 
 /**
- * 상세 페이지(4안 33:423): 왼쪽 머리말·빈칸 입력, 오른쪽 완성된 프롬프트·저장·AI에서 열기.
+ * 상세 페이지(4안 33:423): 왼쪽 머리말·빈칸 입력, 오른쪽 완성된 프롬프트·보관함 저장·AI에서 열기.
  * 모바일은 위아래로 쌓고 아래 복사 막대를 붙인다. 광고 금지 구역은 TemplateFiller가 입력·미리보기에만 건다. 처음 HTML에는 [라벨] 형태의 원문이 그대로 들어 있다.
+ * 입력값을 저장 버튼에 넘기려고 함수 prop을 쓰므로 클라이언트 컴포넌트다(머리말·본문은 서버에서 그린 것을 그대로 받는다).
  */
 export function TemplateView({ prompt, intro, children }: TemplateViewProps) {
-  const path = `/prompts/${prompt.slug}`;
-  const bookmark = (iconOnly: boolean) => (
-    <BookmarkButton type="prompt" id={prompt.id} href={path} title={prompt.title} iconOnly={iconOnly} />
+  const save = (values: FillerValues, iconOnly: boolean): ReactNode => (
+    <TemplateSaveButton
+      promptId={prompt.id}
+      slug={prompt.slug}
+      title={prompt.title}
+      template={prompt.template}
+      variables={prompt.variables}
+      values={values}
+      surface="light"
+      label="long"
+      iconOnly={iconOnly}
+    />
   );
   return (
     <div>
@@ -29,8 +41,8 @@ export function TemplateView({ prompt, intro, children }: TemplateViewProps) {
         tools={prompt.tools}
         layout="split"
         intro={intro}
-        actions={<span className="hidden md:contents">{bookmark(false)}</span>}
-        copyBarStart={bookmark(true)}
+        actions={(values) => <span className="hidden md:contents">{save(values, false)}</span>}
+        copyBarStart={(values) => save(values, true)}
       >
         {children}
       </TemplateFiller>

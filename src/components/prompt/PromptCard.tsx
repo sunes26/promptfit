@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { MouseEvent } from "react";
-import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
+import { TemplateSaveButton } from "@/components/vault/TemplateSaveButton";
 import { cn } from "@/components/ui/cn";
 import type { PromptEntry } from "@/lib/content";
 import { fillTemplate } from "./fillTemplate";
@@ -49,7 +49,10 @@ export function PromptCard({ prompt, onOpen, selected = false }: PromptCardProps
       <div className="flex flex-1 flex-col gap-2.5 px-[22px] pb-4 pt-5">
         <div className="flex justify-end">
           <div className="relative z-10 -mr-2 -mt-2 shrink-0">
-            <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} iconOnly />
+            <TemplateSaveButton
+              promptId={prompt.id} slug={prompt.slug} title={prompt.title} template={prompt.template} variables={prompt.variables} surface="light"
+              iconOnly
+            />
           </div>
         </div>
         <h3 className="text-h3 font-bold text-text-primary">

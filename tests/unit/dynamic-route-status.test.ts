@@ -24,6 +24,12 @@ const PROXY_GUARDED: Record<string, string> = {
   "board/[id]/edit/page.tsx": "/board/:path*",
 };
 
+/**
+ * 본인만 보는 화면. 서버는 내용도 id도 읽지 않는 껍데기만 보내고, 브라우저가 보관함에서 찾아 채운다
+ * (없는 id는 화면 안의 "찾을 수 없어요"). 검색에 나오지 않게 noindex로 둔다(아래 검사).
+ */
+const CLIENT_RESOLVED: readonly string[] = ["me/prompts/[id]/page.tsx"];
+
 const ALL_PAGES = dynamicPages(APP_DIR).map((file) => ({
   dir: dirname(file),
   route: relative(APP_DIR, file).split(sep).join("/"),
@@ -31,7 +37,9 @@ const ALL_PAGES = dynamicPages(APP_DIR).map((file) => ({
 }));
 
 const PAGES = ALL_PAGES;
-const STATIC_PAGES = ALL_PAGES.filter((p) => !(p.route in PROXY_GUARDED));
+const SERVER_PAGES = ALL_PAGES.filter((p) => !CLIENT_RESOLVED.includes(p.route));
+const STATIC_PAGES = SERVER_PAGES.filter((p) => !(p.route in PROXY_GUARDED));
+const CLIENT_PAGES = ALL_PAGES.filter((p) => CLIENT_RESOLVED.includes(p.route));
 
 describe("동적 페이지의 첫 요청 상태 코드", () => {
   // 목록을 손으로 적어 두면 새 동적 페이지가 검사에서 빠진다. 파일 시스템에서 찾은 것이 곧 검사 대상이다.
@@ -68,7 +76,12 @@ describe("동적 페이지의 첫 요청 상태 코드", () => {
   });
 
   // 목록에 없는 주소의 404 HTML에 기본 제목이나 깨진 og:image가 실리지 않도록 메타데이터에서도 notFound를 부른다.
-  it.each(PAGES)(
+  it.each(CLIENT_PAGES)("$route는 브라우저에서 채우는 본인 화면이라 검색에서 뺀다", ({ source }) => {
+    expect(source).toMatch(/robots: \{ index: false, follow: false \}/);
+    expect(source).not.toMatch(/generateMetadata/);
+  });
+
+  it.each(SERVER_PAGES)(
     "$route의 generateMetadata는 모르는 주소에서 빈 메타데이터를 돌려주지 않는다",
     ({ source }) => {
       const meta = source.slice(source.indexOf("export async function generateMetadata"));

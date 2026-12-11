@@ -17,6 +17,11 @@ export interface FillerVariable {
   required: boolean;
 }
 
+/** 빈칸 입력값(변수 key 기준). 동작 줄에 값을 넘길 때 쓴다. */
+export type FillerValues = Readonly<Record<string, string>>;
+/** 값 없이 그대로 쓰거나, 지금 입력값을 받아 그리는 함수 */
+export type FillerSlot = ReactNode | ((values: FillerValues) => ReactNode);
+
 export interface TemplateFillerProps {
   promptId: string;
   template: string;
@@ -27,9 +32,9 @@ export interface TemplateFillerProps {
   /** split일 때 왼쪽 입력칸 위에 놓을 머리말(분류·제목·설명) */
   intro?: ReactNode;
   /** 미리보기 아래 동작 줄 맨 앞(예: 저장 버튼) */
-  actions?: ReactNode;
+  actions?: FillerSlot;
   /** 주면 모바일 아래 복사 막대를 보여 주고, 막대 왼쪽에 이 요소를 놓는다 */
-  copyBarStart?: ReactNode;
+  copyBarStart?: FillerSlot;
   /** 빈칸 채우기 뒤에 이어지는 내용(모바일 복사 막대는 이 내용이 끝날 때까지 따라온다) */
   children?: ReactNode;
 }
@@ -154,6 +159,9 @@ function FillerLayout({ split, intro, fields, output }: FillerLayoutProps) {
   );
 }
 
+const resolveSlot = (slot: FillerSlot, values: FillerValues): ReactNode =>
+  typeof slot === "function" ? slot(values) : slot;
+
 /** 빈칸 입력 + 실시간 미리보기 + 복사/열기. 입력값은 이 컴포넌트 안에만 머문다(주소·분석 전송 없음). */
 export function TemplateFiller({
   promptId,
@@ -173,6 +181,8 @@ export function TemplateFiller({
   const primaryTool = tools[0] ?? "etc";
   const split = layout === "split";
   const hasBar = copyBarStart !== undefined;
+  const actionsNode = actions === undefined ? undefined : resolveSlot(actions, values);
+  const barStartNode = copyBarStart === undefined ? undefined : resolveSlot(copyBarStart, values);
   const onCopied = (): void => setTried(true);
   const onChange = (key: string, value: string): void => setValues((prev) => ({ ...prev, [key]: value }));
 
@@ -185,7 +195,7 @@ export function TemplateFiller({
       blanks={countBlanks(template, values)}
       tried={tried}
       openTools={OPENABLE.filter((t) => tools.includes(t))}
-      actions={actions}
+      actions={actionsNode}
       hideCopyOnMobile={hasBar}
       onCopied={onCopied}
     />
@@ -203,7 +213,7 @@ export function TemplateFiller({
       </NoAdsZone>
       {children}
       {hasBar ? (
-        <MobileCopyBar text={filled} promptId={promptId} tool={primaryTool} onCopied={onCopied} start={copyBarStart} />
+        <MobileCopyBar text={filled} promptId={promptId} tool={primaryTool} onCopied={onCopied} start={barStartNode} />
       ) : null}
     </div>
   );

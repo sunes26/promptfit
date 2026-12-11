@@ -1,6 +1,6 @@
 import type { Block, Inline } from "@/lib/board/body-format";
 import { BOARD_IMAGE_DEFAULT_ALT } from "@/lib/board/image-format";
-import { PromptBlock } from "./PromptBlock";
+import { PromptBlock, type PromptBlockSource } from "./PromptBlock";
 
 function InlineNodes({ nodes }: { nodes: readonly Inline[] }) {
   return nodes.map((node, index) => {
@@ -27,9 +27,18 @@ function InlineNodes({ nodes }: { nodes: readonly Inline[] }) {
 }
 
 /** 해석한 본문 조각을 그린다. 문자열은 React가 이스케이프하므로 HTML은 글자로만 보인다. */
-export function RichBody({ blocks, promptLabel }: { blocks: readonly Block[]; promptLabel: string }) {
+export function RichBody({
+  blocks,
+  promptLabel,
+  source,
+}: {
+  blocks: readonly Block[];
+  promptLabel: string;
+  /** 글 상세에서만 준다(작성 미리보기에는 없다) */
+  source?: PromptBlockSource;
+}) {
   return blocks.map((block, index) => {
-    if (block.type === "prompt") return <PromptBlock key={index} label={promptLabel} text={block.text} />;
+    if (block.type === "prompt") return <PromptBlock key={index} label={promptLabel} text={block.text} source={source} />;
     if (block.type === "image") {
       const caption = block.alt.trim();
       const showCaption = caption !== "" && caption !== BOARD_IMAGE_DEFAULT_ALT;

@@ -1,5 +1,15 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const vaultHolder = vi.hoisted(() => ({ ready: true, count: 0 }));
+vi.mock("@/lib/vault/use-vault", () => ({
+  useVault: () => ({
+    ready: vaultHolder.ready,
+    mode: "member",
+    items: Array.from({ length: vaultHolder.count }, (_, i) => ({ id: `i${i}` })),
+  }),
+}));
+
 import { progressStore } from "@/lib/progress/store";
 import { kstDay } from "@/lib/progress/activity";
 import { LearningRecord } from "./LearningRecord";
@@ -17,6 +27,8 @@ const courses: MeCourse[] = [
 
 beforeEach(() => {
   act(() => progressStore.reset());
+  vaultHolder.ready = true;
+  vaultHolder.count = 0;
 });
 afterEach(cleanup);
 
@@ -26,18 +38,25 @@ describe("MeStats", () => {
     const stats = screen.getByRole("list", { name: "학습 요약" });
     expect(stats).toHaveTextContent("0완료한 강의");
     expect(stats).toHaveTextContent("–퀴즈 정답률");
-    expect(stats).toHaveTextContent("0북마크");
+    expect(stats).toHaveTextContent("0내 프롬프트");
   });
 
-  it("완료 강의와 북마크 수를 센다", () => {
+  it("완료 강의 수와 보관함 개수를 센다", () => {
+    vaultHolder.count = 3;
     act(() => {
       progressStore.completeLesson("beginner", "l1");
-      progressStore.toggleBookmark({ type: "guide", id: "g1", href: "/guides/g1", title: "가이드" });
     });
     render(<MeStats />);
     const stats = screen.getByRole("list", { name: "학습 요약" });
     expect(stats).toHaveTextContent("1완료한 강의");
-    expect(stats).toHaveTextContent("1북마크");
+    expect(stats).toHaveTextContent("3내 프롬프트");
+    expect(stats).not.toHaveTextContent("북마크");
+  });
+
+  it("보관함이 준비되기 전에는 빈 값으로 자리를 잡는다", () => {
+    vaultHolder.ready = false;
+    render(<MeStats />);
+    expect(screen.getByRole("list", { name: "학습 요약" })).toHaveTextContent("–내 프롬프트");
   });
 });
 
@@ -49,7 +68,15 @@ describe("LearningRecord", () => {
     expect(screen.getByRole("progressbar", { name: "초급 코스 진도" })).toHaveAttribute("aria-valuenow", "0");
     expect(screen.getByText("시작 전")).toBeInTheDocument();
     expect(screen.getByText("준비 중")).toBeInTheDocument();
-    expect(screen.getByText("저장한 북마크가 없어요")).toBeInTheDocument();
+  });
+
+  it("북마크 섹션은 보관함으로 옮겨 가서 더 이상 없다", () => {
+    act(() => {
+      progressStore.toggleBookmark({ type: "prompt", id: "p1", href: "/prompts/p1", title: "사과 메일 쓰기" });
+    });
+    render(<LearningRecord courses={courses} />);
+    expect(screen.queryByRole("heading", { name: /북마크/ })).toBeNull();
+    expect(screen.queryByText("사과 메일 쓰기")).toBeNull();
   });
 
   it("멈춘 강의를 배너로 보여 주고 코스 카드는 그 자리로 이어진다", () => {
@@ -66,18 +93,6 @@ describe("LearningRecord", () => {
       "href",
       "/courses/beginner/first-chat?tab=practice",
     );
-  });
-
-  it("북마크를 해제하면 목록에서 사라진다", () => {
-    act(() => {
-      progressStore.toggleBookmark({ type: "prompt", id: "p1", href: "/prompts/p1", title: "사과 메일 쓰기" });
-    });
-    render(<LearningRecord courses={courses} />);
-    expect(screen.getByRole("link", { name: "사과 메일 쓰기" })).toHaveAttribute("href", "/prompts/p1");
-    expect(screen.getByText("템플릿")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "사과 메일 쓰기 북마크 해제" }));
-    expect(screen.queryByRole("link", { name: "사과 메일 쓰기" })).toBeNull();
-    expect(screen.getByText("저장한 북마크가 없어요")).toBeInTheDocument();
   });
 
   it("연속 학습 카드와 배지(받은 것·잠긴 것)를 보여 준다", () => {

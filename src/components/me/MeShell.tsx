@@ -40,13 +40,14 @@ function ProfileHead({ account }: { account: Account }) {
 }
 
 const GUEST_HEADS = {
+  "/me/prompts": { title: "내 프롬프트", description: "저장한 프롬프트를 고쳐 쓰고, 빈칸만 채워 바로 복사해요." },
   "/me/activity": { title: "내 활동", description: "게시판에 내가 쓴 글과 댓글을 모아 봐요." },
   "/me/settings": { title: "설정", description: "닉네임, 로그인 정보, 내 학습 기록을 관리해요." },
 } as const;
 
 const LEARN_HEAD = {
   title: "내 학습",
-  description: "이어서 배울 강의와 저장한 북마크를 모아 봤어요.",
+  description: "이어서 배울 강의와 받은 배지를 모아 봤어요.",
 };
 
 function guestHeadFor(pathname: string | null) {
@@ -63,9 +64,16 @@ function GuestHead({ title, description }: { title: string; description: string 
   );
 }
 
+/** /me/prompts/<id>: 프로필·탭 없이 빵부스러기로 시작하는 상세 화면. */
+export function isVaultDetailPath(pathname: string | null): boolean {
+  return /^\/me\/prompts\/[^/]+\/?$/.test(pathname ?? "");
+}
+
 function MeHeader() {
   const { state } = useMeAccount();
   const pathname = usePathname();
+
+  if (isVaultDetailPath(pathname)) return null;
 
   if (state.status === "member") {
     return (
@@ -83,19 +91,28 @@ function MeHeader() {
 
   const head = guestHeadFor(pathname);
   const isLearnHead = head === LEARN_HEAD;
+  // 학습·내 프롬프트에서는 두 탭으로 오갈 수 있다(활동·설정은 회원 전용이라 탭 없이 안내만).
+  const showTabs = isLearnHead || head === GUEST_HEADS["/me/prompts"];
 
   // 불러오는 동안에도 비로그인과 같은 머리글을 두어, 정적으로 내려온 첫 화면이 움직이지 않게 한다.
   return (
-    <header className="flex flex-col gap-3 pb-4 md:flex-row md:items-center md:gap-10 md:pb-8">
-      <div className="min-w-0 flex-1">
-        <GuestHead {...head} />
-      </div>
-      {isLearnHead ? <MeStats /> : null}
-    </header>
+    <>
+      <header className="flex flex-col gap-3 pb-4 md:flex-row md:items-center md:gap-10 md:pb-8">
+        <div className="min-w-0 flex-1">
+          <GuestHead {...head} />
+        </div>
+        {isLearnHead ? <MeStats /> : null}
+      </header>
+      {showTabs ? (
+        <div className="pb-6 md:pb-8">
+          <MeTabs guest />
+        </div>
+      ) : null}
+    </>
   );
 }
 
-/** /me 아래 모든 화면의 머리글(프로필·요약·탭). 로그인하지 않았으면 예전처럼 '내 학습' 머리글만 보인다. */
+/** /me 아래 모든 화면의 머리글(프로필·요약·탭). 로그인하지 않았으면 '내 학습' 머리글과 학습·내 프롬프트 두 탭만 보인다. */
 export function MeShell({ children }: { children: ReactNode }) {
   return (
     <AccountProvider>

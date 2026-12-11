@@ -13,8 +13,8 @@ export function AuthStatus() {
     return (
       <>
         <Link
-          href="/me#bookmarks"
-          aria-label="북마크"
+          href="/me/prompts"
+          aria-label="내 프롬프트"
           className="inline-flex size-11 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-bg-surface"
         >
           <Bookmark size={20} strokeWidth={1.75} aria-hidden="true" />
