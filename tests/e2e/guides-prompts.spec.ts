@@ -190,12 +190,17 @@ test("(d) 북마크: 가이드 저장 → 마이페이지에 보임 → 해제",
   await expect(page.getByRole("button", { name: `저장됨 ${GUIDE_TITLE}` })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("북마크에 저장했어요")).toBeVisible();
 
+  // 강의·가이드 북마크는 내 학습의 '내 프롬프트' 탭 아래 '저장한 페이지'에 모인다.
   await page.goto("/me");
-  const item = page.getByRole("link", { name: GUIDE_TITLE });
+  await page.getByRole("navigation", { name: "내 정보" }).getByRole("link", { name: /내 프롬프트/ }).click();
+  await expect(page).toHaveURL(/\/me\/prompts$/);
+  const savedPages = page.getByRole("region", { name: /저장한 페이지/ });
+  const item = savedPages.getByRole("link", { name: GUIDE_TITLE });
   await expect(item).toBeVisible();
   await expect(item).toHaveAttribute("href", GUIDE);
 
-  await page.getByRole("button", { name: `${GUIDE_TITLE} 북마크 해제` }).click();
+  await savedPages.getByRole("button", { name: `${GUIDE_TITLE} 저장 해제` }).click();
   await expect(item).toHaveCount(0);
-  await expect(page.getByText("저장한 북마크가 없어요")).toBeVisible();
+  // 저장한 페이지가 하나도 없으면 묶음을 그리지 않는다.
+  await expect(savedPages).toHaveCount(0);
 });
