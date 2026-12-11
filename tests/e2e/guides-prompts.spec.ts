@@ -113,7 +113,7 @@ test("(b) 템플릿: 목록 보기 → Claude로 거르기 → 서랍 → 빈칸
     await filters.getByRole("button", { name: /^메일/ }).click();
   }
   const status = page.getByRole("status").filter({ hasText: /^템플릿/ });
-  await expect(status).toHaveText("템플릿 1개");
+  await expect(status).toHaveText("템플릿 3개");
   await expect(page.getByRole("link", { name: "엑셀 수식 만들기" })).toHaveCount(0);
 
   await page.getByRole("link", { name: "업무 사과 메일" }).click();
