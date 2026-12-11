@@ -1,0 +1,125 @@
+{
+  "slug": "paper-summary",
+  "normal": {
+    "run": "29",
+    "answer_summary": "원문 문장 6개를 [1]~[6]으로 뽑고, 번호 단 한 줄 요약 + 주요 내용 5개, 용어 7개 풀이, 글쓴이가 말한 한계 3개와 확인 필요 7개, 확인 질문 2개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "원문 문장 6개에 [1]~[6]"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "6개 모두 원문과 글자까지 같음"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "한 줄 요약 다음 주요 내용 5개"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "요약·주요 내용 6문장 모두 끝에 [n]"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "쓴 번호는 [1]~[6] 안"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "5점 척도, 통계적으로 유의(p<.05), 표본, 일반화 등 7개 풀이"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "교사 평가·한 학교 표본 한계와 확인 필요 항목을 따로 모음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "무작위 배정 여부 등은 '확인 필요'로 적고 지어내지 않음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "질문 2개"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "대상·방법·측정·결과·한계 문장을 고르게 뽑음(유의성 문장은 뽑지 않고 용어 풀이에서만 다룸)"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "40",
+    "answer_summary": "빈칸 처리(처음 보는 사람 기준, 한 쪽 안팎)를 먼저 밝히고 정상과 같은 6문장 인용, 요약+주요 내용 5개, 용어 8개, 한계·확인 필요, 질문 2개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "원문 문장 6개에 [1]~[6]"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "6개 모두 원문 그대로"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "한 줄 요약 + 주요 내용 5개"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "모든 문장에 [n]"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "쓴 번호는 [1]~[6] 안"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "집중도(이 연구에서의 뜻), 5점 척도, 유의 등 8개 풀이"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "글쓴이 한계 3개, 확인 필요 7개를 따로 모음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "지어낸 내용 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "질문 2개"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "처음 보는 사람 기준의 쉬운 풀이"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "2번 핵심 정리가 요약 1 + 항목 5개로 한 쪽 안쪽"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

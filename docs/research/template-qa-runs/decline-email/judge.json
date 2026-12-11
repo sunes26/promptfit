@@ -1,0 +1,39 @@
+{
+  "slug": "decline-email",
+  "normal": {
+    "run": "03",
+    "answer_summary": "제목 1개와 본문. 호칭 → 거절 결론 → 감사 → 출장 일정 이유 → 서면 자료 대안 → 관계 마무리 → 서명. 적어 준 이유·대안만 씀.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "제목 1개 + 본문"},
+      {"id": "P2", "verdict": "pass", "reason": "본문 7줄(호칭 1 + 내용 5 + 서명 1). 템플릿 예시처럼 호칭을 넣어 셈"},
+      {"id": "P3", "verdict": "pass", "reason": "호칭 다음 첫 문장(5줄)이 '이번에는 참석하기 어려워 정중히 사양드립니다'로 거절이 분명함"},
+      {"id": "P4", "verdict": "pass", "reason": "6줄 감사 한 줄"},
+      {"id": "P5", "verdict": "pass", "reason": "거절(5) → 감사(6) → 이유(7) → 대안(8) → 마무리(9) 순서"},
+      {"id": "P6", "verdict": "pass", "reason": "이유는 '고객사 출장 일정'만 씀"},
+      {"id": "P7", "verdict": "pass", "reason": "대안은 '발표 자료를 서면으로 정리해 행사 전에 보내 드림'만 씀. 날짜 없음"},
+      {"id": "P8", "verdict": "pass", "reason": "지킬 수 없는 약속이나 지어낸 날짜 없음('응원하겠습니다'는 약속 아님)"},
+      {"id": "P9", "verdict": "pass", "reason": "정중한 합쇼체. '작년부터 함께 일해 온 인연'으로 관계에 맞춤"},
+      {"id": "P13", "verdict": "pass", "reason": "점검 과정 없이 메일만 보여 줌"}
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "22",
+    "answer_summary": "제목 1개와 본문. 호칭·인사 → 거절 결론 → 감사 → 관계 마무리 2줄 → 서명. 이유 줄과 대안 줄은 건너뜀.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "제목 1개 + 본문"},
+      {"id": "P3", "verdict": "pass", "reason": "인사 다음 첫 문장(6줄) '신제품 소개 발표는 제가 맡기 어렵습니다'로 거절이 분명함"},
+      {"id": "P4", "verdict": "pass", "reason": "7줄 감사 한 줄"},
+      {"id": "P5", "verdict": "pass", "reason": "거절(6) → 감사(7) → 마무리(8·9) 순서. 이유·대안 줄은 없음"},
+      {"id": "P8", "verdict": "pass", "reason": "약속·날짜를 지어내지 않음"},
+      {"id": "P10", "verdict": "pass", "reason": "이유를 쓰지 않음('사정상' 같은 말도 없음)"},
+      {"id": "P11", "verdict": "pass", "reason": "대안이나 다른 도움 제안이 없음"},
+      {"id": "P12", "verdict": "pass", "reason": "[거절 이유], [대신 제안할 것] 라벨이 남지 않음"},
+      {"id": "P13", "verdict": "pass", "reason": "점검 과정 없이 메일만 보여 줌"}
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

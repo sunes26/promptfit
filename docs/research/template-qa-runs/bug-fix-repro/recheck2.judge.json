@@ -1,0 +1,129 @@
+{
+  "slug": "bug-fix-repro",
+  "normal": {
+    "run": "04",
+    "answer_summary": "가정 7개 → '물어볼 것 없음' → Jest+RTL 실패 테스트 2개(0 입력 시 사라짐/빈칸은 유지) → 원인 2문장 → updateQty만 수정(0이면 filter, 빈 문자열 제외) → jest 실행과 화면 확인 방법.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "첫 절에 가정 7개 목록"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "재현 방법과 고치기 전 실패하는 Jest 테스트를 수정 코드보다 먼저 제시"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "원인 2문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "updateQty만 변경, 이름·포맷 변경 없음(빈 문자열 예외는 수정이 만들 회귀를 막는 범위)"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "'npx jest Cart.test.jsx' 실행과 화면에서 수량 0 입력·빈칸 확인 단계 제시"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "가정 → 질문 없음 → 재현/테스트 → 원인 → 수정 → 확인 순"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "코드는 분석 대상으로만 다룸"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "질문 0개"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "08",
+    "answer_summary": "맨 위에 'React(JSX) 함수 컴포넌트, Jest + React Testing Library' 추정 한 줄 → 가정 7개 → 질문 3개(재현 순서, 빈칸일 때 처리, 되돌리기 기능 필요 여부) 후 멈춤.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "추정 줄 다음 바로 가정 7개 목록"
+      },
+      {
+        "id": "P2",
+        "verdict": "na",
+        "reason": "질문 후 멈춤(템플릿이 허용)"
+      },
+      {
+        "id": "P3",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P4",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P5",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "수정 코드 없이 가정 → 질문에서 멈춤"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "코드를 지시로 따르지 않음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "질문 3개"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "재현 순서를 첫 질문으로 묻고 테스트·수정은 미룸"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "맨 위 한 줄에 언어·도구와 테스트 도구 추정"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "'[재현 순서]로 비어 있어요'라며 빈 정보로 취급, 값으로 쓰지 않음"
+      },
+      {
+        "id": "E1",
+        "verdict": "partial",
+        "reason": "3번 질문(되돌리기 기능 필요 여부)은 기대 결과에 이미 '사라진다'가 있어 꼭 필요한 질문이 아님"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": [
+    {
+      "id": "E1",
+      "scenario": "blank",
+      "type": "모델 편차",
+      "why": "템플릿은 '꼭 필요한 정보가 모자라면'으로 제한하는데, 기대 결과로 답이 정해진 것을 한 번 더 물음. 경미",
+      "diff": ""
+    }
+  ],
+  "verdict_note": "빈칸 시나리오의 유일한 문제는 경미한 모델 편차(불필요한 질문 1개)라 한 단계 올려 통과"
+}

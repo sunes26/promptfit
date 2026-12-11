@@ -6,7 +6,7 @@ description: "긴 보고서나 자료를 다른 사람에게 보고할 1쪽 요�
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 업무
-lastVerified: 2026-12-06
+lastVerified: 2026-12-11
 status: approved
 template: |
   아래 <자료>를 {{reader}}께 보고할 1쪽 요약으로 바꿔 줘.
@@ -21,7 +21,7 @@ template: |
   </자료>
 
   위 <자료>를 맨 위의 1~3번 순서와 형식대로 정리해 줘.
-  보여 주기 전에 결론이 정한 줄 수인지, 표의 원문 한 구절이 자료에 실제로 있는 문장인지 스스로 점검해 줘. 자료에서 찾을 수 없는 내용은 표에서 빼 줘.
+  자료에서 찾을 수 없는 내용은 표에서 빼 줘. 보여 주기 전에 결론이 정한 줄 수인지, 표의 원문 한 구절이 자료에 실제로 있는 문장인지 스스로 점검하고 고친 결과만 보여 줘.
 variables:
   - { key: reader, label: 읽을 사람, placeholder: 팀장님, required: true }
   - { key: lines, label: 결론 줄 수, placeholder: "3", required: true }

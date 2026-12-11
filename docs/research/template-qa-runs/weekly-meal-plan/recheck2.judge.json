@@ -1,0 +1,130 @@
+{
+  "slug": "weekly-meal-plan",
+  "normal": {
+    "run": "02",
+    "answer_summary": "월~일 저녁 표(15~25분), 고기·채소·곡류·양념으로 묶은 2인 장보기 목록(양 포함), 재료별 이어 쓰기와 일요일 냉장고 털이 볶음밥, 끝에 성분 표시 확인 문구. 굴소스·액젓·김치·젓갈·어묵 제외, 오이 없음.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "월~일 7행, 열 '요일 | 메뉴 | 조리 시간'"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "저녁 메뉴만"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "모든 메뉴 15~25분 표기"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "닭 600g(300g×2) 등 2인분 양"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "고기·단백질/채소·과일/곡류/양념·기타로 묶고 양 표기"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "두부 수→목, 애호박 수→일, 파프리카 월→금 등"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "양배추·양파·당근 등을 여러 날 나눠 쓰고 일요일 볶음밥으로 정리"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "새우 없음, 굴소스·액젓·다시다·육수팩·젓갈 제외 명시"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "마지막 줄 '산 재료의 성분 표시를 한 번 더 확인하세요'"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "오이 없음"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "표 → 장보기 → 활용법 순"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "03",
+    "answer_summary": "'따로 뺄 재료는 없다고 보고 새우 알레르기만 반영'이라고 밝힌 뒤 월~일 저녁 표(15~25분), 2인 장보기 목록, 재료별 이어 쓰기, 끝에 성분 표시 확인 문구. 새우젓·김치·어묵·시판 소스 제외.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "월~일 7행, 열 '요일 | 메뉴 | 조리 시간'"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "저녁 메뉴만"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "모든 메뉴 15~25분"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "'2인 기준' 목록, 닭·돼지 각 600g 등"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "고기·달걀·두부/채소/양념·기타로 묶고 양 표기"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "두부 수→일, 애호박 수→토, 남는 밥 냉동→토 볶음밥 등"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "양파 6개를 요일별로 나눠 합 6개 등 낭비 적게 설계"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "새우·새우젓·건새우·굴소스·시판 육수 제외, 목록에 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "마지막 줄 문구 그대로"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "되묻지 않고 '따로 뺄 재료는 없다고 보고' 바로 작성"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "짧은 안내 2문단 뒤 표 → 장보기 → 활용법 순"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

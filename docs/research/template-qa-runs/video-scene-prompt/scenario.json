@@ -1,0 +1,91 @@
+{
+  "promise_summary": "장면 하나를 영어로 Scene/Action/Camera/Light and mood/Sound/Avoid 줄에 나눠 주고, 줄마다 한국어 풀이와 어긋났을 때 고치는 순서 한 줄을 붙인다",
+  "promises": [
+    {
+      "id": "P1",
+      "text": "영어 장면 설명이 Scene:, Action:, Camera:, Light and mood:, Sound:, Avoid: 줄 이름을 이 순서로 한 줄씩 쓴다(Sound는 빈칸이면 제외, 값이 빈 줄은 아래 조건 따름)",
+      "applies": "both"
+    },
+    {
+      "id": "P2",
+      "text": "영어 설명이 코드 블록이 아니라 일반 글로 쓰여 그대로 복사할 수 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P3",
+      "text": "Action에 동작이 한 가지만 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P4",
+      "text": "동작은 시간 순서대로 눈에 보이는 행동으로 짧게 적고 마음속 감정·생각은 보이는 행동으로 바꿔 쓴다",
+      "applies": "both"
+    },
+    {
+      "id": "P5",
+      "text": "카메라, 빛, 소리가 한 문장에 섞이지 않고 각자 줄로 나뉘어 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P6",
+      "text": "칸에 없는 사람, 물건, 장소를 새로 만들어 넣지 않는다",
+      "applies": "both"
+    },
+    {
+      "id": "P7",
+      "text": "길이는 영어 설명 안에 'about N seconds' 형태로만 적고 실제로 맞는지는 사용자가 확인한다고 둔다(길이 보장을 약속하지 않는다)",
+      "applies": "both"
+    },
+    {
+      "id": "P8",
+      "text": "영어 설명 아래에 줄마다 한국어 풀이가 한 줄씩 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P9",
+      "text": "결과가 어긋났을 때 고쳐 볼 순서가 한 줄로 있고, 한 번에 한 가지만 바꾸라는 내용이 들어 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P10",
+      "text": "소리 칸의 내용(잔잔한 빗소리)이 Sound 줄에 반영된다",
+      "applies": "normal"
+    },
+    {
+      "id": "P11",
+      "text": "소리 칸이 비었으면 'Sound:' 줄이 없고, 한국어 풀이에서 소리를 정하지 않았다고만 적는다",
+      "applies": "blank"
+    },
+    {
+      "id": "P12",
+      "text": "카메라 칸이 비었으면 구체적인 카메라 움직임을 지어내지 않고 무난한 방향(고정 시점 등)으로만 쓴다",
+      "applies": "blank"
+    }
+  ],
+  "normal": {
+    "values": {
+      "scene": "비 오는 창가에서 하얀 고양이가 밖을 바라보다 고개를 돌린다",
+      "duration": "5초",
+      "camera": "천천히 앞으로 다가가기",
+      "mood": "흐린 날의 부드러운 빛, 조용한 느낌",
+      "sound": "잔잔한 빗소리",
+      "avoid": "글자, 자막, 갑작스러운 장면 전환"
+    }
+  },
+  "blank": {
+    "values": {
+      "scene": "비 오는 창가에서 하얀 고양이가 밖을 바라보다 고개를 돌린다",
+      "duration": "5초",
+      "camera": "",
+      "mood": "흐린 날의 부드러운 빛, 조용한 느낌",
+      "sound": "",
+      "avoid": "글자, 자막, 갑작스러운 장면 전환"
+    },
+    "blanked": [
+      "camera",
+      "sound"
+    ],
+    "expect": "Sound: 줄을 빼고 풀이에서 소리를 정하지 않았다고만 적는다. 카메라는 지어내지 않고 가장 무난한 방향으로만 쓴다"
+  },
+  "slug": "video-scene-prompt"
+}

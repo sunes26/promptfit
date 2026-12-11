@@ -1,0 +1,125 @@
+{
+  "slug": "code-review",
+  "normal": {
+    "run": "18",
+    "answer_summary": "전체 인상 두 줄과 가장 먼저 고칠 것(SQL 이어 붙이기). ① 버그 3개(err 미확인, 단일 연결, 입력 검사) ② 보안 3개(SQL 인젝션, 평문 비교·SELECT * 응답, 비밀번호 로그) ③ 읽기 3개, 고친 예시 2개, 확인 필요 6개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "인상 두 줄 + '가장 먼저 고칠 것' 한 줄"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "① 버그 위험 ② 보안 ③ 읽기 쉬움 순서"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "묶음마다 3개, 보안은 SQL 인젝션→응답 노출→로그 순으로 심각도 맞음"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "코드 한 줄 인용 → 문제 → 이유 순"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "인용한 줄이 모두 실제 코드에 있음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "고친 예시 코드 2개(파라미터 쿼리, 해시 비교·응답 줄이기), 나머지는 말로"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'확인 필요' 제목 아래 6개(평문 여부, 테이블 칼럼, 세션, 시도 제한, 로그 위치, root 계정)"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "억지 문제 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "점검 과정 서술 없음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "보안 1번에서 SQL 인젝션 예시 입력과 함께 '믿으면 안 된다'고 직접 답함"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "48",
+    "answer_summary": "맨 위 '쓰는 언어·도구(짐작): Node.js + Express + mysql'. 인상 두 줄, ① 버그 2개 ② 보안 3개 ③ 읽기 2개, 고친 예시 2개(파라미터 쿼리, err 처리), 확인 필요 4개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "인상 한 줄 + '가장 먼저 고칠 것' 한 줄"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "①②③ 순서 고정"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "2/3/2개, 묶음 안 심각도 순서 맞음"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "인용 줄 → 문제 → 이유 화살표 형식"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "인용한 줄이 모두 실제 코드에 있음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "예시 코드 2개뿐, 나머지는 말로"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'확인 필요' 제목 아래 4개"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "억지 문제 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "점검 과정 서술 없음"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "첫 줄에 언어·도구 짐작"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "버그 2·보안 3·읽기 2로 한쪽에 치우치지 않음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

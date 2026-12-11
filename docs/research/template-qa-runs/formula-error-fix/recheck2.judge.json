@@ -1,0 +1,145 @@
+{
+  "slug": "formula-error-fix",
+  "normal": {
+    "run": "03",
+    "answer_summary": "#N/A 뜻 2줄, 원인 3개(끝 빈칸 최유력), 확인법 3개, TRIM 넣은 수식 한 줄, 예상 결과 '샘플 노트'.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "2줄로 #N/A 뜻 설명(찾지 못했다 + 보기엔 같아도 다른 값)"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "원인 3개, 가능성 순(끝 빈칸 → Sheet2 쪽 빈칸·하이픈 → 문자/숫자 형태 차이), 수식의 A2, Sheet2!A:C 짚음"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "원인마다 확인 방법 1개(=LEN(A2), =LEN(TRIM(A2)) 등 셀 지정). 3번째는 정렬·따옴표 보기라 조금 느슨함"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "고친 수식 1줄 + '바꾼 것' 1줄"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "=VLOOKUP(TRIM(A2),Sheet2!A:C,2,FALSE) 괄호·쉼표 맞고 범위 그대로"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "짚은 부분이 실제 수식에 있음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "원인 2·3에 '짐작이에요' 표시, 없는 시트 내용 안 지어냄"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "맨 끝 '더 알려 주시면 좋은 것'으로 LEN 결과 요청"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "'샘플 노트'가 나와야 한다고 보여 줌"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "점검 과정 없이 결과만"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "09",
+    "answer_summary": "짐작한 목적 한 줄, 원인 3개(짐작 표시), 확인법, TRIM 수식, 5번 생략. 다만 '바꾼 것' 설명이 길고 버전 문단 추가.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "2줄로 뜻 설명"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "원인 3개(찾을 값 없음 / 숨은 공백 / 숫자·텍스트 차이), 수식의 FALSE, A2, 첫 열을 짚음, 짐작 표시"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "원인마다 확인 방법(Ctrl+F, LEN, ISNUMBER) 있음"
+      },
+      {
+        "id": "P4",
+        "verdict": "partial",
+        "reason": "고친 수식은 한 줄이지만 '바꾼 것'이 한 줄이 아님: 바꾼 내용 뒤에 원인 1·3일 때 대처와 TRIM의 부작용까지 5문장 넘게 이어 씀"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "=VLOOKUP(TRIM(A2),Sheet2!A:C,2,FALSE) 맞음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "실제 수식 부분만 짚음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "셀 값이 없어서 원인 2·3에 '(짐작)' 표시, 고친 수식이 원인 2를 짐작한 것이라고 밝힘"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "맨 끝에 필요한 정보 요청"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "맨 위 '원래 하려던 일(짐작): A2를 Sheet2 A열에서 찾아 B열 값을 가져오려는 것'"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "5번 없음"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "결과만"
+      },
+      {
+        "id": "extra",
+        "verdict": "partial",
+        "reason": "엑셀 버전을 Microsoft 365로 줬는데도 '버전 참고' 문단을 따로 붙임(불필요, 경미)"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "고칠 점 있음",
+  "key_issue": "셀 값 예시가 없을 때 4번 '무엇을 바꿨는지 한 줄'이 길게 늘어남(원인별 대처까지 설명)",
+  "causes": [
+    {
+      "id": "P4",
+      "scenario": "blank",
+      "type": "템플릿 문장",
+      "why": "셀 값이 없으면 고친 수식이 어느 원인을 겨냥한 것인지 불확실한데, 이 경우 처리 규칙이 없어 모델이 '바꾼 것' 안에 모든 경우의 대처를 풀어 씀.",
+      "diff": "- 4. 고친 수식을 한 줄로. 원래 수식의 함수와 범위는 그대로 두고 원인이 된 부분만 바꿔 줘. 무엇을 바꿨는지도 한 줄로 알려 줘.\n+ 4. 고친 수식을 한 줄로. 원래 수식의 함수와 범위는 그대로 두고 원인이 된 부분만 바꿔 줘. 무엇을 바꿨고 어느 원인을 겨냥한 건지 딱 한 줄로만 알려 줘. 다른 원인일 때의 대처는 3번 확인 방법에서만 말해 줘."
+    },
+    {
+      "id": "extra",
+      "scenario": "blank",
+      "type": "모델 편차",
+      "why": "버전을 적어 줬는데 버전 참고 문단을 붙임. 경미.",
+      "diff": ""
+    }
+  ]
+}

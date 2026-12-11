@@ -1,0 +1,37 @@
+{
+  "slug": "excel-formula",
+  "normal": {
+    "run": "42",
+    "answer_summary": "SUMIFS 한 줄 수식, 넣을 칸(F1/F2), 한 줄 설명, SUMIFS가 2016에서 된다는 설명과 SUMPRODUCT 대안, 예시 4줄 표 검산 5000+7000=12000, 점검 결과를 줬다.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "코드 블록 한 줄 '=SUMIFS(D2:D150,B2:B150,\"서울\",A2:A150,\">=\"&DATE(2026,3,1))'"},
+      {"id": "P2", "verdict": "pass", "reason": "데이터 밖 빈 칸, 예: F1·F2"},
+      {"id": "P3", "verdict": "pass", "reason": "3번에 한 문장 설명"},
+      {"id": "P4", "verdict": "pass", "reason": "D=판매액, B=지점, A=판매일, 모두 2~150행"},
+      {"id": "P5", "verdict": "pass", "reason": "괄호 2쌍 닫힘, 서울 조건과 >=DATE(2026,3,1) 모두 포함"},
+      {"id": "P6", "verdict": "pass", "reason": "1~5 순서 뒤에 점검 결과 덧붙임"},
+      {"id": "P7", "verdict": "pass", "reason": "SUMIFS는 2007부터라 2016에서 된다고 밝히고 SUMPRODUCT 대안도 줌"},
+      {"id": "P8", "verdict": "pass", "reason": "표로 4줄 판정, 5000 + 7000 = 12000"}
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "31",
+    "answer_summary": "Microsoft 365 기준이라고 밝히고 5번을 뺀다고 알린 뒤 SUMIFS 수식, 넣을 칸, 설명, SUMPRODUCT·FILTER 대안, 참고 사항과 점검 결과를 줬다. 예시 데이터는 지어내지 않았다.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "코드 블록 한 줄 SUMIFS 수식"},
+      {"id": "P2", "verdict": "pass", "reason": "데이터 밖 빈 칸, 예: F1·F2"},
+      {"id": "P3", "verdict": "pass", "reason": "3번에 한 문장 설명"},
+      {"id": "P4", "verdict": "pass", "reason": "A·B·D열 2~150행, 열 뒤바뀜 없음"},
+      {"id": "P5", "verdict": "pass", "reason": "괄호·쉼표 맞음, 두 조건 모두 포함. FILTER 대안도 괄호 맞음"},
+      {"id": "P6", "verdict": "pass", "reason": "1~4 순서, 5번은 규칙대로 생략, 뒤에 참고·점검"},
+      {"id": "P9", "verdict": "pass", "reason": "첫 줄에 'Microsoft 365 기준으로 답했습니다'"},
+      {"id": "P10", "verdict": "pass", "reason": "4번에 SUMPRODUCT(2003 등 옛 버전용) 수식 제공"},
+      {"id": "P11", "verdict": "pass", "reason": "'5번(결과 계산)은 뺐습니다', 지어낸 예시 데이터 없음"}
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

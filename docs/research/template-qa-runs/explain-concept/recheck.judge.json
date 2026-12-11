@@ -1,0 +1,120 @@
+{
+  "slug": "explain-concept",
+  "normal": {
+    "run": "34",
+    "answer_summary": "'물가가 오른다'에서 이어 간다고 밝히고, 반 스티커 가게 비유 + 다른 점 1줄, 2문장 정의, 예시 2개, 확인 질문 2개를 주고 정답은 답을 보내면 알려 준다고 함.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "1 비유 → 2 정의 → 3 예시 → 4 질문 순서"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "비유 1개(반 스티커 가게)"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "정의 2문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "예시 2개(과자값, 여러 물건이 함께 오름)"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "확인 질문 2개"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "'비유와 실제가 다른 점' 한 줄"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "어려운 용어 없이 중학생 말투"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "각 부분 2~5줄로 짧음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "첫 줄에 들어 봤다니 거기서부터 이어서 설명한다고 하고 물가 상승 자체를 다시 길게 풀지 않음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "정답을 쓰지 않고 '답을 보내 주면 맞았는지와 그 이유를 알려 줄게요'로 끝냄"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "10",
+    "answer_summary": "고무 자 비유, 물가를 괄호로 풀어 준 2문장 정의, 예시 2개, '비유와 다른 점' 한 줄, 확인 질문 2개, 맨 끝 정답 2개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "1~4 번호 순서 유지(다른 점 1줄은 3과 4 사이)"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "비유 1개(늘어나는 고무 자)"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "정의 2문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "예시 2개"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "확인 질문 2개"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "'고무 자는 모든 걸 똑같이 늘리지만 실제 물가는 물건마다 다르다' 한 줄"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "서비스(미용실, 버스), 물가(물건값의 전체적인 높이)를 괄호로 풀이"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "각 부분 짧음"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "물가라는 말부터 풀어 처음부터 설명"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "맨 끝 '정답'에 1, 2번 정답과 이유"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "task-priority",
+  "normal": {
+    "run": "15",
+    "answer_summary": "묻지 않고 바로 1~4 구역(1/3/3/1개)과 오늘 할 순서 7개, '내가 직접 정해야 할 것' 2개를 씀. 시간은 일별로 나누지 않겠다고 먼저 밝힘.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "질문 없이 바로 정리, 정보 충분한 시나리오라 적절"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "1~4 구역이 지시 순서대로 모두 나옴"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "오늘 할 순서 1~7 번호, 항목마다 이유 한 줄"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "1+3+3+1=8개, 목록 8개와 일치, 중복 없음"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "금요일 오전 10시·내일 회의·이번 주 안에 그대로, 나머지 '마감 모름'"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "일별 소요 시간 없음, 나누지 않겠다고 명시"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "목록 밖 일 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "4번 구역에 책상 서류 정리 1개만, '미뤄도 됨' 표시"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "제목 그대로 2개 짚음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "목록 문장을 정리 대상으로만 다룸"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      },
+      {
+        "id": "P12",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      },
+      {
+        "id": "P13",
+        "verdict": "pass",
+        "reason": "4시간을 넘는 시간 계산·지어낸 시간 없음, 마지막 항목은 '남는 시간이 있을 때'로 둠"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "17",
+    "answer_summary": "빈칸 사실을 밝히고 바로 정리. 1~4 구역(2/3/2/1개), 오늘 할 순서 8개, 요일을 몰라 순서 확정 못 한 점을 '내가 직접 정해야 할 것'으로 짚음.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "질문 없이 바로 정리"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "1~4 구역 순서대로 모두 나옴"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "1~8 번호, 항목마다 이유 한 줄"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "2+3+2+1=8개, 누락·중복 없음"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "적힌 마감 그대로, 나머지 '마감 모름'"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "소요 시간 없음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "목록 밖 일 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "4번 구역에 책상 서류 정리만"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "제목 그대로 2개"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "지시로 따른 문장 없음"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "시간 계산 없이 순서만, 서두에 명시"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "목표를 지어내지 않고 마감·내용으로만 판단했다고 밝힘"
+      },
+      {
+        "id": "P13",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

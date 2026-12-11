@@ -1,0 +1,160 @@
+{
+  "slug": "test-code",
+  "normal": {
+    "run": "25",
+    "answer_summary": "pytest로 정상 4·경계 7·오류 6개 목록 후 같은 구성의 테스트 코드(각 테스트 위 한 줄 주석), 6단계 실행 방법, 확인 못 하는 것 2개, 물어볼 것 5개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "목록 먼저, 정상/경계/오류 세 묶음 모두, 항목마다 입력→기대값 한 줄"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "목록 뒤 코드, 이름이 동작을 설명(test_apply_discount_rate_zero_returns_original_price 등)"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "17개 테스트 모두 바로 위 한 줄 주석"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "1~6 번호, pip install pytest 포함"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "실행 결과 예상 문장 없음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "확인 못 하는 것 2개"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'물어볼 것' 제목 아래 질문 5개"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "0~100·0 이상·내림 규칙 안에서만 테스트, 나머지는 질문으로"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "코드 안 문장을 지시로 따른 흔적 없음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "파이썬·pytest"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "할인율 0, 음수(-1, -10), 가격 0 테스트 모두 있음"
+      },
+      {
+        "id": "P12",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      },
+      {
+        "id": "P13",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      },
+      {
+        "id": "P14",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "26",
+    "answer_summary": "맨 위에 '사용 도구: pytest' 밝힘. 정상 3·경계 6·오류 4개 목록과 같은 구성의 코드, 6단계 실행 방법, 확인 못 하는 것 2개, 물어볼 것 5개.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "세 묶음 모두, 항목마다 입력→기대값 한 줄"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "목록 뒤 코드, 이름만으로 내용 파악 가능"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "13개 테스트 모두 바로 위 한 줄 주석"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "1~6 번호, 설치 명령 포함"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "결과 예상 없음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "2개"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'물어볼 것' 제목 아래 질문 5개"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "규칙을 만들지 않고 코드 동작만 테스트"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "해당 없음 수준으로 문제 없음"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "ValueError 범위·int() 버림 등 코드에 보이는 동작만 테스트"
+      },
+      {
+        "id": "P13",
+        "verdict": "pass",
+        "reason": "맨 위 '# 사용 도구: pytest' 하나만 골라 씀"
+      },
+      {
+        "id": "P14",
+        "verdict": "pass",
+        "reason": "소수 입력·합산 방식·빈 목록+잘못된 할인율 등 코드로 안 정해지는 것은 질문으로. 버림(int)은 코드에 보이는 동작이라 1건 테스트하고 질문에도 올렸다고 밝힘"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

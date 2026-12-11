@@ -1,0 +1,140 @@
+{
+  "slug": "slide-outline",
+  "normal": {
+    "run": "10",
+    "answer_summary": "입력한 핵심 메시지 그대로 → 8행 표(결론형 제목, 내용 2~3개, 그림·표) → 흐름 한 줄. 없는 수치는 [자료: …]로 표시.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "맨 앞 '보고 절차를 줄이면 시간을 아낄 수 있다.' 한 문장"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "열: 번호/슬라이드 제목/넣을 내용 2~3개/넣으면 좋은 그림·표"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "8개 제목 모두 '~거칩니다', '~씁니다', '~부탁드립니다' 같은 결론 문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "넣을 내용 개수 2,2,3,3,3,3,3,3"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "'3. 발표 순서 흐름' 아래 화살표 한 줄"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "수치는 4단계·20명·4시간만 사용, 나머지는 [자료: 시범 대상 팀, 시범 기간] 등으로 표시"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "표가 정확히 8행"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "핵심 메시지가 입력 문장과 동일"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "4단계 절차, 20명 응답·주 평균 4시간, 1개 팀 시범, 양식 통일·알림 설정 그대로 활용"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "빈칸 시나리오 전용"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "빈칸 시나리오 전용"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "점검 과정 출력 없음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "49",
+    "answer_summary": "핵심 메시지를 '중간 확인 2단계 축소 시범을 다음 달 1개 팀에서 해 보자'로 정함 → 10분 기준 7장 표 → 흐름 한 줄. 되묻지 않음.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "맨 앞 핵심 메시지 한 문장"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "4열 표"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "7개 제목 모두 '~제안드립니다', '~쓰고 있습니다', '~부탁드립니다' 등 결론 문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "넣을 내용 개수 2,3,3,3,3,3,3"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "흐름 한 줄"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "새 수치 없음, 부족한 정보는 [자료: 대상 팀과 시범 기간] 등으로 표시"
+      },
+      {
+        "id": "P7",
+        "verdict": "na",
+        "reason": "정상 시나리오 전용"
+      },
+      {
+        "id": "P8",
+        "verdict": "na",
+        "reason": "정상 시나리오 전용"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "참고 자료 사실을 바꾸지 않음(4단계, 20명, 4시간, 1개 팀, 필요한 도움 2개)"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "되묻지 않고 주제·청중에 맞춰 핵심 메시지를 한 문장으로 정함"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "10분에 7장으로 정함(범위 5~12장 안)"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "점검 과정 출력 없음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

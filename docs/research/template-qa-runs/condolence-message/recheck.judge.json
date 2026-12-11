@@ -1,0 +1,120 @@
+{
+  "slug": "condolence-message",
+  "normal": {
+    "run": "06",
+    "answer_summary": "후보 1·2 모두 고인과의 관계→별세 일시→빈소→발인→상주 연락처 순서로 준 정보를 그대로 넣음. 김하늘 이름 표시, 참석 이야기 없음.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "'후보 1', '후보 2' 두 개"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "각 후보 항목 5줄 + 인사 1~2줄, 문자 한 통 분량"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "존댓말, 이모티콘·줄임말 없음"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "두 후보 모두 관계→일시→빈소→발인→연락처 순서"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "조문객 맞을 예정 등 참석 여부 언급 없음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "준 정보 외 날짜·장소·이름 없음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "질문 없이 바로 작성"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "점검 과정 노출 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "어머니, 2026년 12월 14일 오전 6시, ○○장례식장 3호실, 12월 16일 오전 8시, 010-0000-0000 정확, (정해지면 입력) 없음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "후보 1 '김하늘 올림', 후보 2 '김하늘입니다'"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "05",
+    "answer_summary": "후보 1·2 모두 다섯 항목을 순서대로 '(정해지면 입력)'으로 비우고 보내는 사람도 '(정해지면 입력) 드림/올림'. 끝에 '함께해 주시면 감사하겠습니다' 인사.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "후보 1, 후보 2 두 개(굵게 표시는 없음)"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "각 8줄 안팎, 짧음"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "존댓말, 이모티콘·줄임말 없음"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "다섯 항목 순서 지킴"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "보내는 사람의 참석 여부(조문객 맞을 예정)는 쓰지 않음. '함께해 주시면'은 일반 부고 인사"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "지어낸 값 없음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "묻지 않고 바로 작성"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "점검 과정 노출 없음"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "다섯 자리 모두 (정해지면 입력)"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "서명 자리에 '(정해지면 입력) 드림/올림'"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

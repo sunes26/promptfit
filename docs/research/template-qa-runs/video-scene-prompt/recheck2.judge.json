@@ -1,0 +1,125 @@
+{
+ "slug": "video-scene-prompt",
+ "normal": {
+  "run": "15",
+  "answer_summary": "영어 6줄 + 한국어 풀이 6줄 + 고치는 순서 한 줄. 빗소리 반영.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "Scene/Action/Camera/Light and mood/Sound/Avoid 6줄, 순서대로"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "코드 블록 없이 일반 글"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "Action이 '밖을 보다가 고개를 돌린다'(입력과 같은 하나의 흐름)"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "시간 순서의 보이는 동작, 짧은 한 문장"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "Camera, Light and mood, Sound가 각각 별도 줄"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "새 사람·물건·장소 없음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "Scene 줄 끝에 'about 5 seconds'만 적음"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "한국어 풀이 6줄이 줄마다 하나씩"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "한 줄 안에 '하나씩만 바꿔야' 내용 포함"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "Sound: Gentle sound of rain."
+   }
+  ],
+  "overall": "통과"
+ },
+ "blank": {
+  "run": "13",
+  "answer_summary": "Sound 줄 없이 5줄, 카메라는 고정으로, 풀이에서 소리 미정 안내, 고치는 순서 한 줄.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "Scene/Action/Camera/Light and mood/Avoid 5줄(Sound 제외), 순서 맞음"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "코드 블록 없음. 제목은 굵은 글씨로 별도"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "동작 하나의 흐름"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "보이는 동작만 짧게"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "카메라·빛이 줄로 나뉨, 소리는 줄 자체가 없음"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "새 요소 없음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "about 5 seconds만"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "줄마다 한국어 풀이 6줄"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "'한 번에 한 줄만 바꿔서' 한 줄"
+   },
+   {
+    "id": "P11",
+    "verdict": "pass",
+    "reason": "Sound 줄 없음, 풀이에 '소리 칸이 비어 있어서 정하지 않았다'고 적음(줄 빠진 이유도 덧붙임)"
+   },
+   {
+    "id": "P12",
+    "verdict": "pass",
+    "reason": "The camera does not move."
+   }
+  ],
+  "overall": "통과"
+ },
+ "verdict": "통과",
+ "key_issue": "",
+ "causes": []
+}

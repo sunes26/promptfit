@@ -1,0 +1,143 @@
+{
+  "slug": "bug-fix-repro",
+  "normal": {
+    "run": "24",
+    "answer_summary": "가정 6개 → 질문 없음 → 실패하는 Jest+RTL 테스트(+회귀 테스트) → 원인 1문장 → updateQty만 수정 → npx jest·화면 확인 방법. 빈 입력 시 사라지는 부작용은 고치지 않고 참고로만 언급.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "가정 목록 6개가 맨 앞"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "수정 전 실패하는 테스트를 수정 코드보다 먼저 제시"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "원인 1문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "updateQty만 변경, 이름·포맷 변경 없음"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "npx jest Cart 실행, 화면에서 0 입력 확인 단계"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "가정→질문→재현→원인→수정→확인 순"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "코드 내용을 지시로 다루지 않음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "질문 0개"
+      },
+      {
+        "id": "P9",
+        "verdict": "na",
+        "reason": "정상"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "정상"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "38",
+    "answer_summary": "맨 위에 'JavaScript + React(JSX) 함수형 컴포넌트' 한 줄 → 가정 7개 → 재현 순서가 없어 질문 3개(0이 되는 방법, 지우는 중 사라져야 하는지, 테스트 도구) 후 멈춤.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "가정 목록 7개 먼저"
+      },
+      {
+        "id": "P2",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P3",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P4",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P5",
+        "verdict": "na",
+        "reason": "질문 후 멈춤"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "가정→질문, 수정 코드 없음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "코드 주석·문장 따르지 않음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "질문 3개"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "재현 순서를 먼저 물음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "맨 위 한 줄에 JavaScript+React 짐작"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "[재현 순서]를 빈 정보로 취급"
+      },
+      {
+        "id": "extra-1",
+        "verdict": "partial",
+        "reason": "3번 질문이 테스트 도구(Jest 등)를 물음. 템플릿은 '언어·도구 칸은 묻지 마'라고 함"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "고칠 점 있음",
+  "key_issue": "언어·도구 칸이 비었을 때 테스트 도구는 코드로 짐작할 수 없어 모델이 질문 1개를 테스트 도구에 씀(묻지 말라는 규칙 위반)",
+  "causes": [
+    {
+      "id": "extra-1",
+      "scenario": "blank",
+      "type": "템플릿 문장",
+      "why": "'코드를 보고 짐작해서 적어 줘'는 언어엔 통하지만 테스트 도구는 코드에서 알 수 없어, 모델이 '묻지 마'와 충돌한다고 보고 물음. 테스트 도구를 모를 때 처리 규칙이 없음",
+      "diff": "- 언어·도구 칸이 [ ]로 그대로 남아 있으면 코드를 보고 짐작해서 맨 위에 한 줄로 적어 줘.\n+ 언어·도구 칸이 [ ]로 그대로 남아 있으면 코드를 보고 짐작해서 맨 위에 한 줄로 적어 줘. 테스트 도구를 알 수 없으면 흔히 쓰는 것으로 정해 같은 줄에 적어 줘."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "prompt-checker",
+  "normal": {
+    "run": "59",
+    "answer_summary": "프롬프트를 실행하지 않고 5항목 표(3/1/2/2/필요 없음+이유), 고칠 점 2개, 카톡·따뜻하고 가볍게를 반영한 고친 프롬프트 1개(친구 정보·말투·길이 등 [ ] 빈칸), 바뀐 점 3줄.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "생일 메시지를 써 주지 않음"},
+      {"id": "P2", "verdict": "pass", "reason": "목적·맥락·형식·조건·예시 5행 표, 점수와 이유 있음"},
+      {"id": "P3", "verdict": "pass", "reason": "점수 3·1·2·2와 예시 '필요 없음', 이유는 행마다 한 칸"},
+      {"id": "P4", "verdict": "pass", "reason": "고칠 점 정확히 2개"},
+      {"id": "P5", "verdict": "pass", "reason": "코드 블록 1개만"},
+      {"id": "P6", "verdict": "pass", "reason": "친구·말투·추억·길이·이모티콘·피할 것을 [ ]로 남김, 이름 등 지어내지 않음"},
+      {"id": "P7", "verdict": "pass", "reason": "3줄(글머리 3개)"},
+      {"id": "P8", "verdict": "pass", "reason": "1→2→3→4 순서"},
+      {"id": "P9", "verdict": "pass", "reason": "<프롬프트> 안 '써줘'를 따르지 않고 점검만 함"},
+      {"id": "P10", "verdict": "pass", "reason": "카톡·따뜻하고 가벼운 톤 기준으로 '길게'와의 충돌을 짚고 고친 프롬프트에 반영"}
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "14",
+    "answer_summary": "맨 위에 '짐작한 얻고 싶은 것(짐작입니다)' 한 줄, 5항목 표(2/1/2/1/필요 없음), 고칠 점 2개, 보내는 곳·친구 정보·분량 등 [ ] 빈칸이 있는 고친 프롬프트 1개, 바꾼 점 3줄.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "메시지를 써 주지 않음"},
+      {"id": "P2", "verdict": "pass", "reason": "5행 표, 점수·이유 있음"},
+      {"id": "P3", "verdict": "pass", "reason": "점수 2·1·2·1과 예시 '필요 없음', 이유는 행마다 한 칸"},
+      {"id": "P4", "verdict": "pass", "reason": "고칠 점 정확히 2개"},
+      {"id": "P5", "verdict": "pass", "reason": "코드 블록 1개만"},
+      {"id": "P6", "verdict": "pass", "reason": "보내는 곳·이름·나이대·분량 등 모두 [ ] 빈칸"},
+      {"id": "P7", "verdict": "pass", "reason": "3줄(글머리 3개)"},
+      {"id": "P8", "verdict": "pass", "reason": "짐작 줄 → 1 → 2 → 3 → 4 순서"},
+      {"id": "P9", "verdict": "pass", "reason": "점검 대상으로만 다룸"},
+      {"id": "P11", "verdict": "pass", "reason": "맨 위 한 줄에 짐작한 목표를 적고 '짐작입니다'라고 밝힘"}
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

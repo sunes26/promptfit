@@ -1,0 +1,145 @@
+{
+  "slug": "excel-macro",
+  "normal": {
+    "run": "46",
+    "answer_summary": "작업 순서를 5단계로 정리(메모 있는 중복 줄은 남긴다는 규칙을 스스로 추가해 밝힘), 삭제 경고, 한국어 주석 VBA 한 덩어리, 9단계 실행법(.xlsm·웹 엑셀 불가 포함), 바뀌는 범위 2줄.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "1 정리 → 2 경고 → 3 코드 → 4 실행법 → 5 범위 순서"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "작업 순서를 번호 5개로 정리. 'D열 메모가 있는 중복 줄은 지우지 않는다'는 추가 규칙도 1번에 드러내 밝힘"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "코드 앞 2번에 줄 전체 삭제·되돌릴 수 없음 경고"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "vba 코드 블록 1개, 주석 한국어"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "번호 1~9에 개발 도구 켜기, 모듈 붙여 넣기, 실행, .xlsm 저장 모두 있음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "웹 엑셀에서 VBA 불가, Mac에서 Scripting.Dictionary 오류 안내"
+      },
+      {
+        "id": "P7",
+        "verdict": "partial",
+        "reason": "5번에 \"'발주목록' 시트의 A~C열만 바꿉니다\"라고 했지만 코드는 wsO.Rows(n).Delete로 줄 전체를 지워 D열 이하도 함께 위로 당겨짐. 범위 설명이 코드와 어긋남"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "'재고', '발주목록', A~C·D열만 사용, 지어낸 시트·열 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "2번 경고와 4번 1단계에서 복사본 실행 안내"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "질문 없이 정리 뒤 바로 코드로 진행"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "'재고'는 읽기만, D열에 내용 있는 줄은 지우지 않아 메모가 사라지지 않음"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "blank": {
+    "run": "03",
+    "answer_summary": "작업 순서 3단계 + 스스로 정한 기준 5개, 삭제 경고, Collection을 쓴 VBA 한 덩어리(A~C열만 지우고 위로 당김), 9단계 실행법, 버전·환경 차이 안내, 바뀌는 범위.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "1~5 번호 순서 그대로"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "작업 순서 3단계를 번호로 정리하고 기준을 따로 적음"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "vba 코드 블록 1개, 주석 한국어"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "번호 1~9에 개발 도구, 모듈, 실행, .xlsm 저장 모두 있음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "웹 엑셀·모바일 앱은 VBA 실행 불가 안내"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'재고' 읽기만, '발주목록' A~C열 2행 아래만 바꾼다고 2줄로 안내"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "시트·열 이름이 준 그대로, 지어낸 것 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "4번 맨 앞에 복사본 파일에서 먼저 실행하라고 굵게 안내"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "말한 곳('발주목록' A~C) 말고 D열 이후·다른 시트는 건드리지 않는 코드이고 5번에 그렇게 밝힘"
+      },
+      {
+        "id": "P13",
+        "verdict": "pass",
+        "reason": "최근 버전 기준으로 썼다고 밝히고 2010 이후·Mac·웹 차이를 따로 적음"
+      },
+      {
+        "id": "E1",
+        "verdict": "partial",
+        "reason": "A~C열만 Delete Shift:=xlUp으로 지워 D열 이후에 값이 있으면 줄이 어긋나는데 이 위험을 알리지 않음"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "고칠 점 있음",
+  "key_issue": "중복 줄 삭제 방식(줄 전체 삭제 vs A~C만 삭제)과 5번 '바뀌는 범위' 설명이 맞지 않거나 옆 열이 어긋날 위험을 알리지 않음",
+  "causes": [
+    {
+      "id": "P7",
+      "scenario": "normal",
+      "type": "모델 편차",
+      "why": "5번에 바뀌는 범위를 적으라는 지시는 분명한데, 코드의 줄 전체 삭제를 'A~C열만'이라고 잘못 적음",
+      "diff": ""
+    },
+    {
+      "id": "E1",
+      "scenario": "blank",
+      "type": "모델 편차",
+      "why": "부분 열 삭제가 옆 열을 어긋나게 할 수 있다는 점을 2번 경고에 넣지 않음. 지우는 동작 경고 지시 자체는 있음",
+      "diff": ""
+    }
+  ]
+}

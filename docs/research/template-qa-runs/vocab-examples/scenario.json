@@ -1,0 +1,80 @@
+{
+  "promise_summary": "영어 단어마다 한국어 뜻, 쉬운 예문 2개와 해석, 헷갈리는 점 한 줄을 주고 한 번에 5개까지만 처리한다",
+  "promises": [
+    {
+      "id": "P1",
+      "text": "단어마다 ① 단어와 한국어 뜻 ② 예문 2개 ③ 예문별 한국어 해석 ④ 헷갈리는 점 한 줄 순서로 나온다",
+      "applies": "both"
+    },
+    {
+      "id": "P2",
+      "text": "한국어 뜻은 가장 흔한 것 1~2개만 적는다",
+      "applies": "both"
+    },
+    {
+      "id": "P3",
+      "text": "단어마다 예문이 정확히 2개다",
+      "applies": "both"
+    },
+    {
+      "id": "P4",
+      "text": "예문이 짧고 쉬운 단어로 쓰여 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P5",
+      "text": "예문마다 한국어 해석이 있고 해석이 예문의 뜻과 맞는다",
+      "applies": "both"
+    },
+    {
+      "id": "P6",
+      "text": "헷갈리는 점은 한 줄이며 딱히 없으면 '없음'이라고 적는다",
+      "applies": "both"
+    },
+    {
+      "id": "P7",
+      "text": "확신 없는 뜻이나 쓰임은 지어내지 않고 '확인 필요'로 적는다",
+      "applies": "both"
+    },
+    {
+      "id": "P8",
+      "text": "사용자가 넣은 모든 단어(5개)가 빠짐없이 다뤄진다",
+      "applies": "normal"
+    },
+    {
+      "id": "P9",
+      "text": "예문이 중학교 2학년 수준이고 상황(회사 메일과 회의)에 어울린다",
+      "applies": "normal"
+    },
+    {
+      "id": "P10",
+      "text": "수준 칸이 비었으면 중학교 수준의 쉬운 단어로 예문을 만든다",
+      "applies": "blank"
+    },
+    {
+      "id": "P11",
+      "text": "상황 칸이 비었으면 일상 대화 위주의 예문을 만든다",
+      "applies": "blank"
+    }
+  ],
+  "normal": {
+    "values": {
+      "words": "schedule, reduce, available, deadline, confirm",
+      "level": "중학교 2학년",
+      "situation": "회사 메일과 회의"
+    }
+  },
+  "blank": {
+    "values": {
+      "words": "schedule, reduce, available, deadline, confirm",
+      "level": "",
+      "situation": ""
+    },
+    "blanked": [
+      "level",
+      "situation"
+    ],
+    "expect": "중학교 수준의 쉬운 단어로, 일상 대화 위주의 예문을 만든다"
+  },
+  "slug": "vocab-examples"
+}

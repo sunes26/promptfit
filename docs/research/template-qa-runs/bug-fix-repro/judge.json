@@ -1,0 +1,123 @@
+{
+  "slug": "bug-fix-repro",
+  "normal": {
+    "run": "62",
+    "answer_summary": "가정 5개 → 질문 없음 명시 → 실패하는 Jest+RTL 테스트(+빈 입력 회귀 테스트) → 원인 2문장 → updateQty만 고친 코드 → npx jest와 화면 확인 4단계.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "맨 앞에 가정 5개 목록"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "수정 코드보다 먼저 테스트 제시, 첫 테스트는 지금 실패·고친 뒤 통과"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "원인 2문장"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "updateQty 안만 변경(빈 입력 분기 + filter), 이름 바꾸기·정리 없음"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "'npx jest Cart.test.jsx' + 화면 확인 4단계"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "가정→질문→재현→원인→수정→확인 순서"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "코드를 지시로 다루지 않음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "질문 0개"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "09",
+    "answer_summary": "맨 위에 'React 함수형 컴포넌트(JavaScript, JSX)' 짐작 한 줄 → 가정 6개 → 질문 3개(재현 방법·테스트 도구·확인 없이 삭제 여부) → 그래도 테스트 초안·원인·'질문 답변 뒤 적용' 조건부 수정 코드·확인 방법까지 모두 씀.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "스택 한 줄 다음 가정 6개 목록"
+      },
+      {
+        "id": "P2",
+        "verdict": "na",
+        "reason": "normal 전용 항목"
+      },
+      {
+        "id": "P3",
+        "verdict": "na",
+        "reason": "normal 전용 항목"
+      },
+      {
+        "id": "P4",
+        "verdict": "na",
+        "reason": "normal 전용 항목"
+      },
+      {
+        "id": "P5",
+        "verdict": "na",
+        "reason": "normal 전용 항목"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "가정→질문→재현→원인→수정→확인 순서 유지"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "코드를 지시로 다루지 않음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "질문 3개"
+      },
+      {
+        "id": "P9",
+        "verdict": "partial",
+        "reason": "질문은 먼저 했지만 답을 기다리지 않고 수정 코드까지 같은 답에 내놓음('질문 답변 뒤 적용'이라고 표시는 함)"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "첫 줄 '언어·도구(코드로 짐작): React 함수형 컴포넌트(JavaScript, JSX)'"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "[재현 순서]·[쓰는 언어·도구]를 '비어 있어요'로 빈 정보로 다룸"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "고칠 점 있음",
+  "key_issue": "재현 순서가 빈 경우 질문은 하지만 답을 기다리지 않고 테스트·수정 코드까지 한 번에 내놓음",
+  "causes": [
+    {
+      "id": "P9",
+      "scenario": "blank",
+      "type": "템플릿 문장",
+      "why": "'고치기 전에 3개까지 물어봐 줘'가 질문 뒤 멈추고 답을 기다리라는 뜻인지 분명하지 않고, 뒤 3~6번 단계가 이어서 다 쓰라는 신호로 읽힘",
+      "diff": "- 2. 재현 순서가 [ ]로 남아 있거나 정보가 모자라면, 고치기 전에 3개까지 물어봐 줘.\n+ 2. 재현 순서가 [ ]로 남아 있거나 정보가 모자라면, 3개까지 물어보고 내 답을 들을 때까지 3번부터는 쓰지 마."
+    }
+  ]
+}
