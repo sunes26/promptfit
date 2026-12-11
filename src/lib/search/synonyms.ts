@@ -19,6 +19,17 @@ export const SYNONYM_GROUPS: readonly SynonymGroup[] = [
   { aliases: ["리포트", "report", "보고서", "한장요약", "1쪽", "한쪽", "한페이지"], add: ["보고서", "요약"] },
   { aliases: ["딥리서치", "리서치", "research", "조사"], add: ["리서치", "보고서"] },
   { aliases: ["프로젝트", "project", "자료모아"], add: ["프로젝트"] },
+  {
+    aliases: ["ppt", "피피티", "파워포인트", "powerpoint", "발표자료", "슬라이드"],
+    add: ["슬라이드", "발표"],
+  },
+  { aliases: ["매크로", "macro", "vba"], add: ["매크로", "엑셀"] },
+  { aliases: ["그림", "이미지", "image", "사진", "일러스트"], add: ["이미지"] },
+  { aliases: ["자막", "subtitle", "srt"], add: ["자막", "영상"] },
+  { aliases: ["인스타", "instagram", "해시태그", "캡션"], add: ["인스타그램", "캡션"] },
+  { aliases: ["맞춤법", "띄어쓰기", "교정", "퇴고"], add: ["맞춤법", "다듬기"] },
+  { aliases: ["첨삭", "영작", "문법"], add: ["첨삭"] },
+  { aliases: ["주간보고", "업무일지", "일지", "주보"], add: ["주간", "보고"] },
   { aliases: ["처음", "입문", "초보", "시작", "기초", "가입", "회원가입"], add: ["초급", "가입", "첫"] },
   // 한글 음역 → 카탈로그(content/catalog)에 있는 영문 이름
   { aliases: ["깃허브"], add: ["github"] },
