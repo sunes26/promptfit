@@ -13,6 +13,12 @@ describe("shouldShowTabBar", () => {
     }
   });
 
+  it("shows on the 내 프롬프트 list but not on a vault detail", () => {
+    expect(shouldShowTabBar("/me/prompts")).toBe(true);
+    expect(shouldShowTabBar("/me/prompts/")).toBe(true);
+    expect(shouldShowTabBar("/me/prompts/new")).toBe(false);
+  });
+
   it("hides on home, detail and lesson pages", () => {
     for (const path of ["/", "/courses/basics", "/courses/basics/intro", "/guides/chatgpt", "/search", null]) {
       expect(shouldShowTabBar(path)).toBe(false);

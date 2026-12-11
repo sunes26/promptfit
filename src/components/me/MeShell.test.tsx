@@ -9,6 +9,15 @@ const supabase = vi.hoisted(() => ({
   update: vi.fn(),
   updateUser: vi.fn(),
 }));
+const vaultHolder = vi.hoisted(() => ({ ready: true, count: 8 }));
+
+vi.mock("@/lib/vault/use-vault", () => ({
+  useVault: () => ({
+    ready: vaultHolder.ready,
+    mode: "member",
+    items: Array.from({ length: vaultHolder.count }, (_, i) => ({ id: `i${i}` })),
+  }),
+}));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => nav.pathname,
@@ -26,7 +35,7 @@ vi.mock("@/lib/me/useAccount", () => ({
   }),
 }));
 
-import { MeShell, avatarInitial } from "./MeShell";
+import { MeShell, avatarInitial, isVaultDetailPath } from "./MeShell";
 import { activeTabHref } from "./MeTabs";
 import { SettingsPanel } from "./settings/SettingsPanel";
 import { AccountProvider } from "./AccountProvider";
@@ -47,6 +56,8 @@ function setAccount(overrides: Partial<Account> = {}): void {
 beforeEach(() => {
   nav.pathname = "/me";
   account.state = { status: "guest" };
+  vaultHolder.ready = true;
+  vaultHolder.count = 8;
   supabase.update.mockReset().mockResolvedValue({ error: null });
   supabase.updateUser.mockReset().mockResolvedValue({ error: null });
 });
@@ -56,6 +67,15 @@ describe("activeTabHref / avatarInitial", () => {
     expect(activeTabHref("/me")).toBe("/me");
     expect(activeTabHref("/me/activity")).toBe("/me/activity");
     expect(activeTabHref("/me/settings/")).toBe("/me/settings");
+    expect(activeTabHref("/me/prompts")).toBe("/me/prompts");
+    expect(activeTabHref("/me/prompts/abc")).toBe("/me/prompts");
+  });
+
+  it("상세 화면 경로만 머리글을 숨긴다", () => {
+    expect(isVaultDetailPath("/me/prompts/abc")).toBe(true);
+    expect(isVaultDetailPath("/me/prompts/new/")).toBe(true);
+    expect(isVaultDetailPath("/me/prompts")).toBe(false);
+    expect(isVaultDetailPath(null)).toBe(false);
   });
 
   it("닉네임 첫 글자를 코드 포인트 기준으로 자른다", () => {
@@ -66,10 +86,35 @@ describe("activeTabHref / avatarInitial", () => {
 });
 
 describe("MeShell", () => {
-  it("로그인하지 않았으면 예전 '내 학습' 머리글만 보이고 탭은 없다", () => {
+  it("로그인하지 않았으면 '내 학습' 머리글과 학습·내 프롬프트 두 탭만 보인다", () => {
     render(<MeShell>본문</MeShell>);
     expect(screen.getByRole("heading", { level: 1, name: "내 학습" })).toBeInTheDocument();
+    const tabs = screen.getByRole("navigation", { name: "내 정보" });
+    expect(Array.from(tabs.querySelectorAll("a"), (a) => a.getAttribute("href"))).toEqual(["/me", "/me/prompts"]);
+    expect(screen.getByRole("link", { name: "학습" })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("비로그인 /me/prompts에서는 '내 프롬프트' 머리글과 두 탭을 보인다", () => {
+    nav.pathname = "/me/prompts";
+    render(<MeShell>본문</MeShell>);
+    expect(screen.getByRole("heading", { level: 1, name: "내 프롬프트" })).toBeInTheDocument();
+    expect(screen.getByText("저장한 프롬프트를 고쳐 쓰고, 빈칸만 채워 바로 복사해요.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /내 프롬프트/ })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("비로그인 /me/activity에는 탭이 없다", () => {
+    nav.pathname = "/me/activity";
+    render(<MeShell>본문</MeShell>);
     expect(screen.queryByRole("navigation", { name: "내 정보" })).not.toBeInTheDocument();
+  });
+
+  it("상세 화면(/me/prompts/<id>)에서는 머리글과 탭을 숨기고 본문만 보인다", () => {
+    setAccount();
+    nav.pathname = "/me/prompts/abc";
+    render(<MeShell>본문</MeShell>);
+    expect(screen.getByText("본문")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "내 정보" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1 })).not.toBeInTheDocument();
   });
 
   it("비로그인이어도 /me/activity에서는 '내 활동' 머리글만 보이고 학습 요약은 없다", () => {
@@ -80,16 +125,38 @@ describe("MeShell", () => {
     nav.pathname = "/me";
   });
 
-  it("로그인했으면 프로필과 세 탭이 보이고 현재 탭이 표시된다", () => {
+  it("로그인했으면 프로필과 네 탭이 보이고 현재 탭이 표시된다", () => {
     setAccount();
     nav.pathname = "/me/activity";
     render(<MeShell>본문</MeShell>);
     expect(screen.getByRole("heading", { level: 1, name: "프롬핏러" })).toBeInTheDocument();
     expect(screen.getByText("2026.11.02 가입 · Google 계정으로 로그인 중")).toBeInTheDocument();
     const tabs = screen.getByRole("navigation", { name: "내 정보" });
-    expect(tabs.querySelectorAll("a")).toHaveLength(3);
+    expect(Array.from(tabs.querySelectorAll("a"), (a) => a.getAttribute("href"))).toEqual([
+      "/me",
+      "/me/prompts",
+      "/me/activity",
+      "/me/settings",
+    ]);
+    expect(screen.getByRole("link", { name: "내 프롬프트 8" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "활동" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "학습" })).not.toHaveAttribute("aria-current");
+  });
+});
+
+describe("MeTabs 개수", () => {
+  it("보관함이 준비되기 전에는 숫자를 붙이지 않는다", () => {
+    setAccount();
+    vaultHolder.ready = false;
+    render(<MeShell>본문</MeShell>);
+    expect(screen.getByRole("link", { name: "내 프롬프트" })).toBeInTheDocument();
+  });
+
+  it("요약 칸이 '북마크' 대신 '내 프롬프트' 개수를 보인다", () => {
+    setAccount();
+    render(<MeShell>본문</MeShell>);
+    expect(screen.getByRole("list", { name: "학습 요약" })).toHaveTextContent("8내 프롬프트");
+    expect(screen.queryByText("북마크")).not.toBeInTheDocument();
   });
 });
 

@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+// 보관함 동기화는 토스트·서버 액션이 필요해 여기서는 빈 컴포넌트로 바꾼다(VaultSync.test.tsx에서 따로 확인).
+vi.mock("@/components/vault/VaultSync", () => ({ VaultSync: () => null }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("next/link", () => ({
   default: ({ prefetch, children, ...rest }: { prefetch?: unknown; children: React.ReactNode } & Record<string, unknown>) => (

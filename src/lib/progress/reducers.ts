@@ -150,3 +150,14 @@ export function reduceBookmark(s: ProgressState, item: Omit<BookmarkItem, "at">)
     : [{ ...item, at: now() }, ...s.bookmarks].slice(0, MAX_BOOKMARKS);
   return { ...s, bookmarks };
 }
+
+/** 한 종류의 북마크를 모두(또는 ids에 든 것만) 뺀 새 상태. 뺄 것이 없으면 같은 객체를 돌려준다. */
+export function reduceRemoveBookmarks(
+  s: ProgressState,
+  type: BookmarkItem["type"],
+  ids?: readonly string[],
+): ProgressState {
+  const drop = ids ? new Set(ids) : null;
+  const bookmarks = s.bookmarks.filter((b) => !(b.type === type && (drop === null || drop.has(b.id))));
+  return bookmarks.length === s.bookmarks.length ? s : { ...s, bookmarks };
+}

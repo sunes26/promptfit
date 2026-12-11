@@ -9,6 +9,14 @@ import { PostHeader } from "./PostHeader";
 import { RelatedPosts } from "./RelatedPosts";
 import { makeComment, makePost } from "./fixtures";
 
+vi.mock("@/components/vault/BoardSaveButton", () => ({
+  BoardSaveButton: ({ postId, postTitle }: { postId: number; postTitle: string }) => (
+    <button type="button" data-post-id={postId} data-post-title={postTitle}>
+      저장
+    </button>
+  ),
+}));
+
 vi.mock("@/app/board/actions", () => ({
   togglePostLikeAction: vi.fn(),
   togglePostScrapAction: vi.fn(),

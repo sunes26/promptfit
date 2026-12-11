@@ -5,7 +5,6 @@ import { CourseRevisionNotice } from "@/components/learn/CourseRevisionNotice";
 import { useHydrated, useProgress } from "@/lib/progress";
 import { collectActiveDays, kstDay } from "@/lib/progress/activity";
 import { deriveAchievements } from "./achievements";
-import { BookmarkList } from "./BookmarkList";
 import { CourseProgressList } from "./CourseProgressList";
 import { meCourseInput } from "./stats";
 import { AchievementList, CompletedList } from "./RecordLists";
@@ -84,7 +83,6 @@ export function LearningRecord({ courses, today: fixedToday }: LearningRecordPro
   const activeDays = collectActiveDays(state);
   const achievements = deriveAchievements(state, courses, today);
   const earnedCount = achievements.filter((a) => a.earned).length;
-  const bookmarks = [...state.bookmarks].sort((a, b) => b.at.localeCompare(a.at));
 
   return (
     <div className="flex flex-col gap-8 md:gap-12">
@@ -104,9 +102,6 @@ export function LearningRecord({ courses, today: fixedToday }: LearningRecordPro
           <CourseRevisionNotice key={course.id} input={meCourseInput(course)} className="mb-4" />
         ))}
         <CourseProgressList courses={courses} state={state} />
-      </Section>
-      <Section id="bookmarks" title="북마크" count={hydrated ? bookmarks.length : undefined}>
-        {hydrated ? <BookmarkList items={bookmarks} /> : <Placeholder label="북마크" />}
       </Section>
       <div className="grid gap-8 md:gap-12 lg:grid-cols-2 lg:gap-5">
         <Section id="completed" title="완료한 강의">

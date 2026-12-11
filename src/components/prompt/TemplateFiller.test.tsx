@@ -64,6 +64,24 @@ describe("TemplateFiller", () => {
     expect(screen.getByRole("link", { name: /Gemini 열기.*복사한 뒤 새 창/ })).toBeInTheDocument();
   });
 
+  it("actions·copyBarStart는 함수로 주면 지금 입력값을 받는다", async () => {
+    const user = userEvent.setup();
+    render(
+      <TemplateFiller
+        promptId="p-1"
+        template={template}
+        variables={variables}
+        tools={["chatgpt"]}
+        actions={(v) => <p>동작:{v.who ?? "없음"}</p>}
+        copyBarStart={(v) => <p>막대:{v.who ?? "없음"}</p>}
+      />,
+    );
+    expect(screen.getByText("동작:없음")).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/받는 사람/), "박");
+    expect(screen.getByText("동작:박")).toBeInTheDocument();
+    expect(screen.getByText("막대:박")).toBeInTheDocument();
+  });
+
   it("아래 복사 막대는 copyBarStart를 줄 때만 있다", () => {
     setup();
     expect(screen.queryByTestId("mobile-copy-bar")).toBeNull();

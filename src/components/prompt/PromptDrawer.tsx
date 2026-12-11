@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { BookmarkButton } from "@/components/bookmark/BookmarkButton";
+import { TemplateSaveButton } from "@/components/vault/TemplateSaveButton";
 import { Drawer } from "@/components/ui/Drawer";
 import { ToolTag } from "@/components/ui/Tag";
 import type { PromptItem } from "./PromptCard";
@@ -31,7 +31,10 @@ export function PromptDrawer({ prompt, open, onClose }: PromptDrawerProps) {
         </ul>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <BookmarkButton type="prompt" id={prompt.id} href={href} title={prompt.title} size="sm" />
+        <TemplateSaveButton
+          promptId={prompt.id} slug={prompt.slug} title={prompt.title} template={prompt.template} variables={prompt.variables} surface="light"
+          label="short"
+        />
         <Link href={href} className="link inline-flex min-h-11 items-center gap-1 text-body-sm">
           새 페이지로 열기
           <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />

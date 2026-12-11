@@ -5,6 +5,7 @@ import {
   reduceCheck,
   reduceComplete,
   reduceQuiz,
+  reduceRemoveBookmarks,
   reduceSavePoint,
   reduceSelfCheck,
   reduceTabSeen,
@@ -132,6 +133,10 @@ export const progressStore = {
     return isBookmarked(item.type, item.id);
   },
   isBookmarked,
+  /** 한 종류의 북마크를 뺀다(ids를 주면 그것만). 보관함으로 옮긴 프롬프트 북마크를 정리할 때 쓴다. */
+  removeBookmarks(type: BookmarkItem["type"], ids?: readonly string[]): void {
+    update((s) => reduceRemoveBookmarks(s, type, ids));
+  },
   /** 계정 동기화(sync.ts)가 계정 기록이나 합친 기록으로 바꿀 때만 쓴다. */
   replaceAll(next: ProgressState): void {
     update(() => next);

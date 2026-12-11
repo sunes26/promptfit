@@ -9,6 +9,7 @@ import { NavLinks, NavLinksView } from "./NavLinks";
 import { SearchShortcut } from "./SearchShortcut";
 import { AuthStatus } from "./AuthStatus";
 import { AuthSessionProvider } from "./AuthSession";
+import { VaultSync } from "@/components/vault/VaultSync";
 import { ProgressSync } from "./ProgressSync";
 
 /**
@@ -23,6 +24,7 @@ export function Header() {
       <Container className="relative flex h-16 items-center gap-4 md:h-[76px] min-[1400px]:gap-6">
         <AuthSessionProvider>
         <ProgressSync />
+        <VaultSync />
         <Logo className="shrink-0" />
 
         <nav aria-label="주 메뉴" className="hidden flex-1 justify-center @min-[78rem]:flex">
