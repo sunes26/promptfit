@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { PencilLine } from "lucide-react";
 import type { ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/Button";
+import { BOARD_WRITE_PATH } from "@/lib/board/constants";
 import { directionParticle } from "@/lib/search/josa";
 import { POPULAR_SEARCHES, searchHref } from "@/lib/search/popular";
 import { DidYouMean } from "./DidYouMean";
@@ -18,6 +20,8 @@ export interface SearchNoResultsProps {
   suggestions: readonly string[];
   /** 첫 번째 추천어로 찾으면 나오는 결과 수 */
   suggestionCount: number;
+  /** 게시판도 찾아봤는데 0개일 때만 true → 3단계 "게시판에 물어보기"를 보여 준다(게시판을 못 쓰면 false) */
+  askBoard?: boolean;
 }
 
 interface StepProps {
@@ -48,7 +52,7 @@ function Step({ n, title, text, children }: StepProps) {
 }
 
 /** 결과 0개 화면: 오타 추천, 해 볼 일, 많이 찾는 말. */
-export function SearchNoResults({ query, suggestions, suggestionCount }: SearchNoResultsProps) {
+export function SearchNoResults({ query, suggestions, suggestionCount, askBoard = false }: SearchNoResultsProps) {
   const first = suggestions[0];
   return (
     <div className="mt-6">
@@ -81,6 +85,14 @@ export function SearchNoResults({ query, suggestions, suggestionCount }: SearchN
             ))}
           </ul>
         </Step>
+        {askBoard ? (
+          <Step n={3} title="게시판에 물어보기" text="게시판 글에도 없었어요. 질문을 남기면 써 본 사람들이 답해 줘요.">
+            <Link href={BOARD_WRITE_PATH} prefetch={false} className={buttonClasses("primary", "md", false)}>
+              <PencilLine aria-hidden="true" strokeWidth={1.75} className="size-4" />
+              게시판에 질문하기
+            </Link>
+          </Step>
+        ) : null}
       </ol>
 
       <section aria-labelledby="popular-help" className="mt-6 border-t border-border-default pt-6">
