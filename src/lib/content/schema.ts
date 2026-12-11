@@ -184,12 +184,17 @@ export const guideSchema = baseSchema.extend({
   }),
 });
 
-const variableSchema = z.object({
-  key: z.string().regex(/^[a-z][a-zA-Z0-9]*$/),
-  label: z.string().min(1),
-  placeholder: z.string().min(1),
-  required: z.boolean().default(true),
-});
+// strict: YAML 흐름 표기 { placeholder: a, b }에서 따옴표 없는 쉼표는 placeholder를 "a"로 자르고
+// "b"를 알 수 없는 키로 만든다. 모르는 키를 거부해 잘린 예시가 조용히 배포되지 않게 한다.
+const variableSchema = z.strictObject(
+  {
+    key: z.string().regex(/^[a-z][a-zA-Z0-9]*$/),
+    label: z.string().min(1),
+    placeholder: z.string().min(1),
+    required: z.boolean().default(true),
+  },
+  { error: "변수에 모르는 키가 있어요. placeholder에 쉼표가 있으면 큰따옴표로 감싸 주세요" },
+);
 
 export const promptSchema = baseSchema
   .extend({
