@@ -63,10 +63,15 @@ function guideDocs(): SearchDoc[] {
   }));
 }
 
+/**
+ * 템플릿은 수가 늘어날수록 색인이 커진다. 템플릿 문장은 점검·형식 지시가 대부분이라 검색 근거가 약하므로,
+ * 빈칸 이름과 본문("언제 쓰나요"부터) 앞부분만 싣는다. 제목·설명이 검색의 주된 근거다.
+ */
+const PROMPT_EXCERPT_LENGTH = 200;
+
 function promptDocs(): SearchDoc[] {
   return getPrompts().map((p) => {
-    const labels = new Map(p.variables.map((v) => [v.key, v.label]));
-    const template = p.template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => labels.get(k) ?? k);
+    const labels = p.variables.map((v) => v.label).join(" ");
     return {
       id: p.id,
       type: "prompt" as const,
@@ -74,7 +79,7 @@ function promptDocs(): SearchDoc[] {
       description: p.description,
       tools: [...p.tools],
       url: `/prompts/${p.slug}`,
-      text: excerptFromMdx(`${template}\n${readBody(p.rel)}`),
+      text: `${labels} ${excerptFromMdx(readBody(p.rel), PROMPT_EXCERPT_LENGTH)}`.trim(),
       verified: p.lastVerified,
     };
   });
