@@ -1,8 +1,35 @@
 import { FileQuestion } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
+const BLOCK = "rounded-control bg-bg-surface motion-safe:animate-pulse";
+const PANEL = "rounded-card bg-bg-surface motion-safe:animate-pulse";
+const LABEL = "프롬프트 불러오는 중";
+
+/** 상세 화면이 준비되기 전 자리. VaultEditor의 경로·제목 줄과 본문·빈칸 / 미리보기·원본 두 칸과 같은 모양이다. */
 export function DetailSkeleton() {
-  return <div role="status" aria-label="프롬프트 불러오는 중" className="min-h-96 rounded-card bg-bg-surface" />;
+  return (
+    <div role="status" aria-label={LABEL} className="flex flex-col gap-5 md:gap-6">
+      <span className="sr-only">{LABEL}</span>
+      <div aria-hidden="true" className={`${BLOCK} h-5 w-56`} />
+      <div aria-hidden="true" className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <div className={`${BLOCK} h-10 w-3/5 md:h-12`} />
+          <div className={`${BLOCK} mt-2 h-4 w-2/5`} />
+        </div>
+        <div className={`${BLOCK} h-11 w-20 shrink-0 rounded-button`} />
+      </div>
+      <div aria-hidden="true" className="flex flex-col gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+        <div className="flex flex-col gap-6">
+          <div className={`${PANEL} h-72`} />
+          <div className={`${PANEL} h-48`} />
+        </div>
+        <div className="flex flex-col gap-6 lg:gap-5">
+          <div className={`${PANEL} h-64`} />
+          <div className={`${PANEL} h-20`} />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /** 없는 id이거나 이미 지운 프롬프트. */

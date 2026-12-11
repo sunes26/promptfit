@@ -15,6 +15,8 @@ const ERROR_ID = "login-error";
 
 const noSubscribe = () => () => {};
 const blockedFromUrl = () => new URLSearchParams(window.location.search).get("error") === "signup";
+const onClient = () => true;
+const onServer = () => false;
 
 /** 로그인: 카카오·구글, 또는 이메일+비밀번호 */
 export function LoginForm() {
@@ -26,6 +28,9 @@ export function LoginForm() {
   const signupBlocked = useSyncExternalStore(noSubscribe, blockedFromUrl, () => false);
   const [busy, setBusy] = useState(false);
   const ready = readSupabaseEnv() !== null;
+  // 서버가 그린 화면에서는 버튼을 꺼 둔다. 스크립트가 붙기 전에 누르면 브라우저 기본 제출(GET /login)이
+  // 주소의 ?next=를 지워, 로그인 뒤 원래 보던 곳이 아니라 홈으로 가게 된다.
+  const hydrated = useSyncExternalStore(noSubscribe, onClient, onServer);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -65,7 +70,7 @@ export function LoginForm() {
         <p id={ERROR_ID} role="alert" className="min-h-5 text-caption text-pen-red">
           {error ?? (signupBlocked ? SIGNUP_BLOCKED_MESSAGE : "")}
         </p>
-        <Button type="submit" size="lg" disabled={!ready || busy}>
+        <Button type="submit" size="lg" disabled={!ready || !hydrated || busy}>
           {busy ? "로그인하는 중…" : "로그인"}
         </Button>
       </form>
