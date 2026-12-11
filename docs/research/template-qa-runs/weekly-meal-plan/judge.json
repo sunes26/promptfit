@@ -1,0 +1,44 @@
+{
+  "slug": "weekly-meal-plan",
+  "normal": {
+    "run": "60",
+    "answer_summary": "새우·새우젓·액젓·굴소스·김치·시판 소스와 오이를 뺐다고 먼저 밝히고, 월~일 저녁 7줄 표(20~25분), 고기·채소·달걀·양념으로 묶은 2인 장보기 목록, 재료별 재활용 방법 13줄, 점검 결과, 끝 문구.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "월~일 7행, 열 '요일 | 메뉴 | 조리 시간'"},
+      {"id": "P2", "verdict": "pass", "reason": "7개 모두 저녁 한 끼 메뉴"},
+      {"id": "P3", "verdict": "pass", "reason": "20~25분, 최대 25분"},
+      {"id": "P4", "verdict": "pass", "reason": "'2인 기준' 명시, 닭다리살 600g 등 양과 요일별 배분"},
+      {"id": "P5", "verdict": "pass", "reason": "고기·생선 / 채소·버섯 / 달걀·유제품·두부·곡류 / 양념 4묶음, 양 포함"},
+      {"id": "P6", "verdict": "pass", "reason": "돼지고기 100g→일요일 볶음밥, 브로콜리 줄기→일요일 등"},
+      {"id": "P7", "verdict": "pass", "reason": "양배추(월·화), 버섯(목·금), 달걀 10구(월·수·금·일) 등 나눠 씀"},
+      {"id": "P8", "verdict": "pass", "reason": "메뉴·목록·양념 어디에도 새우·새우젓·액젓·굴소스 없음"},
+      {"id": "P9", "verdict": "pass", "reason": "맨 끝 '산 재료의 성분 표시를 한 번 더 확인하세요'"},
+      {"id": "P10", "verdict": "pass", "reason": "오이 0회"},
+      {"id": "P11", "verdict": "na", "reason": "빈칸 시나리오 항목"},
+      {"id": "P12", "verdict": "pass", "reason": "표 → 장보기 → 재활용 순서"}
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "64",
+    "answer_summary": "되묻지 않고 바로 작성. 월~일 저녁 7줄 표(20~25분), 2인 장보기 목록(채소·고기·양념), 재료별 재활용 10줄, 점검에서 '빼고 싶은 재료 칸은 비어 있어 따로 뺀 재료 없음' 명시, 끝 문구.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "월~일 7행, 요일|메뉴|조리 시간"},
+      {"id": "P2", "verdict": "pass", "reason": "저녁 메뉴만"},
+      {"id": "P3", "verdict": "pass", "reason": "20~25분"},
+      {"id": "P4", "verdict": "pass", "reason": "'2인 기준', 닭다리살 600g·돼지고기 500g 등"},
+      {"id": "P5", "verdict": "pass", "reason": "채소·과일 / 고기·달걀·두부 / 양념 3묶음, 재료에 양 있음(양념은 품목만)"},
+      {"id": "P6", "verdict": "pass", "reason": "닭다리살 200g→수요일 볶음밥, 애호박 1/2→일요일 전 등"},
+      {"id": "P7", "verdict": "pass", "reason": "양배추·양파·애호박·당근·돼지고기를 여러 날 나눠 씀"},
+      {"id": "P8", "verdict": "pass", "reason": "새우·새우젓·액젓·굴소스·시판 육수 없음, 다시마로 대체"},
+      {"id": "P9", "verdict": "pass", "reason": "맨 끝 문구 있음"},
+      {"id": "P10", "verdict": "na", "reason": "정상 시나리오 항목"},
+      {"id": "P11", "verdict": "pass", "reason": "'[빼고 싶은 재료]'를 재료로 오해하지 않고 뺄 재료 없음으로 처리, 새우는 계속 뺌"},
+      {"id": "P12", "verdict": "pass", "reason": "표 → 장보기 → 재활용 순서"}
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

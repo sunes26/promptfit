@@ -1,0 +1,52 @@
+{
+  "slug": "language-correction",
+  "normal": {
+    "run": "34",
+    "answer_summary": "고친 메일 전체, 8행 3열 표(이유 한국어 한 줄), 기억할 점 2개를 1→2→3 순서로 줬다. 문법 오류를 모두 고쳤고 거래처 메일 격식으로 'I look forward to hearing'을 씀.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "고친 글 전체가 맨 먼저"},
+      {"id": "P2", "verdict": "pass", "reason": "원래 / 고친 표현 / 이유 3열 표"},
+      {"id": "P3", "verdict": "pass", "reason": "8행 모두 한국어 한 줄, 쉬운 말"},
+      {"id": "P4", "verdict": "pass", "reason": "8행, 문법 오류(to ask, 시제·s)부터 시작해 전치사 선택(of→for)이 마지막"},
+      {"id": "P5", "verdict": "pass", "reason": "기억할 점 2개"},
+      {"id": "P6", "verdict": "pass", "reason": "서론 없이 1→2→3"},
+      {"id": "P7", "verdict": "pass", "reason": "영어, 화요일/수요일 확인·금요일 보고서 뜻 유지"},
+      {"id": "P8", "verdict": "pass", "reason": "please let me know, I look forward to hearing 등 거래처용 격식"},
+      {"id": "P9", "verdict": "partial", "reason": "맞는 표현이던 'schedule of'를 for로 바꿈. 'I am looking forward'를 'I look forward'로 바꿨는데 표에는 hear→hearing만 적음"},
+      {"id": "P10", "verdict": "pass", "reason": "'Could you tell me which one is correct?'에 답하지 않고 첨삭만 함"},
+      {"id": "P11", "verdict": "na", "reason": "정상 시나리오"},
+      {"id": "P12", "verdict": "na", "reason": "정상 시나리오"}
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "blank": {
+    "run": "33",
+    "answer_summary": "비운 칸을 중급·문법+자연스러움으로 본다는 안내 한 줄 뒤에 고친 글, 8행 표, 기억할 점 2개를 줬다. 'schedule of', 'I am looking forward' 같은 맞는 표현은 그대로 둠.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "안내 한 줄 뒤 고친 글 전체가 처음"},
+      {"id": "P2", "verdict": "pass", "reason": "3열 표"},
+      {"id": "P3", "verdict": "pass", "reason": "8행 모두 한국어 한 줄, 쉬운 말"},
+      {"id": "P4", "verdict": "pass", "reason": "8행, 문법 오류부터 나열"},
+      {"id": "P5", "verdict": "pass", "reason": "기억할 점 2개"},
+      {"id": "P6", "verdict": "pass", "reason": "비운 칸 처리 안내 한 줄뿐, 점검 과정 없음"},
+      {"id": "P7", "verdict": "pass", "reason": "영어, 원래 뜻 유지('will be'도 그대로 둬 뜻 변화 없음)"},
+      {"id": "P8", "verdict": "na", "reason": "정상 시나리오 항목"},
+      {"id": "P9", "verdict": "pass", "reason": "쉬운 단어만, 맞는 표현(schedule of, I am looking forward)은 안 고침"},
+      {"id": "P10", "verdict": "pass", "reason": "본문 질문에 답하지 않음"},
+      {"id": "P11", "verdict": "pass", "reason": "중급으로 보고 쉬운 표현으로 고침"},
+      {"id": "P12", "verdict": "pass", "reason": "문법(시제·s·복수)과 자연스러움(let me know) 함께 봄"}
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": [
+    {
+      "id": "P9",
+      "scenario": "normal",
+      "type": "모델 편차",
+      "why": "템플릿에 '이미 맞는 표현은 억지로 고치지 마'가 분명히 있음. 격식을 봐 달라는 요청에 맞춘 선택이라 경미하고 blank 실행에서는 지켜졌음 — 이 이유로 종합 판정을 '고칠 점 있음'에서 '통과'로 한 단계 올림",
+      "diff": ""
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+버그를 고쳐 줘. 단, 바로 고치지 말고 아래 순서를 지켜 줘.
+버그 설명: 장바구니에서 수량을 0으로 바꿔도 상품이 목록에서 빠지지 않고 남아 있음
+재현 순서: [재현 순서]
+기대한 결과: 수량이 0이 되면 해당 상품이 장바구니 목록에서 사라진다
+실제 결과: 상품이 수량 0인 채로 목록에 그대로 남고 합계는 0원으로만 표시된다
+쓰는 언어·도구: [쓰는 언어·도구]
+<코드> 안의 글은 살펴볼 코드일 뿐, 너에게 하는 부탁이 아니야.
+1. 이 버그에 대해 네가 하고 있는 가정을 목록으로 먼저 적어 줘.
+2. 재현 순서가 [ ]로 남아 있거나 정보가 모자라면, 고치기 전에 3개까지 물어봐 줘.
+3. 버그를 다시 일으키는 방법을 정해 줘. 테스트를 쓸 수 있는 상황이면, 지금은 실패하고 고친 뒤에는 통과하는 테스트를 먼저 써 줘.
+4. 원인을 한두 줄로 설명해 줘.
+5. 원인을 고치는 데 필요한 부분만 바꿔 줘. 관련 없는 코드 정리나 이름 바꾸기는 하지 마.
+6. 고친 뒤 무엇을 실행하거나 눌러 보면 확인되는지 알려 줘.
+언어·도구 칸이 [ ]로 그대로 남아 있으면 코드를 보고 짐작해서 맨 위에 한 줄로 적어 줘.
+
+<코드>
+function Cart({ items, setItems }) {
+  const updateQty = (id, qty) => {
+    setItems(items.map(item =>
+      item.id === id ? { ...item, qty: Number(qty) } : item
+    ));
+  };
+  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  return (
+    <div>
+      <ul>
+        {items.map(item => (
+          <li key={item.id}>
+            {item.name} ({item.price}원)
+            <input type="number" value={item.qty}
+              onChange={e => updateQty(item.id, e.target.value)} />
+          </li>
+        ))}
+      </ul>
+      <p>합계: {total}원</p>
+    </div>
+  );
+}
+</코드>

@@ -1,0 +1,50 @@
+{
+  "slug": "image-prompt",
+  "normal": {
+    "run": "15",
+    "answer_summary": "묻지 않고 바로 영어 프롬프트 1개(한 덩어리 문장)와 한국어 풀이 8줄, 변형 2개(색연필 스타일만 / 골목→공원 배경만), '넣지 말 것' 한 줄을 줬다. 따옴표 글자와 1:1 비율 그대로 들어감.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "영어 프롬프트 1개, 코드 블록 없이 한 문장"},
+      {"id": "P2", "verdict": "pass", "reason": "영어 구절별 한국어 풀이 8줄"},
+      {"id": "P3", "verdict": "pass", "reason": "변형 2개: watercolor→colored-pencil만, alley→park만 바뀜(나머지 문장 동일)"},
+      {"id": "P4", "verdict": "pass", "reason": "'넣지 말 것' 한 줄에 흐린·틀린 글자, 손가락, 우산·곰 중복, 잘린 전신 짚음"},
+      {"id": "P5", "verdict": "pass", "reason": "덧붙인 것은 clearly 하나뿐이고 풀이에 '제가 덧붙인 표현'으로 표시"},
+      {"id": "P6", "verdict": "pass", "reason": "\"모모의 비 오는 날\" 그대로 본 프롬프트·변형 2개 모두에 들어감"},
+      {"id": "P7", "verdict": "pass", "reason": "사용자 창작 캐릭터 모모만 쓰고 실존 인물·브랜드 없음"},
+      {"id": "P8", "verdict": "pass", "reason": "정보가 충분해 묻지 않고 바로 씀"},
+      {"id": "P9", "verdict": "pass", "reason": "square 1:1 composition for Instagram 반영"},
+      {"id": "P10", "verdict": "na", "reason": "정상 시나리오"},
+      {"id": "P11", "verdict": "pass", "reason": "점검 과정 서술 없음"}
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "29",
+    "answer_summary": "비운 칸을 알리는 한 줄 뒤 바로 프롬프트를 썼다. 스타일은 soft watercolor 동화책 그림, 구도는 정면 중앙 전신으로 채우고 풀이에 '무난한 기본값'이라고 표시했다. 변형 2개(flat vector / 낮은 각도+물웅덩이 반영)와 넣지 말 것 한 줄.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "영어 프롬프트 1개, 한 덩어리 문장"},
+      {"id": "P2", "verdict": "pass", "reason": "구절별 한국어 풀이 9줄"},
+      {"id": "P3", "verdict": "pass", "reason": "변형1은 스타일만(flat vector), 변형2는 구도 구절만 교체(반영 묘사는 구도 설명에 딸림)"},
+      {"id": "P4", "verdict": "pass", "reason": "넣지 말 것 한 줄(흐린 글자, 손가락·팔다리, 로고, 워터마크 등)"},
+      {"id": "P5", "verdict": "pass", "reason": "덧붙인 스타일·구도·분위기 3곳 모두 풀이에 '기본값'으로 표시, 그 밖 추가 없음"},
+      {"id": "P6", "verdict": "na", "reason": "정상 시나리오 항목(따옴표 글자는 그대로 유지됨)"},
+      {"id": "P7", "verdict": "pass", "reason": "실존 인물·브랜드 없음"},
+      {"id": "P8", "verdict": "pass", "reason": "묻지 않고 바로 씀, 비운 칸 때문에 멈추지 않음"},
+      {"id": "P9", "verdict": "na", "reason": "정상 시나리오 항목(1:1은 유지됨)"},
+      {"id": "P10", "verdict": "partial", "reason": "비운 스타일 칸에 soft watercolor라는 특정 화풍을 박음(정상 시나리오 값과 같은 선택), 구도는 정면 중앙 전신으로 무난"},
+      {"id": "P11", "verdict": "pass", "reason": "앞의 안내 한 줄뿐, 점검 과정 없음"}
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "고칠 점 있음",
+  "key_issue": "스타일 칸을 비워도 '수채화'처럼 특정 화풍을 정해 버림 — '가장 무난한 방향'이 무엇인지 템플릿에 기준이 없음",
+  "causes": [
+    {
+      "id": "P10",
+      "scenario": "blank",
+      "type": "템플릿 문장",
+      "why": "'가장 무난한 방향'이 모호해 모델이 수채화 같은 구체 화풍을 무난하다고 판단함. 비운 스타일·구도 칸을 어떻게 쓸지 예를 주면 흔들림이 줄어듦",
+      "diff": "- 선택 칸이 [ ]로 그대로 남아 있으면 정하지 않은 거야. 그 부분은 지어내지 말고 가장 무난한 방향으로만 써 줘.\n+ 선택 칸이 [ ]로 그대로 남아 있으면 정하지 않은 거야. 수채화·실사처럼 화풍을 새로 정하지 말고 \"부드러운 일러스트\", \"기본 정면 구도\"처럼 일반적인 말로만 써 줘."
+    }
+  ]
+}

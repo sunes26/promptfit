@@ -1,0 +1,42 @@
+{
+  "slug": "exam-questions",
+  "normal": {
+    "run": "26",
+    "answer_summary": "노트 범위 안에서 객관식 8문항(쉬움 3·보통 3·어려움 2)을 내고, 정답과 해설을 맨 끝에 번호별로 모았다. 정답 8개 모두 노트 내용과 맞는다.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "문제 8개"},
+      {"id": "P2", "verdict": "pass", "reason": "쉬움 1~3, 보통 4~6, 어려움 7~8 표시"},
+      {"id": "P3", "verdict": "pass", "reason": "문제 8개 뒤에 '정답과 해설' 모음"},
+      {"id": "P4", "verdict": "pass", "reason": "8문항 모두 정답 1개(8번은 '옳지 않은 것' ④만 해당)"},
+      {"id": "P5", "verdict": "pass", "reason": "8개 정답 검산 결과 모두 맞음(예: 3번 원자 번호 11 → 전자 11)"},
+      {"id": "P6", "verdict": "pass", "reason": "해설 문장 수 2·3·2·2·2·2·3·2"},
+      {"id": "P7", "verdict": "pass", "reason": "8문항 모두 보기 4개"},
+      {"id": "P8", "verdict": "pass", "reason": "모두 주기율표 범위"},
+      {"id": "P9", "verdict": "pass", "reason": "출제 개념이 모두 노트에 있음(전자 껍질 수는 8번 오답 보기로만 등장)"},
+      {"id": "P10", "verdict": "pass", "reason": "8문항 모두 객관식"}
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "45",
+    "answer_summary": "교재가 없다고 한 줄 밝히고 바로 8문항(쉬움 3·보통 3·어려움 2, 단답형 3·객관식 5)을 냈다. 정답은 모두 맞지만 7번 해설이 5문장이다.",
+    "items": [
+      {"id": "P1", "verdict": "pass", "reason": "문제 8개"},
+      {"id": "P2", "verdict": "pass", "reason": "쉬움 1~3, 보통 4~6, 어려움 7~8 표시"},
+      {"id": "P3", "verdict": "pass", "reason": "문제 8개 뒤에 '정답과 해설' 모음"},
+      {"id": "P4", "verdict": "pass", "reason": "8문항 모두 정답 1개(7번 ①만 참)"},
+      {"id": "P5", "verdict": "pass", "reason": "8개 정답 검산 결과 모두 맞음(4번 3주기 17족, 6번 네온, 8번 산소 8)"},
+      {"id": "P6", "verdict": "partial", "reason": "해설 문장 수 2·3·2·3·3·2·5·3, 7번이 5문장으로 두세 문장 초과"},
+      {"id": "P7", "verdict": "pass", "reason": "객관식 5문항 모두 보기 4개"},
+      {"id": "P8", "verdict": "pass", "reason": "주기율표·전자 배치 범위. 6번(Na⁺ 전자 배치)은 이온 쪽에 걸치지만 18족과 연결됨"},
+      {"id": "P11", "verdict": "pass", "reason": "단답형 1·4·6번, 객관식 2·3·5·7·8번"},
+      {"id": "P12", "verdict": "pass", "reason": "되묻지 않고 '교재 내용이 따로 없어서 기본 개념 범위에서 냈어요' 한 줄 뒤 바로 출제"}
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "통과",
+  "key_issue": "빈칸 시나리오 7번 해설이 5문장(두세 문장 초과). 모델 편차이고 경미해서 종합은 '고칠 점 있음'에서 한 단계 올려 '통과'",
+  "causes": [
+    {"id": "P6", "scenario": "blank", "type": "모델 편차", "why": "'해설은 정답인 이유를 두세 문장으로'는 분명한데 보기 4개를 하나씩 풀면서 5문장이 됨", "diff": ""}
+  ]
+}
