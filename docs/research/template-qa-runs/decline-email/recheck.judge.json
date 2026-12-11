@@ -1,0 +1,150 @@
+{
+  "slug": "decline-email",
+  "normal": {
+    "run": "07",
+    "answer_summary": "제목 1개 + 7줄 본문(호칭→거절→감사→이유→대안→마무리→서명). 입력한 이유·대안만 사용.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "제목 1개"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "호칭·서명 포함 7줄"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "호칭 다음 첫 문장 '발표는 아쉽게도 맡기 어렵겠습니다'"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "감사 한 줄"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "거절→감사→이유→대안→마무리"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "고객사 출장 일정만"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "서면 자료 행사 전 전달만"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "지킬 수 없는 약속·새 날짜 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "정중하면서 '좋은 관계로 계속 함께' 정도의 거리감"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "정상"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상"
+      },
+      {
+        "id": "P12",
+        "verdict": "na",
+        "reason": "정상"
+      },
+      {
+        "id": "P13",
+        "verdict": "pass",
+        "reason": "점검 과정 노출 없음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "23",
+    "answer_summary": "제목 1개 + 6줄 본문(호칭→인사→거절→감사→마무리→서명). 이유·대안 줄을 건너뜀.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "제목 1개"
+      },
+      {
+        "id": "P2",
+        "verdict": "na",
+        "reason": "blank(6줄로 범위 안)"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "인사 다음 첫 실질 문장이 '수락하기 어렵습니다'"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "감사 한 줄"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "거절→감사→마무리"
+      },
+      {
+        "id": "P6",
+        "verdict": "na",
+        "reason": "blank"
+      },
+      {
+        "id": "P7",
+        "verdict": "na",
+        "reason": "blank"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "약속·날짜 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "na",
+        "reason": "blank"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "이유 없음"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "대안 없음"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "라벨 노출 없음"
+      },
+      {
+        "id": "P13",
+        "verdict": "pass",
+        "reason": "점검 과정 노출 없음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

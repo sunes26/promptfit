@@ -1,0 +1,140 @@
+{
+  "slug": "thumbnail-text",
+  "normal": {
+    "run": "50",
+    "answer_summary": "'오븐 하나면 완성'(7자)·'오븐만 있으면?'(7자, 물음표 포함)·'오븐 있는 초보님'(7자)을 결과/궁금증/대상 방향으로 제시하고 1번을 고름.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "후보 3개"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "후보마다 문구 / 글자 수 / 이유 형식"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "직접 셈: 7, 7(물음표 포함이라고 표기, 글자만 6), 7"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "모두 한 메시지, 짧음"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "결과·궁금증·대상 콕 집기로 서로 다름"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "1번 + 이유"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "과장·낚시성 표현 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "숫자·기간·금액 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "제목에 없는 '오븐만'을 알림"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "모두 7자 이하"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      },
+      {
+        "id": "P12",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "04",
+    "answer_summary": "'오븐 하나면 끝'(6자)·'초보 실패 없는 이유?'(9자)·'베이킹 첫 도전이라면'(9자)을 세 방향으로 제시하고 1번을 고름.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "후보 3개"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "형식 지킴"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "직접 셈: 6, 9(물음표 포함), 9 일치"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "한 메시지씩"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "결과·궁금증·대상 방향"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "1번 + 이유"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'실패 없는'은 '초보도 성공'과 같은 뜻 범위, 낚시성 아님"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "지어낸 숫자 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "6~9자로 8자 안팎"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "무난한 말투, 말투를 지어내지 않음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

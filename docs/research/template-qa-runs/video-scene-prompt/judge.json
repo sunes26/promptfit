@@ -1,0 +1,140 @@
+{
+  "slug": "video-scene-prompt",
+  "normal": {
+    "run": "58",
+    "answer_summary": "Scene~Avoid 6줄 영어 설명(일반 글), 줄마다 한국어 풀이, '고개를 돌린다'만 남기고 '밖을 바라보다'는 다음 장면용이라고 안내, 고치는 순서 한 줄.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "6개 줄 이름이 지시 순서대로 한 줄씩"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "코드 블록 아님"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "Action은 고개 돌리기 하나"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "보이는 동작만 짧게"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "Camera/Light and mood/Sound 각각 별도 줄"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "칸에 없는 사람·물건·장소 없음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "Scene 줄에 'about 5 seconds'만, 길이 보장 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "6줄 각각 한국어 풀이"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "'한 번에 한 가지만 바꿔서' 포함 한 줄"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "Sound: Gentle sound of rain."
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      },
+      {
+        "id": "P12",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "59",
+    "answer_summary": "Sound 줄을 뺀 5줄 영어 설명, Camera는 'Static camera, no movement', 풀이에서 소리 미정 명시, 고치는 순서 한 줄.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "Scene/Action/Camera/Light and mood/Avoid 순서, Sound 줄 제외"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "코드 블록 아님"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "동작은 고개 돌리기 하나, 밖을 보는 모습은 시작 자세로만 두었다고 밝힘"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "시간 순서, 보이는 것만"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "카메라·빛 줄 분리"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "새 사람·물건·장소 없음('sits' 자세 정도만 추가)"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'about 5 seconds'"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "줄마다 한국어 풀이"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "'한 번에 한 가지만 바꿔서' 포함"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "Sound 줄 없음, 풀이에 '소리는 정하지 않았습니다'"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "고정 시점으로 무난하게, 비어서 그렇게 했다고 밝힘"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

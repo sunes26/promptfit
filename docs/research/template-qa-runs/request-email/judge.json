@@ -1,0 +1,145 @@
+{
+ "slug": "request-email",
+ "normal": {
+  "run": "53",
+  "answer_summary": "제목 끝에 '(이번 주 금요일 오전 11시까지)'를 넣은 요청 메일. 인사 다음 첫 문장에 파일 전달 부탁, 이유 1줄, 기한+사정 있으면 알려 달라는 말, 지역별 합계면 충분하다는 줄, 감사, 김하늘 드림.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "제목 1개, '지난달 지역별 매출 정리 파일 전달 부탁드립니다'"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "인사 1줄 뒤 첫 문장이 파일 전달 부탁"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "할 일은 파일 보내기 1개"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "'어렵거나 사정이 있으시면 편하게 알려 주세요'"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "'바쁘신 중에 도와주셔서 감사합니다' + 김하늘 드림"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "입력에 없는 기한·파일 이름·약속 없음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "지어낸 내용 없음"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "되묻지 않고 바로 씀(정보 충분)"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "점검 과정 없음"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "제목 끝 '(이번 주 금요일 오전 11시까지)'"
+   },
+   {
+    "id": "P11",
+    "verdict": "pass",
+    "reason": "'분기 보고서에 넣어야 해서 요청드립니다' 1줄만"
+   },
+   {
+    "id": "P12",
+    "verdict": "pass",
+    "reason": "'지역별 합계만 있으면 충분합니다'"
+   },
+   {
+    "id": "P13",
+    "verdict": "pass",
+    "reason": "끝에 '김하늘 드림'"
+   }
+  ],
+  "overall": "통과"
+ },
+ "blank": {
+  "run": "55",
+  "answer_summary": "제목에 기한 없는 요청 메일. 첫 문장에 파일 전달 부탁, 이유 줄 없음, '전달해 주실 수 있는 때를 알려 주시면' 문장, 지역별 합계 줄, 감사, 김하늘 드림.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "제목 1개, 부탁할 일 드러남"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "인사 뒤 첫 문장이 부탁"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "파일 전달 1개(가능한 때 알려 달라는 말은 템플릿 지시)"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "'어렵거나 사정이 있으시면 편하게 말씀해 주세요'"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "감사 인사 + 김하늘 드림"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "지어낸 기한·약속 없음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "지어낸 내용 없음"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "되묻지 않고 바로 씀"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "점검 과정 없음"
+   },
+   {
+    "id": "P14",
+    "verdict": "pass",
+    "reason": "이유 줄 없음"
+   },
+   {
+    "id": "P15",
+    "verdict": "pass",
+    "reason": "기한 대신 '전달해 주실 수 있는 때를 알려 주시면', 제목에도 기한 없음"
+   },
+   {
+    "id": "P16",
+    "verdict": "pass",
+    "reason": "'빠른 시일 내', '급히' 같은 말 없음"
+   }
+  ],
+  "overall": "통과"
+ },
+ "verdict": "통과",
+ "key_issue": "",
+ "causes": []
+}

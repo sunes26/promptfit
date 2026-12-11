@@ -6,7 +6,7 @@ description: "과목과 범위를 넣으면 쉬운 문제부터 어려운 문제
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 공부
-lastVerified: 2026-12-06
+lastVerified: 2026-12-11
 status: approved
 template: |
   {{subject}} 시험 예상 문제를 {{count}}개 만들어 줘.
@@ -23,7 +23,7 @@ template: |
   [교과서나 필기 내용이 있으면 여기에 붙여 넣기. 없으면 그대로 둬도 돼]
   </교재 내용>
 
-  위 규칙대로 문제를 만들어 줘. 보여 주기 전에 문제마다 정답을 처음부터 다시 풀어 확인해 줘. 다시 푼 답이 처음 정답과 다르거나 확신이 없으면 그 문제는 빼고 다른 문제로 바꿔 줘. 문제 수와 난이도 표시가 맞는지도 점검해 줘.
+  위 규칙대로 문제를 만들어 줘. 보여 주기 전에 문제마다 정답을 처음부터 다시 풀어 확인해 줘. 다시 푼 답이 처음 정답과 다르거나 확신이 없으면 그 문제는 빼고 다른 문제로 바꿔 줘. 문제 수와 난이도 표시가 맞는지, 해설이 두세 문장인지도 스스로 점검하고 고친 결과만 보여 줘.
 variables:
   - { key: subject, label: 과목·범위, placeholder: 고1 통합과학 2단원, required: true }
   - { key: count, label: 문제 수, placeholder: "10", required: true }

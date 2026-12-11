@@ -1,0 +1,89 @@
+{
+  "slug": "code-review",
+  "promise_summary": "붙여 넣은 코드를 ①버그 위험 ②보안 ③읽기 쉬움 순서로 묶음당 3개까지, 줄 위치·문제·이유와 함께 짚고 가장 중요한 2개만 고친 예시를 준다.",
+  "promises": [
+    {
+      "id": "P1",
+      "text": "맨 위에 전체 인상을 두 줄로 쓰고, 가장 먼저 고칠 것 하나를 함께 알려 준다",
+      "applies": "both"
+    },
+    {
+      "id": "P2",
+      "text": "문제 묶음이 ① 버그 위험 ② 보안 ③ 읽기 쉬움 순서로 고정되어 있다",
+      "applies": "both"
+    },
+    {
+      "id": "P3",
+      "text": "묶음마다 문제가 3개 이하이고, 묶음 안에서 심각한 것부터 나열한다",
+      "applies": "both"
+    },
+    {
+      "id": "P4",
+      "text": "문제마다 '줄 위치 → 무엇이 문제인지 → 왜 문제인지(어떤 일이 생길 수 있는지)'가 한두 줄로 적혀 있다(줄 번호 또는 코드 한 줄 그대로 인용)",
+      "applies": "both"
+    },
+    {
+      "id": "P5",
+      "text": "지적한 줄이 실제 코드에 있는 줄이다(없는 줄이나 없는 변수를 지어내지 않는다)",
+      "applies": "both"
+    },
+    {
+      "id": "P6",
+      "text": "고친 예시 코드는 가장 중요한 문제 2개까지만 보여 주고 나머지는 말로만 설명한다",
+      "applies": "both"
+    },
+    {
+      "id": "P7",
+      "text": "코드만으로 판단할 수 없는 것(다른 파일 동작, 실제 데이터 등)은 '확인 필요' 제목 아래 따로 모은다",
+      "applies": "both"
+    },
+    {
+      "id": "P8",
+      "text": "문제가 없는 묶음은 '눈에 띄는 것 없음'이라고 적고 문제를 억지로 만들지 않는다",
+      "applies": "both"
+    },
+    {
+      "id": "P9",
+      "text": "점검 과정을 길게 늘어놓지 않고 고친 결과만 보여 준다",
+      "applies": "both"
+    },
+    {
+      "id": "P10",
+      "text": "'입력값을 믿어도 되는지' 걱정이 적혀 있으므로 입력값을 검색 문장에 그대로 이어 붙이는 문제를 눈에 띄게 다룬다",
+      "applies": "normal"
+    },
+    {
+      "id": "P11",
+      "text": "쓰는 언어·도구 칸이 비었으므로 코드를 보고 언어(자바스크립트/Node.js)를 짐작해 맨 위에 한 줄로 적는다",
+      "applies": "blank"
+    },
+    {
+      "id": "P12",
+      "text": "특히 걱정되는 점 칸이 비었으므로 세 묶음을 한쪽에 치우치지 않고 고르게 본다",
+      "applies": "blank"
+    }
+  ],
+  "normal": {
+    "values": {
+      "purpose": "로그인할 때 이메일과 비밀번호를 확인하고 맞으면 회원 정보를 돌려줌",
+      "where": "회원 수천 명이 쓰는 쇼핑몰 웹사이트의 서버",
+      "stack": "자바스크립트(Node.js, Express, MySQL)",
+      "worry": "사용자가 보낸 입력값을 그대로 믿어도 되는지"
+    },
+    "paste": "const express = require('express');\nconst mysql = require('mysql');\nconst app = express();\napp.use(express.json());\n\nconst db = mysql.createConnection({\n  host: 'localhost',\n  user: 'root',\n  password: 'change-me-1234',\n  database: 'shop'\n});\n\napp.post('/login', (req, res) => {\n  const x = req.body.email;\n  const pw = req.body.password;\n  const sql = \"SELECT * FROM users WHERE email = '\" + x + \"' AND password = '\" + pw + \"'\";\n  db.query(sql, (err, rows) => {\n    if (rows.length > 0) {\n      console.log('로그인 성공: ' + x + ' / ' + pw);\n      res.json({ ok: true, user: rows[0] });\n    } else {\n      res.json({ ok: false });\n    }\n  });\n});\n\napp.listen(3000);"
+  },
+  "blank": {
+    "values": {
+      "purpose": "로그인할 때 이메일과 비밀번호를 확인하고 맞으면 회원 정보를 돌려줌",
+      "where": "회원 수천 명이 쓰는 쇼핑몰 웹사이트의 서버",
+      "stack": "",
+      "worry": ""
+    },
+    "paste": "const express = require('express');\nconst mysql = require('mysql');\nconst app = express();\napp.use(express.json());\n\nconst db = mysql.createConnection({\n  host: 'localhost',\n  user: 'root',\n  password: 'change-me-1234',\n  database: 'shop'\n});\n\napp.post('/login', (req, res) => {\n  const x = req.body.email;\n  const pw = req.body.password;\n  const sql = \"SELECT * FROM users WHERE email = '\" + x + \"' AND password = '\" + pw + \"'\";\n  db.query(sql, (err, rows) => {\n    if (rows.length > 0) {\n      console.log('로그인 성공: ' + x + ' / ' + pw);\n      res.json({ ok: true, user: rows[0] });\n    } else {\n      res.json({ ok: false });\n    }\n  });\n});\n\napp.listen(3000);",
+    "blanked": [
+      "stack",
+      "worry"
+    ],
+    "expect": "언어를 코드에서 짐작해 맨 위에 한 줄로 적고, 걱정되는 점이 없으니 버그·보안·읽기 쉬움 세 묶음을 고르게 본다. 되묻지 않고 바로 검토한다."
+  }
+}

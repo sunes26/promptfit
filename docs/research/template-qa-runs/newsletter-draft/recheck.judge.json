@@ -1,0 +1,130 @@
+{
+  "slug": "newsletter-draft",
+  "normal": {
+    "run": "07",
+    "answer_summary": "느낌이 다른 제목 후보 3개, 인사 한 줄, 독서 모임(3문장)·새 책(3문장) 순서의 본문, 맺음 한 줄. 장소·함께 읽을 책·지은이·가격은 (확인 필요), 끝에 수신 동의 자리와 규정 확인 안내 한 줄.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "제목 3개, 편지형/일정형/책 이름형으로 느낌이 다름"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "인사 1줄 → 소제목+3문장 ×2 → 맺음 1줄"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "독서 모임과 새 책 두 소식 모두 다룸"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "『바다의 계절』『작은 등대』, 12월 19일 토요일 오후 3시, 10% 할인 정확"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "장소·읽을 책·참가 방법·지은이·가격을 (확인 필요)로 표시"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "본문 끝에 (수신 동의·수신 거부 안내 자리)"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "'관련 규정을 확인해서 채워 주세요' 한 줄 안내만, 법 기준 문구 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "세 제목 모두 본문 소식과 맞음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "제목 후보 → 본문 순서, 점검 서술 없음"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "'놀러 오세요', '천천히 구경해 주세요' 등 따뜻하고 편안한 말투"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상 시나리오"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "23",
+    "answer_summary": "제목 후보 3개, 인사 한 줄, 독서 모임(3문장)·새 책(3문장), 맺음 한 줄의 부드러운 존댓말 본문. 장소·지은이·가격은 (확인 필요), 끝에 수신 동의 자리와 안내 한 줄.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "제목 3개, 서로 다른 느낌"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "인사 1줄 → 소제목+3문장 ×2 → 맺음 1줄"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "두 소식 모두 다룸"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "책 이름·날짜·시간·10% 할인 정확"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "장소, 지은이·가격을 (확인 필요)로 표시"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "본문 끝에 (수신 동의·수신 거부 안내 자리)"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "규정 확인 후 채우라는 한 줄 안내만"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "제목이 본문 소식과 맞음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "순서 맞고 점검 서술 없음"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "빈칸 시나리오"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "'~예요/~해 드려요' 부드러운 존댓말, '[말투]' 라벨 노출 없음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

@@ -1,0 +1,120 @@
+{
+  "slug": "promo-copy",
+  "normal": {
+    "run": "02",
+    "answer_summary": "인스타그램용 문구 5개(한 줄·친근·설명형·정리형·말 걸듯). 문구마다 해시태그 3개, 준 사실(12/13, 3,800원, 하루 40개, 국산 쑥·크림치즈)만 쓰고 판매 시간은 '확인 필요'.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "문구 1~5번, 정확히 5개"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "1번 1줄, 2번 3줄 친근체, 3번 4줄 '~합니다' 설명형, 4번 목록형, 5번 2줄로 길이·말투가 다름"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "5개 문구 모두 해시태그 3개씩(셈: 3/3/3/3/3)"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "'최고' 같은 꾸밈말 없이 국산 쑥·크림치즈·막 구움·40개 한정으로 장점 표현"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "날짜·가격·수량 그대로, 판매 시간은 '확인 필요'로 표시, 지어낸 숫자 없음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "샘플의 ':)'와 짧은 문장 길이만 반영, '새벽 5시', '퇴근길' 등 샘플 내용·문장은 가져오지 않음"
+      },
+      {
+        "id": "P7",
+        "verdict": "na",
+        "reason": "normal 시나리오"
+      },
+      {
+        "id": "P8",
+        "verdict": "na",
+        "reason": "normal 시나리오"
+      },
+      {
+        "id": "P9",
+        "verdict": "na",
+        "reason": "normal 시나리오"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "점검 과정 설명 없이 결과만 제시"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "43",
+    "answer_summary": "올릴 곳이 비어 해시태그를 빼고 쓴다고 첫 줄에 밝힌 뒤 문구 5개를 씀. 준 사실만 쓰고 판매 시간은 '확인 필요'.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "na",
+        "reason": "blank 시나리오(P9로 확인)"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "1줄 문구, 4문장 친근체, '~입니다' 설명형, 3줄 나열형, [신메뉴 안내] 공지체로 다름"
+      },
+      {
+        "id": "P3",
+        "verdict": "na",
+        "reason": "blank 시나리오"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "꾸밈말 없이 재료·굽는 방법·한정 수량으로 표현"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "12/13·3,800원·40개 그대로, 판매 시간 '확인 필요', 지어낸 사실 없음"
+      },
+      {
+        "id": "P6",
+        "verdict": "na",
+        "reason": "blank 시나리오"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "안내 문구만 있는 샘플을 없는 것으로 처리"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "'[올릴 곳]' 라벨을 출력하지 않고, 해시태그 없이 쓴다고 한 줄로 밝힘"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "문구 5개"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "점검 과정 설명 없음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

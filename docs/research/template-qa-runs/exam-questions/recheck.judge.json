@@ -1,0 +1,155 @@
+{
+  "slug": "exam-questions",
+  "normal": {
+    "run": "13",
+    "answer_summary": "객관식 8문항(쉬움3·보통3·어려움2), 보기 4개, 교재 노트 범위 안. 정답·해설은 끝에 모음. 정답 모두 맞음.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "8문항"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "쉬움3·보통3·어려움2 표시"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "정답·해설 맨 끝에 번호별"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "모두 단일 정답"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "8문항 정답 검증 결과 모두 맞음"
+      },
+      {
+        "id": "P6",
+        "verdict": "partial",
+        "reason": "7번 해설 4문장(1번 2문장, 나머지 3문장)"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "모두 보기 4개"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "주기율표 범위"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "노트에 있는 내용만 사용"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "8문항 모두 객관식"
+      },
+      {
+        "id": "P11",
+        "verdict": "na",
+        "reason": "정상"
+      },
+      {
+        "id": "P12",
+        "verdict": "na",
+        "reason": "정상"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "blank": {
+    "run": "04",
+    "answer_summary": "객관식 5·단답형 3, 난이도 쉬움3·보통3·어려움2, 정답·해설 끝에 모음. 교재 없이 과목 범위로 바로 출제. 정답 모두 맞음.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "8문항"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "쉬움3·보통3·어려움2"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "정답·해설 끝에 모음"
+      },
+      {
+        "id": "P4",
+        "verdict": "partial",
+        "reason": "2번 단답형 '무엇이 커지는 순서'는 '양성자 수'도 맞는 답인데 정답이 '원자 번호'로만 적힘"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "8문항 정답 사실과 맞음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "해설 모두 2~3문장"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "객관식 5문항 모두 보기 4개"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "주기율표 범위(전자 배치·알칼리 금속 포함)"
+      },
+      {
+        "id": "P9",
+        "verdict": "na",
+        "reason": "blank"
+      },
+      {
+        "id": "P10",
+        "verdict": "na",
+        "reason": "blank"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "객관식 5, 단답형 3"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "되묻지 않고 바로 출제"
+      }
+    ],
+    "overall": "고칠 점 있음"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": [
+    {
+      "id": "P6",
+      "scenario": "normal",
+      "type": "모델 편차",
+      "why": "'해설은 두세 문장'과 자체 점검 지시가 분명한데 1곳 4문장",
+      "diff": ""
+    },
+    {
+      "id": "P4",
+      "scenario": "blank",
+      "type": "모델 편차",
+      "why": "'정답이 하나로 분명한 문제만'이 있는데 단답형 1문항에 같은 뜻의 다른 정답이 가능. 두 항목 모두 경미한 모델 편차라 템플릿 판정을 '통과'로 한 단계 올림",
+      "diff": ""
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "logo-ideas",
+  "normal": {
+    "run": "36",
+    "answer_summary": "질문 없이 콘셉트 3개(달무리 고리+초승달 / 소금빵 옆모습 / 식빵 단면+초승달 구멍)를 모양·색·이유로 쓰고, 콘셉트마다 크림색 단색 배경·no text 영어 프롬프트와 바로 아래 한국어 풀이를 붙임.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "콘셉트 3개, 고리형·빵 옆모습·사각 식빵으로 실루엣이 다름"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "콘셉트마다 모양/색/이유 한 줄씩"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "영어 프롬프트 3개"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "flat, clean bold outline, generous empty margin, plain solid cream background, no text 모두 포함"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "'no text, no letters', 글자 넣으라는 말 없음"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "프롬프트마다 바로 아래 '→ 한국어 풀이' 한 단락"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "브랜드·캐릭터 언급 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "연도·지역 지어내지 않음(소금빵을 '대표 상품'이라 한 정도)"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "정보 충분, 질문 없이 바로 씀"
+      },
+      {
+        "id": "P10",
+        "verdict": "pass",
+        "reason": "왕관·화려한 장식 없음"
+      },
+      {
+        "id": "P11",
+        "verdict": "pass",
+        "reason": "크림색 바탕·갈색, 배경 cream(#F5EBD7)"
+      }
+    ],
+    "overall": "통과"
+  },
+  "blank": {
+    "run": "26",
+    "answer_summary": "질문 없이 콘셉트 3개(빵+초승달 / 소금빵 / 달무리 두 겹 고리+밀 이삭)를 느낌에 맞춰 콘셉트마다 다른 색(크림·아이보리·버터색 바탕)으로 쓰고, 영어 프롬프트 3개 뒤에 한국어 풀이를 3번 섹션으로 모아 줌.",
+    "items": [
+      {
+        "id": "P1",
+        "verdict": "pass",
+        "reason": "콘셉트 3개, 모양이 서로 다름"
+      },
+      {
+        "id": "P2",
+        "verdict": "pass",
+        "reason": "모양/색/이유 한 줄씩"
+      },
+      {
+        "id": "P3",
+        "verdict": "pass",
+        "reason": "영어 프롬프트 3개"
+      },
+      {
+        "id": "P4",
+        "verdict": "pass",
+        "reason": "flat, clean bold outlines/crisp contour, generous margin, plain solid background with no pattern, no text 모두 포함"
+      },
+      {
+        "id": "P5",
+        "verdict": "pass",
+        "reason": "'no text, no letters, no numbers'"
+      },
+      {
+        "id": "P6",
+        "verdict": "pass",
+        "reason": "풀이를 프롬프트 바로 아래가 아니라 3번 섹션에 모았지만 템플릿의 '1·2·3 순서'와 맞고 콘셉트별 한 줄씩 있음"
+      },
+      {
+        "id": "P7",
+        "verdict": "pass",
+        "reason": "브랜드 언급 없음"
+      },
+      {
+        "id": "P8",
+        "verdict": "pass",
+        "reason": "지어낸 사실 없음"
+      },
+      {
+        "id": "P9",
+        "verdict": "pass",
+        "reason": "빈 칸(색·피할 것)을 묻지 않고 바로 씀"
+      },
+      {
+        "id": "P12",
+        "verdict": "pass",
+        "reason": "콘셉트마다 따뜻한 색(살구빛 노랑, 황토, 올리브 갈색 등)을 골라 씀"
+      },
+      {
+        "id": "P13",
+        "verdict": "pass",
+        "reason": "피할 것을 지어내지 않음"
+      }
+    ],
+    "overall": "통과"
+  },
+  "verdict": "통과",
+  "key_issue": "",
+  "causes": []
+}

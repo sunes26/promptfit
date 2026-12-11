@@ -1,0 +1,145 @@
+{
+ "slug": "photo-edit-request",
+ "normal": {
+  "run": "38",
+  "answer_summary": "한국어 요청(바꿀 것/그대로 둘 것/넣지 말 것 3줄), 영어 요청(Change/Keep as is/Do not add 3줄), 어긋났을 때 붙일 문장을 영어·한국어로 줌. 빵집 대표 사진이라 자연스럽고 과하지 않게 하라는 조절이 들어감.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "1 한국어 → 2 영어 → 3 이어 붙일 한 줄 순서"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "한국어가 바꿀 것/그대로 둘 것/넣지 말 것 3줄로 나뉨"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "영어 Keep 줄에 faces, color of their clothes, lettering on the shop sign 모두 있고 순서도 같음"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "한국어 글자를 넣으라는 말 없음"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "3번이 English/한국어 둘 다 있고 얼굴·옷 색·간판 글자를 원본 그대로 두라고 다시 강조"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "바꾸라는 것은 하늘뿐, '하늘 말고 다른 부분도 건드리지 마세요' 추가"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "얼굴 모양 바꾸기, 피부 뭉개기, 몸매 바꾸기 금지가 그대로 둘 것 줄에 들어감"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "사람 수·장소·간판 글자 내용 지어내지 않음"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "사진을 달라고 하지 않음"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "점검 과정 없이 결과만"
+   },
+   {
+    "id": "P11",
+    "verdict": "pass",
+    "reason": "'동네 빵집 소개 글의 대표 사진으로 쓸 거라서… 자연스럽고 과하지 않게'"
+   },
+   {
+    "id": "P12",
+    "verdict": "pass",
+    "reason": "새로운 글자, 로고, 워터마크 금지 한 줄"
+   }
+  ],
+  "overall": "통과"
+ },
+ "blank": {
+  "run": "21",
+  "answer_summary": "한국어·영어 요청이 3부분으로 나뉘고, 쓰는 곳 언급 없이 '글자, 로고, 워터마크를 새로 넣지 마세요' 한 줄로 넣지 말 것을 대신함. 어긋났을 때 붙일 문장도 영어·한국어로 있음.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "1 한국어 → 2 영어 → 3 이어 붙일 한 줄 순서"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "3줄로 나뉨"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "영어 What to keep에 faces, color of their clothes, text on the shop sign 모두 있음"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "한국어 글자 넣으라는 말 없음"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "3번이 영어·한국어 둘 다, 그대로 둘 것 재강조"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "하늘 한 가지만"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "과한 보정 금지 문장 들어감"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "지어낸 사실 없음"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "사진 요구 없음"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "결과만"
+   },
+   {
+    "id": "P13",
+    "verdict": "pass",
+    "reason": "쓰는 곳(가게·대표 사진 등) 언급 없음"
+   },
+   {
+    "id": "P14",
+    "verdict": "pass",
+    "reason": "'글자, 로고, 워터마크를 새로 넣지 마세요' 한 줄"
+   },
+   {
+    "id": "P15",
+    "verdict": "pass",
+    "reason": "[쓰는 곳]/[넣지 말 것] 라벨 안 남음"
+   }
+  ],
+  "overall": "통과"
+ },
+ "verdict": "통과",
+ "key_issue": "",
+ "causes": []
+}

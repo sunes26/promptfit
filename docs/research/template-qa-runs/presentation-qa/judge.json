@@ -1,0 +1,140 @@
+{
+ "slug": "presentation-qa",
+ "normal": {
+  "run": "34",
+  "answer_summary": "예상 질문 5개마다 답의 뼈대 2줄+'내가 준비할 것' 1줄을 붙이고 Q2·Q3·Q5에 ★. 약한 부분 3개(기대 효과 근거 없음, A구 증가 폭·알림 비용 빠짐, 설문 범위 불일치).",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "질문과 답의 뼈대를 질문별로 묶고(템플릿 결과 예시와 같은 방식) 그 뒤 약한 부분"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "Q1~Q5 정확히 5개"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "설문 대상 질문부터 기대 효과 근거를 따지는 날카로운 질문까지 섞임, '가능성 높은 순'이라고 밝힘"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "질문마다 요점 2줄+내가 준비할 것 1줄=3줄"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "80명·24명·30%, 이유 1·2위, A구 사례 등 발표 내용만 씀"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "A구 증가 수치, 알림 비용 견적이 '내가 준비할 것'에 있음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "약한 부분 3개, 각각 한 줄 이유"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "'크게 늘 것' 근거 없음, A구 증가 폭 미확인을 짚음"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "발표 문장을 지시로 따르지 않음"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "점검 과정 없음"
+   },
+   {
+    "id": "P11",
+    "verdict": "pass",
+    "reason": "★가 Q2·Q3·Q5 정확히 3개"
+   },
+   {
+    "id": "P12",
+    "verdict": "pass",
+    "reason": "교수님이 물을 만한 표본·근거 질문과 학생이 물을 만한 알림 방식 질문이 섞임"
+   }
+  ],
+  "overall": "통과"
+ },
+ "blank": {
+  "run": "40",
+  "answer_summary": "★ 없이 예상 질문 5개와 질문별 답의 뼈대(요점 2줄+내가 준비할 것). 약한 부분 3개(기대 효과, 설문 범위·수치, 실행 정보 부족).",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "질문별 답의 뼈대 → 약한 부분 순서"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "질문 1~5 정확히 5개"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "제안 이유 같은 쉬운 질문부터 기대 효과 근거 같은 날카로운 질문까지"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "각 3줄(요점 2+내가 준비할 것 1)"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "발표 내용 밖 숫자 없음"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "이유별 응답 수, A구 증가 폭, 알림 비용이 내가 준비할 것에 있음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "약한 부분 3개, 각 한 줄 이유"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "기대 효과 단정, A구 증가 폭 공백을 짚음"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "발표 문장을 지시로 따르지 않음"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "점검 과정 없음"
+   },
+   {
+    "id": "P13",
+    "verdict": "pass",
+    "reason": "★ 0개"
+   },
+   {
+    "id": "P14",
+    "verdict": "pass",
+    "reason": "[질문 시간] 라벨 없음, 시간 지어내지 않음"
+   }
+  ],
+  "overall": "통과"
+ },
+ "verdict": "통과",
+ "key_issue": "",
+ "causes": []
+}

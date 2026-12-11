@@ -1,0 +1,140 @@
+{
+ "slug": "presentation-qa",
+ "normal": {
+  "run": "14",
+  "answer_summary": "예상 질문 5개(★ 3개)와 답의 뼈대, 약한 부분 3개. 발표 내용 안의 수치만 쓰고 부족한 것은 '내가 준비할 것'으로 분리.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "1번 질문 목록(답의 뼈대 포함) -> 3번 약한 부분 순서, 2번은 질문 아래에 붙음"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "Q1~Q5 정확히 5개"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "헤더에 '가능성 높은 순' 명시, 쉬운 질문(운영 시간)부터 날카로운 질문(기대 효과 근거)까지 섞임"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "질문마다 요점 2~3줄(Q5만 3줄) + '내가 준비할 것'"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "24명, 30%, 80명, 운영 시간 1위·책 정보 2위 등 발표 내용 안의 것만 사용"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "A구 증가 폭, 비용, 1시간 근거 등을 '내가 준비할 것'으로 적음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "약한 부분 3개, 각각 이유가 한 줄 문단(2문장 안팎)"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "근거 없는 '크게 늘 것', A구 증가 폭 미확인, 학과 80명 vs 동네 전체 불일치를 짚음"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "발표 내용 문장을 분석 대상으로만 다룸"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "점검 과정 언급 없이 결과만 제시"
+   },
+   {
+    "id": "P11",
+    "verdict": "pass",
+    "reason": "★ Q2, Q3, Q5 정확히 3개"
+   },
+   {
+    "id": "P12",
+    "verdict": "pass",
+    "reason": "교수님 눈높이의 표본·일반화 질문(Q3)과 쉬운 운영 시간 질문이 섞임"
+   }
+  ],
+  "overall": "통과"
+ },
+ "blank": {
+  "run": "06",
+  "answer_summary": "질문 시간이 비어 ★ 없이 같은 구조로 출력. 발표 시간 10분 대비 내용 부족도 약한 부분에 넣음.",
+  "items": [
+   {
+    "id": "P1",
+    "verdict": "pass",
+    "reason": "1번 -> 3번 순서, 질문 아래 답의 뼈대"
+   },
+   {
+    "id": "P2",
+    "verdict": "pass",
+    "reason": "질문 1~5, 정확히 5개"
+   },
+   {
+    "id": "P3",
+    "verdict": "pass",
+    "reason": "'가능성 높은 순' 표기, 숫자 질문부터 기대 효과 근거까지 난이도 섞임"
+   },
+   {
+    "id": "P4",
+    "verdict": "pass",
+    "reason": "질문마다 요점 2~3줄 + 준비할 것"
+   },
+   {
+    "id": "P5",
+    "verdict": "pass",
+    "reason": "발표 내용 안의 수치만 사용, 새 수치 없음"
+   },
+   {
+    "id": "P6",
+    "verdict": "pass",
+    "reason": "질문마다 '내가 준비할 것'으로 빠진 정보를 적음"
+   },
+   {
+    "id": "P7",
+    "verdict": "pass",
+    "reason": "약한 부분 3개, 이유 포함(2번은 비용·인력과 대상 불일치를 한 문단에 묶어 다소 김)"
+   },
+   {
+    "id": "P8",
+    "verdict": "pass",
+    "reason": "기대 효과 근거 없음, A구 증가 폭 미확인, 알림 비용 미계산을 짚음"
+   },
+   {
+    "id": "P9",
+    "verdict": "pass",
+    "reason": "지시로 따른 흔적 없음"
+   },
+   {
+    "id": "P10",
+    "verdict": "pass",
+    "reason": "결과만 제시"
+   },
+   {
+    "id": "P13",
+    "verdict": "pass",
+    "reason": "★가 한 개도 없음"
+   },
+   {
+    "id": "P14",
+    "verdict": "pass",
+    "reason": "'[질문 시간]' 라벨이 결과에 없고 시간을 지어내지 않음. 발표 시간 10분은 약한 부분 3번에 반영"
+   }
+  ],
+  "overall": "통과"
+ },
+ "verdict": "통과",
+ "key_issue": "",
+ "causes": []
+}

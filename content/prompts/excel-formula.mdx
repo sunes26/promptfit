@@ -6,7 +6,7 @@ description: "하고 싶은 계산을 말로 설명하면 엑셀 수식과 넣�
 tools: [chatgpt, claude, gemini]
 level: 초급
 category: 엑셀·데이터
-lastVerified: 2026-12-06
+lastVerified: 2026-12-11
 status: approved
 template: |
   엑셀에서 {{goal}} 하고 싶어.
@@ -19,7 +19,7 @@ template: |
   4. 내 버전에 없을 수도 있는 함수를 썼다면, 예전 버전에서도 되는 다른 수식도 함께 알려 줘.
   5. 데이터 예시가 있으면, 그 몇 줄에 수식을 넣었을 때 나와야 하는 결과를 계산 과정과 함께 보여 줘. 내가 엑셀 결과와 맞춰 볼 수 있게.
   엑셀 버전 칸이 [ ]로 그대로 남아 있으면 Microsoft 365 기준으로 쓰고, 4번도 꼭 해 줘. 데이터 예시 칸이 그렇다면 5번은 빼 줘.
-  답하기 전에 수식의 칸 범위가 내가 말한 데이터 위치와 맞는지, 괄호와 쉼표가 빠지지 않았는지 스스로 점검해 줘.
+  답하기 전에 수식의 칸 범위가 내가 말한 데이터 위치와 맞는지, 괄호와 쉼표가 빠지지 않았는지 스스로 점검하고 고친 결과만 보여 줘.
 variables:
   - { key: goal, label: 하고 싶은 계산, placeholder: 부서별 매출 합계를 구하기, required: true }
   - { key: range, label: 데이터 위치, placeholder: "A열 부서, B열 매출 (2~200행)", required: true }
