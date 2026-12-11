@@ -9,6 +9,7 @@ import { buildVocabulary, COMMON_TERMS, suggestTerms } from "@/lib/search/typo";
 import { SEARCH_AREA_MIN_HEIGHT, SEARCH_PLACEHOLDER } from "./layout-constants";
 import { SearchNoResults } from "./SearchNoResults";
 import { SearchResults, type TypeFilter } from "./SearchResults";
+import { useBoardSearch } from "./useBoardSearch";
 import { useResultKeys } from "./useResultKeys";
 import { useSearchIndex } from "./useSearchIndex";
 
@@ -36,6 +37,7 @@ export function SearchPage() {
   const tracked = useRef("");
   const onKeyDown = useResultKeys(root);
   const trimmed = query.trim();
+  const board = useBoardSearch(trimmed);
 
   useEffect(() => {
     // 링크(오타 도움말·많이 찾는 말)로 주소의 검색어가 바뀌면 입력창도 따라간다.
@@ -117,8 +119,17 @@ export function SearchPage() {
             <p role="status" className="mt-6 text-body text-text-secondary">
               검색 중이에요.
             </p>
-          ) : run.hits.length === 0 ? (
-            <SearchNoResults query={trimmed} suggestions={suggestions} suggestionCount={suggestionCount} />
+          ) : run.hits.length === 0 && board.status === "loading" ? (
+            <p role="status" className="mt-6 text-body text-text-secondary">
+              검색 중이에요.
+            </p>
+          ) : run.hits.length === 0 && !(board.status === "ready" && board.total > 0) ? (
+            <SearchNoResults
+              query={trimmed}
+              suggestions={suggestions}
+              suggestionCount={suggestionCount}
+              askBoard={board.status === "ready"}
+            />
           ) : (
             <SearchResults
               query={trimmed}
@@ -127,6 +138,7 @@ export function SearchPage() {
               suggestions={suggestions}
               filter={filter}
               onFilterChange={setFilter}
+              board={board}
             />
           )}
         </div>
