@@ -96,9 +96,10 @@ describe("카탈로그 검색 문서", () => {
     expect(searchDescription("가".repeat(100))).toBe(`${"가".repeat(DESCRIPTION_LENGTH)}…`);
   });
 
-  it("검색 색인(gzip)이 93KB를 넘지 않는다", () => {
-    // 초·중·고급 3개 코스(강의 약 50개) + 가이드·템플릿·카탈로그. 현재 약 80KB(강의 본문 발췌 150자) + 약 15% 여유.
+  it("검색 색인(gzip)이 120KB를 넘지 않는다", () => {
+    // 초·중·고급 3개 코스(강의 약 50개) + 가이드·템플릿·카탈로그. 템플릿 64개 기준 약 105KB라 2026-12-11에 93KB에서 상향(약 15% 여유).
+    // 색인은 검색 화면을 열 때만 받는다(/search-index.json).
     const size = gzipSync(JSON.stringify(buildSearchIndex(docs)), { level: 9 }).length;
-    expect(size).toBeLessThan(93_000);
+    expect(size).toBeLessThan(120_000);
   });
 });
