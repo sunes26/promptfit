@@ -124,6 +124,21 @@ describe("progressStore mutations", () => {
     expect(list[0]?.id).toBe("x209");
   });
 
+  it("removeBookmarks: 한 종류만(또는 지정한 id만) 빼고 나머지는 둔다", async () => {
+    const { progressStore } = await freshStore();
+    const add = (type: "prompt" | "guide", id: string) => progressStore.toggleBookmark({ type, id, href: `/x/${id}`, title: id });
+    add("prompt", "p1");
+    add("prompt", "p2");
+    add("guide", "g1");
+    progressStore.removeBookmarks("prompt", ["p1"]);
+    expect(progressStore.getSnapshot().bookmarks.map((b) => b.id).sort()).toEqual(["g1", "p2"]);
+    progressStore.removeBookmarks("prompt");
+    expect(progressStore.getSnapshot().bookmarks.map((b) => b.id)).toEqual(["g1"]);
+    const before = progressStore.getSnapshot();
+    progressStore.removeBookmarks("prompt");
+    expect(progressStore.getSnapshot()).toBe(before);
+  });
+
   it("reset clears everything and persists", async () => {
     const { progressStore } = await freshStore();
     progressStore.awardBadge("c1");
