@@ -5,6 +5,7 @@ import {
   isCourseVisible,
   lessonSchema,
   LEVELS,
+  promptSchema,
   OPTIONAL_ORDER_START,
   RESERVED_LESSON_SLUGS,
   sortCourses,
@@ -257,5 +258,30 @@ describe("checkLessonSections", () => {
     expect(checkLessonSections("<Today>\na\n<Practice>\nb\n</Practice>\n<Check>\nc\n</Check>", "v2")).toContain(
       "</Today> 닫는 태그가 없어요",
     );
+  });
+});
+
+describe("promptSchema 변수: 따옴표 없는 쉼표로 잘린 placeholder", () => {
+  const base = {
+    id: "prompt-sample",
+    slug: "sample",
+    title: "예시 템플릿",
+    description: "변수 규칙을 확인하려고 만든 예시 템플릿 프롬프트예요.",
+    tools: ["chatgpt"],
+    level: "초급",
+    category: "업무",
+    lastVerified: "2026-12-11",
+    status: "approved",
+    template: "{{items}}를 정리해 줘.",
+  };
+
+  it("모르는 키가 붙은 변수(YAML이 쉼표에서 자른 흔적)를 거부한다", () => {
+    const broken = { key: "items", label: "항목", placeholder: "사과", required: true, "배": null };
+    expect(promptSchema.safeParse({ ...base, variables: [broken] }).success).toBe(false);
+  });
+
+  it("쉼표가 든 placeholder를 통째로 받으면 통과한다", () => {
+    const ok = { key: "items", label: "항목", placeholder: "사과, 배", required: true };
+    expect(promptSchema.safeParse({ ...base, variables: [ok] }).success).toBe(true);
   });
 });
